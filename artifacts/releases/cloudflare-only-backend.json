@@ -33,6 +33,7 @@
     "version": "0.1.0",
     "build": "2",
     "status": "Ready to Test",
-    "testerDistribution": false
+    "testerDistribution": true,
+    "testerStatus": "Invited"
   }
 }

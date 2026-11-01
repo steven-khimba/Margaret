@@ -11,11 +11,23 @@
   "uploadSucceededAt": "2026-11-01T16:35:45Z",
   "uploadId": "780f10d7-48ea-4cb4-a363-dd6309809f54",
   "appleStatus": "Ready to Test",
-  "testerDistribution": false,
+  "testerDistribution": true,
   "backendReady": false,
   "betaNotesSaved": true,
-  "groups": 0,
+  "groups": 1,
   "emailDeliveryVerified": true,
   "cloudflareBackendDeployed": true,
-  "liveWorkspaceVerified": false
+  "liveWorkspaceVerified": false,
+  "internalGroup": {
+    "id": "d9a82dd1-e6c1-42bb-8ac0-819f9fad1347",
+    "name": "Margaret Internal",
+    "testers": 1,
+    "builds": 1,
+    "automaticDistribution": false
+  },
+  "requestedTester": "stevenkearney@gmail.com",
+  "testerStatus": "Invited",
+  "invitationReceivedAt": "2026-11-01T17:06:20Z",
+  "invitationInboxVerified": true,
+  "physicalDeviceInstallVerified": false
 }
