@@ -146,9 +146,6 @@ describe("Authentication review regressions", () => {
     };
     const pending: Promise<unknown>[] = [];
     const env = {
-      HYPERDRIVE: {
-        connectionString: "postgresql://unused:unused@127.0.0.1:1/unused",
-      },
       AUTH_DB: {
         prepare: unexpected,
         batch: unexpected,

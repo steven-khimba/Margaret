@@ -13,6 +13,9 @@ export type Config = {
   local?: boolean;
   env: Record<string, string | undefined>;
   publicUrl: string;
+  // Supplied only by the private Durable Object gateway after session and membership checks.
+  principal?: Principal;
+  publicTokenScope?: string;
 };
 export const id = () => crypto.randomUUID();
 export function fail(

@@ -1,0 +1,18 @@
+{
+  "version": "0.1.0",
+  "build": "2",
+  "bundleId": "ie.margaret.app",
+  "appStoreName": "Margaret: Jobs & Notes",
+  "appStoreId": "6829481757",
+  "sourceCommit": "c30cc34aab6fe65d39c79ea4bbce863303549c36",
+  "serviceUrl": "https://margaret-api.stevenkearney.workers.dev",
+  "archivePath": "apps/ios/.build/releases/Margaret-0.1.0-2.xcarchive",
+  "executableSha256": "4c73ae569920eadff75681cd2d5b863825c38fa16359856c225681e5e1f4fec3",
+  "uploadSucceededAt": "2026-11-01T16:35:45Z",
+  "uploadId": "780f10d7-48ea-4cb4-a363-dd6309809f54",
+  "appleStatus": "Ready to Test",
+  "testerDistribution": false,
+  "backendReady": false,
+  "betaNotesSaved": true,
+  "groups": 0
+}

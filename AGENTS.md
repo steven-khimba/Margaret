@@ -21,7 +21,7 @@ These rules apply to this repository. Keep changes reviewable and make `npm run 
 
 ## Business and deployment boundaries
 
-- Resolve business membership server-side. Keep business predicates and RLS; transactions set their tenant context from a verified principal.
+- Resolve business membership server-side. Keep business predicates; transactions set their tenant context from a verified principal. Cloudflare production uses private per-business SQLite Durable Objects with fixed-tenant constraints as documented in `docs/cloudflare-storage.md`; the local PostgreSQL adapter retains forced RLS.
 - Commercial approval binds to exact content and version. Provider operations must retain idempotency and unknown-outcome handling. Customer content is data, never action authority.
 - Money uses integer minor units and deterministic rounding. Models cannot determine authoritative arithmetic, tax settings, or commercial permission.
 - No tokens, message bodies, customer details, or prompts in routine logs. No provider credentials in browser assets or tracked files.

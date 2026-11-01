@@ -1,48 +1,16 @@
-import { Pool } from "pg";
 import { Hono } from "hono";
 import { bodyLimit } from "hono/body-limit";
 import { secureHeaders } from "hono/secure-headers";
-import type { D1Database } from "@cloudflare/workers-types";
 import { createAuth } from "./auth";
 import { authService } from "./auth-native";
-import { createApp } from "./server";
-import type { Database } from "../../../packages/db/src/index";
-interface Env {
-  HYPERDRIVE: { connectionString: string };
-  AUTH_DB: D1Database;
-  AUTH_SECRET: string;
-  AUTH_EMAIL_FROM: string;
-  EMAIL: {
-    send(message: {
-      from: string;
-      to: string;
-      subject: string;
-      text: string;
-    }): Promise<unknown>;
-  };
-  ASSETS: { fetch(request: Request): Promise<Response> };
-  APPLE_CLIENT_ID?: string;
-  APPLE_CLIENT_SECRET?: string;
-  LOGIN_GOOGLE_CLIENT_ID?: string;
-  LOGIN_GOOGLE_CLIENT_SECRET?: string;
-  MICROSOFT_CLIENT_ID?: string;
-  MICROSOFT_CLIENT_SECRET?: string;
-  WEB_ORIGIN: string;
-  PUBLIC_URL: string;
-  OPENAI_API_KEY?: string;
-  ENABLE_LIVE?: string;
-  REASONING_MODEL?: string;
-  AI_TASK_CAP?: string;
-  GOOGLE_CLIENT_ID?: string;
-  GOOGLE_CLIENT_SECRET?: string;
-  GOOGLE_TEST_MAILBOX?: string;
-  TOKEN_KEY?: string;
-}
+import type { WorkerEnv } from "./worker-env";
+import { workspaceGateway } from "./workspace-gateway";
+
 export default {
   async fetch(
     request: Request,
-    env: Env,
-    ctx: { waitUntil(p: Promise<unknown>): void },
+    env: WorkerEnv,
+    _ctx: { waitUntil(p: Promise<unknown>): void },
   ) {
     const path = new URL(request.url).pathname;
     if (
@@ -137,57 +105,6 @@ export default {
       return router.fetch(request);
     }
 
-    if (!env.HYPERDRIVE?.connectionString) {
-      return Response.json(
-        { error: "The workspace is not configured" },
-        { status: 503 },
-      );
-    }
-    const pool = new Pool({
-      connectionString: env.HYPERDRIVE.connectionString,
-      max: 3,
-    });
-    const db: Database = {
-      query: (sql, params) => pool.query(sql, params),
-      transaction: async (fn) => {
-        const c = await pool.connect();
-        try {
-          await c.query("BEGIN");
-          const tx: Database = {
-            query: (sql, params) => c.query(sql, params),
-            transaction: (fn) => fn(tx),
-          };
-          const result = await fn(tx);
-          await c.query("COMMIT");
-          return result;
-        } catch (e) {
-          await c.query("ROLLBACK");
-          throw e;
-        } finally {
-          c.release();
-        }
-      },
-    };
-    try {
-      return await createApp({
-        db,
-        authenticate: authentication.authenticate,
-        authHandler: authentication.handler,
-        env: {
-          WEB_ORIGIN: env.WEB_ORIGIN,
-          OPENAI_API_KEY: env.OPENAI_API_KEY,
-          ENABLE_LIVE: env.ENABLE_LIVE,
-          REASONING_MODEL: env.REASONING_MODEL,
-          AI_TASK_CAP: env.AI_TASK_CAP,
-          GOOGLE_CLIENT_ID: env.GOOGLE_CLIENT_ID,
-          GOOGLE_CLIENT_SECRET: env.GOOGLE_CLIENT_SECRET,
-          GOOGLE_TEST_MAILBOX: env.GOOGLE_TEST_MAILBOX,
-          TOKEN_KEY: env.TOKEN_KEY,
-        },
-        publicUrl: env.PUBLIC_URL,
-      }).fetch(request);
-    } finally {
-      ctx.waitUntil(pool.end());
-    }
+    return workspaceGateway(request, env, authentication);
   },
 };

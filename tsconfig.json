@@ -21,7 +21,10 @@
     "noUnusedParameters": true,
     "forceConsistentCasingInFileNames": true,
     "verbatimModuleSyntax": true,
-    "noUncheckedSideEffectImports": true
+    "noUncheckedSideEffectImports": true,
+    "paths": {
+      "cloudflare:workers": ["./apps/api/src/cloudflare-runtime.d.ts"]
+    }
   },
   "include": [
     "apps/api/src",

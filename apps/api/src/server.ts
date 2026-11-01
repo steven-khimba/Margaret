@@ -85,6 +85,13 @@ export function createApp(config: Config) {
     ) {
       fail(403, "A browser origin is required");
     }
+    if (config.principal) {
+      if (config.principal.userId !== userId) {
+        fail(403, "Workspace identity mismatch");
+      }
+      c.set("principal", config.principal);
+      return await next();
+    }
     if (c.req.path === "/api/businesses" && c.req.method === "GET") {
       return c.json(
         (

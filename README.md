@@ -17,7 +17,7 @@ npm run dev
 - Marketing site: http://127.0.0.1:4321
 - API: http://127.0.0.1:8787/health
 
-The local API binds to loopback and requires authentication. It saves business records in `.data` with PGlite and local authentication records in SQLite. The Cloudflare entrypoint uses D1 for authentication, Cloudflare Email Service for sign-in codes, and Postgres through Hyperdrive for business data. Production bindings and provider credentials remain to be configured.
+The local API binds to loopback and requires authentication. It saves business records in `.data` with PGlite and local authentication records in SQLite. The Cloudflare entrypoint uses D1 for authentication, Cloudflare Email Service for sign-in codes, a separate D1 membership directory, and private SQLite Durable Objects for business data. See [Cloudflare deployment status](docs/cloudflare-setup.md) for live verification and remaining provider credentials.
 
 Create an enquiry, add a note, prepare a quote, then approve it in Approvals. Open the customer link to accept the quote. This sends no email. Data starts empty: no invented customers or sales figures are included.
 
@@ -46,7 +46,7 @@ Android currently uses development-only networking. Existing iOS archives contai
 
 ## Project layout
 
-`apps/api` is the Hono API with Node/PGlite and Worker/Postgres entrypoints. `apps/web` is React. `apps/site` is Astro. `apps/ios` and `apps/android` contain native clients. `packages/domain` contains validation, integer money calculations and job transitions. `packages/db` contains SQL migrations and the database interface.
+`apps/api` is the Hono API with Node/PGlite and Cloudflare Worker/SQLite Durable Object entrypoints. `apps/web` is React. `apps/site` is Astro. `apps/ios` and `apps/android` contain native clients. `packages/domain` contains validation, integer money calculations and job transitions. `packages/db` contains SQL migrations and the database interface.
 
 Read [operations](docs/operations.md), [API contracts](docs/openapi.json), and [remaining implementation work](docs/implementation-status.md) before provisioning or deploying.
 

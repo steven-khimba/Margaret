@@ -1,5 +1,6 @@
 // Isolated Wrangler entrypoint for local runtime verification. Never deploy this fixture.
 import worker from "../../apps/api/src/worker";
+export { BusinessWorkspace } from "../../apps/api/src/workspace-object";
 const codes = new Map<string, string>();
 export default {
   async fetch(
@@ -11,6 +12,14 @@ export default {
     if (url.pathname === "/test/code") {
       return Response.json({
         code: codes.get(url.searchParams.get("email") || ""),
+      });
+    }
+    // workerd does not implement regional namespaces. Keep real storage and
+    // routing; jurisdiction placement is verified separately in the live binding.
+    if (env.WORKSPACES) {
+      Object.defineProperty(env.WORKSPACES, "jurisdiction", {
+        value: () => env.WORKSPACES,
+        configurable: true,
       });
     }
     return worker.fetch(

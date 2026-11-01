@@ -172,7 +172,10 @@ export function registerQuotes(services: Services) {
         if (latest !== q.version || q.status !== "draft") {
           fail(409, "This quote has been superseded");
         }
-        const token = id() + id();
+        const token =
+          (config.publicTokenScope ? config.publicTokenScope + "." : "") +
+          id() +
+          id();
         await tx.query(
           "UPDATE quotes SET status='approved',token_hash=$1,expires_at=now()+interval '30 days' WHERE id=$2 AND business_id=$3",
           [await digest(token), q.id, p.businessId],

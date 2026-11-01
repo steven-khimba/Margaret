@@ -28,6 +28,6 @@ The Worker binds only static assets, sets security headers, hashes inline script
 
 `npm run smoke:site` validates the custom domain using normal DNS. During propagation only, `MARGARET_SITE_RESOLVER=104.21.23.254 npm run smoke:site` preserves the hostname and TLS validation while overriding its address. Do not permanently pin Cloudflare edge addresses.
 
-The API backend's Wrangler configuration is separate and has not been deployed. Do not enable workspace access until Cloudflare D1 authentication, provider credentials, Cloudflare Email delivery, EU Postgres, role verification and the required production controls are configured.
+The API backend has a separate Worker and deployment receipt in [cloudflare-setup.md](cloudflare-setup.md). Its production storage is Cloudflare D1 plus private SQLite Durable Objects; live sign-in and provider verification remain release gates. The dated marketing evidence above does not establish application readiness.
 
 The current authentication implementation and remaining provisioning steps are documented in [authentication.md](authentication.md). The earlier live marketing deployment above is unchanged.

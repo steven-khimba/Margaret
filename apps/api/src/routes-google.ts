@@ -26,7 +26,10 @@ export function registerGoogle(services: Services) {
         "Set GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET in the local .env file. See docs/google-setup.md.",
       );
     }
-    const state = id() + id(),
+    const state =
+        (config.publicTokenScope ? config.publicTokenScope + "." : "") +
+        id() +
+        id(),
       verifier = id() + id(),
       stateHash = await digest(state);
     await db.query("DELETE FROM oauth_pending WHERE expires_at<now()");

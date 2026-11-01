@@ -2,9 +2,13 @@
 
 Current candidate: **0.1.0 (2)**, bundle **ie.margaret.app**, Apple team **Q7B779J9VA**.
 
-**Not uploaded.** This candidate adds the warmer iOS flow and requires the authenticated Margaret service. The `margaret-api` Worker is now deployed with its EU D1 authentication database and signing secret, but email, social-provider credentials and the PostgreSQL/Hyperdrive business connection are still missing. See the [Cloudflare setup receipt](cloudflare-setup.md). `MARGARET_SERVICE_URL` remains blank until the complete service is verified. The public marketing site is not an authentication or workspace backend. The release build now rejects an empty or unsuitable service origin before compilation; this syntax check does not establish service readiness.
+**Uploaded; Ready to Test in App Store Connect. No tester distribution.** Apple accepted build 0.1.0 (2) at 16:35 UTC on 1 November 2026. The signed archive embeds `https://margaret-api.stevenkearney.workers.dev`; signature, bundle ID, version/build, icon and privacy manifest were verified. The source is commit `c30cc34aab6fe65d39c79ea4bbce863303549c36`, whose GitHub web/API, browser and native checks all passed.
 
-App Store Connect browser access is currently disabled in Work settings. The previous upload failed because no Apple app record existed for `ie.margaret.app`; its current status must be checked when access is available. No Apple processing, tester assignment or physical-device installation is claimed for build 2.
+The Apple listing is **Margaret: Jobs & Notes**, app ID **6829481757**, SKU `margaret-ios`, English (UK), with limited user access. Apple rejected the bare name Margaret because another app already uses it; the on-device display name is still Margaret. [Open TestFlight](https://appstoreconnect.apple.com/teams/4ab1d8e0-03b2-4974-9e79-8ff2b317eab8/apps/6829481757/testflight/ios). Upload evidence is saved in `artifacts/releases/testflight-build-2.json`, `testflight-build-2-processing.jpg` and `testflight-build-2-notes-saved.jpg`. The build row reports Ready to Test; What to Test shows Saved, and Groups is 0. The upload-progress panel briefly continued showing Processing after the build became Ready to Test.
+
+The application backend is **not ready for use**: successful live sign-in/workspace verification and social-provider credentials remain pending. Live email delivery has been verified. The Cloudflare-only business backend is deployed; anonymous API requests now correctly return 401. See the [Cloudflare setup receipt](cloudflare-setup.md). The project default `MARGARET_SERVICE_URL` remains blank; this archive supplied the deployed application origin explicitly. The release URL guard checks syntax, not service readiness. No tester assignment or physical-device installation is claimed.
+
+Browser access now works. The in-app browser has a valid Apple session; Chrome's Apple sign-in stalled. Cloudflare account sign-in is available. The signed archive is ready for further release work once backend configuration is completed.
 
 ## Changes in build 2
 
@@ -19,10 +23,10 @@ Local drafts use atomic file writes with iOS complete file protection, are exclu
 
 ## Release prerequisites
 
-1. Provision the private application Worker with D1 authentication, Cloudflare Email delivery, provider credentials and the Postgres/Hyperdrive business database described in [authentication setup](authentication.md). Verify real sign-in, business creation and tenant isolation at the HTTPS application origin.
-2. Enable App Store Connect browser access and verify/create the app record: iOS, `ie.margaret.app`, English (UK), SKU `margaret-ios`, requested name Margaret. Check available build numbers before archiving.
-3. Run the checks below, archive with the verified application origin and inspect the signed archive. Never use the marketing hostname or loopback service for TestFlight.
-4. Upload, wait for Apple processing, save the [beta notes](release-notes/0.1.0-2.md), assign the build to the intended internal tester group, and verify its Testing status. Group assignment is not proof of physical-device installation.
+1. Provision the private application Worker with D1 authentication, Cloudflare Email delivery, provider credentials, the D1 business directory and private SQLite Durable Objects described in [authentication setup](authentication.md). Verify real sign-in, business creation and tenant isolation at the HTTPS application origin.
+2. Completed: app record created, candidate archived and signed, and build 2 uploaded for internal testing only. Do not upload build number 2 again after successful acceptance.
+3. Completed: Apple marked the build Ready to Test and the [beta notes](release-notes/0.1.0-2.md) were saved, with the backend limitation explicit.
+4. Once the service works, assign the build to the intended internal tester group and verify its Testing status. Group assignment is not proof of physical-device installation.
 
 ## Verification and release commands
 

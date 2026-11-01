@@ -1,0 +1,38 @@
+{
+  "worker": "margaret-api",
+  "origin": "https://margaret-api.stevenkearney.workers.dev",
+  "versionId": "6a2428a9-0fc1-49cb-bc6e-d6c32575f438",
+  "deploymentDate": "2026-11-01",
+  "storage": {
+    "auth": "Cloudflare D1",
+    "membership": "Cloudflare D1",
+    "business": "Cloudflare SQLite Durable Objects",
+    "businessJurisdiction": "eu",
+    "externalPostgres": false
+  },
+  "directoryMigration": "0001_directory.sql",
+  "verification": {
+    "repositoryGate": "passed",
+    "tests": 68,
+    "browserJourneys": 5,
+    "dependencyAudit": "0 vulnerabilities",
+    "workerDryRun": "passed",
+    "https": "passed",
+    "anonymousApiStatus": 401,
+    "emailSending": "live inbox receipt confirmed",
+    "liveAuthenticatedWorkspace": "pending user code entry",
+    "socialProviders": "credentials pending"
+  },
+  "email": {
+    "from": "margaret@khimba.ai",
+    "aliasActive": true,
+    "testSentAt": "2026-11-01T16:55:38Z",
+    "inboxReceiptVerified": true
+  },
+  "testFlight": {
+    "version": "0.1.0",
+    "build": "2",
+    "status": "Ready to Test",
+    "testerDistribution": false
+  }
+}
