@@ -260,7 +260,7 @@
   "nativeWebRTCIncluded": true,
   "debugAuthOverrideExcluded": true,
   "signedProfileName": "iOS Team Provisioning Profile: ie.margaret.app",
-  "uploadStatus": "not yet uploaded",
+  "uploadStatus": "distributed; Testing",
   "checks": {
     "repositoryTests": 103,
     "guards": 65,
@@ -299,5 +299,23 @@
     "audioOnly": true,
     "result": "/tmp/margaret-release-native-offer.xcresult"
   },
-  "callbackCompatibilityFix": "Explicit @Sendable completion handler for WebRTC; no unsafe isolation suppression."
+  "callbackCompatibilityFix": "Explicit @Sendable completion handler for WebRTC; no unsafe isolation suppression.",
+  "sourceCommit": "5dcee6e5d31f2a7c5b1d8a2c2ccd459f8171d119",
+  "uploadedAtUTC": "2026-11-01T22:25:20Z",
+  "uploadWarning": "WebRTC framework dSYM missing for UUID 4C4C44C9-5555-3144-A158-0FFC46D0DB1C; app accepted, framework symbolication limited.",
+  "appleBuildId": "1c5d16f5-4906-4822-af1b-3867a57b0811",
+  "group": "Margaret Internal",
+  "groupId": "d9a82dd1-e6c1-42bb-8ac0-819f9fad1347",
+  "testerCount": 1,
+  "notesSaved": true,
+  "distributionVerifiedAtUTC": "2026-11-01T22:29:50.266206+00:00",
+  "distributionEvidence": "artifacts/releases/testflight-build-11-distributed.png",
+  "notesEvidence": "artifacts/releases/testflight-build-11-notes-saved.png",
+  "githubCI": {
+    "sourceCommit": "5dcee6e5d31f2a7c5b1d8a2c2ccd459f8171d119",
+    "conclusion": "success",
+    "jobs": ["ios", "browser", "web-and-api"],
+    "url": "https://github.com/steven-khimba/Margaret/actions/runs/41356879234"
+  },
+  "runtimeMatchesSourceCommit": true
 }

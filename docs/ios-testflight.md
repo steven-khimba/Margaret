@@ -4,9 +4,13 @@ Current candidate: **0.1.0 (11)**, bundle **ie.margaret.app**, Apple team **Q7B7
 
 On 1 November 2026, builds **2, 3, 4 and 5** were expired at the user’s request. Build 6 was the only verified active TestFlight build before this upload; it has not been expired by the build 7 release. Apple retains expired build records. Evidence: `artifacts/releases/testflight-older-builds-expired.jpg`; receipt: `artifacts/releases/testflight-older-builds-expired.json`.
 
-## Build 11 — preparing SDK compatibility update
+## Build 11 — distributed to Margaret Internal
 
-Build **0.1.0 (11)** adds an explicit Sendable completion handler for native WebRTC across Xcode SDK versions. The native SDK itself now has a regression test that creates an audio-only SDP offer and completes its callbacks successfully. Build 10 remains distributed; build 11 keeps the downloadable app aligned with the corrected source. Runtime behaviour and backend configuration otherwise remain unchanged. [What to Test](release-notes/0.1.0-11.md).
+Apple accepted **0.1.0 (11)** at **22:25:20 UTC on 1 November 2026**, with `EXPORT SUCCEEDED`. Processing completed, testing notes show **Saved**, and App Store Connect shows **Build 11 — Testing — Margaret Internal**, with one existing tester. **Do not upload build 11 again.** Evidence: `artifacts/releases/testflight-build-11-distributed.png` and `testflight-build-11-notes-saved.png`.
+
+Source commit **5dcee6e** passed all GitHub CI jobs: iOS, browser and web/API. The release retains the matching backend with voice enabled; automatic learning and text generation remain disabled. Physical iPhone audio/routing acceptance remains unverified.
+
+Build **0.1.0 (11)** adds an explicit Sendable completion handler for native WebRTC across Xcode SDK versions. The native SDK itself now has a regression test that creates an audio-only SDP offer and completes its callbacks successfully. Build 10 remains available; build 11 is the current candidate and matches the corrected source. Runtime behaviour and backend configuration otherwise remain unchanged. [What to Test](release-notes/0.1.0-11.md).
 
 ## Build 10 — distributed to Margaret Internal
 

@@ -39,7 +39,7 @@ A read-only OAuth connector and manual enquiry import are implemented. Google ap
 
 ## Native apps
 
-Unreleased iOS source includes a native **Call Margaret** flow and a bounded server coordinator. A restricted server key was created and real synthetic-audio job creation passed in isolated WebSocket and WebRTC tests. The matching API has voice enabled for the build 10 TestFlight release. Physical-device verification remains outstanding. See [native calling](docs/native-voice.md).
+Unreleased iOS source includes a native **Call Margaret** flow and a bounded server coordinator. A restricted server key was created and real synthetic-audio job creation passed in isolated WebSocket and WebRTC tests. The API has voice enabled and TestFlight build 0.1.0 (11) is distributed to Margaret Internal. Physical-device verification remains outstanding. See [native calling](docs/native-voice.md).
 
 - iOS: open `apps/ios/Margaret.xcodeproj`, or regenerate it with `xcodegen generate` in `apps/ios`. The current source requires sign-in, stores sessions in Keychain, and uses the authenticated service for jobs and notes. Configure `MARGARET_SERVICE_URL` for a real HTTPS backend. Debug UI tests use the loopback-only `MARGARET_AUTH_URL` override. See [TestFlight release status](docs/ios-testflight.md).
 - Android: open `apps/android` in Android Studio with JDK 17, Android SDK 36 and Gradle 8.13. The emulator uses `10.0.2.2:8787`. The Compose foundation supports the same basic jobs/notes flow. Android compilation has not been verified on this machine.
