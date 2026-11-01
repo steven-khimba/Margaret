@@ -14,5 +14,8 @@
   "testerDistribution": false,
   "backendReady": false,
   "betaNotesSaved": true,
-  "groups": 0
+  "groups": 0,
+  "emailDeliveryVerified": true,
+  "cloudflareBackendDeployed": true,
+  "liveWorkspaceVerified": false
 }
