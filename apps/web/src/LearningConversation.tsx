@@ -7,6 +7,7 @@ const chatsSchema = z.array(
     id: z.string(),
     channel: z.string(),
     complete: z.number(),
+    historical: z.number().default(0),
     version: z.number(),
   }),
 );
@@ -14,6 +15,8 @@ const chatSchema = z.object({
   id: z.string(),
   version: z.number(),
   excluded: z.number(),
+  historical: z.number().default(0),
+  channel: z.string().default("text"),
   items: z.array(
     z.object({ id: z.string(), speaker: z.string(), body: z.string() }),
   ),
@@ -23,8 +26,8 @@ function query(context: LearningContext) {
   return (
     "?" +
     new URLSearchParams(
-      Object.entries(context).filter(
-        (entry): entry is [string, string] => entry[1] !== undefined,
+      Object.entries(context).flatMap(([key, value]) =>
+        value === undefined ? [] : [[key, String(value)]],
       ),
     ).toString()
   );
@@ -55,33 +58,29 @@ export function ConversationPanel({
   const [kind, setKind] = useState("customer_reply");
   const [offset, setOffset] = useState(0);
   async function reload(page = offset) {
-    if (owner) {
-      setChats(
-        chatsSchema.parse(
-          await api("/conversations" + query(context) + "&offset=" + page),
-        ),
-      );
-    }
+    setChats(
+      chatsSchema.parse(
+        await api("/conversations" + query(context) + "&offset=" + page),
+      ),
+    );
   }
   useEffect(() => {
     let live = true;
-    if (owner) {
-      api("/conversations" + query(context))
-        .then((value) => {
-          if (live) {
-            setChats(chatsSchema.parse(value));
-          }
-        })
-        .catch(() => {
-          if (live) {
-            setError("History could not be loaded.");
-          }
-        });
-    }
+    api("/conversations" + query(context))
+      .then((value) => {
+        if (live) {
+          setChats(chatsSchema.parse(value));
+        }
+      })
+      .catch(() => {
+        if (live) {
+          setError("History could not be loaded.");
+        }
+      });
     return () => {
       live = false;
     };
-  }, [context, owner]);
+  }, [context]);
   async function run(action: () => Promise<void>) {
     setBusy(true);
     setError("");
@@ -100,62 +99,67 @@ export function ConversationPanel({
     <section>
       <h3>Talk it through · {label}</h3>
       {error && <p role="alert">{error}</p>}
-      {owner && (
-        <>
-          <label>
-            Conversation
-            <select
-              disabled={busy}
-              value={chat?.id ?? ""}
-              onChange={(e) => {
-                const selected = e.target.value;
-                setChat(undefined);
-                setDraft("");
-                if (selected) {
-                  run(async () => {
-                    setChat(
-                      chatSchema.parse(await api("/conversations/" + selected)),
-                    );
-                  }).catch(() => setError("Could not open conversation."));
-                }
-              }}
-            >
-              <option value="">New conversation</option>
-              {chats.map((c) => (
-                <option key={c.id} value={c.id}>
-                  {c.channel} · {c.id.slice(0, 8)}
-                  {c.complete ? "" : " · incomplete"}
-                </option>
-              ))}
-            </select>
-          </label>
-          <div className="learning-actions">
-            <button
-              disabled={busy || offset === 0}
-              onClick={() => {
-                const next = Math.max(0, offset - 50);
-                setOffset(next);
-                run(() => reload(next)).catch(() =>
-                  setError("Could not load history."),
-                );
-              }}
-            >
-              Newer
-            </button>
-            <button
-              disabled={busy || chats.length < 50}
-              onClick={() => {
-                const next = offset + 50;
-                setOffset(next);
-                run(() => reload(next)).catch(() =>
-                  setError("Could not load history."),
-                );
-              }}
-            >
-              Older
-            </button>
-          </div>
-        </>
+      <>
+        <label>
+          Conversation
+          <select
+            disabled={busy}
+            value={chat?.id ?? ""}
+            onChange={(e) => {
+              const selected = e.target.value;
+              setChat(undefined);
+              setDraft("");
+              if (selected) {
+                run(async () => {
+                  setChat(
+                    chatSchema.parse(await api("/conversations/" + selected)),
+                  );
+                }).catch(() => setError("Could not open conversation."));
+              }
+            }}
+          >
+            <option value="">New conversation</option>
+            {chats.map((c) => (
+              <option key={c.id} value={c.id}>
+                {c.channel} · {c.id.slice(0, 8)}
+                {c.historical ? " · historical" : ""}
+                {c.complete ? "" : " · incomplete"}
+              </option>
+            ))}
+          </select>
+        </label>
+        <div className="learning-actions">
+          <button
+            disabled={busy || offset === 0}
+            onClick={() => {
+              const next = Math.max(0, offset - 50);
+              setOffset(next);
+              run(() => reload(next)).catch(() =>
+                setError("Could not load history."),
+              );
+            }}
+          >
+            Newer
+          </button>
+          <button
+            disabled={busy || chats.length < 50}
+            onClick={() => {
+              const next = offset + 50;
+              setOffset(next);
+              run(() => reload(next)).catch(() =>
+                setError("Could not load history."),
+              );
+            }}
+          >
+            Older
+          </button>
+        </div>
+      </>
+      {chat?.historical === 1 && (
+        <p className="muted">
+          Historical conversation · read-only. Start a new conversation to
+          continue.
+        </p>
       )}
       {chat?.items.map((item) => (
         <div key={item.id}>
@@ -177,26 +181,11 @@ export function ConversationPanel({
               },
               (value) => replySchema.parse(value),
             );
-            if (owner) {
-              setChat(
-                chatSchema.parse(
-                  await api("/conversations/" + result.conversationId),
-                ),
-              );
-            } else {
-              setChat({
-                id: result.conversationId,
-                version: 1,
-                excluded: 1,
-                items: [
-                  {
-                    id: result.conversationId,
-                    speaker: "assistant",
-                    body: result.text,
-                  },
-                ],
-              });
-            }
+            setChat(
+              chatSchema.parse(
+                await api("/conversations/" + result.conversationId),
+              ),
+            );
             setText("");
           }).catch(() => setError("Could not send this message."));
         }}
@@ -222,6 +211,7 @@ export function ConversationPanel({
         <button
           disabled={
             busy ||
+            chat?.historical === 1 ||
             (chat?.id !== undefined &&
               chats.find((c) => c.id === chat.id)?.channel === "voice")
           }
@@ -230,7 +220,12 @@ export function ConversationPanel({
         </button>
         <button
           type="button"
-          disabled={busy || !text.trim()}
+          disabled={
+            busy ||
+            !text.trim() ||
+            chat?.historical === 1 ||
+            chat?.channel === "voice"
+          }
           onClick={() => {
             run(async () => {
               const result = await retry(
@@ -295,16 +290,18 @@ export function ConversationPanel({
           </p>
         </>
       )}
-      {owner && chat && (
+      {chat && (
         <>
-          <label>
-            <input
-              type="checkbox"
-              checked={remove}
-              onChange={(e) => setRemove(e.target.checked)}
-            />{" "}
-            Also remove automatically learned memories from this conversation
-          </label>
+          {owner && (
+            <label>
+              <input
+                type="checkbox"
+                checked={remove}
+                onChange={(e) => setRemove(e.target.checked)}
+              />{" "}
+              Also remove automatically learned memories from this conversation
+            </label>
+          )}
           <button
             disabled={busy}
             onClick={() => {

@@ -1,5 +1,5 @@
 import { ConversationPanel } from "./LearningConversation";
-import { useEffect, useState, useMemo } from "react";
+import { useEffect, useState } from "react";
 import { z } from "zod";
 import { api, createRetryableRequest } from "./client";
 import { customersSchema } from "./CustomerField";
@@ -30,8 +30,8 @@ function query(context: LearningContext) {
   return (
     "?" +
     new URLSearchParams(
-      Object.entries(context).filter(
-        (entry): entry is [string, string] => entry[1] !== undefined,
+      Object.entries(context).flatMap(([key, value]) =>
+        value === undefined ? [] : [[key, String(value)]],
       ),
     ).toString()
   );
@@ -45,6 +45,7 @@ export function LearningWorkspace({
     title: string;
     customer: string;
     customer_id?: string | null | undefined;
+    context_version?: number | undefined;
   }[];
   owner?: boolean;
 }) {
@@ -52,6 +53,7 @@ export function LearningWorkspace({
     [],
   );
   const [scope, setScope] = useState("business");
+  const [label, setLabel] = useState("Business-wide");
   const [error, setError] = useState("");
   useEffect(() => {
     let live = true;
@@ -70,28 +72,38 @@ export function LearningWorkspace({
       live = false;
     };
   }, []);
-  const context = useMemo<LearningContext>(
-    () =>
-      scope.startsWith("customer:")
-        ? { customerId: scope.slice(9) }
-        : scope.startsWith("job:")
-          ? { jobId: scope.slice(4) }
-          : {},
-    [scope],
-  );
-  const customer = customers.find((c) => c.id === context.customerId);
-  const label =
-    scope === "business"
-      ? "Business-wide"
-      : customer
-        ? `${customer.name} · ${customer.site || customer.email || "No contact details"} · ${customer.id.slice(-6)}`
-        : (jobs.find((j) => j.id === context.jobId)?.title ?? "Job");
+  const [context, setContext] = useState<LearningContext>({});
+  function selectScope(value: string) {
+    setScope(value);
+    if (value.startsWith("job:")) {
+      const job = jobs.find((j) => j.id === value.slice(4));
+      setLabel(job ? `${job.customer} · ${job.title}` : "Job");
+      setContext({
+        jobId: value.slice(4),
+        ...(job?.customer_id ? { customerId: job.customer_id } : {}),
+        ...(job?.context_version
+          ? { contextVersion: job.context_version }
+          : {}),
+      });
+    } else {
+      const customerId = value.startsWith("customer:")
+        ? value.slice(9)
+        : undefined;
+      const customer = customers.find((c) => c.id === customerId);
+      setContext(customerId ? { customerId } : {});
+      setLabel(
+        customer
+          ? `${customer.name} · ${customer.site || customer.email || "No contact details"} · ${customer.id.slice(-6)}`
+          : "Business-wide",
+      );
+    }
+  }
   return (
     <section className="panel learning-panel">
       <h2>What Margaret remembers</h2>
       <label>
         Working with
-        <select value={scope} onChange={(e) => setScope(e.target.value)}>
+        <select value={scope} onChange={(e) => selectScope(e.target.value)}>
           <option value="business">Business-wide</option>
           <optgroup label="Customers">
             {customers.map((c) => (
@@ -112,7 +124,7 @@ export function LearningWorkspace({
       </label>
       {error && <p role="alert">{error}</p>}
       <ScopedLearning
-        key={scope}
+        key={JSON.stringify(context)}
         context={context}
         label={label}
         owner={owner}

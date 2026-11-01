@@ -4,7 +4,8 @@ struct CallSetupView: View {
   let store: MargaretStore
   @Environment(\.dismiss) private var dismiss
   @State private var customers: [CustomerRecord] = []
-  @State private var selected = "business"
+  @State private var label = "Business-wide"
+  @State private var context = LearningSelection()
   @State private var excluded = false
   @State private var ready = false
   @State private var unavailable = false
@@ -12,24 +13,9 @@ struct CallSetupView: View {
   @State private var error: String?
   private var api: VoiceAPI {
     var api = store.session.voiceAPI()
-    if selected.hasPrefix("job:") {
-      api.context = LearningSelection(jobId: String(selected.dropFirst(4)))
-    }
-    if selected.hasPrefix("customer:") {
-      api.context = LearningSelection(customerId: String(selected.dropFirst(9)))
-    }
+    api.context = context
     api.excludeLearning = excluded
     return api
-  }
-  private var selectedLabel: String {
-    if selected.hasPrefix("customer:") {
-      return customers.first { "customer:\($0.id)" == selected }?.label ?? "Customer"
-    }
-    if selected.hasPrefix("job:") {
-      return store.jobs.first { "job:\($0.id)" == selected }.map { "\($0.customer) · \($0.title)" }
-        ?? "Job"
-    }
-    return "Business-wide"
   }
   var body: some View {
     if unavailable {
@@ -41,13 +27,22 @@ struct CallSetupView: View {
         MargaretHeader(title: "Call Margaret", close: { dismiss() })
         MargaretPage {
           MargaretField(title: "Talk about") {
-            MargaretChoice(title: "Talk about", value: selectedLabel) {
-              Button("Business-wide") { selected = "business" }
+            MargaretChoice(title: "Talk about", value: label) {
+              Button("Business-wide") {
+                label = "Business-wide"
+                context = LearningSelection()
+              }
               ForEach(customers) { customer in
-                Button(customer.label) { selected = "customer:\(customer.id)" }
+                Button(customer.label) {
+                  label = customer.label
+                  context = LearningSelection(customerId: customer.id)
+                }
               }
               ForEach(store.jobs) { job in
-                Button("\(job.customer) · \(job.title)") { selected = "job:\(job.id)" }
+                Button("\(job.customer) · \(job.title)") {
+                  label = "\(job.customer) · \(job.title)"
+                  context = .job(job)
+                }
               }
             }
           }

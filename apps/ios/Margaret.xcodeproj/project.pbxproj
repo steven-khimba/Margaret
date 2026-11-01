@@ -43,6 +43,7 @@
 		BE90B32683C2BDFB6D51A557 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9883C440205C7221041446DD /* HomeView.swift */; };
 		C067DAFB63EB3F51604093AC /* AppleSignInTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A667D39932E31BA4BF8F014 /* AppleSignInTests.swift */; };
 		C463739C280A63D635E423E2 /* MargaretTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = CFBE990BD0DD9CFEDAB96343 /* MargaretTheme.swift */; };
+		C5FFE9CAE7CB25B79621B4B5 /* NoteDraftIsolationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1187ED5DF9468A5D988CF5F3 /* NoteDraftIsolationTests.swift */; };
 		CB0DC32A2523FAE4168A54AD /* AppleSignIn.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF9468A5930097DD4A81FE8C /* AppleSignIn.swift */; };
 		D48530B89DA3692EA1C29043 /* MargaretChoice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3857EAF9F6E043FE7DF15033 /* MargaretChoice.swift */; };
 		D864823090C09C25A1886DA8 /* MargaretStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B9FEED37D34D33EC59BAE9D /* MargaretStore.swift */; };
@@ -50,6 +51,7 @@
 		E141ED4FB8A9EBE7023D7798 /* LearningModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC942217DED5E3C4199A29B4 /* LearningModels.swift */; };
 		E5CD3FDCE089E9223218B65F /* WebRTC in Frameworks */ = {isa = PBXBuildFile; productRef = C09C999075A02E4DAC1BC729 /* WebRTC */; };
 		E614C710A74AE34AA0A9ADBC /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 2206E2FA782455769261237C /* PrivacyInfo.xcprivacy */; };
+		F028E38E0EC61FCA568EB7B7 /* CustomerIsolationUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64314C03366679623DF471C7 /* CustomerIsolationUITests.swift */; };
 		F46549927A2897A17D047906 /* SignInView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3372C895D2317CDF0683CCF /* SignInView.swift */; };
 		FC1CB0CE31B99717C116B995 /* PilotRepositoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83B5ACF436184E6F2119DDB0 /* PilotRepositoryTests.swift */; };
 /* End PBXBuildFile section */
@@ -75,6 +77,7 @@
 		003822E70D56ED1FDF31F61D /* LearningVisualTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearningVisualTests.swift; sourceTree = "<group>"; };
 		08BC5D890CD7803E2F91F38F /* WorkspaceMemory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkspaceMemory.swift; sourceTree = "<group>"; };
 		0B8D26D782A5365FCCA6AC09 /* Margaret.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Margaret.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		1187ED5DF9468A5D988CF5F3 /* NoteDraftIsolationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteDraftIsolationTests.swift; sourceTree = "<group>"; };
 		12A6E243DA63429E0D6A4DC4 /* CustomerLinkView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomerLinkView.swift; sourceTree = "<group>"; };
 		1730639030130A3EC40F9A0C /* CallSetupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CallSetupView.swift; sourceTree = "<group>"; };
 		21BC8BC7E3BE565412D674C7 /* MargaretComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MargaretComponents.swift; sourceTree = "<group>"; };
@@ -90,6 +93,7 @@
 		3C3C4F09EFE931E993945324 /* AppleSignInUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppleSignInUITests.swift; sourceTree = "<group>"; };
 		4FBF09B7EA10474614D9955B /* VoiceTransportTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceTransportTests.swift; sourceTree = "<group>"; };
 		570C09C9B81F5F29BC54A30F /* WebSignIn.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebSignIn.swift; sourceTree = "<group>"; };
+		64314C03366679623DF471C7 /* CustomerIsolationUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomerIsolationUITests.swift; sourceTree = "<group>"; };
 		6A667D39932E31BA4BF8F014 /* AppleSignInTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppleSignInTests.swift; sourceTree = "<group>"; };
 		6B9FEED37D34D33EC59BAE9D /* MargaretStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MargaretStore.swift; sourceTree = "<group>"; };
 		6BCB3AEB61C7DA3DB5352C46 /* MargaretUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MargaretUITests.swift; sourceTree = "<group>"; };
@@ -173,6 +177,7 @@
 			isa = PBXGroup;
 			children = (
 				3C3C4F09EFE931E993945324 /* AppleSignInUITests.swift */,
+				64314C03366679623DF471C7 /* CustomerIsolationUITests.swift */,
 				93DBFF77DFECA0652F2FA270 /* LearningUITests.swift */,
 				6BCB3AEB61C7DA3DB5352C46 /* MargaretUITests.swift */,
 				A0422E6CF894401680F00D74 /* WelcomeUITests.swift */,
@@ -207,6 +212,7 @@
 				A0635218A0AC6E9444C2B17A /* AuthSessionTests.swift */,
 				D37859E487F4A2B5B233B74D /* LearningTests.swift */,
 				003822E70D56ED1FDF31F61D /* LearningVisualTests.swift */,
+				1187ED5DF9468A5D988CF5F3 /* NoteDraftIsolationTests.swift */,
 				83B5ACF436184E6F2119DDB0 /* PilotRepositoryTests.swift */,
 				2B235F854A7C31EBA83331B4 /* VoiceJobTests.swift */,
 				EC5554DA250CBCB83725AC16 /* VoiceJobVisualTests.swift */,
@@ -400,6 +406,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				4A5FF787E00439827A9225E4 /* AppleSignInUITests.swift in Sources */,
+				F028E38E0EC61FCA568EB7B7 /* CustomerIsolationUITests.swift in Sources */,
 				92554F8FC6E6CF7A3CA58C83 /* LearningUITests.swift in Sources */,
 				4F0BEAA1ADD2EBED1A508EBE /* MargaretUITests.swift in Sources */,
 				3A1052C2A92F8C8469F0BBA8 /* WelcomeUITests.swift in Sources */,
@@ -414,6 +421,7 @@
 				7BDAFCB5253311919ECEBDA3 /* AuthSessionTests.swift in Sources */,
 				1896BD62D5CEB824D3090194 /* LearningTests.swift in Sources */,
 				562636CFCF19C8838D3D9D64 /* LearningVisualTests.swift in Sources */,
+				C5FFE9CAE7CB25B79621B4B5 /* NoteDraftIsolationTests.swift in Sources */,
 				FC1CB0CE31B99717C116B995 /* PilotRepositoryTests.swift in Sources */,
 				4A0737E25FF8D88E18F8BC87 /* VoiceJobTests.swift in Sources */,
 				95BBE49FE5CE793C4CE9A18F /* VoiceJobVisualTests.swift in Sources */,

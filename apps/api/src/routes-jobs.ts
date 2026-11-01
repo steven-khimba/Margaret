@@ -90,10 +90,27 @@ export function registerJobs(services: Services) {
     return c.json(
       await scoped(p, async (tx) => {
         const j = await job(tx, p, c.req.param("id"));
+        const expected = z
+          .object({
+            customerId: z.string().optional(),
+            contextVersion: z.coerce.number().int().positive().optional(),
+          })
+          .parse(c.req.query());
+        if (
+          (expected.customerId !== undefined &&
+            expected.customerId !== j.customer_id) ||
+          (expected.contextVersion !== undefined &&
+            expected.contextVersion !== j.context_version)
+        ) {
+          fail(
+            409,
+            "This job's customer context changed. Reopen the job before reading notes.",
+          );
+        }
         const notes = (
           await tx.query(
-            "SELECT * FROM notes WHERE business_id=$1 AND job_id=$2 AND customer_id=(SELECT customer_id FROM jobs WHERE business_id=$1 AND id=$2) AND context_version=(SELECT context_version FROM jobs WHERE business_id=$1 AND id=$2) ORDER BY created_at",
-            [p.businessId, j.id],
+            "SELECT * FROM notes WHERE business_id=$1 AND job_id=$2 AND customer_id=$3 AND context_version=$4 ORDER BY created_at",
+            [p.businessId, j.id, j.customer_id, j.context_version],
           )
         ).rows;
         const quotes =
@@ -163,10 +180,17 @@ export function registerJobs(services: Services) {
       await scoped(p, async (tx) => {
         const currentJob = await job(tx, p, c.req.param("id"), { lock: true });
         if (
-          (input.customerId !== undefined &&
-            input.customerId !== currentJob.customer_id) ||
-          (input.contextVersion !== undefined &&
-            input.contextVersion !== currentJob.context_version)
+          input.customerId === undefined ||
+          input.contextVersion === undefined
+        ) {
+          fail(
+            409,
+            "Refresh or update Margaret and reopen the job before saving a note.",
+          );
+        }
+        if (
+          input.customerId !== currentJob.customer_id ||
+          input.contextVersion !== currentJob.context_version
         ) {
           fail(
             409,

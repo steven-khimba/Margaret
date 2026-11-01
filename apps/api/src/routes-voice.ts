@@ -1,4 +1,4 @@
-import { learningContext } from "../../../packages/domain/src/learning";
+import { boundLearningContext } from "../../../packages/domain/src/learning";
 import { resolveScope, selectedContext } from "./learning-context";
 import { reserveVoiceLearning } from "./voice-learning";
 import { z } from "zod";
@@ -37,7 +37,7 @@ export function registerVoice(services: Services) {
     const input = z
       .object({
         operation: z.uuid(),
-        context: learningContext.default({}),
+        context: boundLearningContext.default({}),
         excludeLearning: z.boolean().default(false),
         sdp: z.string().startsWith("v=0").max(100_000),
       })

@@ -9,23 +9,72 @@ struct EnquiryDraft: Codable, Equatable {
   var isEmpty: Bool { customer.isEmpty && title.isEmpty && site.isEmpty }
 }
 
+struct NoteDraftContext: Codable, Equatable {
+  let customerId: String
+  let contextVersion: Int
+}
+struct SavedNoteDraft {
+  let text: String
+  let context: NoteDraftContext?
+}
+enum NoteDraftError: LocalizedError {
+  case unbound, customerChanged
+  var errorDescription: String? {
+    switch self {
+    case .unbound:
+      "This saved draft has no customer reference. Copy any text you need, clear the draft and start a new note."
+    case .customerChanged:
+      "This draft belongs to an earlier customer context. "
+        + "Copy any text you need and clear it before writing for this customer."
+    }
+  }
+}
+
+private struct WorkspaceDraftSnapshot: Codable {
+  var version = 2
+  var enquiry = EnquiryDraft()
+  var notes: [String: String] = [:]
+  var noteContexts: [String: NoteDraftContext] = [:]
+  enum CodingKeys: CodingKey { case version, enquiry, notes, noteContexts, lastJobID }
+  init() {}
+  init(from decoder: Decoder) throws {
+    let values = try decoder.container(keyedBy: CodingKeys.self)
+    version = try values.decode(Int.self, forKey: .version)
+    enquiry = try values.decode(EnquiryDraft.self, forKey: .enquiry)
+    notes = try values.decode([String: String].self, forKey: .notes)
+    noteContexts =
+      try values.decodeIfPresent([String: NoteDraftContext].self, forKey: .noteContexts) ?? [:]
+    lastJobID = try values.decodeIfPresent(String.self, forKey: .lastJobID)
+  }
+  var lastJobID: String?
+}
+
 /// Local drafts are scoped to the signed-in person, business and service.
 /// They never authorize a request and are never included in device backups.
 @MainActor @Observable final class WorkspaceMemory {
-  private struct Snapshot: Codable {
-    var version = 1
-    var enquiry = EnquiryDraft()
-    var notes: [String: String] = [:]
-    var lastJobID: String?
-  }
   var enquiry: EnquiryDraft { didSet { persist() } }
   var notes: [String: String] {
     didSet {
       for jobID in Set(oldValue.keys).union(notes.keys) where oldValue[jobID] != notes[jobID] {
         noteRevisions[jobID] = UUID()
+        if notes[jobID] == nil { noteContexts[jobID] = nil }
       }
       persist()
     }
+  }
+  private var noteContexts: [String: NoteDraftContext] = [:]
+  func noteContext(jobID: String) -> NoteDraftContext? { noteContexts[jobID] }
+  func updateNote(job: Job, text: String) {
+    if notes[job.id] == nil || notes[job.id]?.isEmpty == true {
+      if let customerId = job.customerID, let version = job.contextVersion {
+        noteContexts[job.id] = NoteDraftContext(customerId: customerId, contextVersion: version)
+      }
+    }
+    notes[job.id] = text
+  }
+  func restoreNote(jobID: String, draft: SavedNoteDraft) {
+    noteContexts[jobID] = draft.context
+    notes[jobID] = draft.text
   }
   private var noteRevisions: [String: UUID] = [:]
   func noteRevision(jobID: String) -> UUID? { noteRevisions[jobID] }
@@ -50,10 +99,10 @@ struct EnquiryDraft: Codable, Equatable {
 
   init(fileURL: URL) {
     self.fileURL = fileURL
-    var saved = Snapshot()
+    var saved = WorkspaceDraftSnapshot()
     do {
-      let decoded = try JSONDecoder().decode(Snapshot.self, from: Data(contentsOf: fileURL))
-      guard decoded.version == 1 else { throw PilotError.unsupportedVersion }
+      let decoded = try JSONDecoder().decode(WorkspaceDraftSnapshot.self, from: Data(contentsOf: fileURL))
+      guard [1, 2].contains(decoded.version) else { throw PilotError.unsupportedVersion }
       saved = decoded
     } catch CocoaError.fileReadNoSuchFile {
       // A new workspace has no drafts yet.
@@ -63,6 +112,7 @@ struct EnquiryDraft: Codable, Equatable {
         "Your saved drafts couldn’t be opened. They haven’t been changed. Keep this screen open to keep new writing."
     }
     enquiry = saved.enquiry
+    noteContexts = saved.noteContexts
     notes = saved.notes
     lastJobID = saved.lastJobID
   }
@@ -75,7 +125,11 @@ struct EnquiryDraft: Codable, Equatable {
       var values = URLResourceValues()
       values.isExcludedFromBackup = true
       try directory.setResourceValues(values)
-      let snapshot = Snapshot(enquiry: enquiry, notes: notes, lastJobID: lastJobID)
+      var snapshot = WorkspaceDraftSnapshot()
+      snapshot.enquiry = enquiry
+      snapshot.notes = notes
+      snapshot.noteContexts = noteContexts
+      snapshot.lastJobID = lastJobID
       try JSONEncoder().encode(snapshot).write(
         to: fileURL, options: [.atomic, .completeFileProtection])
       storageWarning = nil

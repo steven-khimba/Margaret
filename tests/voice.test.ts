@@ -254,6 +254,8 @@ describe("Bounded native voice calls", () => {
       const job = await f.createJob();
       await f.request(`/api/jobs/${job.id}/notes`, "POST", {
         text: "Two coats on the stairs",
+        customerId: job.customer_id,
+        contextVersion: job.context_version,
       });
       const provider = vi.fn<typeof fetch>(async () => providerReply());
       const app = createApp({
@@ -286,13 +288,49 @@ describe("Bounded native voice calls", () => {
       const response = await request({
         operation: crypto.randomUUID(),
         sdp: offer,
-        context: { jobId: job.id },
+        context: {
+          jobId: job.id,
+          customerId: job.customer_id,
+          contextVersion: job.context_version,
+        },
       });
       expect(response.status).toBe(201);
       expect(String(provider.mock.calls[0]?.[1]?.body)).toContain(
         "Two coats on the stairs",
       );
       expect(await response.text()).not.toContain("fixture-key");
+      expect(
+        (
+          await request({
+            operation: crypto.randomUUID(),
+            sdp: offer,
+            context: { jobId: job.id },
+          })
+        ).status,
+      ).toBe(400);
+      const other = await f.createJob();
+      expect(
+        (
+          await f.request(`/api/jobs/${job.id}/customer`, "POST", {
+            customerId: other.customer_id,
+            version: 1,
+          })
+        ).status,
+      ).toBe(200);
+      expect(
+        (
+          await request({
+            operation: crypto.randomUUID(),
+            sdp: offer,
+            context: {
+              jobId: job.id,
+              customerId: job.customer_id,
+              contextVersion: job.context_version,
+            },
+          })
+        ).status,
+      ).toBe(409);
+      expect(provider).toHaveBeenCalledTimes(1);
       const crew = createApp({
         db: f.db,
         local: true,

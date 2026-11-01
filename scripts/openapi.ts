@@ -3,7 +3,7 @@ import {
   memoryInput,
   reviewInput,
   draftInput,
-  learningContext,
+  boundLearningContext,
 } from "../packages/domain/src/learning";
 import { required } from "../packages/domain/src/required";
 import { writeFile, readFile } from "node:fs/promises";
@@ -80,9 +80,27 @@ route(
 route(
   "/api/jobs/{id}/notes",
   "post",
-  "Save a site note",
-  z.toJSONSchema(NoteInput),
+  "Save a site note bound to its selected customer and context version",
+  z.toJSONSchema(
+    NoteInput.required({ customerId: true, contextVersion: true }),
+  ),
 );
+const jobRead = required(required(paths["/api/jobs/{id}"]).get);
+jobRead.parameters = [
+  ...(jobRead.parameters ?? []),
+  {
+    name: "customerId",
+    in: "query",
+    required: false,
+    schema: { type: "string" },
+  },
+  {
+    name: "contextVersion",
+    in: "query",
+    required: false,
+    schema: { type: "integer", minimum: 1 },
+  },
+];
 route(
   "/api/jobs/{id}/quotes",
   "post",
@@ -147,7 +165,7 @@ route(
     z
       .object({
         operation: z.uuid(),
-        context: learningContext.default({}),
+        context: boundLearningContext.default({}),
         excludeLearning: z.boolean().default(false),
         sdp: z.string().startsWith("v=0").max(100000),
       })
@@ -237,9 +255,13 @@ route(
 route(
   "/api/conversations",
   "get",
-  "List scoped owner history, 50 records per offset page",
+  "List own scoped history, including historical job conversations under their original customer",
 );
-route("/api/conversations/{id}", "get", "Read an owner conversation");
+route(
+  "/api/conversations/{id}",
+  "get",
+  "Read your own conversation, including read-only historical context",
+);
 route(
   "/api/conversations/{id}",
   "patch",
@@ -288,6 +310,12 @@ for (const path of ["/api/learning/memories", "/api/conversations"]) {
       required: false,
       schema: { type: "string" },
     })),
+    {
+      name: "contextVersion",
+      in: "query",
+      required: false,
+      schema: { type: "integer", minimum: 1 },
+    },
     ...(path === "/api/conversations"
       ? [
           {

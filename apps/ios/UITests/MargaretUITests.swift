@@ -1,7 +1,7 @@
 import XCTest
 
 @MainActor final class MargaretUITests: XCTestCase {
-  private var testBase: String {
+  var testBase: String {
     ProcessInfo.processInfo.environment["MARGARET_NATIVE_TEST_URL"] ?? "http://127.0.0.1:8799"
   }
   func capture(_ app: XCUIApplication, name: String) {

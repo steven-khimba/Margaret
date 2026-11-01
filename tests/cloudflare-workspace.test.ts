@@ -1,6 +1,8 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { z } from "zod";
 import { cloudflareWorkspace } from "./helpers/cloudflare";
+import { readFile } from "node:fs/promises";
+import { cloudflareSchema } from "../packages/db/src/cloudflare-schema";
 
 describe("Cloudflare business storage", () => {
   let runtime: Awaited<ReturnType<typeof cloudflareWorkspace>>;
@@ -13,6 +15,10 @@ describe("Cloudflare business storage", () => {
     }
   });
   const recordId = z.object({ id: z.string() });
+  const jobRecord = recordId.extend({
+    customer_id: z.string(),
+    context_version: z.number(),
+  });
   const action = z.object({
     id: z.string(),
     payload_hash: z.string(),
@@ -34,6 +40,69 @@ describe("Cloudflare business storage", () => {
     ) => account.request(path, method, body, business, extra);
     return { ...account, business, scoped: request };
   }
+  it("forward upgrades an already-populated original v2 object before serving notes", async () => {
+    const account = await owner();
+    const storage = await runtime.mf.unsafeGetDurableObjectStorage(
+      "margaret-test",
+      "BusinessWorkspace",
+      { name: account.business },
+    );
+    await storage.exec(cloudflareSchema(account.business));
+    await storage.exec(
+      "CREATE TABLE IF NOT EXISTS workspace_identity(id integer PRIMARY KEY CHECK(id=1),business_id text NOT NULL)",
+    );
+    await storage.exec(
+      "INSERT INTO workspace_identity VALUES(1,?)",
+      account.business,
+    );
+    await storage.exec(
+      "INSERT INTO businesses(id,name,country,currency) VALUES(?,'Upgrade fixture','IE','EUR')",
+      account.business,
+    );
+    await storage.exec(
+      "INSERT INTO jobs(id,business_id,customer,title,trade) VALUES('legacy-job',?,'Original','Existing job','painting')",
+      account.business,
+    );
+    await storage.exec(
+      "INSERT INTO notes(id,business_id,job_id,author_id,body) VALUES('legacy-note',?,'legacy-job',?,'Preserved original note')",
+      account.business,
+      account.user.id,
+    );
+    const legacy = await readFile(
+      new URL("./fixtures/learning-v2-sqlite.sql", import.meta.url),
+      "utf8",
+    );
+    await storage.exec(
+      legacy.replaceAll("'upgrade'", "'" + account.business + "'"),
+    );
+    expect(await storage.exec("SELECT version FROM schema_version")).toEqual([
+      { version: 2 },
+    ]);
+    const response = await account.scoped("/api/jobs/legacy-job");
+    expect(response.status).toBe(200);
+    expect(
+      z
+        .object({
+          notes: z.array(
+            z.object({
+              body: z.string(),
+              customer_id: z.string(),
+              context_version: z.number(),
+            }),
+          ),
+        })
+        .parse(await response.json()).notes,
+    ).toEqual([
+      expect.objectContaining({
+        body: "Preserved original note",
+        customer_id: "legacy-job",
+        context_version: 1,
+      }),
+    ]);
+    expect(await storage.exec("SELECT version FROM schema_version")).toEqual([
+      { version: 3 },
+    ]);
+  });
   it("authenticates in D1 and isolates private business storage, including spoofed internal headers", async () => {
     const a = await owner(),
       b = await owner();
@@ -43,9 +112,11 @@ describe("Cloudflare business storage", () => {
       trade: "painting",
     });
     expect(jobResponse.status).toBe(201);
-    const job = recordId.parse(await jobResponse.json());
+    const job = jobRecord.parse(await jobResponse.json());
     const note = await a.scoped(`/api/jobs/${job.id}/notes`, "POST", {
       text: "Keep the original finish",
+      customerId: job.customer_id,
+      contextVersion: 1,
     });
     expect(note.status).toBe(201);
     expect((await b.scoped(`/api/jobs/${job.id}`)).status).toBe(404);
@@ -97,7 +168,7 @@ describe("Cloudflare business storage", () => {
     expect((await a.scoped("/api/jobs", "POST", input)).status).toBe(500);
     expect(await storage.exec("SELECT id FROM jobs")).toEqual([]);
     await storage.exec("DROP TRIGGER fail_audit");
-    const job = recordId.parse(
+    const job = jobRecord.parse(
       await (await a.scoped("/api/jobs", "POST", input)).json(),
     );
     await runtime.mf.unsafeEvictDurableObject(
@@ -117,7 +188,7 @@ describe("Cloudflare business storage", () => {
       .prepare("INSERT INTO memberships VALUES(?,?,'crew')")
       .bind(a.business, crew.user.id)
       .run();
-    const job = recordId.parse(
+    const job = jobRecord.parse(
       await (
         await a.scoped("/api/jobs", "POST", {
           customer: "Fixture",
@@ -147,6 +218,8 @@ describe("Cloudflare business storage", () => {
       (
         await request(`/api/jobs/${job.id}/notes`, "POST", {
           text: "Assigned crew note",
+          customerId: job.customer_id,
+          contextVersion: 1,
         })
       ).status,
     ).toBe(201);
@@ -182,7 +255,7 @@ describe("Cloudflare business storage", () => {
   }, 30000);
   it("serializes approvals, keeps quote versions exact and makes acceptance idempotent", async () => {
     const a = await owner();
-    const job = recordId.parse(
+    const job = jobRecord.parse(
       await (
         await a.scoped("/api/jobs", "POST", {
           customer: "Customer",
@@ -302,7 +375,11 @@ describe("Cloudflare business storage", () => {
           body: "Must reject",
           kind: "fact",
           confirmed: true,
-          context: { customerId: a.customer_id, jobId: b.id },
+          context: {
+            customerId: a.customer_id,
+            jobId: b.id,
+            contextVersion: 1,
+          },
         })
       ).status,
     ).toBe(409);

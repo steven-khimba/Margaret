@@ -1,7 +1,10 @@
 import { extractPreferences } from "./learning-provider";
 import { attachVoiceTranscript } from "./voice-sideband";
 import { VoiceTranscript } from "./voice-learning";
-import { learningMigration } from "../../../packages/db/src/workspace-migrations";
+import {
+  learningMigration,
+  learningContextMigration,
+} from "../../../packages/db/src/workspace-migrations";
 import { processLearning } from "./learning-engine";
 import { WorkspaceScheduler } from "./workspace-scheduler";
 import { DurableObject } from "cloudflare:workers";
@@ -162,11 +165,21 @@ export class BusinessWorkspace extends DurableObject<WorkerEnv> {
       const version = this.state.storage.sql
         .exec("SELECT version FROM schema_version")
         .toArray()[0]?.version;
-      if (version === 1) {
-        this.state.storage.transactionSync(() =>
-          this.state.storage.sql.exec(learningMigration(bid)),
-        );
-      } else if (version !== 2) {
+      if (version === 1 || version === 2) {
+        this.state.storage.transactionSync(() => {
+          if (version === 1) {
+            this.state.storage.sql.exec(learningMigration(bid));
+          }
+          const columns = this.state.storage.sql
+            .exec("PRAGMA table_info(notes)")
+            .toArray();
+          this.state.storage.sql.exec(
+            learningContextMigration(
+              columns.some((column) => column.name === "customer_id"),
+            ),
+          );
+        });
+      } else if (version !== 3) {
         throw new Error("Unsupported workspace schema");
       }
       return true;

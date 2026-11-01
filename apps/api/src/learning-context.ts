@@ -50,8 +50,15 @@ export async function resolveScope(
           )
         ).rows[0] ?? fail(404, "Job not found"),
       );
-    if (customerId && customerId !== job.customer_id) {
-      fail(409, "This job belongs to a different customer");
+    if (
+      (customerId && customerId !== job.customer_id) ||
+      (input.contextVersion !== undefined &&
+        input.contextVersion !== job.context_version)
+    ) {
+      fail(
+        409,
+        "This job's customer context changed. Reopen the job before continuing.",
+      );
     }
     customerId = job.customer_id;
     contextVersion = job.context_version;
@@ -145,8 +152,13 @@ export async function selectedContext(
   const notes = scope.job_id
     ? (
         await tx.query(
-          "SELECT body FROM notes WHERE business_id=$1 AND job_id=$2 AND customer_id=(SELECT customer_id FROM jobs WHERE business_id=$1 AND id=$2) AND context_version=(SELECT context_version FROM jobs WHERE business_id=$1 AND id=$2) ORDER BY created_at DESC LIMIT 10",
-          [p.businessId, scope.job_id],
+          "SELECT body FROM notes WHERE business_id=$1 AND job_id=$2 AND customer_id=$3 AND context_version=$4 ORDER BY created_at DESC LIMIT 10",
+          [
+            p.businessId,
+            scope.job_id,
+            scope.customer_id,
+            scope.context_version,
+          ],
         )
       ).rows
     : [];

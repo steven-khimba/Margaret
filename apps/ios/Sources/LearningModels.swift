@@ -1,13 +1,21 @@
 import Foundation
 import Observation
 
-struct LearningSelection: Codable, Equatable {
+struct LearningSelection: Codable, Equatable, Hashable {
   var customerId: String?
   var jobId: String?
+  var contextVersion: Int?
+  static func job(_ job: Job) -> LearningSelection {
+    LearningSelection(customerId: job.customerID, jobId: job.id, contextVersion: job.contextVersion)
+  }
   var query: [URLQueryItem] {
-    if let jobId { return [URLQueryItem(name: "jobId", value: jobId)] }
-    if let customerId { return [URLQueryItem(name: "customerId", value: customerId)] }
-    return []
+    var items: [URLQueryItem] = []
+    if let jobId { items.append(URLQueryItem(name: "jobId", value: jobId)) }
+    if let customerId { items.append(URLQueryItem(name: "customerId", value: customerId)) }
+    if let contextVersion {
+      items.append(URLQueryItem(name: "contextVersion", value: String(contextVersion)))
+    }
+    return items
   }
 }
 struct CustomerRecord: Codable, Identifiable {
@@ -59,6 +67,7 @@ struct ConversationSummary: Decodable, Identifiable {
   let id: String
   let channel: String
   let complete: Int
+  let historical: Int
   let version: Int
 }
 struct ConversationItem: Decodable, Identifiable {
@@ -67,6 +76,8 @@ struct ConversationItem: Decodable, Identifiable {
   let body: String
 }
 struct ConversationDetail: Decodable {
+  let historical: Int
+  let channel: String
   let id: String
   let version: Int
   let excluded: Int

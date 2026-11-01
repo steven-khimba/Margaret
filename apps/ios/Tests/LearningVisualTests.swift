@@ -43,6 +43,43 @@ import XCTest
     window.rootViewController = UIHostingController(
       rootView: CustomerLinkView(store: store, job: job).environment(\.dynamicTypeSize, size))
     try await image(window, name: "Customer link \(dark) \(large)")
+    try await captureDrafts(store, window: window, dark: dark, large: large, size: size)
+  }
+  private func captureDrafts(
+    _ store: MargaretStore, window: UIWindow, dark: Bool, large: Bool, size: DynamicTypeSize
+  ) async throws {
+    let original = Job(
+      id: "fixture-job", title: "Fixture work", customer: "Original customer", site: "North site",
+      status: "enquiry", customerID: "customer-a", contextVersion: 1)
+    let relinked = Job(
+      id: "fixture-job", title: "Fixture work", customer: "New customer", site: "North site",
+      status: "enquiry", customerID: "customer-b", contextVersion: 2)
+    store.memory.notes[original.id] = nil
+    defer { store.memory.notes[original.id] = nil }
+    store.memory.updateNote(job: original, text: "Original customer’s unfinished note")
+    store.jobs = [relinked]
+    window.rootViewController = UIHostingController(
+      rootView: JobView(store: store, job: relinked).environment(\.dynamicTypeSize, size))
+    try await image(window, name: "Relinked draft blocked \(dark) \(large)")
+    if large { try await bottomImage(window, name: "Relinked draft actions \(dark)") }
+    store.memory.notes[original.id] = nil
+    store.memory.notes[original.id] = "Preserved legacy note without a customer reference"
+    window.rootViewController = UIHostingController(
+      rootView: JobView(store: store, job: relinked).environment(\.dynamicTypeSize, size))
+    try await image(window, name: "Legacy draft blocked \(dark) \(large)")
+    if large { try await bottomImage(window, name: "Legacy draft actions \(dark)") }
+  }
+  private func bottomImage(_ window: UIWindow, name: String) async throws {
+    func scrollViews(_ view: UIView) -> [UIScrollView] {
+      let current = (view as? UIScrollView).map { [$0] } ?? []
+      return current + view.subviews.flatMap { scrollViews($0) }
+    }
+    if let scroll = scrollViews(window).filter({ $0.contentSize.height > $0.bounds.height })
+      .max(by: { $0.bounds.height < $1.bounds.height }) {
+      scroll.setContentOffset(
+        CGPoint(x: 0, y: max(0, scroll.contentSize.height - scroll.bounds.height)), animated: false)
+    }
+    try await image(window, name: name)
   }
   private func fixtureSession() -> AuthSession {
     return AuthSession(
@@ -58,7 +95,13 @@ import XCTest
         case "/api/learning/memories": body = "{\"memories\":[]}"
         case "/api/conversations": body = "[]"
         case "/api/jobs/fixture-job":
-          body = "{\"id\":\"fixture-job\",\"version\":1,\"customer_id\":\"customer-a\"}"
+          let query = URLComponents(
+            url: try XCTUnwrap(request.url), resolvingAgainstBaseURL: false)?.queryItems
+          let customer = query?.first { $0.name == "customerId" }?.value ?? "customer-a"
+          let version = query?.first { $0.name == "contextVersion" }?.value ?? "1"
+          body =
+            "{\"id\":\"fixture-job\",\"version\":1,\"customer_id\":\"\(customer)\","
+            + "\"context_version\":\(version),\"notes\":[]}"
         case "/api/voice": body = "{\"available\":true}"
         default: body = "{\"error\":\"Fixture unavailable\"}"
         }

@@ -4,9 +4,20 @@ export const learningContext = z
   .object({
     customerId: z.string().min(1).max(200).optional(),
     jobId: z.string().min(1).max(200).optional(),
+    contextVersion: z.number().int().positive().optional(),
   })
   .strict();
 export type LearningContext = z.infer<typeof learningContext>;
+// HTTP writes must carry the identity the user selected, not resolve a new one
+// silently after a different device changes the job's customer.
+export const boundLearningContext = z.union([
+  learningContext.omit({ jobId: true, contextVersion: true }),
+  learningContext.required({
+    jobId: true,
+    customerId: true,
+    contextVersion: true,
+  }),
+]);
 export const preferenceValues = {
   tone: ["plain", "warm", "formal"],
   detail: ["brief", "detailed"],
@@ -58,7 +69,7 @@ export function memoryActive(status: string): boolean {
 export const assistantInput = z
   .object({
     message: z.string().trim().min(1).max(4000),
-    context: learningContext.default({}),
+    context: boundLearningContext.default({}),
     conversationId: z.string().min(1).max(200).optional(),
     excludeLearning: z.boolean().default(false),
   })
@@ -67,7 +78,7 @@ export const memoryInput = z.object({
   body: z.string().trim().min(1).max(2000),
   kind: z.enum(["fact", "preference", "procedure"]),
   confirmed: z.literal(true),
-  context: learningContext.default({}),
+  context: boundLearningContext.default({}),
 });
 export const reviewInput = z
   .object({
@@ -78,7 +89,7 @@ export const reviewInput = z
   .strict();
 export const draftInput = z
   .object({
-    context: learningContext,
+    context: boundLearningContext,
     kind: z.enum(["customer_reply", "planning_note", "quote_description"]),
     instruction: z.string().trim().min(1).max(4000),
   })

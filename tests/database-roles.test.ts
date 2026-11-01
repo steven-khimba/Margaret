@@ -25,6 +25,8 @@ it("runtime role can run the full enquiry-to-completion journey under RLS", asyn
     (
       await w.request(`/api/jobs/${job.id}/notes`, "POST", {
         text: "Prepare surfaces",
+        customerId: job.customer_id,
+        contextVersion: job.context_version,
       })
     ).status,
   ).toBe(201);

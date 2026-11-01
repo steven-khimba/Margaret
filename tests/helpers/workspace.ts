@@ -6,6 +6,8 @@ import type { Database } from "../../packages/db/src/index";
 import { migrationNames } from "../../packages/db/src/migrations";
 import { required } from "../../packages/domain/src/required";
 const jobSchema = z.object({
+  customer_id: z.string(),
+  context_version: z.number(),
   id: z.string(),
   version: z.number(),
   status: z.string(),

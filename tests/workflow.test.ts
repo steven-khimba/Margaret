@@ -12,6 +12,7 @@ let pg: PGlite;
 let app: ReturnType<typeof createApp>;
 let db: Database;
 let jobId: string;
+let customerId: string;
 let action: z.infer<typeof actionRecord>;
 const adapt = (p: PGlite | Transaction): Database => ({
   query: (s, v) => p.query<Record<string, unknown>>(s, v),
@@ -98,13 +99,17 @@ describe("Business journey and authority", () => {
       trade: "painting",
     });
     expect(r.status).toBe(201);
-    jobId = (await r.json()).id;
+    const created = await r.json();
+    jobId = created.id;
+    customerId = created.customer_id;
   });
   it("saves site notes and proposes a deterministic quote", async () => {
     expect(
       (
         await request(`/api/jobs/${jobId}/notes`, "POST", {
           text: "Prepare walls and apply two coats. Customer will choose the colour.",
+          customerId,
+          contextVersion: 1,
         })
       ).status,
     ).toBe(201);

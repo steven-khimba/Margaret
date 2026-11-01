@@ -41,30 +41,32 @@ export function registerDrafts({ app, scoped, env, office, audit }: Services) {
         ) {
           fail(409, "Draft context or operation changed");
         }
-        if (existing.state !== "succeeded") {
+        if (existing.state === "running") {
           fail(
             409,
             "This draft already started. Check its result before trying again.",
           );
         }
-        const versions = z
-          .array(z.object({ id: z.string(), version: z.number() }))
-          .parse(JSON.parse(z.string().parse(existing.memory_versions)));
-        await assertSnapshot(tx, p, input.context, scope, versions);
-        return {
-          cached: {
-            context: {
-              customerId: scope.customer_id,
-              jobId: scope.job_id,
-              contextVersion: scope.context_version,
+        if (existing.state === "succeeded") {
+          const versions = z
+            .array(z.object({ id: z.string(), version: z.number() }))
+            .parse(JSON.parse(z.string().parse(existing.memory_versions)));
+          await assertSnapshot(tx, p, input.context, scope, versions);
+          return {
+            cached: {
+              context: {
+                customerId: scope.customer_id,
+                jobId: scope.job_id,
+                contextVersion: scope.context_version,
+              },
+              id: existing.id,
+              text: existing.body,
+              memoriesUsed: JSON.parse(
+                z.string().parse(existing.memory_versions),
+              ) as unknown,
             },
-            id: existing.id,
-            text: existing.body,
-            memoriesUsed: JSON.parse(
-              z.string().parse(existing.memory_versions),
-            ) as unknown,
-          },
-        };
+          };
+        }
       }
       const cap = z.coerce
         .number()
@@ -80,22 +82,35 @@ export function registerDrafts({ app, scoped, env, office, audit }: Services) {
       if (z.number().parse(used) >= cap) {
         fail(403, "The business AI allowance has been reached");
       }
-      const draftId = id();
-      await tx.query(
-        "INSERT INTO generated_drafts(id,business_id,owner_id,scope_id,scope_generation,operation_id,input_hash,state) VALUES($1,$2,$3,$4,$5,$6,$7,'running')",
-        [
-          draftId,
-          p.businessId,
-          p.userId,
-          scope.id,
-          scope.generation,
-          operation,
-          hash,
-        ],
-      );
+      const draftId = existing ? z.string().parse(existing.id) : id();
+      if (existing) {
+        await tx.query(
+          "UPDATE generated_drafts SET state='running',body='',memory_versions='[]' WHERE business_id=$1 AND id=$2",
+          [p.businessId, draftId],
+        );
+      } else {
+        await tx.query(
+          "INSERT INTO generated_drafts(id,business_id,owner_id,scope_id,scope_generation,operation_id,input_hash,state) VALUES($1,$2,$3,$4,$5,$6,$7,'running')",
+          [
+            draftId,
+            p.businessId,
+            p.userId,
+            scope.id,
+            scope.generation,
+            operation,
+            hash,
+          ],
+        );
+      }
       await tx.query(
         "INSERT INTO usage_ledger(id,business_id,operation_id,units,kind) VALUES($1,$2,$3,1,'ai_tasks')",
-        [id(), p.businessId, "draft:" + operation],
+        [
+          id(),
+          p.businessId,
+          existing
+            ? "draft-retry:" + operation + ":" + id()
+            : "draft:" + operation,
+        ],
       );
       return {
         draftId,

@@ -72,6 +72,9 @@ export function registerLearning({ app, scoped, audit, env }: Services) {
         ? { customerId: c.req.query("customerId") }
         : {}),
       ...(c.req.query("jobId") ? { jobId: c.req.query("jobId") } : {}),
+      ...(c.req.query("contextVersion")
+        ? { contextVersion: Number(c.req.query("contextVersion")) }
+        : {}),
     });
     return c.json(
       await scoped(p, async (tx) => {

@@ -3,24 +3,11 @@ import SwiftUI
 struct LearningView: View {
   let workspace: MargaretStore
   @State private var customers: [CustomerRecord] = []
-  @State private var selected = "business"
+  @State private var label = "Business-wide"
   @State private var loadError: String?
   @FocusState private var editingMemory: Bool
   @Environment(\.dismiss) private var dismiss
-  private var context: LearningSelection {
-    if selected.hasPrefix("customer:") {
-      return LearningSelection(customerId: String(selected.dropFirst(9)))
-    }
-    if selected.hasPrefix("job:") { return LearningSelection(jobId: String(selected.dropFirst(4))) }
-    return LearningSelection()
-  }
-  private var label: String {
-    if let id = context.customerId { return customers.first { $0.id == id }?.label ?? "Customer" }
-    if let id = context.jobId {
-      return workspace.jobs.first { $0.id == id }.map { "\($0.customer) · \($0.title)" } ?? "Job"
-    }
-    return "Business-wide"
-  }
+  @State private var context = LearningSelection()
   private func dismissMemoryKeyboard() { editingMemory = false }
   var body: some View {
     NavigationStack {
@@ -29,12 +16,21 @@ struct LearningView: View {
         MargaretPage(keyboardActive: editingMemory, dismissKeyboard: dismissMemoryKeyboard) {
           MargaretField(title: "Working with") {
             MargaretChoice(title: "Working with", value: label) {
-              Button("Business-wide") { selected = "business" }
+              Button("Business-wide") {
+                label = "Business-wide"
+                context = LearningSelection()
+              }
               ForEach(customers) { customer in
-                Button(customer.label) { selected = "customer:\(customer.id)" }
+                Button(customer.label) {
+                  label = customer.label
+                  context = LearningSelection(customerId: customer.id)
+                }
               }
               ForEach(workspace.jobs) { job in
-                Button("\(job.customer) · \(job.title)") { selected = "job:\(job.id)" }
+                Button("\(job.customer) · \(job.title)") {
+                  label = "\(job.customer) · \(job.title)"
+                  context = .job(job)
+                }
               }
             }
           }
@@ -42,7 +38,7 @@ struct LearningView: View {
           ScopedLearningView(
             session: workspace.session, context: context, label: label, focus: $editingMemory
           ).id(
-            selected)
+            context)
         }
       }
       .background(MargaretTheme.ground)

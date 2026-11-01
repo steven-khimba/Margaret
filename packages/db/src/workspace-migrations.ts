@@ -71,3 +71,29 @@ INSERT INTO schema_version VALUES(2);
 DROP TABLE schema_version_v1;
 `;
 }
+
+// Version 2 existed before note context columns were introduced. Inspect columns
+// so the forward step also accepts the subsequently hardened version-2 schema.
+export function learningContextMigration(hasNoteContext: boolean): string {
+  return `${
+    hasNoteContext
+      ? ""
+      : `
+ALTER TABLE notes ADD COLUMN customer_id text;
+ALTER TABLE notes ADD COLUMN context_version integer NOT NULL DEFAULT 1;
+UPDATE notes SET customer_id=(SELECT customer_id FROM jobs WHERE jobs.id=notes.job_id AND jobs.business_id=notes.business_id AND jobs.context_version=1);
+CREATE TRIGGER IF NOT EXISTS note_context_insert AFTER INSERT ON notes WHEN NEW.customer_id IS NULL BEGIN
+ UPDATE notes SET customer_id=(SELECT customer_id FROM jobs WHERE business_id=NEW.business_id AND id=NEW.job_id),context_version=(SELECT context_version FROM jobs WHERE business_id=NEW.business_id AND id=NEW.job_id) WHERE id=NEW.id;
+END;
+CREATE TRIGGER IF NOT EXISTS note_context_validate_insert BEFORE INSERT ON notes WHEN NEW.customer_id IS NOT NULL BEGIN
+ SELECT CASE WHEN NOT EXISTS(SELECT 1 FROM jobs WHERE business_id=NEW.business_id AND id=NEW.job_id AND customer_id=NEW.customer_id AND context_version=NEW.context_version) THEN RAISE(ABORT,'Note context mismatch') END;
+END;
+CREATE TRIGGER IF NOT EXISTS note_context_validate_update BEFORE UPDATE OF job_id,customer_id,context_version,business_id ON notes BEGIN
+ SELECT CASE WHEN NOT EXISTS(SELECT 1 FROM jobs WHERE business_id=NEW.business_id AND id=NEW.job_id AND customer_id=NEW.customer_id AND context_version=NEW.context_version) THEN RAISE(ABORT,'Note context mismatch') END;
+END;
+UPDATE memories SET status='review',source='legacy_review',version=version+1 WHERE scope_id='business' AND category='other' AND status='confirmed';
+`
+  }
+UPDATE schema_version SET version=3;
+`;
+}

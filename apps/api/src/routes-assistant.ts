@@ -73,10 +73,9 @@ export function registerAssistant({
           );
           return { cached: existing.result };
         }
-        fail(
-          409,
-          "This request already started. Check its result before trying again.",
-        );
+        if (existing.state !== "failed") {
+          fail(409, "This request is still running. Try again shortly.");
+        }
       }
       const cap = z.coerce
         .number()
@@ -92,15 +91,31 @@ export function registerAssistant({
       if (z.number().parse(used) >= cap) {
         fail(403, "The business AI allowance has been reached");
       }
+      const previousItem = existing
+        ? (
+            await tx.query(
+              "SELECT conversation_id FROM conversation_items WHERE business_id=$1 AND event_key=$2 AND speaker='owner'",
+              [p.businessId, operation + ":owner"],
+            )
+          ).rows[0]
+        : undefined;
+      const chatId =
+        input.conversationId ??
+        (previousItem
+          ? z.string().parse(previousItem.conversation_id)
+          : undefined);
+      if (existing && !chatId) {
+        fail(409, "This conversation was deleted. Start a new conversation.");
+      }
       const chat = await conversation(tx, p, scope, {
-        ...(input.conversationId ? { id: input.conversationId } : {}),
+        ...(chatId ? { id: chatId } : {}),
         excluded: input.excludeLearning || p.role !== "owner",
       });
       const context = await selectedContext(tx, p, scope, input.message);
       const history = (
         await tx.query(
-          "SELECT speaker,body FROM conversation_items WHERE business_id=$1 AND conversation_id=$2 ORDER BY created_at DESC,id DESC LIMIT 20",
-          [p.businessId, chat.id],
+          "SELECT speaker,body FROM conversation_items WHERE business_id=$1 AND conversation_id=$2 AND event_key<>$3 ORDER BY created_at DESC,id DESC LIMIT 20",
+          [p.businessId, chat.id, operation + ":owner"],
         )
       ).rows.reverse();
       await addConversationItem(
@@ -111,13 +126,24 @@ export function registerAssistant({
         "owner",
         input.message,
       );
-      await tx.query(
-        "INSERT INTO assistant_tasks(id,business_id,user_id,operation_id,input_hash,state) VALUES($1,$2,$3,$4,$5,'running')",
-        [id(), p.businessId, p.userId, operation, hash],
-      );
+      if (existing) {
+        await tx.query(
+          "UPDATE assistant_tasks SET state='running',result=NULL WHERE business_id=$1 AND operation_id=$2",
+          [p.businessId, operation],
+        );
+      } else {
+        await tx.query(
+          "INSERT INTO assistant_tasks(id,business_id,user_id,operation_id,input_hash,state) VALUES($1,$2,$3,$4,$5,'running')",
+          [id(), p.businessId, p.userId, operation, hash],
+        );
+      }
       await tx.query(
         "INSERT INTO usage_ledger(id,business_id,operation_id,units,kind) VALUES($1,$2,$3,1,'ai_tasks')",
-        [id(), p.businessId, operation],
+        [
+          id(),
+          p.businessId,
+          existing ? "assistant-retry:" + operation + ":" + id() : operation,
+        ],
       );
       return { scope, chat, context, history };
     });

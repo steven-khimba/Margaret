@@ -16,7 +16,7 @@ Public quote tokens and Gmail OAuth state include a business UUID prefix for rou
 
 ## Schema lifecycle
 
-`packages/db/directory-migrations` contains forward D1 migrations. `packages/db/src/cloudflare-schema.ts` initializes private workspace schema version 1 atomically on the first authenticated request. Existing identity rows are checked against the selected business. Future workspace schema changes must introduce an explicit versioned migration before serving requests; do not silently edit the v1 schema and assume existing objects were upgraded.
+`packages/db/directory-migrations` contains forward D1 migrations. `packages/db/src/cloudflare-schema.ts` initializes private workspace schema version 1 atomically on the first authenticated request. Existing identity rows are checked against the selected business. The learning migrations then advance the workspace to version 3, including a forward step for both previously shipped version-2 schemas. Future workspace schema changes must introduce an explicit versioned migration before serving requests; do not silently edit the v1 schema and assume existing objects were upgraded.
 
 No production business data existed in the previously unconfigured PostgreSQL connection. There is no customer-data transfer from Neon. Local pilot data is not silently uploaded.
 

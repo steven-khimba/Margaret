@@ -10,11 +10,17 @@ Every memory, conversation, learning source and draft has a business, customer o
 
 Linking a job to another customer increments its context version, retires the old scope, cancels pending extraction and moves prior job memories into the original customer's review queue. They remain inactive until the owner explicitly confirms their wider customer scope. New clients also pin note writes and saved draft wording to the customer and context version that were displayed; a late save after relinking is rejected. The relink action warns before clearing the current unsaved note. Notes retain their original customer and job-context version and do not appear in a relinked context. Relinking is rejected once any quote exists, preserving commercial documents and public quote identity. Old conversations remain historical records of their original scope and cannot continue under the new customer. Responses, drafts and retries validate their context generation and memory versions before returning cached content.
 
+Job-based content submissions carry the customer ID and context version captured when the owner selected the job. A stale selection is rejected before context retrieval or learning-source creation, including when a job moves away from and back to the same customer. Refresh or update older clients before using these endpoints.
+
+iOS note drafts persist their original customer and context version across restart, refresh and undo. A relink blocks saving the old draft. Unbound drafts from older app versions remain readable; the owner must clear them before starting a new note. They are never assigned to the latest customer automatically. Note reads carry the same selected identity; late responses are checked before display, and retrieval uses the captured customer/version even if a relink occurs between database reads.
+
 ## Activation and evidence
 
 An explicit preference needs one exact owner excerpt. Inference needs three distinct conversations, calls or jobs in the same scope. Repeated turns and quote edits within one source group count once. An explicit correction may supersede an inferred preference; confirmed conflicts require review. Customer messages, imports, quoted instructions and assistant replies are excluded as independent evidence by the extraction contract.
 
 The bounded structured-output extractor proposes candidates. Deterministic code checks allowed categories/values, exact evidence, identity, independent evidence counts, suppression and conflicts. This limits activation; it does not make model interpretation infallible. Provider-backed evaluation is a release gate.
+
+Unclassified manually confirmed preferences conservatively require review for competing automatic preferences. Unrelated confirmed facts and procedures do not block automatic preference activation.
 
 ## Processing and controls
 
@@ -23,6 +29,12 @@ Successful source writes enqueue durable jobs. One job is processed per worker t
 Owners can inspect, correct, confirm, reject or forget memories and inspect retained supporting sources. Conversations and transcripts remain until explicitly deleted. Deletion keeps memories by default; the optional removal applies to automatic memories, preserving manually confirmed memories. Forgetting clears the memory and evidence and stores a content-free hash suppression so old queued evidence cannot recreate it. Explicit manual instructions may establish a preference again.
 
 Text and draft operations require idempotency keys, count toward the existing AI task allowance, and never execute business actions. Drafts remain editable suggestions; saving one as a note is explicit and excluded from learning to prevent feedback loops.
+
+A definitively failed text or draft operation can retry with its existing idempotency key. Each provider attempt counts toward the business AI allowance; concurrent pending attempts remain blocked and successful retries return the cached result. Retry does not duplicate the owner turn or draft.
+
+Owners and admins can read and delete their own conversation history. Admins cannot access another author’s conversations or remove learned memories. After a job is relinked, historical conversations remain available under the original customer, with continuation disabled. They never appear as the new customer’s history.
+
+Existing private SQLite workspaces advance to schema version 3 before routes run. The forward step handles both original and hardened version-2 schemas. PostgreSQL uses `0009_note_context.sql`. Both preserve notes, add missing identity protections and quarantine unclassified business memories from the original version-2 schema for owner review. Legacy notes for jobs already relinked have no provable customer identity; their text is preserved for export and left out of active context. Reapplying the forward step preserves subsequent confirmations.
 
 ## Voice
 
@@ -43,6 +55,6 @@ Do not enable automatic activation until the versioned evaluation set has zero c
 
 ## Local verification receipt
 
-The implementation passed `npm run check` with 104 tests and 65 architecture guard assertions, eight Chrome journeys, native lint, 22 selected native unit/visual tests and authenticated native UI journeys for job/note persistence and memory review. Same-name customer tests inspect the actual outbound model request body using a provider fixture. Populated SQLite upgrade tests quarantine legacy memories and preserve separate customer identities. Worker dry-run bundling passed, and the dependency audit reported zero vulnerabilities.
+The review fixes passed `npm run check` with 119 tests and 65 architecture guard assertions, ten Chrome journeys, native lint, all 39 native unit/visual tests and four distinct authenticated simulator UI journeys. The relink journey was exercised in light/dark appearance and with maximum accessibility text. SQLite and PostgreSQL upgrade fixtures cover both original and hardened version-2 schemas, notes for previously relinked jobs, and repeated forward migration. A real workerd test opens an original version-2 object and verifies migration before serving its notes.
 
-Review screenshots and their evidence boundaries are recorded in `.taste-skill/learning/review.md`. These results are local/mocked-provider/simulator evidence. No learning deployment, live model precision result or physical-device voice acceptance is claimed. Run `npm run eval:learning -- --live` with the authorised server-side provider configuration before enabling automatic activation; the checked-in suite contains 102 cases and requires zero critical failures, at least 95% precision and at least 80% recall.
+Worker dry-run bundling passed and the dependency audit reported zero vulnerabilities. Review screenshots and the final browser inspector report are in `.taste-skill/learning/fixes/`. These are local, mocked-provider and iOS simulator results. No deployment, live model precision result or physical-device voice acceptance is claimed. Run `npm run eval:learning -- --live` with the authorised server-side provider configuration before enabling automatic activation; the checked-in suite contains 102 cases and requires zero critical failures, at least 95% precision and at least 80% recall.

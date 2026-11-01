@@ -59,7 +59,9 @@ struct LearningChatView: View {
           ) {
             Button("New conversation") { selected = "" }
             ForEach(history) { item in
-              Button("\(item.channel) · \(item.id.prefix(8))") { selected = item.id }
+              Button(
+                "\(item.channel) · \(item.id.prefix(8))\(item.historical == 1 ? " · historical" : "")"
+              ) { selected = item.id }
             }
           }
         }
@@ -81,6 +83,10 @@ struct LearningChatView: View {
             }
           }
         }
+        if chat?.historical == 1 {
+          Text("Historical conversation · read-only. Choose New conversation to continue.")
+            .foregroundStyle(MargaretTheme.muted)
+        }
         MargaretSection(title: "Talk it through") {
           MargaretField(title: "Your message") {
             TextField("Message", text: $message, axis: .vertical).lineLimit(3...8).focused($editing)
@@ -90,7 +96,7 @@ struct LearningChatView: View {
           Button("Ask Margaret") { Task { await send() } }
             .buttonStyle(MargaretButtonStyle()).disabled(
               message.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-                || history.first { $0.id == selected }?.channel == "voice")
+                || chat?.channel == "voice" || chat?.historical == 1)
         }
         if let error { MargaretFeedback(text: error) }
         MargaretSection(title: "Prepare a draft") {

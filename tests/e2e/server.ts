@@ -2,6 +2,12 @@ import { serve } from "@hono/node-server";
 import { workspace } from "../helpers/workspace";
 import { authentication } from "../helpers/authentication";
 import { createApp } from "../../apps/api/src/server";
+import { z } from "zod";
+import { resolveScope } from "../../apps/api/src/learning-context";
+import {
+  conversation,
+  addConversationItem,
+} from "../../apps/api/src/learning-conversations";
 // Isolated test process: captures email instead of delivering it. Never imported by app code.
 const fixture = await workspace();
 const webOrigin =
@@ -19,6 +25,88 @@ const app = createApp({
 app.get("/test/code", (c) =>
   c.json({ code: login.codes.get(c.req.query("email") || "") || null }),
 );
+// Simulate a relink on a second device and retain a real historical conversation.
+// This loopback fixture server is never imported by the application graph.
+app.post("/test/relink-job", async (c) => {
+  const { title } = z.object({ title: z.string() }).parse(await c.req.json());
+  const job = z
+    .object({
+      id: z.string(),
+      business_id: z.string(),
+      customer_id: z.string(),
+      version: z.number(),
+    })
+    .parse(
+      (
+        await fixture.db.query(
+          "SELECT id,business_id,customer_id,version FROM jobs WHERE title=$1 ORDER BY created_at DESC LIMIT 1",
+          [title],
+        )
+      ).rows[0],
+    );
+  const owner = z
+    .object({ user_id: z.string() })
+    .parse(
+      (
+        await fixture.db.query(
+          "SELECT user_id FROM memberships WHERE business_id=$1 AND role='owner'",
+          [job.business_id],
+        )
+      ).rows[0],
+    );
+  const p = {
+    businessId: job.business_id,
+    userId: owner.user_id,
+    role: "owner",
+  } as const;
+  const scope = await resolveScope(fixture.db, p, { jobId: job.id });
+  const chat = await conversation(fixture.db, p, scope, { excluded: true });
+  await addConversationItem(
+    fixture.db,
+    p.businessId,
+    chat.id,
+    "fixture:owner",
+    "owner",
+    "Original customer site discussion",
+  );
+  const controller = createApp({
+    db: fixture.db,
+    local: true,
+    env: {},
+    publicUrl: "http://localhost",
+    authenticate: async () => p.userId,
+  });
+  const headers = {
+    Authorization: "Bearer isolated-fixture",
+    "Content-Type": "application/json",
+    "X-Business-Id": p.businessId,
+  };
+  const customer = z.object({ id: z.string() }).parse(
+    await (
+      await controller.request("http://localhost/api/customers", {
+        method: "POST",
+        headers,
+        body: JSON.stringify({ name: "Replacement customer" }),
+      })
+    ).json(),
+  );
+  const linked = await controller.request(
+    `http://localhost/api/jobs/${job.id}/customer`,
+    {
+      method: "POST",
+      headers,
+      body: JSON.stringify({ customerId: customer.id, version: job.version }),
+    },
+  );
+  if (linked.status !== 200) {
+    throw new Error("Fixture relink failed");
+  }
+  return c.json({
+    jobId: job.id,
+    originalCustomerId: job.customer_id,
+    conversationId: chat.id,
+  });
+});
 // A second membership exercises native business selection without allowing a
 // user to create a second owned business or touching any live account.
 app.post("/test/second-membership", async (c) => {

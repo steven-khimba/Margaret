@@ -98,7 +98,14 @@ describe("customer-isolated learning", () => {
       const reply = await w.request(
         "/api/assistant",
         "POST",
-        { message: "Help with this customer", context: { jobId: w.b.id } },
+        {
+          message: "Help with this customer",
+          context: {
+            jobId: w.b.id,
+            customerId: w.b.customer_id,
+            contextVersion: 1,
+          },
+        },
         { "Idempotency-Key": "customer-b" },
       );
       expect(reply.status).toBe(200);
@@ -120,7 +127,11 @@ describe("customer-isolated learning", () => {
             "POST",
             {
               message: "Wrong identity",
-              context: { customerId: w.a.customer_id, jobId: w.b.id },
+              context: {
+                customerId: w.a.customer_id,
+                jobId: w.b.id,
+                contextVersion: 1,
+              },
             },
             { "Idempotency-Key": "mismatch" },
           )
@@ -249,6 +260,8 @@ describe("customer-isolated learning", () => {
     try {
       await w.request("/api/jobs/" + w.a.id + "/notes", "POST", {
         text: "OLD_CUSTOMER_PRIVATE_NOTE",
+        customerId: w.a.customer_id,
+        contextVersion: 1,
         excludeLearning: true,
       });
       const scope = await resolveScope(w.db, p, { jobId: w.a.id });

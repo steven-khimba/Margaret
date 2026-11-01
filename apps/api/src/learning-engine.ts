@@ -56,7 +56,7 @@ async function applyCandidate(
     .parse(
       (
         await tx.query(
-          "SELECT id,status,value,version FROM memories WHERE business_id=$1 AND scope_id=$2 AND (category=$3 OR (category='other' AND status='confirmed')) AND status IN ('confirmed','learned','review')",
+          "SELECT id,status,value,version FROM memories WHERE business_id=$1 AND scope_id=$2 AND (category=$3 OR (category='other' AND kind='preference' AND status='confirmed')) AND status IN ('confirmed','learned','review')",
           [source.business_id, source.scope_id, c.category],
         )
       ).rows,
