@@ -16,4 +16,26 @@ const app = createApp({
 app.get("/test/code", (c) =>
   c.json({ code: login.codes.get(c.req.query("email") || "") || null }),
 );
-serve({ fetch: app.fetch, port: 8799, hostname: "127.0.0.1" });
+let failNextNote = false;
+app.post("/test/fail-next-note", (c) => {
+  failNextNote = true;
+  return c.json({ ready: true });
+});
+serve({
+  fetch: (request) => {
+    if (
+      failNextNote &&
+      request.method === "POST" &&
+      /^\/api\/jobs\/[^/]+\/notes$/.test(new URL(request.url).pathname)
+    ) {
+      failNextNote = false;
+      return Response.json(
+        { error: "Test connection failure" },
+        { status: 503 },
+      );
+    }
+    return app.fetch(request);
+  },
+  port: 8799,
+  hostname: "127.0.0.1",
+});

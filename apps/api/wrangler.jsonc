@@ -21,15 +21,15 @@
     {
       "binding": "AUTH_DB",
       "database_name": "margaret-auth",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "a8bc5244-f804-430f-bf83-1d790470e076",
       "migrations_dir": "../../packages/db/auth-migrations",
     },
   ],
   "send_email": [{ "name": "EMAIL" }],
   "vars": {
     "AUTH_EMAIL_FROM": "",
-    "WEB_ORIGIN": "",
-    "PUBLIC_URL": "",
+    "WEB_ORIGIN": "https://margaret-api.stevenkearney.workers.dev",
+    "PUBLIC_URL": "https://margaret-api.stevenkearney.workers.dev",
     "ENABLE_LIVE": "false",
   },
   // Add a real HYPERDRIVE binding after provisioning an EU Neon database with a runtime role.

@@ -9,13 +9,17 @@ settings:
   DEVELOPMENT_TEAM: Q7B779J9VA
   CODE_SIGN_STYLE: Automatic
   MARKETING_VERSION: "0.1.0"
-  CURRENT_PROJECT_VERSION: "1"
+  CURRENT_PROJECT_VERSION: "2"
   MARGARET_SERVICE_URL: ""
 targets:
   Margaret:
     type: application
     platform: iOS
     sources: [Sources]
+    preBuildScripts:
+      - name: Validate release service configuration
+        script: /bin/sh "${SRCROOT}/validate-release.sh"
+        basedOnDependencyAnalysis: false
     info:
       path: Info.plist
       properties:

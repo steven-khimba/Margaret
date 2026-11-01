@@ -1,6 +1,6 @@
 import Foundation
 
-struct Job: Codable, Identifiable, Sendable {
+struct Job: Codable, Identifiable, Sendable, Hashable {
   let id: String
   let title: String
   let customer: String

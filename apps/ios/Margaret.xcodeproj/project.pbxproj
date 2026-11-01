@@ -9,14 +9,17 @@
 /* Begin PBXBuildFile section */
 		0B3FC17F778BB26EAA4395E0 /* AuthSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E3CFB75F6D2D18C8EFC016B /* AuthSession.swift */; };
 		3F647E09184152A5470BB327 /* WebSignIn.swift in Sources */ = {isa = PBXBuildFile; fileRef = 570C09C9B81F5F29BC54A30F /* WebSignIn.swift */; };
+		4021BCF7638257F27669392E /* WorkspaceMemoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37FB0ADAA23EB89D7F8F855E /* WorkspaceMemoryTests.swift */; };
 		47050EF3634F82C61AF8681F /* SessionKeychain.swift in Sources */ = {isa = PBXBuildFile; fileRef = 943290620ADDC78A941344D5 /* SessionKeychain.swift */; };
 		4F0BEAA1ADD2EBED1A508EBE /* MargaretUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BCB3AEB61C7DA3DB5352C46 /* MargaretUITests.swift */; };
 		546AB555129218CAF0761B5F /* MargaretApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78C26D9CD550A6B337542687 /* MargaretApp.swift */; };
 		60AEF6436B3ABCEC2673E5BD /* JobView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB866A2AFFD9007E1FEA2237 /* JobView.swift */; };
 		7BDAFCB5253311919ECEBDA3 /* AuthSessionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0635218A0AC6E9444C2B17A /* AuthSessionTests.swift */; };
+		93F3ADEF846B66B0CEF82B4F /* WorkspaceMemory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08BC5D890CD7803E2F91F38F /* WorkspaceMemory.swift */; };
 		957BBF51D2622FE00C09060F /* PilotRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6F9C6B5A2F5520C872DFEAA /* PilotRepository.swift */; };
 		9D905001A36E1CFED3775F3F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 2D7A8D0B716896D466073493 /* Assets.xcassets */; };
 		B314E1FB67D6661AAD25267F /* EnquiryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26FB63971FC0BA7250CBC06C /* EnquiryView.swift */; };
+		BE90B32683C2BDFB6D51A557 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9883C440205C7221041446DD /* HomeView.swift */; };
 		C463739C280A63D635E423E2 /* MargaretTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = CFBE990BD0DD9CFEDAB96343 /* MargaretTheme.swift */; };
 		D864823090C09C25A1886DA8 /* MargaretStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B9FEED37D34D33EC59BAE9D /* MargaretStore.swift */; };
 		E614C710A74AE34AA0A9ADBC /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 2206E2FA782455769261237C /* PrivacyInfo.xcprivacy */; };
@@ -42,10 +45,12 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		08BC5D890CD7803E2F91F38F /* WorkspaceMemory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkspaceMemory.swift; sourceTree = "<group>"; };
 		0B8D26D782A5365FCCA6AC09 /* Margaret.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Margaret.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		2206E2FA782455769261237C /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		26FB63971FC0BA7250CBC06C /* EnquiryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EnquiryView.swift; sourceTree = "<group>"; };
 		2D7A8D0B716896D466073493 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		37FB0ADAA23EB89D7F8F855E /* WorkspaceMemoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkspaceMemoryTests.swift; sourceTree = "<group>"; };
 		570C09C9B81F5F29BC54A30F /* WebSignIn.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebSignIn.swift; sourceTree = "<group>"; };
 		6B9FEED37D34D33EC59BAE9D /* MargaretStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MargaretStore.swift; sourceTree = "<group>"; };
 		6BCB3AEB61C7DA3DB5352C46 /* MargaretUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MargaretUITests.swift; sourceTree = "<group>"; };
@@ -53,6 +58,7 @@
 		78C26D9CD550A6B337542687 /* MargaretApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MargaretApp.swift; sourceTree = "<group>"; };
 		83B5ACF436184E6F2119DDB0 /* PilotRepositoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PilotRepositoryTests.swift; sourceTree = "<group>"; };
 		943290620ADDC78A941344D5 /* SessionKeychain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionKeychain.swift; sourceTree = "<group>"; };
+		9883C440205C7221041446DD /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		A0635218A0AC6E9444C2B17A /* AuthSessionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthSessionTests.swift; sourceTree = "<group>"; };
 		A3372C895D2317CDF0683CCF /* SignInView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignInView.swift; sourceTree = "<group>"; };
 		BB866A2AFFD9007E1FEA2237 /* JobView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JobView.swift; sourceTree = "<group>"; };
@@ -69,6 +75,7 @@
 				2D7A8D0B716896D466073493 /* Assets.xcassets */,
 				6E3CFB75F6D2D18C8EFC016B /* AuthSession.swift */,
 				26FB63971FC0BA7250CBC06C /* EnquiryView.swift */,
+				9883C440205C7221041446DD /* HomeView.swift */,
 				BB866A2AFFD9007E1FEA2237 /* JobView.swift */,
 				78C26D9CD550A6B337542687 /* MargaretApp.swift */,
 				6B9FEED37D34D33EC59BAE9D /* MargaretStore.swift */,
@@ -78,6 +85,7 @@
 				943290620ADDC78A941344D5 /* SessionKeychain.swift */,
 				A3372C895D2317CDF0683CCF /* SignInView.swift */,
 				570C09C9B81F5F29BC54A30F /* WebSignIn.swift */,
+				08BC5D890CD7803E2F91F38F /* WorkspaceMemory.swift */,
 			);
 			path = Sources;
 			sourceTree = "<group>";
@@ -115,6 +123,7 @@
 			children = (
 				A0635218A0AC6E9444C2B17A /* AuthSessionTests.swift */,
 				83B5ACF436184E6F2119DDB0 /* PilotRepositoryTests.swift */,
+				37FB0ADAA23EB89D7F8F855E /* WorkspaceMemoryTests.swift */,
 			);
 			path = Tests;
 			sourceTree = "<group>";
@@ -162,6 +171,7 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 9B2115AFEB382C758BFAD68A /* Build configuration list for PBXNativeTarget "Margaret" */;
 			buildPhases = (
+				EE0B2759BF4FAB76D0C9A013 /* Validate release service configuration */,
 				3FF8B4B10BBE9B5E285770CB /* Sources */,
 				689F386489A960C8FE200360 /* Resources */,
 			);
@@ -233,6 +243,28 @@
 		};
 /* End PBXResourcesBuildPhase section */
 
+/* Begin PBXShellScriptBuildPhase section */
+		EE0B2759BF4FAB76D0C9A013 /* Validate release service configuration */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Validate release service configuration";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "/bin/sh \"${SRCROOT}/validate-release.sh\"";
+		};
+/* End PBXShellScriptBuildPhase section */
+
 /* Begin PBXSourcesBuildPhase section */
 		3FF8B4B10BBE9B5E285770CB /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
@@ -240,6 +272,7 @@
 			files = (
 				0B3FC17F778BB26EAA4395E0 /* AuthSession.swift in Sources */,
 				B314E1FB67D6661AAD25267F /* EnquiryView.swift in Sources */,
+				BE90B32683C2BDFB6D51A557 /* HomeView.swift in Sources */,
 				60AEF6436B3ABCEC2673E5BD /* JobView.swift in Sources */,
 				546AB555129218CAF0761B5F /* MargaretApp.swift in Sources */,
 				D864823090C09C25A1886DA8 /* MargaretStore.swift in Sources */,
@@ -248,6 +281,7 @@
 				47050EF3634F82C61AF8681F /* SessionKeychain.swift in Sources */,
 				F46549927A2897A17D047906 /* SignInView.swift in Sources */,
 				3F647E09184152A5470BB327 /* WebSignIn.swift in Sources */,
+				93F3ADEF846B66B0CEF82B4F /* WorkspaceMemory.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -265,6 +299,7 @@
 			files = (
 				7BDAFCB5253311919ECEBDA3 /* AuthSessionTests.swift in Sources */,
 				FC1CB0CE31B99717C116B995 /* PilotRepositoryTests.swift in Sources */,
+				4021BCF7638257F27669392E /* WorkspaceMemoryTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -319,7 +354,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = Q7B779J9VA;
 				ENABLE_NS_ASSERTIONS = NO;
@@ -381,7 +416,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = Q7B779J9VA;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;

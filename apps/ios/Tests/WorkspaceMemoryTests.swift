@@ -1,0 +1,74 @@
+import XCTest
+
+@testable import Margaret
+
+@MainActor final class WorkspaceMemoryTests: XCTestCase {
+  private func directory() -> URL {
+    FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+  }
+
+  func testDraftsAndRecentJobSurviveRestartWithinTheirWorkspace() throws {
+    let root = directory()
+    let file = WorkspaceMemory.location(
+      service: "https://test.example", user: "alice", business: "one", directory: root)
+    let memory = WorkspaceMemory(fileURL: file)
+    memory.enquiry = EnquiryDraft(customer: "Test customer", title: "Paint hall", site: "")
+    memory.notes["job-one"] = "Check the finish"
+    memory.lastJobID = "job-one"
+    XCTAssertNil(memory.storageWarning)
+    let restored = WorkspaceMemory(fileURL: file)
+    XCTAssertEqual(restored.enquiry, memory.enquiry)
+    XCTAssertEqual(restored.notes["job-one"], "Check the finish")
+    XCTAssertEqual(restored.lastJobID, "job-one")
+    for (service, user, business) in [
+      ("https://test.example", "bob", "one"),
+      ("https://test.example", "alice", "two"),
+      ("https://other.example", "alice", "one"),
+    ] {
+      let other = WorkspaceMemory(
+        fileURL: WorkspaceMemory.location(
+          service: service, user: user, business: business, directory: root))
+      XCTAssertTrue(other.enquiry.isEmpty)
+      XCTAssertTrue(other.notes.isEmpty)
+      XCTAssertNil(other.lastJobID)
+    }
+    let resources = try file.deletingLastPathComponent().resourceValues(forKeys: [
+      .isExcludedFromBackupKey
+    ])
+    XCTAssertEqual(resources.isExcludedFromBackup, true)
+  }
+
+  func testClearedDraftDoesNotReturnAfterRestart() {
+    let file = directory().appending(path: "draft.json")
+    let memory = WorkspaceMemory(fileURL: file)
+    memory.notes["one"] = "Already saved to the server"
+    memory.notes["one"] = nil
+    memory.enquiry = EnquiryDraft(customer: "Customer", title: "Job", site: "")
+    memory.enquiry = EnquiryDraft()
+    let restored = WorkspaceMemory(fileURL: file)
+    XCTAssertTrue(restored.notes.isEmpty)
+    XCTAssertTrue(restored.enquiry.isEmpty)
+  }
+
+  func testUnreadableDraftIsPreservedAndWarnsBeforeWriting() throws {
+    let root = directory()
+    try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+    let file = root.appending(path: "draft.json")
+    let original = Data("unreadable saved draft".utf8)
+    try original.write(to: file)
+    let memory = WorkspaceMemory(fileURL: file)
+    XCTAssertNotNil(memory.storageWarning)
+    memory.notes["one"] = "New writing remains available in memory"
+    XCTAssertEqual(try Data(contentsOf: file), original)
+    XCTAssertEqual(memory.notes["one"], "New writing remains available in memory")
+  }
+
+  func testStorageFailureKeepsCurrentDraftAndReportsIt() throws {
+    let root = directory()
+    try Data("a file cannot hold a child".utf8).write(to: root)
+    let memory = WorkspaceMemory(fileURL: root.appending(path: "draft.json"))
+    memory.enquiry.title = "Unfinished job"
+    XCTAssertEqual(memory.enquiry.title, "Unfinished job")
+    XCTAssertNotNil(memory.storageWarning)
+  }
+}

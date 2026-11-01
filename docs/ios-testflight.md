@@ -1,48 +1,59 @@
 # iOS TestFlight release
 
-Current source now requires [Cloudflare-backed sign-in](authentication.md). The archives and release evidence below predate that change and retain the standalone pilot behavior. A new configured archive and provider/device verification are required before distributing the authentication build.
+Current candidate: **0.1.0 (2)**, bundle **ie.margaret.app**, Apple team **Q7B779J9VA**.
 
-Candidate: **0.1.0 (1)**, bundle **ie.margaret.app**, Apple team **Q7B779J9VA**.
+**Not uploaded.** This candidate adds the warmer iOS flow and requires the authenticated Margaret service. The `margaret-api` Worker is now deployed with its EU D1 authentication database and signing secret, but email, social-provider credentials and the PostgreSQL/Hyperdrive business connection are still missing. See the [Cloudflare setup receipt](cloudflare-setup.md). `MARGARET_SERVICE_URL` remains blank until the complete service is verified. The public marketing site is not an authentication or workspace backend. The release build now rejects an empty or unsuitable service origin before compilation; this syntax check does not establish service readiness.
 
-Status: **not uploaded**. The upload stopped because no App Store Connect record exists for `ie.margaret.app`. The Mac is locked and browser access is disabled, so app-record creation could not be completed.
+App Store Connect browser access is currently disabled in Work settings. The previous upload failed because no Apple app record existed for `ie.margaret.app`; its current status must be checked when access is available. No Apple processing, tester assignment or physical-device installation is claimed for build 2.
 
-The current native UI was rebuilt into a signed Release archive at `apps/ios/.build/releases/Margaret-0.1.0-1.xcarchive`. The matching App Store IPA is `apps/ios/.build/releases/Margaret-0.1.0-1.ipa`; its SHA-256 and source hashes are recorded in the local `release-receipt.json`. Identity, signature, icon, privacy manifest and absence of the localhost client were verified. The initial archive is retained separately; use the current archive for a retry. All current iOS simulator test targets compile with `build-for-testing`.
+## Changes in build 2
 
-Passed: repository check (52 tests), browser tests (2), npm audit (zero vulnerabilities), Worker dry run, and a macOS repository smoke test covering persistence, concurrent writes and corrupt-record preservation. iOS test targets compiled, but simulator execution did not complete and was cancelled. A new simulator boot and a later archive attempt failed with insufficient disk space (under 200 MB available). The incomplete simulator result bundle from this attempt was removed; broader cache cleanup is awaiting approval. No Apple processing, tester assignment, physical-device test or installation is verified.
+- A quieter welcome, everyday form labels and a bottom “Add a job” action.
+- Return to the last job opened in this account and business.
+- Open a newly saved job immediately, with clear save feedback and native haptics.
+- Keep unfinished enquiries and notes across relaunch, with Undo after clearing a note draft.
+- Preserve note text when a save cannot be confirmed, and offer a way to check saved notes before retrying.
+- Move sign-out and the current pilot limitations into Your account.
 
-The required app record should use the registered bundle ID `ie.margaret.app`, platform iOS, primary language English (UK), and SKU `margaret-ios`. Requested app name: Margaret (availability not yet checked). No tester access or account permissions have been changed.
+Local drafts use atomic file writes with iOS complete file protection, are excluded from backups, and are scoped by service, user and business. They remain on this device after sign-out and are only shown again after the same account authenticates into the same business. Saved jobs and notes come from the authenticated backend. Draft persistence is not cloud backup or offline submission; the app reports local storage failures without claiming the draft is safely on disk.
 
-## Pilot scope
+## Release prerequisites
 
-The candidate is a standalone on-device pilot. It creates enquiries, lists jobs and saves written notes across launches. Its actor-backed repository serializes writes, uses atomic replacement with iOS complete file protection, validates fields and preserves unreadable or unsupported records rather than resetting them. Data belongs to this app installation; there is no Margaret cloud sync or web-workspace connection.
+1. Provision the private application Worker with D1 authentication, Cloudflare Email delivery, provider credentials and the Postgres/Hyperdrive business database described in [authentication setup](authentication.md). Verify real sign-in, business creation and tenant isolation at the HTTPS application origin.
+2. Enable App Store Connect browser access and verify/create the app record: iOS, `ie.margaret.app`, English (UK), SKU `margaret-ios`, requested name Margaret. Check available build numbers before archiving.
+3. Run the checks below, archive with the verified application origin and inspect the signed archive. Never use the marketing hostname or loopback service for TestFlight.
+4. Upload, wait for Apple processing, save the [beta notes](release-notes/0.1.0-2.md), assign the build to the intended internal tester group, and verify its Testing status. Group assignment is not proof of physical-device installation.
 
-The Release build excludes the debug localhost client. It does not provide sign-in, live voice, Gmail, billing, invoices, native quote approvals, or team sharing. Debug builds can explicitly use the local development server with `MARGARET_USE_LOCAL_API=1` in the Xcode scheme's launch environment. Release uses the on-device repository regardless of that environment variable.
-
-The app includes an opaque 1024px icon, privacy manifest, supported iPad orientations, explicit marketing/build versions and an encryption declaration. No microphone access is requested. The upload configuration restricts this foundation candidate to internal TestFlight testing.
-
-## What to Test
-
-This is Margaret's first on-device pilot for contractor enquiries and written site notes.
-
-1. Create an enquiry with a customer, work requested and site address.
-2. Open the job and save a written site note.
-3. Close and reopen Margaret. Confirm that the enquiry and note remain.
-4. Try empty fields and longer notes; report unclear messages or layout problems.
-
-Jobs and notes are stored in this app installation. There is no Margaret cloud backup or sync, and deleting the app removes its local records. Voice, Gmail, quote approvals, invoicing and billing are not connected. Use sample records for this pilot.
-
-## Release commands
-
-From `apps/ios`, run `xcodegen generate`. From the repository root:
+## Verification and release commands
 
 ```sh
 npm run check
 npm run test:e2e
 npm audit --audit-level=moderate
-npm run dry-run -w @margaret/api
-xcodebuild -project apps/ios/Margaret.xcodeproj -scheme Margaret -destination 'platform=iOS Simulator,id=<available-simulator-id>' -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO test
-xcodebuild -project apps/ios/Margaret.xcodeproj -scheme Margaret -configuration Release -destination 'generic/platform=iOS' -archivePath apps/ios/.build/releases/Margaret-0.1.0-1.xcarchive -allowProvisioningUpdates archive
-xcodebuild -exportArchive -archivePath apps/ios/.build/releases/Margaret-0.1.0-1.xcarchive -exportPath apps/ios/.build/releases/upload -exportOptionsPlist apps/ios/ExportOptions-TestFlight.plist -allowProvisioningUpdates
+npm exec -w @margaret/api -- wrangler deploy --dry-run
+xcodegen generate --spec apps/ios/project.yml
 ```
 
-Before upload, verify the signed archive's identity/version, icon, privacy manifest and absence of localhost credentials/client code. The last command uploads to Apple. App Store Connect needs a matching app record before the first upload. After processing, verify the build in the intended internal tester group and save the beta notes. An upload receipt does not prove that testers can install it, and simulator tests do not prove physical-device behavior.
+For simulator UI tests, start `node --import tsx tests/e2e/server.ts` on port 8799. Keep simulator signing enabled for Keychain access. Run the `AuthSessionTests`, `WorkspaceMemoryTests` and `MargaretUITests` targets; the older standalone `PilotRepositoryTests` file-protection assertion has a separate known simulator limitation. The test inbox and simulated note failure are outside the production application graph. The `-collect-test-diagnostics never` option avoids lengthy optional simulator diagnostic collection; test results and screenshot attachments are still saved.
+
+Once a live origin is verified, set `MARGARET_SERVICE_URL` to that origin in the archive command:
+
+```sh
+xcodebuild -project apps/ios/Margaret.xcodeproj -scheme Margaret \
+  -configuration Release -destination 'generic/platform=iOS' \
+  -archivePath apps/ios/.build/releases/Margaret-0.1.0-2.xcarchive \
+  MARGARET_SERVICE_URL="$MARGARET_SERVICE_URL" \
+  -allowProvisioningUpdates archive
+
+xcodebuild -exportArchive \
+  -archivePath apps/ios/.build/releases/Margaret-0.1.0-2.xcarchive \
+  -exportPath apps/ios/.build/releases/upload-2 \
+  -exportOptionsPlist apps/ios/ExportOptions-TestFlight.plist \
+  -allowProvisioningUpdates
+```
+
+The export command uploads to Apple. Before running it, verify bundle ID, version/build, embedded HTTPS service origin, signature, icon and privacy manifest. A successful upload must still be followed by processing and tester-group verification.
+
+## Historical build 1
+
+Build 0.1.0 (1) was a standalone on-device pilot predating mandatory authentication. Its signed archive and IPA remain under `apps/ios/.build/releases/`, with a local `release-receipt.json`. It was not uploaded because the matching App Store Connect app record was missing. Those artifacts do not contain the current authentication or friendly-flow changes and must not be substituted for build 2.
