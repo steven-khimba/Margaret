@@ -407,23 +407,23 @@ h1,
   gap: 12px;
   margin-block: 12px;
 }
-.panel[data-ui] > section {
+.learning-panel > section {
   margin-block: 32px;
 }
-.panel[data-ui] textarea {
+.learning-panel textarea {
   min-height: 100px;
 }
-.panel[data-ui] input[type="checkbox"] {
+.learning-panel input[type="checkbox"] {
   width: auto;
   margin-right: 8px;
 }
-.panel[data-ui] blockquote {
+.learning-panel blockquote {
   margin: 16px 0;
   padding: 16px;
   background: var(--surface);
 }
 
-.panel[data-ui] label:has(input[type="checkbox"]),
+.learning-panel label:has(input[type="checkbox"]),
 .checkbox-field {
   display: flex;
   flex-direction: row;
@@ -433,4 +433,11 @@ h1,
 }
 .checkbox-field input[type="checkbox"] {
   width: auto;
+}
+
+.learning-panel button {
+  box-shadow: none;
+}
+.shell main:has(> .learning-panel) > header h1 {
+  font-size: 24px;
 }

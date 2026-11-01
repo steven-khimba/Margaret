@@ -10,6 +10,7 @@ ALTER TABLE memories ADD COLUMN status text NOT NULL DEFAULT 'confirmed' CHECK(s
 ALTER TABLE memories ADD COLUMN category text NOT NULL DEFAULT 'other';
 ALTER TABLE memories ADD COLUMN value text NOT NULL DEFAULT '';
 ALTER TABLE memories ADD COLUMN evidence_count integer NOT NULL DEFAULT 0;
+UPDATE memories SET status='review',source='legacy_review';
 CREATE UNIQUE INDEX memories_business_id ON memories(business_id,id);
 CREATE TABLE learning_settings(business_id text NOT NULL REFERENCES businesses(id) PRIMARY KEY,enabled integer NOT NULL DEFAULT 0 CHECK(enabled IN (0,1)),generation integer NOT NULL DEFAULT 1);
 CREATE TABLE conversations(id text PRIMARY KEY,business_id text NOT NULL REFERENCES businesses(id),owner_id text NOT NULL,scope_id text NOT NULL,scope_generation integer NOT NULL,channel text NOT NULL CHECK(channel IN ('text','voice')),excluded integer NOT NULL DEFAULT 0 CHECK(excluded IN (0,1)),complete integer NOT NULL DEFAULT 1 CHECK(complete IN (0,1)),version integer NOT NULL DEFAULT 1,created_at timestamptz NOT NULL DEFAULT now(),UNIQUE(business_id,id),FOREIGN KEY(business_id,scope_id) REFERENCES learning_scopes(business_id,id));
@@ -25,6 +26,11 @@ CREATE INDEX memories_scope ON memories(business_id,scope_id,status);
 INSERT INTO customers(id,business_id,name,email,site) SELECT id,business_id,customer,email,site FROM jobs;
 UPDATE jobs SET customer_id=id;
 INSERT INTO learning_scopes(id,business_id) SELECT 'business',id FROM businesses;
+ALTER TABLE notes ADD COLUMN customer_id text;
+ALTER TABLE notes ADD COLUMN context_version integer NOT NULL DEFAULT 1;
+UPDATE notes SET customer_id=(SELECT customer_id FROM jobs WHERE jobs.id=notes.job_id AND jobs.business_id=notes.business_id);
+ALTER TABLE notes ADD CONSTRAINT notes_customer_fk FOREIGN KEY(business_id,customer_id) REFERENCES customers(business_id,id);
+
 
 ALTER TABLE jobs ADD CONSTRAINT jobs_customer_fk FOREIGN KEY(business_id,customer_id) REFERENCES customers(business_id,id);
 CREATE FUNCTION ensure_job_customer() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN
@@ -77,3 +83,13 @@ CREATE FUNCTION validate_learning_scope() RETURNS trigger LANGUAGE plpgsql AS $$
  RETURN NEW;
 END $$;
 CREATE TRIGGER learning_scope_validate BEFORE INSERT OR UPDATE OF customer_id,job_id ON learning_scopes FOR EACH ROW EXECUTE FUNCTION validate_learning_scope();
+
+CREATE FUNCTION ensure_note_context() RETURNS trigger LANGUAGE plpgsql AS $$ DECLARE current_customer text; current_version integer; BEGIN
+ SELECT customer_id,context_version INTO current_customer,current_version FROM jobs WHERE business_id=NEW.business_id AND id=NEW.job_id;
+ IF NEW.customer_id IS NULL THEN NEW.customer_id=current_customer; NEW.context_version=current_version; END IF;
+ IF NEW.customer_id IS DISTINCT FROM current_customer OR NEW.context_version IS DISTINCT FROM current_version THEN RAISE EXCEPTION 'Note context mismatch'; END IF;
+ RETURN NEW;
+END $$;
+CREATE TRIGGER note_context_insert BEFORE INSERT ON notes FOR EACH ROW EXECUTE FUNCTION ensure_note_context();
+
+CREATE TRIGGER note_context_update BEFORE UPDATE OF job_id,customer_id,context_version,business_id ON notes FOR EACH ROW EXECUTE FUNCTION ensure_note_context();

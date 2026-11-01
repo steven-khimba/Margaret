@@ -1,3 +1,4 @@
+import { extractPreferences } from "./learning-provider";
 import { attachVoiceTranscript } from "./voice-sideband";
 import { VoiceTranscript } from "./voice-learning";
 import { learningMigration } from "../../../packages/db/src/workspace-migrations";
@@ -46,6 +47,16 @@ export class BusinessWorkspace extends DurableObject<WorkerEnv> {
             throw new Error("Workspace unavailable");
           }
           const bid = z.string().parse(row.business_id);
+          const capture = state.storage.sql
+            .exec(
+              "SELECT excluded FROM conversations WHERE business_id=? AND id=?",
+              bid,
+              operation,
+            )
+            .toArray()[0];
+          if (!capture || capture.excluded !== 0) {
+            return;
+          }
           await attachVoiceTranscript(
             provider,
             env.OPENAI_API_KEY,
@@ -74,8 +85,21 @@ export class BusinessWorkspace extends DurableObject<WorkerEnv> {
     }
     const bid = z.string().parse(row.business_id);
     await this.scheduler.consumed("learning");
-    await processLearning(this.database(bid), bid, this.learningEnv());
-    await this.scheduleLearning(bid);
+    const work = processLearning(
+      this.database(bid),
+      bid,
+      this.learningEnv(),
+      Date.now(),
+      extractPreferences,
+      (when) => this.scheduler.schedule("learning", when),
+    )
+      .catch(async () => {
+        await this.scheduler.schedule("learning", Date.now() + 60000);
+      })
+      .finally(() => this.scheduleLearning(bid));
+    // Learning runs outside the alarm handler so the next call deadline can fire
+    // while a model request is still pending. The persisted lease handles restarts.
+    this.state.waitUntil(work);
   }
   override async fetch(incoming: WorkerRequest): Promise<WorkerResponse> {
     const request = new Request(incoming.url, {
@@ -191,7 +215,7 @@ export class BusinessWorkspace extends DurableObject<WorkerEnv> {
     }
     const row = this.state.storage.sql
       .exec(
-        "SELECT min(CASE WHEN state='running' THEN lease_until ELSE due_at END) AS due FROM learning_jobs WHERE business_id=? AND state IN ('pending','running') AND attempts<3",
+        "SELECT min(CASE WHEN state='running' THEN lease_until ELSE due_at END) AS due FROM learning_jobs WHERE business_id=? AND ((state='pending' AND attempts<3) OR state='running')",
         bid,
       )
       .toArray()[0];

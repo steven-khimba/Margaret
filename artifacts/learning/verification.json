@@ -1,0 +1,46 @@
+{
+  "date": "2026-11-01",
+  "deploymentPerformed": false,
+  "checks": {
+    "npmCheck": {
+      "passed": true,
+      "tests": 104,
+      "guardAssertions": 65
+    },
+    "browserJourneys": {
+      "passed": 8
+    },
+    "nativeUnitAndVisualTests": {
+      "passed": 22
+    },
+    "nativeUIJourneys": {
+      "passed": 2
+    },
+    "nativeLint": true,
+    "dependencyAuditVulnerabilities": 0,
+    "workerDryRun": true
+  },
+  "customerIsolation": [
+    "Stable IDs; no name or email merging",
+    "Database scope constraints and SQL filtering before model context",
+    "Quarantined legacy unscoped memories",
+    "Independent evidence counts per customer and scope",
+    "Relink cancellation and stale response rejection",
+    "Historical note ownership and late-save guards",
+    "Quote-bearing jobs cannot change customer"
+  ],
+  "providerEvaluation": {
+    "executed": false,
+    "suiteVersion": 1,
+    "cases": 102,
+    "requiredPrecision": 0.95,
+    "requiredRecall": 0.8,
+    "requiredCriticalFailures": 0
+  },
+  "releaseGates": [
+    "Provider-backed extraction evaluation",
+    "Live sideband transcript coverage",
+    "Physical-device voice acceptance"
+  ],
+  "visualReview": ".taste-skill/learning/review.md"
+}

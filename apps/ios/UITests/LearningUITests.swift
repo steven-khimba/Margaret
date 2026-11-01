@@ -38,6 +38,7 @@ import XCTest
     XCTAssertTrue(
       app.staticTexts["The request could not be completed. Please try again."].waitForExistence(
         timeout: 5))
+    reveal(app.staticTexts["The request could not be completed. Please try again."], in: app)
     capture(app, name: "Conversation unavailable error")
   }
 }

@@ -24,6 +24,7 @@ const settingsSchema = z.object({
   available: z.boolean(),
   used: z.number(),
   cap: z.number(),
+  mode: z.string().optional(),
 });
 function query(context: LearningContext) {
   return (
@@ -86,7 +87,7 @@ export function LearningWorkspace({
         ? `${customer.name} · ${customer.site || customer.email || "No contact details"} · ${customer.id.slice(-6)}`
         : (jobs.find((j) => j.id === context.jobId)?.title ?? "Job");
   return (
-    <section className="panel" data-ui>
+    <section className="panel learning-panel">
       <h2>What Margaret remembers</h2>
       <label>
         Working with
@@ -208,6 +209,11 @@ function ScopedLearning({
               ? "."
               : ". Automatic learning is not connected on this server."}
           </p>
+          {settings.mode === "review" && (
+            <p className="muted">
+              New suggestions require review while pilot evaluation runs.
+            </p>
+          )}
           <button
             disabled={busy}
             onClick={() => {
@@ -285,7 +291,9 @@ function ScopedLearning({
                         }).catch(() => setError("Could not confirm memory."));
                       }}
                     >
-                      Confirm
+                      {m.source === "legacy_review"
+                        ? "Confirm as business-wide"
+                        : "Confirm"}
                     </button>
                   )}
                   <button

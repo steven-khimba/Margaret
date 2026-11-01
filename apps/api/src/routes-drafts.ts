@@ -53,6 +53,11 @@ export function registerDrafts({ app, scoped, env, office, audit }: Services) {
         await assertSnapshot(tx, p, input.context, scope, versions);
         return {
           cached: {
+            context: {
+              customerId: scope.customer_id,
+              jobId: scope.job_id,
+              contextVersion: scope.context_version,
+            },
             id: existing.id,
             text: existing.body,
             memoriesUsed: JSON.parse(
@@ -126,7 +131,12 @@ export function registerDrafts({ app, scoped, env, office, audit }: Services) {
         );
         await audit(tx, p, "draft.prepared", r.draftId);
       });
-      return c.json({ id: r.draftId, text, memoriesUsed: used });
+      return c.json({
+        id: r.draftId,
+        text,
+        memoriesUsed: used,
+        context: r.context.scope,
+      });
     } catch {
       await scoped(p, (tx) =>
         tx.query(

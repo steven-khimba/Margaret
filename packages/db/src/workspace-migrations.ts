@@ -14,6 +14,7 @@ ALTER TABLE memories ADD COLUMN status text NOT NULL DEFAULT 'confirmed' CHECK(s
 ALTER TABLE memories ADD COLUMN category text NOT NULL DEFAULT 'other';
 ALTER TABLE memories ADD COLUMN value text NOT NULL DEFAULT '';
 ALTER TABLE memories ADD COLUMN evidence_count integer NOT NULL DEFAULT 0;
+UPDATE memories SET status='review',source='legacy_review';
 CREATE UNIQUE INDEX memories_business_id ON memories(business_id,id);
 CREATE TABLE learning_settings(business_id ${tenant} PRIMARY KEY,enabled integer NOT NULL DEFAULT 0 CHECK(enabled IN (0,1)),generation integer NOT NULL DEFAULT 1);
 CREATE TABLE conversations(id text PRIMARY KEY,business_id ${tenant},owner_id text NOT NULL,scope_id text NOT NULL,scope_generation integer NOT NULL,channel text NOT NULL CHECK(channel IN ('text','voice')),excluded integer NOT NULL DEFAULT 0 CHECK(excluded IN (0,1)),complete integer NOT NULL DEFAULT 1 CHECK(complete IN (0,1)),version integer NOT NULL DEFAULT 1,created_at text NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')),UNIQUE(business_id,id),FOREIGN KEY(business_id,scope_id) REFERENCES learning_scopes(business_id,id));
@@ -30,6 +31,18 @@ INSERT INTO customers(id,business_id,name,email,site) SELECT id,business_id,cust
 UPDATE jobs SET customer_id=id;
 INSERT INTO learning_scopes(id,business_id) SELECT 'business',id FROM businesses;
 
+ALTER TABLE notes ADD COLUMN customer_id text;
+ALTER TABLE notes ADD COLUMN context_version integer NOT NULL DEFAULT 1;
+UPDATE notes SET customer_id=(SELECT customer_id FROM jobs WHERE jobs.id=notes.job_id AND jobs.business_id=notes.business_id);
+CREATE TRIGGER note_context_insert AFTER INSERT ON notes WHEN NEW.customer_id IS NULL BEGIN
+ UPDATE notes SET customer_id=(SELECT customer_id FROM jobs WHERE business_id=NEW.business_id AND id=NEW.job_id),context_version=(SELECT context_version FROM jobs WHERE business_id=NEW.business_id AND id=NEW.job_id) WHERE id=NEW.id;
+END;
+CREATE TRIGGER note_context_validate_insert BEFORE INSERT ON notes WHEN NEW.customer_id IS NOT NULL BEGIN
+ SELECT CASE WHEN NOT EXISTS(SELECT 1 FROM jobs WHERE business_id=NEW.business_id AND id=NEW.job_id AND customer_id=NEW.customer_id AND context_version=NEW.context_version) THEN RAISE(ABORT,'Note context mismatch') END;
+END;
+CREATE TRIGGER note_context_validate_update BEFORE UPDATE OF job_id,customer_id,context_version,business_id ON notes BEGIN
+ SELECT CASE WHEN NOT EXISTS(SELECT 1 FROM jobs WHERE business_id=NEW.business_id AND id=NEW.job_id AND customer_id=NEW.customer_id AND context_version=NEW.context_version) THEN RAISE(ABORT,'Note context mismatch') END;
+END;
 CREATE TRIGGER jobs_customer_insert AFTER INSERT ON jobs WHEN NEW.customer_id IS NULL BEGIN
  INSERT INTO customers(id,business_id,name,email,site) VALUES(NEW.id,NEW.business_id,NEW.customer,NEW.email,NEW.site);
  UPDATE jobs SET customer_id=NEW.id WHERE id=NEW.id;

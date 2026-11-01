@@ -14,6 +14,7 @@ struct JobView: View {
   @FocusState private var editingNote: Bool
   @Environment(\.dismiss) private var dismiss
 
+  private var currentJob: Job { store.jobs.first { $0.id == job.id } ?? job }
   private var draft: Binding<String> {
     Binding(
       get: { store.memory.notes[job.id] ?? "" },
@@ -60,12 +61,12 @@ struct JobView: View {
         activityLabel: "Getting your notes")
       MargaretPage(keyboardActive: editingNote, dismissKeyboard: dismissKeyboard) {
         VStack(alignment: .leading, spacing: 10) {
-          Text(job.title).font(.title2.weight(.semibold))
-          Text(job.customer).font(.body).foregroundStyle(MargaretTheme.muted)
-          if !job.site.isEmpty {
-            Text(job.site).foregroundStyle(MargaretTheme.muted)
+          Text(currentJob.title).font(.title2.weight(.semibold))
+          Text(currentJob.customer).font(.body).foregroundStyle(MargaretTheme.muted)
+          if !currentJob.site.isEmpty {
+            Text(currentJob.site).foregroundStyle(MargaretTheme.muted)
           }
-          JobStatus(status: job.status)
+          JobStatus(status: currentJob.status)
         }
         Button("Customer record") { showCustomerLink = true }
           .buttonStyle(MargaretButtonStyle(primary: false))
@@ -84,7 +85,10 @@ struct JobView: View {
     }
     .background(MargaretTheme.ground)
     .toolbar(.hidden, for: .navigationBar)
-    .sheet(isPresented: $showCustomerLink) { CustomerLinkView(store: store, job: job) }
+    .sheet(
+      isPresented: $showCustomerLink, onDismiss: { Task { await load() } },
+      content: { CustomerLinkView(store: store, job: currentJob) }
+    )
     .sensoryFeedback(.success, trigger: saveCount)
     .task(id: store.completedNoteSaves[job.id]) {
       store.memory.lastJobID = job.id

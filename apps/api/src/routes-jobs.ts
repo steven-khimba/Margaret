@@ -92,7 +92,7 @@ export function registerJobs(services: Services) {
         const j = await job(tx, p, c.req.param("id"));
         const notes = (
           await tx.query(
-            "SELECT * FROM notes WHERE business_id=$1 AND job_id=$2 ORDER BY created_at",
+            "SELECT * FROM notes WHERE business_id=$1 AND job_id=$2 AND customer_id=(SELECT customer_id FROM jobs WHERE business_id=$1 AND id=$2) AND context_version=(SELECT context_version FROM jobs WHERE business_id=$1 AND id=$2) ORDER BY created_at",
             [p.businessId, j.id],
           )
         ).rows;
@@ -161,9 +161,20 @@ export function registerJobs(services: Services) {
     const input = NoteInput.parse(await c.req.json());
     return c.json(
       await scoped(p, async (tx) => {
-        await job(tx, p, c.req.param("id"));
+        const currentJob = await job(tx, p, c.req.param("id"), { lock: true });
+        if (
+          (input.customerId !== undefined &&
+            input.customerId !== currentJob.customer_id) ||
+          (input.contextVersion !== undefined &&
+            input.contextVersion !== currentJob.context_version)
+        ) {
+          fail(
+            409,
+            "This job's customer changed. Reopen the job before saving a note.",
+          );
+        }
         const { rows } = await tx.query(
-          "INSERT INTO notes(id,business_id,job_id,author_id,body) VALUES($1,$2,$3,$4,$5) RETURNING *",
+          "INSERT INTO notes(id,business_id,job_id,author_id,body,customer_id,context_version) SELECT $1,$2,$3,$4,$5,customer_id,context_version FROM jobs WHERE business_id=$2 AND id=$3 RETURNING *",
           [id(), p.businessId, c.req.param("id"), p.userId, input.text],
         );
         await sourceForJob(

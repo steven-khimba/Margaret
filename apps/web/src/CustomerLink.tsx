@@ -62,8 +62,9 @@ export function CustomerLink({
         </select>
       </label>
       <p>
-        Changing the customer starts fresh job memory. Existing learned details
-        require review and stay out of the new customer’s context.
+        Changing the customer starts fresh job memory and clears this form’s
+        unsaved note. Existing learned details require review and stay out of
+        the new customer’s context.
       </p>
       <button
         disabled={busy || !selected || selected === job.customer_id}

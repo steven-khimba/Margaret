@@ -129,6 +129,20 @@ async function applyCandidate(
       ],
     );
   }
+  await tx.query(
+    "INSERT INTO audit(id,business_id,actor_id,kind,entity_id,detail) VALUES($1,$2,'system:learning',$3,$4,$5)",
+    [
+      crypto.randomUUID(),
+      source.business_id,
+      active ? "memory.learned" : "memory.suggested",
+      memoryId,
+      JSON.stringify({
+        sourceId: source.id,
+        scopeId: source.scope_id,
+        evidenceCount: evidence.count,
+      }),
+    ],
+  );
 }
 export async function processLearning(
   db: Database,
@@ -136,6 +150,7 @@ export async function processLearning(
   env: Record<string, string | undefined>,
   now = Date.now(),
   extract = extractPreferences,
+  wake?: (when: number) => Promise<void>,
 ) {
   if (!env.OPENAI_API_KEY || env.ENABLE_LEARNING !== "true") {
     return;
@@ -248,6 +263,7 @@ export async function processLearning(
   if (!reserved) {
     return;
   }
+  await wake?.(now + 60000);
   let candidates: Candidate[] | undefined;
   try {
     candidates = await extract(

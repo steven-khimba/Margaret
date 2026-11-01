@@ -12,26 +12,7 @@ import XCTest
     }
   }
   private func capture(dark: Bool, large: Bool) async throws {
-    let session = AuthSession(
-      serviceURL: URL(string: "https://fixture.example"),
-      transport: { request in
-        let body: String
-        switch request.url?.path {
-        case "/api/customers":
-          body =
-            "[{\"id\":\"customer-a\",\"name\":\"Fixture customer\",\"email\":\"\",\"site\":\"North site\"}]"
-        case "/api/learning/settings":
-          body = "{\"enabled\":0,\"generation\":1,\"available\":false,\"used\":0,\"cap\":100}"
-        case "/api/learning/memories": body = "{\"memories\":[]}"
-        case "/api/conversations": body = "[]"
-        case "/api/voice": body = "{\"available\":true}"
-        default: body = "{\"error\":\"Fixture unavailable\"}"
-        }
-        let response = try XCTUnwrap(
-          HTTPURLResponse(
-            url: try XCTUnwrap(request.url), statusCode: 200, httpVersion: nil, headerFields: nil))
-        return (Data(body.utf8), response)
-      })
+    let session = fixtureSession()
     let store = MargaretStore(session: session)
     let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.first as? UIWindowScene)
     let previous = scene.windows.first(where: \.isKeyWindow)
@@ -56,6 +37,36 @@ import XCTest
     window.rootViewController = UIHostingController(
       rootView: CallSetupView(store: store).environment(\.dynamicTypeSize, size))
     try await image(window, name: "Call context \(dark) \(large)")
+    let job = Job(
+      id: "fixture-job", title: "Fixture work", customer: "Fixture customer", site: "North site",
+      status: "enquiry")
+    window.rootViewController = UIHostingController(
+      rootView: CustomerLinkView(store: store, job: job).environment(\.dynamicTypeSize, size))
+    try await image(window, name: "Customer link \(dark) \(large)")
+  }
+  private func fixtureSession() -> AuthSession {
+    return AuthSession(
+      serviceURL: URL(string: "https://fixture.example"),
+      transport: { request in
+        let body: String
+        switch request.url?.path {
+        case "/api/customers":
+          body =
+            "[{\"id\":\"customer-a\",\"name\":\"Fixture customer\",\"email\":\"\",\"site\":\"North site\"}]"
+        case "/api/learning/settings":
+          body = "{\"enabled\":0,\"generation\":1,\"available\":false,\"used\":0,\"cap\":100}"
+        case "/api/learning/memories": body = "{\"memories\":[]}"
+        case "/api/conversations": body = "[]"
+        case "/api/jobs/fixture-job":
+          body = "{\"id\":\"fixture-job\",\"version\":1,\"customer_id\":\"customer-a\"}"
+        case "/api/voice": body = "{\"available\":true}"
+        default: body = "{\"error\":\"Fixture unavailable\"}"
+        }
+        let response = try XCTUnwrap(
+          HTTPURLResponse(
+            url: try XCTUnwrap(request.url), statusCode: 200, httpVersion: nil, headerFields: nil))
+        return (Data(body.utf8), response)
+      })
   }
   private func image(_ window: UIWindow, name: String) async throws {
     try await Task.sleep(for: .milliseconds(350))

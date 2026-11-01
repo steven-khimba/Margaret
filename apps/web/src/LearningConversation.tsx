@@ -48,6 +48,10 @@ export function ConversationPanel({
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [draft, setDraft] = useState("");
+  const [draftContext, setDraftContext] = useState<{
+    customerId: string | null;
+    contextVersion: number;
+  }>();
   const [kind, setKind] = useState("customer_reply");
   const [offset, setOffset] = useState(0);
   async function reload(page = offset) {
@@ -232,9 +236,19 @@ export function ConversationPanel({
               const result = await retry(
                 "/drafts",
                 { context, kind, instruction: text },
-                (value) => z.object({ text: z.string() }).parse(value),
+                (value) =>
+                  z
+                    .object({
+                      text: z.string(),
+                      context: z.object({
+                        customerId: z.string().nullable(),
+                        contextVersion: z.number(),
+                      }),
+                    })
+                    .parse(value),
               );
               setDraft(result.text);
+              setDraftContext(result.context);
             }).catch(() => setError("Could not prepare draft."));
           }}
         >
@@ -258,7 +272,7 @@ export function ConversationPanel({
               onChange={(e) => setDraft(e.target.value)}
             />
           </label>
-          {context.jobId && (
+          {context.jobId && draftContext && (
             <button
               disabled={busy}
               onClick={() => {
@@ -266,6 +280,8 @@ export function ConversationPanel({
                   await api("/jobs/" + context.jobId + "/notes", "POST", {
                     text: draft,
                     excludeLearning: true,
+                    customerId: draftContext.customerId,
+                    contextVersion: draftContext.contextVersion,
                   });
                   setDraft("");
                 }).catch(() => setError("Could not save note."));

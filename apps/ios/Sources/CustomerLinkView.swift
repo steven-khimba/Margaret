@@ -37,7 +37,7 @@ struct CustomerLinkView: View {
           }
         }
         Text(
-          "Changing the customer starts fresh job memory. "
+          "Changing the customer starts fresh job memory and clears its unsaved note. "
             + "Existing learned details require review and stay out of the new customer’s context."
         )
         .foregroundStyle(MargaretTheme.muted)
@@ -66,6 +66,7 @@ struct CustomerLinkView: View {
       let _: CustomerLinkResult = try await store.session.request(
         "api/jobs/\(job.id)/customer", method: "POST",
         body: CustomerLinkRequest(customerId: selected, version: detail.version))
+      store.memory.notes[job.id] = nil
       await store.refresh()
       dismiss()
     } catch { self.error = error.localizedDescription }

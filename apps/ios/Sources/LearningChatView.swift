@@ -16,6 +16,8 @@ private struct ConversationDeletion: Encodable {
   let removeMemories: Bool
 }
 private struct SuggestedNote: Encodable {
+  let customerId: String?
+  let contextVersion: Int
   let text: String
   let excludeLearning = true
 }
@@ -32,6 +34,7 @@ struct LearningChatView: View {
   @State private var excluded = false
   @State private var removeMemories = false
   @State private var draft = ""
+  @State private var draftContext: DraftContext?
   @State private var kind = "customer_reply"
   @State private var busy = false
   @State private var error: String?
@@ -89,6 +92,7 @@ struct LearningChatView: View {
               message.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
                 || history.first { $0.id == selected }?.channel == "voice")
         }
+        if let error { MargaretFeedback(text: error) }
         MargaretSection(title: "Prepare a draft") {
           MargaretField(title: "Draft type") {
             MargaretChoice(
@@ -132,7 +136,6 @@ struct LearningChatView: View {
             }
           }.buttonStyle(.plain).foregroundStyle(MargaretTheme.danger).frame(minHeight: 44)
         }
-        if let error { MargaretFeedback(text: error) }
       }.disabled(busy)
     }
     .background(MargaretTheme.ground)
@@ -194,13 +197,17 @@ struct LearningChatView: View {
         "api/drafts", method: "POST",
         body: DraftRequest(context: context, kind: kind, instruction: message), key: draftKey)
       draft = result.text
+      draftContext = result.context
     }
   }
   private func saveDraft() async {
-    guard let jobId = context.jobId else { return }
+    guard let jobId = context.jobId, let draftContext else { return }
     await perform {
       let _: SiteNote = try await session.request(
-        "api/jobs/\(jobId)/notes", method: "POST", body: SuggestedNote(text: draft))
+        "api/jobs/\(jobId)/notes", method: "POST",
+        body: SuggestedNote(
+          customerId: draftContext.customerId, contextVersion: draftContext.contextVersion,
+          text: draft))
       draft = ""
     }
   }

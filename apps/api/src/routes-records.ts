@@ -24,6 +24,9 @@ export function registerRecords(services: Services) {
           "conversation_items",
           "learning_sources",
           "learning_evidence",
+          "learning_jobs",
+          "learning_usage",
+          "memory_suppressions",
           "generated_drafts",
         ]) {
           result[table] = (

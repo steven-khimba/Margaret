@@ -256,7 +256,10 @@ function App() {
               All jobs
             </button>
             <div className="detail-grid">
-              <section className="panel">
+              <section
+                className="panel"
+                key={selected.id + ":" + selected.customer_id}
+              >
                 <h2>Job notebook</h2>
                 {data.principal.role === "owner" && (
                   <CustomerLink
@@ -291,6 +294,8 @@ function App() {
                     run(async () => {
                       await api("/jobs/" + selected.id + "/notes", "POST", {
                         text,
+                        customerId: selected.customer_id,
+                        contextVersion: selected.context_version,
                         excludeLearning: fields.get("excludeLearning") === "on",
                       });
                       setSelected(

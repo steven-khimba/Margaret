@@ -57,6 +57,10 @@ export function registerCustomers({ app, scoped, audit, office }: Services) {
     return c.json(
       await scoped(p, async (tx) => {
         const jobId = c.req.param("id");
+        await tx.query(
+          "SELECT id FROM jobs WHERE business_id=$1 AND id=$2 FOR UPDATE",
+          [p.businessId, jobId],
+        );
         const previous = await resolveScope(tx, p, { jobId });
         const customer =
           (
@@ -67,6 +71,19 @@ export function registerCustomers({ app, scoped, audit, office }: Services) {
           ).rows[0] ?? fail(404, "Customer not found");
         if (previous.customer_id === input.customerId) {
           return { linked: true };
+        }
+        if (
+          (
+            await tx.query(
+              "SELECT id FROM quotes WHERE business_id=$1 AND job_id=$2 LIMIT 1",
+              [p.businessId, jobId],
+            )
+          ).rows.length
+        ) {
+          fail(
+            409,
+            "The customer cannot change after a quote exists. Create a separate job instead.",
+          );
         }
         const oldCustomer = await resolveScope(tx, p, {
           customerId: z.string().parse(previous.customer_id),

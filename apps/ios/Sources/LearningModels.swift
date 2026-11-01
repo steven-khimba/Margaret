@@ -15,9 +15,10 @@ struct CustomerRecord: Codable, Identifiable {
   let name: String
   let email: String
   let site: String
-  var label: String {
-    "\(name) · \(site.isEmpty ? (email.isEmpty ? String(id.prefix(8)) : email) : site)) · \(id.suffix(6))"
+  private var location: String {
+    site.isEmpty ? (email.isEmpty ? String(id.prefix(8)) : email) : site
   }
+  var label: String { "\(name) · \(location) · \(id.suffix(6))" }
 }
 struct LearnedMemory: Decodable, Identifiable {
   let id: String
@@ -75,7 +76,14 @@ struct LearningReply: Decodable {
   let text: String
   let conversationId: String
 }
-struct SuggestedDraft: Decodable { let text: String }
+struct DraftContext: Decodable {
+  let customerId: String?
+  let contextVersion: Int
+}
+struct SuggestedDraft: Decodable {
+  let text: String
+  let context: DraftContext
+}
 private struct MemoryEnvelope: Decodable { let memories: [LearnedMemory] }
 private struct LearningToggle: Encodable {
   let enabled: Bool

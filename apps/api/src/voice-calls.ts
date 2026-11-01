@@ -330,7 +330,7 @@ export class VoiceCalls {
     );
     if (next.length) {
       await this.storage.schedule(
-        Math.max(this.now() + 30000, Math.min(...next)),
+        Math.max(this.now() + 100, Math.min(...next)),
       );
     }
   }

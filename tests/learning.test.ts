@@ -247,6 +247,10 @@ describe("customer-isolated learning", () => {
   it("invalidates job-scoped context, memories and late results when the owner links another customer", async () => {
     const w = await fixture();
     try {
+      await w.request("/api/jobs/" + w.a.id + "/notes", "POST", {
+        text: "OLD_CUSTOMER_PRIVATE_NOTE",
+        excludeLearning: true,
+      });
       const scope = await resolveScope(w.db, p, { jobId: w.a.id });
       await recordSource(w.db, p, scope, {
         key: "old-job",
@@ -274,6 +278,24 @@ describe("customer-isolated learning", () => {
       const current = await resolveScope(w.db, p, { jobId: w.a.id });
       expect(current.customer_id).toBe(w.b.customer_id);
       expect(current.id).not.toBe(scope.id);
+      const context = await selectedContext(w.db, p, current, "anything");
+      expect(JSON.stringify(context)).not.toContain(
+        "OLD_CUSTOMER_PRIVATE_NOTE",
+      );
+      const detail = z
+        .object({ notes: z.array(z.unknown()) })
+        .parse(await (await w.request("/api/jobs/" + w.a.id)).json());
+      expect(detail.notes).toEqual([]);
+      expect(
+        (
+          await w.request("/api/jobs/" + w.a.id + "/notes", "POST", {
+            text: "OLD_DRAFT_MUST_NOT_MOVE",
+            customerId: w.a.customer_id,
+            contextVersion: 1,
+          })
+        ).status,
+      ).toBe(409);
+
       expect(
         (
           await w.request("/api/jobs/" + w.a.id + "/customer", "POST", {
@@ -372,7 +394,13 @@ it("upgrades populated SQLite workspaces without merging identical customer name
         "INSERT INTO jobs(id,business_id,customer,title,trade) VALUES(?,?,'Pat','Work','painting')",
       ).run(id, bid);
     }
+    db.prepare(
+      "INSERT INTO memories(id,business_id,kind,body,source,confirmed_by) VALUES('legacy',?,'preference','Old customer private preference','owner_instruction','owner')",
+    ).run(bid);
     db.exec(learningMigration(bid));
+    expect(
+      db.prepare("SELECT status,source FROM memories WHERE id='legacy'").get(),
+    ).toEqual({ status: "review", source: "legacy_review" });
     expect(db.prepare("SELECT version FROM schema_version").get()).toEqual({
       version: 2,
     });
@@ -391,5 +419,47 @@ it("upgrades populated SQLite workspaces without merging identical customer name
     ).toThrow();
   } finally {
     db.close();
+  }
+});
+
+it("stops at the learning allowance and recovers the final expired attempt without a retry loop", async () => {
+  const w = await fixture();
+  try {
+    await source(w, w.a.customer_id, "budget-one");
+    await source(w, w.a.customer_id, "budget-two");
+    const limited = { ...env, LEARNING_TASK_CAP: "1" };
+    const extract = vi.fn(async () => [preference]);
+    await Promise.all([
+      processLearning(
+        w.db,
+        p.businessId,
+        limited,
+        Date.now() + 120000,
+        extract,
+      ),
+      processLearning(
+        w.db,
+        p.businessId,
+        limited,
+        Date.now() + 120000,
+        extract,
+      ),
+    ]);
+    expect(extract).toHaveBeenCalledTimes(1);
+    expect(
+      (await w.db.query("SELECT * FROM learning_usage")).rows,
+    ).toHaveLength(1);
+    await w.db.query(
+      "UPDATE learning_jobs SET state='running',attempts=3,lease_until=$1",
+      [new Date(Date.now() - 1000).toISOString()],
+    );
+    await processLearning(w.db, p.businessId, limited, Date.now(), extract);
+    expect(
+      (await w.db.query("SELECT state FROM learning_jobs")).rows.every(
+        (row) => row.state === "failed",
+      ),
+    ).toBe(true);
+  } finally {
+    await w.close();
   }
 });

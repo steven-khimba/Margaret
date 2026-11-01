@@ -6,6 +6,13 @@ struct Job: Codable, Identifiable, Sendable, Hashable {
   let customer: String
   let site: String
   let status: String
+  var customerID: String?
+  var contextVersion: Int?
+  enum CodingKeys: String, CodingKey {
+    case id, title, customer, site, status
+    case customerID = "customer_id"
+    case contextVersion = "context_version"
+  }
 }
 struct SiteNote: Codable, Identifiable, Sendable {
   let id: String

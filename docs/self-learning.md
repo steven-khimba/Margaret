@@ -4,11 +4,11 @@ Learning is opt-in per business and restricted to authenticated owner input. Aut
 
 ## Identity and context
 
-Customers have stable IDs. Identical names, addresses and shared contact details never merge records. Version 2 migrates each existing job to a separate customer. New enquiries can select an existing customer or create a separate record; Gmail imports remain separate until explicitly linked.
+Customers have stable IDs. Identical names, addresses and shared contact details never merge records. Version 2 migrates each existing job to a separate customer. Existing unscoped memories retain their content but enter scope review; they are excluded from all model requests until the owner confirms their business-wide scope or recreates them for a specific customer. New enquiries can select an existing customer or create a separate record; Gmail imports remain separate until explicitly linked.
 
 Every memory, conversation, learning source and draft has a business, customer or job scope. SQL filters identity before relevance ranking. Business-only conversations receive no recent customer jobs, notes or customer memories. Customer tasks receive business preferences and the selected customer's records; job tasks add only that job's details. Context-free mention of a name is not authority to retrieve a customer.
 
-Linking a job to another customer increments its context version, retires the old scope, cancels pending extraction and moves prior job memories into the original customer's review queue. They remain inactive until the owner explicitly confirms their wider customer scope. Old conversations remain historical records of their original scope and cannot continue under the new customer. Responses, drafts and retries validate their context generation and memory versions before returning cached content.
+Linking a job to another customer increments its context version, retires the old scope, cancels pending extraction and moves prior job memories into the original customer's review queue. They remain inactive until the owner explicitly confirms their wider customer scope. New clients also pin note writes and saved draft wording to the customer and context version that were displayed; a late save after relinking is rejected. The relink action warns before clearing the current unsaved note. Notes retain their original customer and job-context version and do not appear in a relinked context. Relinking is rejected once any quote exists, preserving commercial documents and public quote identity. Old conversations remain historical records of their original scope and cannot continue under the new customer. Responses, drafts and retries validate their context generation and memory versions before returning cached content.
 
 ## Activation and evidence
 
@@ -40,3 +40,9 @@ Call cleanup and learning share an earliest-deadline scheduler. Call expiry and 
 - `ENABLE_LIVE=true` separately enables voice. None of these flags belongs on the public marketing Worker.
 
 Do not enable automatic activation until the versioned evaluation set has zero customer leaks, zero consequential-rule auto-activations and at least 95% eligible-preference precision with the configured model. Local fixtures do not establish these model-quality measurements. Live provider access and physical iPhone voice/transcript checks remain separate acceptance evidence.
+
+## Local verification receipt
+
+The implementation passed `npm run check` with 104 tests and 65 architecture guard assertions, eight Chrome journeys, native lint, 22 selected native unit/visual tests and authenticated native UI journeys for job/note persistence and memory review. Same-name customer tests inspect the actual outbound model request body using a provider fixture. Populated SQLite upgrade tests quarantine legacy memories and preserve separate customer identities. Worker dry-run bundling passed, and the dependency audit reported zero vulnerabilities.
+
+Review screenshots and their evidence boundaries are recorded in `.taste-skill/learning/review.md`. These results are local/mocked-provider/simulator evidence. No learning deployment, live model precision result or physical-device voice acceptance is claimed. Run `npm run eval:learning -- --live` with the authorised server-side provider configuration before enabling automatic activation; the checked-in suite contains 102 cases and requires zero critical failures, at least 95% precision and at least 80% recall.

@@ -12,6 +12,8 @@ export const JobInput = z.object({
     .default("painting"),
 });
 export const NoteInput = z.object({
+  customerId: z.string().min(1).optional(),
+  contextVersion: z.number().int().positive().optional(),
   text: z.string().trim().min(1).max(10000),
   excludeLearning: z.boolean().default(false),
 });

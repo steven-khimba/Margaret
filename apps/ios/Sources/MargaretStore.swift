@@ -48,7 +48,10 @@ import Observation
     defer { savingNoteIDs.remove(jobID) }
     let note: SiteNote = try await session.request(
       "api/jobs/" + jobID + "/notes", method: "POST",
-      body: NoteSubmission(text: text, excludeLearning: excludeLearning))
+      body: NoteSubmission(
+        text: text, excludeLearning: excludeLearning,
+        customerId: jobs.first { $0.id == jobID }?.customerID,
+        contextVersion: jobs.first { $0.id == jobID }?.contextVersion))
     memory.clearSavedNote(jobID: jobID, revision: revision)
     completedNoteSaves[jobID] = UUID()
     return note
@@ -58,4 +61,6 @@ import Observation
 private struct NoteSubmission: Encodable {
   let text: String
   let excludeLearning: Bool
+  let customerId: String?
+  let contextVersion: Int?
 }

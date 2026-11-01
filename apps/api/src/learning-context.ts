@@ -13,7 +13,9 @@ export const scopeRecord = z.object({
   job_id: z.string().nullable(),
   generation: z.number().int(),
 });
-export type MemoryScope = z.infer<typeof scopeRecord>;
+export type MemoryScope = z.infer<typeof scopeRecord> & {
+  context_version: number;
+};
 export async function owner(
   tx: Database,
   p: Pick<Principal, "businessId" | "userId">,
@@ -74,7 +76,7 @@ export async function resolveScope(
     "INSERT INTO learning_scopes(id,business_id,customer_id,job_id) VALUES($1,$2,$3,$4) ON CONFLICT DO NOTHING",
     [scopeId, p.businessId, customerId ?? null, input.jobId ?? null],
   );
-  return scopeRecord.parse(
+  const record = scopeRecord.parse(
     (
       await tx.query(
         "SELECT id,customer_id,job_id,generation FROM learning_scopes WHERE business_id=$1 AND id=$2",
@@ -82,6 +84,7 @@ export async function resolveScope(
       )
     ).rows[0],
   );
+  return { ...record, context_version: contextVersion };
 }
 export async function selectedContext(
   tx: Database,
@@ -142,13 +145,17 @@ export async function selectedContext(
   const notes = scope.job_id
     ? (
         await tx.query(
-          "SELECT body FROM notes WHERE business_id=$1 AND job_id=$2 ORDER BY created_at DESC LIMIT 10",
+          "SELECT body FROM notes WHERE business_id=$1 AND job_id=$2 AND customer_id=(SELECT customer_id FROM jobs WHERE business_id=$1 AND id=$2) AND context_version=(SELECT context_version FROM jobs WHERE business_id=$1 AND id=$2) ORDER BY created_at DESC LIMIT 10",
           [p.businessId, scope.job_id],
         )
       ).rows
     : [];
   return {
-    scope: { customerId: scope.customer_id, jobId: scope.job_id },
+    scope: {
+      customerId: scope.customer_id,
+      jobId: scope.job_id,
+      contextVersion: scope.context_version,
+    },
     memories,
     jobs,
     notes,

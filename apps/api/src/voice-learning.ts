@@ -3,7 +3,7 @@ import type { Database } from "../../../packages/db/src/index";
 import type { Principal } from "../../../packages/domain/src/index";
 import { fail } from "./http-error";
 import { resolveScope, type MemoryScope } from "./learning-context";
-import { recordSource } from "./learning-sources";
+import { learningSettings, recordSource } from "./learning-sources";
 import { type LearningContext } from "../../../packages/domain/src/learning";
 
 export async function reserveVoiceLearning(
@@ -13,6 +13,10 @@ export async function reserveVoiceLearning(
   operation: string,
   excluded: boolean,
 ) {
+  const settings = await learningSettings(tx, p.businessId);
+  const excludedFlag = Number(
+    excluded || p.role !== "owner" || !settings.enabled,
+  );
   const previous = (
     await tx.query(
       "SELECT owner_id,scope_id,scope_generation,excluded FROM conversations WHERE business_id=$1 AND id=$2",
@@ -24,7 +28,7 @@ export async function reserveVoiceLearning(
       previous.owner_id !== p.userId ||
       previous.scope_id !== scope.id ||
       previous.scope_generation !== scope.generation ||
-      previous.excluded !== Number(excluded || p.role !== "owner")
+      previous.excluded !== excludedFlag
     ) {
       fail(409, "This call reference belongs to a different customer context");
     }
@@ -38,7 +42,7 @@ export async function reserveVoiceLearning(
       p.userId,
       scope.id,
       scope.generation,
-      Number(excluded || p.role !== "owner"),
+      excludedFlag,
     ],
   );
 }

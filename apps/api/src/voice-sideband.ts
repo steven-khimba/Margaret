@@ -64,7 +64,12 @@ export async function attachVoiceTranscript(
     }
     transcript
       .receive(value)
-      .then(changed)
+      .then(async () => {
+        if (type === "session.closed") {
+          await changed();
+          socket.close();
+        }
+      })
       .catch(() => {
         broken = true;
         socket.close();

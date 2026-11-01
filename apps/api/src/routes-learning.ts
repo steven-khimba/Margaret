@@ -32,6 +32,7 @@ export function registerLearning({ app, scoped, audit, env }: Services) {
         return {
           ...settings,
           available: env.ENABLE_LEARNING === "true" && !!env.OPENAI_API_KEY,
+          mode: env.LEARNING_MODE === "automatic" ? "automatic" : "review",
           used,
           cap: Number(env.LEARNING_TASK_CAP || 100),
         };
@@ -163,7 +164,11 @@ export function registerLearning({ app, scoped, audit, env }: Services) {
             [p.userId, input.body ?? null, p.businessId, m.id],
           );
         }
-        await audit(tx, p, "memory.reviewed", m.id);
+        await audit(tx, p, "memory.reviewed", m.id, {
+          previousVersion: m.version,
+          version: m.version + 1,
+          action: input.action,
+        });
         return { ok: true };
       }),
     );
