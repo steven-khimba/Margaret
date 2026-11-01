@@ -1,8 +1,10 @@
-import { betterAuth, type BetterAuthOptions } from "better-auth";
+import type { DatabaseSync } from "node:sqlite";
+import type { D1Database } from "@cloudflare/workers-types";
+import { betterAuth } from "better-auth";
 import { bearer, emailOTP } from "better-auth/plugins";
 
 export interface AuthConfig {
-  database: BetterAuthOptions["database"];
+  database: DatabaseSync | D1Database;
   origin: string;
   secret: string;
   env: Record<string, string | undefined>;
@@ -32,7 +34,9 @@ export function createAuth(config: AuthConfig) {
     trustedOrigins: [config.origin, "https://appleid.apple.com"],
     logger: { disabled: true },
     socialProviders: {
-      ...(apple ? { apple } : {}),
+      ...(apple
+        ? { apple: { ...apple, audience: [apple.clientId, "ie.margaret.app"] } }
+        : {}),
       ...(google ? { google } : {}),
       ...(microsoft ? { microsoft: { ...microsoft, tenantId: "common" } } : {}),
     },

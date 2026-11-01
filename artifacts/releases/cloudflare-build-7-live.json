@@ -1,0 +1,62 @@
+{
+  "verifiedAtUTC": "2026-11-01T19:45:59.987Z",
+  "origin": "https://margaret-api.stevenkearney.workers.dev",
+  "tlsVerification": true,
+  "workerVersionId": "200de03f-4020-4560-a9ec-43b5aca9bfec",
+  "checks": [
+    {
+      "path": "/",
+      "status": 200,
+      "cacheControl": "public, max-age=0, must-revalidate"
+    },
+    {
+      "path": "/health",
+      "status": 200,
+      "cacheControl": null
+    },
+    {
+      "path": "/api/bootstrap",
+      "status": 401,
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "/api/jobs",
+      "status": 401,
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "/auth/session",
+      "status": 200,
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "/auth/sign-in/social",
+      "test": "rejects fabricated Apple identity",
+      "status": 401
+    },
+    {
+      "path": "/auth/native/start",
+      "test": "preserves existing Apple web flow",
+      "status": 302,
+      "providerHost": "appleid.apple.com",
+      "clientId": "ie.margaret.app.auth"
+    },
+    {
+      "asset": "/assets/index-tmtAbfFr.js",
+      "sha256": "5f355bc67cf84161e76c7ade35a8369c3f846dd7a5aa9b959eb9bc4d53bae8bf",
+      "matchesCheckedBuild": true
+    },
+    {
+      "render": true,
+      "viewport": "390x844",
+      "pageErrors": 0
+    }
+  ],
+  "repositoryTests": 81,
+  "guardAssertions": 65,
+  "browserJourneys": 7,
+  "auditVulnerabilities": 0,
+  "workerDryRun": true,
+  "renderEvidence": "artifacts/releases/cloudflare-build-7-rendered.png",
+  "nativeAppleVerification": "fabricated identity rejected; real-device Apple login remains unverified"
+}

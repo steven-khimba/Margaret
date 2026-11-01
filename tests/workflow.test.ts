@@ -1,6 +1,9 @@
+import { required } from "../packages/domain/src/required";
+import type { z } from "zod";
+import type { actionRecord } from "../packages/domain/src/contracts";
 import { migrationNames } from "../packages/db/src/migrations";
 import { beforeAll, afterAll, describe, it, expect, vi } from "vitest";
-import { PGlite } from "@electric-sql/pglite";
+import { PGlite, type Transaction } from "@electric-sql/pglite";
 import { readFile } from "node:fs/promises";
 import { createApp } from "../apps/api/src/server";
 import { totals } from "../packages/domain/src/index";
@@ -9,10 +12,13 @@ let pg: PGlite;
 let app: ReturnType<typeof createApp>;
 let db: Database;
 let jobId: string;
-let action: any;
-const adapt = (p: any): Database => ({
-  query: (s, v) => p.query(s, v),
-  transaction: (fn) => p.transaction((t: any) => fn(adapt(t))),
+let action: z.infer<typeof actionRecord>;
+const adapt = (p: PGlite | Transaction): Database => ({
+  query: (s, v) => p.query<Record<string, unknown>>(s, v),
+  transaction: (fn) =>
+    "transaction" in p
+      ? p.transaction((t: Transaction) => fn(adapt(t)))
+      : fn(adapt(p)),
 });
 async function request(
   path: string,
@@ -149,14 +155,14 @@ describe("Business journey and authority", () => {
     });
     expect(r.status).toBe(200);
     action = await r.json();
-    expect(action.result.delivery).toBe("not_sent");
+    expect(required(action.result).delivery).toBe("not_sent");
     const again = await request(`/api/actions/${action.id}/approve`, "POST", {
       payloadHash: action.payload_hash,
     });
-    expect((await again.json()).result.url).toBe(action.result.url);
+    expect((await again.json()).result.url).toBe(required(action.result).url);
   });
   it("does not accept on link preview; accepts explicit customer submission", async () => {
-    const path = new URL(action.result.url).pathname;
+    const path = new URL(required(action.result).url).pathname;
     expect((await request(path)).status).toBe(200);
     expect(
       (await (await request(`/api/jobs/${jobId}`)).json()).quotes[0].status,

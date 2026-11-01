@@ -45,7 +45,10 @@
     "AUTH_EMAIL_FROM": "margaret@khimba.ai",
     "WEB_ORIGIN": "https://margaret-api.stevenkearney.workers.dev",
     "PUBLIC_URL": "https://margaret-api.stevenkearney.workers.dev",
-    "ENABLE_LIVE": "false",
+    "ENABLE_LIVE": "true",
+    "ENABLE_ASSISTANT": "false",
+    "ENABLE_LEARNING": "false",
+    "LEARNING_MODE": "shadow",
   },
   // Both the directory and private per-business SQLite objects stay in Cloudflare.
 }

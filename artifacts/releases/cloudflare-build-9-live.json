@@ -1,0 +1,18 @@
+{
+  "checkedAt": "2026-11-01T21:52:15.018Z",
+  "origin": "https://margaret-api.stevenkearney.workers.dev",
+  "workerVersion": "3a42cf77-733c-4bbd-bb51-9e87f8b81cdd",
+  "tls": true,
+  "render": true,
+  "health": 200,
+  "jobsDenied": 401,
+  "voiceDenied": 401,
+  "checkedAsset": "/assets/index-C1RRSlag.js",
+  "assetHashMatches": true,
+  "pageErrors": 0,
+  "voiceEnabled": true,
+  "automaticLearning": false,
+  "textAssistant": false,
+  "realProviderWorkerdSmoke": "artifacts/releases/build-9-workerd-live-voice.json",
+  "physicalDeviceVerified": false
+}

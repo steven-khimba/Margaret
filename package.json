@@ -9,7 +9,7 @@
   "scripts": {
     "dev": "concurrently -k \"npm run dev -w @margaret/api\" \"npm run dev -w @margaret/web\" \"npm run dev -w @margaret/site\"",
     "check": "npm run lint && npm run format:check && npm run architecture:check && npm run guards:test && npm run typecheck && npm run contracts:check && npm test && npm run build && npm run artifacts:check",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && npm run typecheck -w @margaret/site",
     "test": "vitest run",
     "build": "npm run build -w @margaret/web && npm run build -w @margaret/site",
     "test:e2e": "playwright test",
@@ -20,14 +20,19 @@
     "lint:fix": "npm run lint -- --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "architecture:check": "depcruise apps/api/src apps/web/src packages scripts tests --config .dependency-cruiser.cjs && node tooling/architecture.mjs",
+    "architecture:check": "depcruise apps/api/src apps/web/src apps/site packages scripts tests --config .dependency-cruiser.cjs && node tooling/architecture.mjs",
     "guards:test": "node tooling/verify-guards.mjs",
     "deploy:site": "npm run check && npm run test:e2e && npm exec -w @margaret/api -- wrangler deploy --config ../site/wrangler.jsonc",
     "artifacts:check": "node tooling/check-public-artifacts.mjs",
     "smoke:site": "tsx scripts/smoke-site.ts",
-    "db:roles": "tsx scripts/provision-db-roles.ts"
+    "db:roles": "tsx scripts/provision-db-roles.ts",
+    "lint:ios": "swiftlint lint --strict",
+    "lint:android": "ktlint 'apps/android/**/*.kt' 'apps/android/**/*.kts'",
+    "lint:native": "npm run lint:ios && npm run lint:android",
+    "eval:learning": "tsx scripts/evaluate-learning.ts"
   },
   "devDependencies": {
+    "@astrojs/check": "^0.9.12",
     "@cloudflare/workers-types": "^5.20261101.1",
     "@electric-sql/pglite": "^0.5.14",
     "@eslint/js": "^10.0.1",
@@ -36,6 +41,8 @@
     "@types/pg": "^8.15.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
+    "@types/ws": "^8.18.1",
+    "astro-eslint-parser": "^3.2.0",
     "better-auth": "^1.7.15",
     "concurrently": "^9.2.0",
     "dependency-cruiser": "^18.7.0",
@@ -51,6 +58,7 @@
     "typescript": "^5.9.0",
     "typescript-eslint": "^8.72.1",
     "vitest": "^5.0.5",
+    "ws": "^8.21.0",
     "yaml": "^2.9.1",
     "zod": "^4.6.7"
   },

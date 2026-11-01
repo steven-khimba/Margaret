@@ -2,6 +2,7 @@ import { z } from "zod";
 export type Role = "owner" | "admin" | "crew";
 export type Principal = { userId: string; businessId: string; role: Role };
 export const JobInput = z.object({
+  customerId: z.string().min(1).max(200).optional(),
   customer: z.string().trim().min(1).max(160),
   email: z.email().optional().or(z.literal("")),
   title: z.string().trim().min(1).max(200),
@@ -12,9 +13,11 @@ export const JobInput = z.object({
 });
 export const NoteInput = z.object({
   text: z.string().trim().min(1).max(10000),
+  excludeLearning: z.boolean().default(false),
 });
 export const QuoteInput = z.object({
   version: z.number().int().positive(),
+  excludeLearning: z.boolean().default(false),
   lines: z
     .array(
       z.object({

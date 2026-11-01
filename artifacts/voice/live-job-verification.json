@@ -1,0 +1,96 @@
+{
+  "recordedAt": "2026-11-01T21:45:34.378150+00:00",
+  "status": "Real provider synthetic-audio job creation passed; repository, browser and native checks passed for the recorded runs; unreleased",
+  "key": {
+    "created": true,
+    "name": "Margaret voice server",
+    "project": "Personal / Default project",
+    "permissions": ["Live read/write", "Responses read/write"],
+    "expires": "2026-12-01",
+    "storage": "Ignored local file, mode 0600",
+    "installedOnCloudflare": false,
+    "valueRecorded": false
+  },
+  "providerTests": [
+    "artifacts/voice/live-job-test.json",
+    "artifacts/voice/live-webrtc-job-test.json"
+  ],
+  "isolatedTestJobs": {
+    "websocket": 1,
+    "webrtc": 1,
+    "realWorkspaceChanged": false,
+    "databases": "Ephemeral in-memory PostgreSQL, closed after test"
+  },
+  "checks": {
+    "focusedVoiceTests": {
+      "passed": 10,
+      "log": "/tmp/margaret-voice-jobs-unit-final.log"
+    },
+    "nativeUnitTests": {
+      "passed": 29,
+      "result": "/tmp/margaret-voice-jobs-native-final.xcresult"
+    },
+    "nativeSheetVisualTest": {
+      "passed": true,
+      "captures": 16,
+      "result": "/tmp/margaret-voice-jobs-sheets-final.xcresult",
+      "review": ".taste-skill/voice-first/job-review/review.md"
+    },
+    "guards": {
+      "passed": 65,
+      "log": "/tmp/margaret-voice-jobs-guards.log"
+    },
+    "typescript": "passed in full repository check",
+    "contracts": "passed",
+    "focusedLint": "passed",
+    "repositoryGate": {
+      "passed": true,
+      "tests": 102,
+      "guardAssertions": 65,
+      "log": "/tmp/margaret-voice-jobs-check-complete.log"
+    },
+    "browserE2E": {
+      "passed": 8,
+      "failed": 0,
+      "log": "/tmp/margaret-voice-jobs-e2e-complete.log"
+    },
+    "nativeLint": {
+      "passed": true,
+      "violations": 0,
+      "log": "/tmp/margaret-voice-jobs-swiftlint-receipt.log"
+    },
+    "workerDryRun": {
+      "passed": true,
+      "liveEnabled": false,
+      "log": "/tmp/margaret-voice-jobs-dry-run.log"
+    },
+    "e2eFixtureUpdates": "Updated Customer name selectors and assistant conversation-result fixtures; preserved original retry and changed-content assertions with the original conversation context restored."
+  },
+  "release": {
+    "workerDeployed": false,
+    "testflightUploaded": false,
+    "productionVoiceEnabled": false,
+    "latestDistributedBuild": "0.1.0 (8), predates voice"
+  },
+  "limits": [
+    "Synthetic speech, not physical iPhone microphone input",
+    "Native confirmation simulated for real provider smoke under explicit test approval",
+    "No Bluetooth or earpiece verification",
+    "Current whole checkout is being changed by another editing session; source hashes are record-time snapshots, not immutable release identity"
+  ],
+  "sourceSha256AtRecordTime": {
+    "apps/api/src/job-creation.ts": "86d2e7715f4f603e305757dd38f30eb986ef8843ba03c8326912a6df8cdeb252",
+    "apps/api/src/voice-session-config.ts": "68129da66412f16a8b8eccbe190e8abaca80d6a5c10ab0b038c25bff71409c05",
+    "apps/api/src/routes-voice.ts": "7c0e5a6f353ae2e06c13865b8e07836cd2f72bf6f6b3ef31e7bad07e62d447cf",
+    "apps/api/src/voice-calls.ts": "e3a40ea70a334fd4b99ebe12388a9973b84a04ad88afd32987dba8dd92bd0651",
+    "apps/ios/Sources/VoiceJob.swift": "ec941686f3334c1468eb782e462955cd3ebe2f3879e9959119b2d32a0ac665c6",
+    "apps/ios/Sources/VoiceJobCoordinator.swift": "409f22990faf483a1bb7202defbed005c43b1e804654ae05431927f41cd280d1",
+    "apps/ios/Sources/VoiceJobReview.swift": "edbbcbcf7524b44f4c5a1c21872a07287541333076c0d2a57ca017a06563faeb",
+    "apps/ios/Sources/VoiceSession.swift": "200759ac5718e370430600d7c87cb05137026b63e86abd0910108b8936773b47",
+    "apps/ios/Sources/VoiceTransport.swift": "0fba9d6aa44041ac4eebc4830fcf8a459069f7f8ab3f5199b61634391c6f6916",
+    "apps/ios/Sources/CallView.swift": "37f75e6fc6f3d17c1559801a3b27cbd8eb00f52eb938a9e687cfee59b2adde2f",
+    "tests/live-voice-smoke.ts": "94bd0e3940cc62641ac574e0bd4be128f79e17bf143ac3972ba97fc7e71156bf",
+    "tests/voice-jobs.test.ts": "2d9889623073d5e581cd8bb7f0c0eb2af708503081e0ddb496c8c78eec5c9c4c",
+    "tests/voice.test.ts": "8b20a2874d8b5f00c90a20f946c148601a37ed5acbb37a08e410ac76d7314375"
+  }
+}

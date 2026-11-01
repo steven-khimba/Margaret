@@ -1,0 +1,84 @@
+import Foundation
+
+struct VoiceJobDetails: Codable, Sendable, Equatable {
+  let customer: String
+  let title: String
+  let site: String
+  let trade: String
+  var valid: Bool {
+    !customer.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && customer.count <= 160
+      && !title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && title.count <= 200
+      && site.count <= 500
+      && ["painting", "plumbing", "tree_garden", "unspecified"].contains(trade)
+  }
+  var tradeLabel: String {
+    switch trade {
+    case "painting": "Painting"
+    case "plumbing": "Plumbing"
+    case "tree_garden": "Tree and garden"
+    default: "Not specified"
+    }
+  }
+}
+struct VoiceJobProposal: Identifiable, Sendable {
+  let id: String
+  let details: VoiceJobDetails
+  let operation = UUID().uuidString.lowercased()
+}
+struct VoiceJobSubmission: Encodable {
+  let operation: String
+  let confirmed = true
+  let job: VoiceJobDetails
+}
+struct VoiceToolOutput: Encodable {
+  let status: String
+  var jobID: String?
+  enum CodingKeys: String, CodingKey {
+    case status
+    case jobID = "job_id"
+  }
+}
+struct VoiceToolResult: Encodable {
+  let type = "response.item.create"
+  let item: VoiceToolResultItem
+}
+struct VoiceToolResultItem: Encodable {
+  let type = "function_call_output"
+  let callID: String
+  let output: String
+  enum CodingKeys: String, CodingKey {
+    case type, output
+    case callID = "call_id"
+  }
+}
+
+/// Only a completed function item is actionable. Argument deltas never trigger a save.
+struct VoiceWireEvent: Decodable, Sendable {
+  let type: String
+  let event: VoiceWireNested?
+  var proposal: VoiceJobProposal? {
+    guard type == "response.event", event?.type == "response.output_item.done",
+      let item = event?.item, item.type == "function_call", item.name == "prepare_job",
+      let callID = item.callID, !callID.isEmpty, callID.count <= 256,
+      let arguments = item.arguments, arguments.utf8.count <= 4096,
+      let details = try? JSONDecoder().decode(VoiceJobDetails.self, from: Data(arguments.utf8)),
+      details.valid
+    else { return nil }
+    return VoiceJobProposal(id: callID, details: details)
+  }
+}
+
+struct VoiceWireNested: Decodable, Sendable {
+  let type: String
+  let item: VoiceWireItem?
+}
+struct VoiceWireItem: Decodable, Sendable {
+  let type: String
+  let callID: String?
+  let name: String?
+  let arguments: String?
+  enum CodingKeys: String, CodingKey {
+    case type, name, arguments
+    case callID = "call_id"
+  }
+}

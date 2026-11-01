@@ -214,3 +214,89 @@ it("fresh consent rotates the generation even when replacing the same mailbox", 
     provider.mockRestore();
   }
 });
+
+const granted = {
+  access_token: "test-access",
+  refresh_token: "test-refresh",
+  scope: "https://www.googleapis.com/auth/gmail.readonly",
+  expires_in: 3600,
+};
+it.each([
+  {
+    name: "missing refresh token",
+    body: { ...granted, refresh_token: undefined },
+  },
+  {
+    name: "missing access token",
+    body: { ...granted, access_token: undefined },
+  },
+  { name: "missing scope", body: { ...granted, scope: undefined } },
+  { name: "empty refresh token", body: { ...granted, refresh_token: "" } },
+  { name: "insufficient scope", body: { ...granted, scope: "openid" } },
+])("preserves reconnect guidance for $name", async ({ body }) => {
+  await w.request("/api/connections/google", "DELETE");
+  const flow = await start();
+  const provider = vi
+    .spyOn(globalThis, "fetch")
+    .mockResolvedValue(Response.json(body));
+  try {
+    const response = await callback(flow);
+    expect(response.status).toBe(400);
+    expect(await response.json()).toEqual({
+      error:
+        "Gmail read access was not granted. Reconnect and approve the requested access.",
+    });
+    expect(provider).toHaveBeenCalledTimes(1);
+    expect(
+      (
+        await w.db.query(
+          "SELECT * FROM connections WHERE business_id='local-business'",
+        )
+      ).rows,
+    ).toHaveLength(0);
+  } finally {
+    provider.mockRestore();
+  }
+});
+it.each([
+  {
+    name: "invalid JSON",
+    response: () => new Response("invalid json", { status: 200 }),
+  },
+  {
+    name: "wrong token type",
+    response: () => Response.json({ ...granted, refresh_token: 123 }),
+  },
+  {
+    name: "invalid expiry",
+    response: () => Response.json({ ...granted, expires_in: -1 }),
+  },
+  { name: "wrong payload shape", response: () => Response.json([]) },
+])(
+  "classifies $name as an upstream failure",
+  async ({ response: providerResponse }) => {
+    await w.request("/api/connections/google", "DELETE");
+    const flow = await start();
+    const provider = vi
+      .spyOn(globalThis, "fetch")
+      .mockImplementation(async () => providerResponse());
+    try {
+      const response = await callback(flow);
+      expect(response.status).toBe(503);
+      expect(await response.json()).toEqual({
+        error:
+          "Google returned an invalid connection response. Start again from Settings.",
+      });
+      expect(provider).toHaveBeenCalledTimes(1);
+      expect(
+        (
+          await w.db.query(
+            "SELECT * FROM connections WHERE business_id='local-business'",
+          )
+        ).rows,
+      ).toHaveLength(0);
+    } finally {
+      provider.mockRestore();
+    }
+  },
+);

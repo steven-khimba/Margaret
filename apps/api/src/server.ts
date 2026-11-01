@@ -1,3 +1,7 @@
+import { registerLearning } from "./routes-learning";
+import { registerCustomers } from "./routes-customers";
+import { registerHistory } from "./routes-history";
+import { registerDrafts } from "./routes-drafts";
 import { required } from "../../../packages/domain/src/required";
 import { Hono } from "hono";
 import { cors } from "hono/cors";
@@ -13,6 +17,7 @@ import { registerQuotes } from "./routes-quotes";
 import { registerRecords } from "./routes-records";
 import { registerAssistant } from "./routes-assistant";
 import { registerGoogle } from "./routes-google";
+import { registerVoice } from "./routes-voice";
 export function createApp(config: Config) {
   const app = new Hono<{ Variables: { principal: Principal } }>();
   const { db, env } = config;
@@ -21,7 +26,7 @@ export function createApp(config: Config) {
   app.use("/api/*", async (c, next) => {
     const origin = c.req.header("Origin");
     const allowed = config.local
-      ? ["http://127.0.0.1:5188", "http://127.0.0.1:5190"]
+      ? ["http://127.0.0.1:5188", "http://127.0.0.1:5190", env.WEB_ORIGIN]
       : [env.WEB_ORIGIN];
     if (origin && !allowed.includes(origin)) {
       fail(403, "This browser origin is not allowed");
@@ -152,14 +157,23 @@ export function createApp(config: Config) {
     if (!rows.length) {
       fail(403, "You do not have access to this business");
     }
-    c.set("principal", { userId, businessId, role: required(rows[0]).role });
+    c.set("principal", {
+      userId,
+      businessId,
+      role: z.enum(["owner", "admin", "crew"]).parse(required(rows[0]).role),
+    });
     return await next();
   });
   const services = createServices(app, config);
   registerJobs(services);
   registerQuotes(services);
   registerRecords(services);
+  registerLearning(services);
+  registerCustomers(services);
+  registerHistory(services);
+  registerDrafts(services);
   registerAssistant(services);
   registerGoogle(services);
+  registerVoice(services);
   return app;
 }

@@ -1,3 +1,6 @@
+import type { z } from "zod";
+import type { jobRecord } from "../../../packages/domain/src/contracts";
+import type { QuoteLines } from "../../../packages/domain/src/index";
 import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import {
@@ -19,7 +22,7 @@ export function JobList({
   open,
   title,
 }: {
-  jobs: any[];
+  jobs: z.infer<typeof jobRecord>[];
   open: (id: string) => void;
   title: string;
 }) {
@@ -51,14 +54,28 @@ export function JobList({
     </section>
   );
 }
-export function QuoteForm({ currency, busy, submit }: any) {
+export function QuoteForm({
+  currency,
+  busy,
+  submit,
+}: {
+  currency: string;
+  busy: boolean;
+  submit: (lines: QuoteLines, terms: string, excludeLearning: boolean) => void;
+}) {
   const [lines, setLines] = useState([
       { description: "", quantity: 1, unitMinor: 0, taxBps: 0 },
     ]),
     [terms, setTerms] = useState(
       "Valid for 30 days. Additional work requires agreement.",
     );
-  const parsed = QuoteInput.safeParse({ version: 1, lines, terms });
+  const [excludeLearning, setExcludeLearning] = useState(false);
+  const parsed = QuoteInput.safeParse({
+    version: 1,
+    lines,
+    terms,
+    excludeLearning,
+  });
   const sum = parsed.success ? totals(parsed.data.lines) : null;
   return (
     <>
@@ -67,7 +84,7 @@ export function QuoteForm({ currency, busy, submit }: any) {
         onSubmit={(e) => {
           e.preventDefault();
           if (parsed.success) {
-            submit(parsed.data.lines, parsed.data.terms);
+            submit(parsed.data.lines, parsed.data.terms, excludeLearning);
           }
         }}
       >
@@ -183,6 +200,14 @@ export function QuoteForm({ currency, busy, submit }: any) {
           Confirm tax treatment with your business settings. No tax rate is
           assumed.
         </p>
+        <label className="checkbox-field">
+          <input
+            type="checkbox"
+            checked={excludeLearning}
+            onChange={(e) => setExcludeLearning(e.target.checked)}
+          />{" "}
+          Don’t learn from this quote
+        </label>
         <button className="primary" disabled={busy || !parsed.success}>
           Send to approvals
         </button>

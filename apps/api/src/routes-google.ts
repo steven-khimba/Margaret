@@ -1,3 +1,4 @@
+import { z } from "zod";
 import { required } from "../../../packages/domain/src/required";
 import { getCookie, setCookie, deleteCookie } from "hono/cookie";
 import {
@@ -131,7 +132,7 @@ export function registerGoogle(services: Services) {
         client_secret: required(env.GOOGLE_CLIENT_SECRET),
         redirect_uri: config.publicUrl + "/oauth/google/callback",
         grant_type: "authorization_code",
-        code_verifier: pending.verifier,
+        code_verifier: z.string().parse(pending.verifier),
       }),
     });
     if (!r.ok) {
@@ -140,7 +141,21 @@ export function registerGoogle(services: Services) {
         "Google could not finish the connection. Start again from Settings.",
       );
     }
-    const tokens: any = await r.json();
+    const invalidProviderResponse = () =>
+      fail(
+        503,
+        "Google returned an invalid connection response. Start again from Settings.",
+      );
+    const tokenBody: unknown = await r.json().catch(invalidProviderResponse);
+    const grant = z
+      .object({
+        access_token: z.string().optional(),
+        refresh_token: z.string().optional(),
+        scope: z.string().optional(),
+        expires_in: z.number().positive().optional(),
+      })
+      .safeParse(tokenBody);
+    const tokens = grant.success ? grant.data : invalidProviderResponse();
     if (
       !tokens.access_token ||
       !tokens.refresh_token ||
@@ -153,10 +168,14 @@ export function registerGoogle(services: Services) {
         "Gmail read access was not granted. Reconnect and approve the requested access.",
       );
     }
-    const profile = await googleJson(
-      "https://gmail.googleapis.com/gmail/v1/users/me/profile",
-      tokens.access_token,
-    );
+    const profile = z
+      .object({ emailAddress: z.string() })
+      .parse(
+        await googleJson(
+          "https://gmail.googleapis.com/gmail/v1/users/me/profile",
+          tokens.access_token,
+        ),
+      );
     if (
       env.GOOGLE_TEST_MAILBOX &&
       profile.emailAddress.toLowerCase() !==
@@ -165,8 +184,8 @@ export function registerGoogle(services: Services) {
       fail(403, "Choose the configured test mailbox.");
     }
     const p: Principal = {
-      businessId: pending.business_id,
-      userId: pending.user_id,
+      businessId: z.string().parse(pending.business_id),
+      userId: z.string().parse(pending.user_id),
       role: "owner",
     };
     await scoped(p, async (tx) => {
@@ -218,20 +237,22 @@ export function registerGoogle(services: Services) {
     const p = c.get("principal");
     office(p);
     const access = await scoped(p, (tx) => mailboxToken(tx, p.businessId, env));
-    const list = await googleJson(
-      "https://gmail.googleapis.com/gmail/v1/users/me/messages?maxResults=10&q=" +
-        encodeURIComponent(
-          "in:inbox newer_than:30d -category:promotions -category:social",
+    const list = z
+      .object({ messages: z.array(z.object({ id: z.string() })).optional() })
+      .parse(
+        await googleJson(
+          "https://gmail.googleapis.com/gmail/v1/users/me/messages?maxResults=10&q=" +
+            encodeURIComponent(
+              "in:inbox newer_than:30d -category:promotions -category:social",
+            ),
+          access.token,
         ),
-      access.token,
-    );
+      );
     await scoped(p, (tx) =>
       assertMailboxCurrent(tx, p.businessId, access.generation),
     );
     const messages = await Promise.all(
-      (list.messages || []).map((m: any) =>
-        messageMetadata(access.token, m.id),
-      ),
+      (list.messages || []).map((m) => messageMetadata(access.token, m.id)),
     );
     return c.json(
       await scoped(p, async (tx) => {

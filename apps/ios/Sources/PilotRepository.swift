@@ -30,9 +30,15 @@ enum PilotError: LocalizedError {
   }
 }
 actor PilotRepository {
+  typealias Write = @Sendable (Data, URL, Data.WritingOptions) throws -> Void
   private let fileURL: URL
-  init(fileURL: URL = URL.applicationSupportDirectory.appending(path: "margaret-pilot.json")) {
+  private let write: Write
+  init(
+    fileURL: URL = URL.applicationSupportDirectory.appending(path: "margaret-pilot.json"),
+    write: @escaping Write = { data, url, options in try data.write(to: url, options: options) }
+  ) {
     self.fileURL = fileURL
+    self.write = write
   }
   func load() throws -> PilotSnapshot {
     let data: Data
@@ -69,12 +75,10 @@ actor PilotRepository {
   private func save(_ snapshot: PilotSnapshot) throws {
     try FileManager.default.createDirectory(
       at: fileURL.deletingLastPathComponent(), withIntermediateDirectories: true)
-    try JSONEncoder().encode(snapshot).write(
-      to: fileURL, options: [.atomic, .completeFileProtection])
+    try write(JSONEncoder().encode(snapshot), fileURL, [.atomic, .completeFileProtection])
   }
   private static func field(_ value: String, name: String, max: Int, required: Bool = true) throws
-    -> String
-  {
+    -> String {
     let trimmed = value.trimmingCharacters(in: .whitespacesAndNewlines)
     guard trimmed.count <= max, !required || !trimmed.isEmpty else {
       throw PilotError.invalidField(name)

@@ -46,7 +46,7 @@ export function AuthGate({ children }: { children: ReactNode }) {
     }
   }, []);
   useEffect(() => {
-    void refresh();
+    refresh().catch(() => setError("Could not open your workspace."));
     const expired = () => {
       setUser(null);
       setReady(false);
@@ -120,7 +120,14 @@ export function AuthGate({ children }: { children: ReactNode }) {
     return (
       <>
         {children}
-        <button className="signout" onClick={() => void signOut()}>
+        <button
+          className="signout"
+          onClick={() =>
+            void signOut().catch(() =>
+              setError("Could not sign out. Please try again."),
+            )
+          }
+        >
           Sign out
         </button>
         {error && <p role="alert">{error}</p>}
@@ -173,8 +180,22 @@ export function AuthGate({ children }: { children: ReactNode }) {
               <button>Create workspace</button>
             </form>
           )}
-      <button onClick={() => void refresh()}>Retry</button>
-      <button onClick={() => void signOut()}>Sign out</button>
+      <button
+        onClick={() =>
+          void refresh().catch(() => setError("Could not open your workspace."))
+        }
+      >
+        Retry
+      </button>
+      <button
+        onClick={() =>
+          void signOut().catch(() =>
+            setError("Could not sign out. Please try again."),
+          )
+        }
+      >
+        Sign out
+      </button>
     </div>
   );
 }

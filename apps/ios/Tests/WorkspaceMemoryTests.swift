@@ -23,7 +23,7 @@ import XCTest
     for (service, user, business) in [
       ("https://test.example", "bob", "one"),
       ("https://test.example", "alice", "two"),
-      ("https://other.example", "alice", "one"),
+      ("https://other.example", "alice", "one")
     ] {
       let other = WorkspaceMemory(
         fileURL: WorkspaceMemory.location(
@@ -48,6 +48,24 @@ import XCTest
     let restored = WorkspaceMemory(fileURL: file)
     XCTAssertTrue(restored.notes.isEmpty)
     XCTAssertTrue(restored.enquiry.isEmpty)
+  }
+
+  func testLateSavePreservesChangedDraftEvenWhenTextReturnsToOriginal() {
+    let file = directory().appending(path: "draft.json")
+    let memory = WorkspaceMemory(fileURL: file)
+    memory.notes["one"] = "Original"
+    let submitted = memory.noteRevision(jobID: "one")
+    memory.notes["one"] = "New writing"
+    memory.clearSavedNote(jobID: "one", revision: submitted)
+    XCTAssertEqual(WorkspaceMemory(fileURL: file).notes["one"], "New writing")
+    memory.notes["one"] = "Original"
+    memory.clearSavedNote(jobID: "one", revision: submitted)
+    XCTAssertEqual(memory.notes["one"], "Original")
+    let current = memory.noteRevision(jobID: "one")
+    memory.notes["two"] = "A different job"
+    memory.clearSavedNote(jobID: "one", revision: current)
+    XCTAssertNil(WorkspaceMemory(fileURL: file).notes["one"])
+    XCTAssertEqual(memory.notes["two"], "A different job")
   }
 
   func testUnreadableDraftIsPreservedAndWarnsBeforeWriting() throws {

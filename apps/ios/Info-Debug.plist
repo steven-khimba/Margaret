@@ -38,6 +38,10 @@
 		<key>NSAllowsLocalNetworking</key>
 		<true/>
 	</dict>
+	<key>NSCameraUsageDescription</key>
+	<string>Margaret makes audio-only calls. Camera access is not requested.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Margaret uses your microphone only during calls you start.</string>
 	<key>UILaunchScreen</key>
 	<dict/>
 	<key>UISupportedInterfaceOrientations</key>

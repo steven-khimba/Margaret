@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev --ignore-lock --host 127.0.0.1 --port 4321",
-    "build": "astro build"
+    "build": "astro build",
+    "typecheck": "astro check --minimumFailingSeverity warning"
   },
   "dependencies": {
     "astro": "^7.4.4"

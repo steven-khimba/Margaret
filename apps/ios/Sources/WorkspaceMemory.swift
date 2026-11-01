@@ -19,7 +19,20 @@ struct EnquiryDraft: Codable, Equatable {
     var lastJobID: String?
   }
   var enquiry: EnquiryDraft { didSet { persist() } }
-  var notes: [String: String] { didSet { persist() } }
+  var notes: [String: String] {
+    didSet {
+      for jobID in Set(oldValue.keys).union(notes.keys) where oldValue[jobID] != notes[jobID] {
+        noteRevisions[jobID] = UUID()
+      }
+      persist()
+    }
+  }
+  private var noteRevisions: [String: UUID] = [:]
+  func noteRevision(jobID: String) -> UUID? { noteRevisions[jobID] }
+  func clearSavedNote(jobID: String, revision: UUID?) {
+    guard noteRevisions[jobID] == revision else { return }
+    notes[jobID] = nil
+  }
   var lastJobID: String? { didSet { persist() } }
   private(set) var storageWarning: String?
   private let fileURL: URL

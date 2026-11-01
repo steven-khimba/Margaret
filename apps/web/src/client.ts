@@ -1,3 +1,4 @@
+import { z } from "zod";
 export async function api(
   path: string,
   method = "GET",
@@ -15,12 +16,15 @@ export async function api(
     },
     ...(data ? { body: JSON.stringify(data) } : {}),
   });
-  const body = await r.json();
+  const body: unknown = await r.json();
   if (r.status === 401) {
     window.dispatchEvent(new Event("margaret:unauthorized"));
   }
   if (!r.ok) {
-    throw new Error(body.error || "Request failed");
+    throw new Error(
+      z.object({ error: z.string() }).safeParse(body).data?.error ||
+        "Request failed",
+    );
   }
   return body;
 }
@@ -44,4 +48,31 @@ export async function authRequest(
     );
   }
   return response.json();
+}
+
+// Keep the key after an uncertain outcome, including response validation failure.
+// This instance belongs to one mounted account workspace and survives dialog changes.
+export function createRetryableRequest() {
+  const pending = new Map<string, string>();
+  return async function request<T>(
+    path: string,
+    data: unknown,
+    parse: (value: unknown) => T,
+  ): Promise<T> {
+    const scope = JSON.stringify([
+      localStorage.getItem("margaret.business"),
+      path,
+      data,
+    ]);
+    let key = pending.get(scope);
+    if (!key) {
+      key = crypto.randomUUID();
+      pending.set(scope, key);
+    }
+    const result = parse(await api(path, "POST", data, key));
+    if (pending.get(scope) === key) {
+      pending.delete(scope);
+    }
+    return result;
+  };
 }

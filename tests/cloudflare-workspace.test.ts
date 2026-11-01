@@ -257,4 +257,68 @@ describe("Cloudflare business storage", () => {
       ).status,
     ).toBe(409);
   }, 30000);
+  it("keeps same-name customer memories separate and rejects job/customer mismatches in SQLite", async () => {
+    const account = await owner();
+    const make = async () =>
+      z
+        .object({
+          id: z.string(),
+          customer_id: z.string(),
+          version: z.number(),
+        })
+        .parse(
+          await (
+            await account.scoped("/api/jobs", "POST", {
+              customer: "Same name",
+              email: "shared@example.test",
+              title: "Private work",
+              trade: "painting",
+            })
+          ).json(),
+        );
+    const a = await make(),
+      b = await make();
+    expect(a.customer_id).not.toBe(b.customer_id);
+    expect(
+      (
+        await account.scoped("/api/memories", "POST", {
+          body: "Private customer A preference",
+          kind: "preference",
+          confirmed: true,
+          context: { customerId: a.customer_id },
+        })
+      ).status,
+    ).toBe(201);
+    const selected = await account.scoped(
+      "/api/learning/memories?customerId=" + b.customer_id,
+    );
+    expect(
+      z.object({ memories: z.array(z.unknown()) }).parse(await selected.json())
+        .memories,
+    ).toEqual([]);
+    expect(
+      (
+        await account.scoped("/api/memories", "POST", {
+          body: "Must reject",
+          kind: "fact",
+          confirmed: true,
+          context: { customerId: a.customer_id, jobId: b.id },
+        })
+      ).status,
+    ).toBe(409);
+    expect(
+      (
+        await account.scoped("/api/jobs/" + a.id + "/customer", "POST", {
+          customerId: b.customer_id,
+          version: a.version,
+        })
+      ).status,
+    ).toBe(200);
+    expect(
+      z
+        .object({ customer_id: z.string() })
+        .parse(await (await account.scoped("/api/jobs/" + a.id)).json())
+        .customer_id,
+    ).toBe(b.customer_id);
+  });
 });

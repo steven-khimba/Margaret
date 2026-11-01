@@ -47,7 +47,7 @@ module.exports = {
     {
       name: "runtime-never-imports-test-or-tooling",
       severity: "error",
-      from: { path: "^(apps/[^/]+/src/|packages/)" },
+      from: { path: "^(apps/[^/]+/(src/|worker\\.ts$)|packages/)" },
       to: { path: "^(tests/|scripts/|tooling/)" },
     },
     {
@@ -82,6 +82,18 @@ module.exports = {
       severity: "error",
       from: { path: "^apps/web/src/" },
       to: { dependencyTypes: ["core"] },
+    },
+    {
+      name: "site-has-no-node-runtime",
+      severity: "error",
+      from: { path: "^apps/site/" },
+      to: { dependencyTypes: ["core"] },
+    },
+    {
+      name: "domain-external-dependencies-are-validation-only",
+      severity: "error",
+      from: { path: "^packages/domain/" },
+      to: { path: "(^|/)node_modules/", pathNot: "(^|/)node_modules/zod/" },
     },
   ],
   options: {

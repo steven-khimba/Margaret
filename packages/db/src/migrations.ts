@@ -6,4 +6,5 @@ export const migrationNames = [
   "0005_gmail.sql",
   "0006_quote_publication.sql",
   "0007_connection_generation.sql",
+  "0008_learning.sql",
 ] as const;

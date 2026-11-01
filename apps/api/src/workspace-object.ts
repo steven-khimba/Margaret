@@ -1,3 +1,8 @@
+import { attachVoiceTranscript } from "./voice-sideband";
+import { VoiceTranscript } from "./voice-learning";
+import { learningMigration } from "../../../packages/db/src/workspace-migrations";
+import { processLearning } from "./learning-engine";
+import { WorkspaceScheduler } from "./workspace-scheduler";
 import { DurableObject } from "cloudflare:workers";
 import type {
   DurableObjectState,
@@ -10,18 +15,67 @@ import { workspaceDatabase } from "./sqlite-database";
 import { workspaceIdentity } from "./workspace-directory";
 import { createApp } from "./server";
 import type { WorkerEnv } from "./worker-env";
+import { VoiceCalls } from "./voice-calls";
 
 // There is no public route to this object. Only the Worker binding can call it.
 // A business has its own SQLite database; another business's rows cannot be read.
 export class BusinessWorkspace extends DurableObject<WorkerEnv> {
+  private readonly voice: VoiceCalls;
+  private readonly scheduler: WorkspaceScheduler;
   constructor(
     private readonly state: DurableObjectState,
     env: WorkerEnv,
   ) {
     super(state, env);
+    this.scheduler = new WorkspaceScheduler(state.storage);
+    this.voice = new VoiceCalls(
+      {
+        read: () => state.storage.get("voice:state"),
+        write: (value) => state.storage.put("voice:state", value),
+        schedule: (when) => this.scheduler.schedule("voice", when),
+      },
+      {
+        key: env.OPENAI_API_KEY,
+        enabled: env.ENABLE_LIVE,
+        reasoningModel: env.REASONING_MODEL,
+        observe: async (provider, user, operation) => {
+          const row = state.storage.sql
+            .exec("SELECT business_id FROM workspace_identity WHERE id=1")
+            .toArray()[0];
+          if (!row || !env.OPENAI_API_KEY) {
+            throw new Error("Workspace unavailable");
+          }
+          const bid = z.string().parse(row.business_id);
+          await attachVoiceTranscript(
+            provider,
+            env.OPENAI_API_KEY,
+            new VoiceTranscript(this.database(bid), bid, user, operation),
+            () => this.scheduleLearning(bid),
+          );
+        },
+      },
+    );
     state.storage.sql.exec(
       "CREATE TABLE IF NOT EXISTS workspace_identity(id integer PRIMARY KEY CHECK(id=1),business_id text NOT NULL)",
     );
+  }
+  override async alarm() {
+    await this.scheduler.consumed("voice");
+    try {
+      await this.voice.expire();
+    } finally {
+      await this.scheduler.arm();
+    }
+    const row = this.state.storage.sql
+      .exec("SELECT business_id FROM workspace_identity WHERE id=1")
+      .toArray()[0];
+    if (!row) {
+      return;
+    }
+    const bid = z.string().parse(row.business_id);
+    await this.scheduler.consumed("learning");
+    await processLearning(this.database(bid), bid, this.learningEnv());
+    await this.scheduleLearning(bid);
   }
   override async fetch(incoming: WorkerRequest): Promise<WorkerResponse> {
     const request = new Request(incoming.url, {
@@ -81,12 +135,73 @@ export class BusinessWorkspace extends DurableObject<WorkerEnv> {
           );
         });
       }
+      const version = this.state.storage.sql
+        .exec("SELECT version FROM schema_version")
+        .toArray()[0]?.version;
+      if (version === 1) {
+        this.state.storage.transactionSync(() =>
+          this.state.storage.sql.exec(learningMigration(bid)),
+        );
+      } else if (version !== 2) {
+        throw new Error("Unsupported workspace schema");
+      }
       return true;
     });
     if (!ready) {
       return Response.json({ error: "Workspace unavailable" }, { status: 404 });
     }
-    const db = workspaceDatabase(
+    const db = this.database(bid);
+    const response = await createApp({
+      db,
+      authenticate: async () => identity?.principal.userId ?? null,
+      ...(identity ? { principal: identity.principal } : {}),
+      publicTokenScope: bid,
+      voice: this.voice,
+      env: {
+        WEB_ORIGIN: this.env.WEB_ORIGIN,
+        ...this.learningEnv(),
+        OPENAI_API_KEY:
+          this.env.ENABLE_ASSISTANT === "true"
+            ? this.env.OPENAI_API_KEY
+            : undefined,
+        ENABLE_LIVE: "false",
+        GOOGLE_CLIENT_ID: this.env.GOOGLE_CLIENT_ID,
+        GOOGLE_CLIENT_SECRET: this.env.GOOGLE_CLIENT_SECRET,
+        GOOGLE_TEST_MAILBOX: this.env.GOOGLE_TEST_MAILBOX,
+        TOKEN_KEY: this.env.TOKEN_KEY,
+      },
+      publicUrl: this.env.PUBLIC_URL,
+    }).fetch(request);
+    await this.scheduleLearning(bid);
+    return response;
+  }
+  private learningEnv() {
+    return {
+      OPENAI_API_KEY: this.env.OPENAI_API_KEY,
+      REASONING_MODEL: this.env.REASONING_MODEL,
+      ENABLE_LEARNING: this.env.ENABLE_LEARNING,
+      LEARNING_MODE: this.env.LEARNING_MODE,
+      LEARNING_TASK_CAP: this.env.LEARNING_TASK_CAP,
+      AI_TASK_CAP: this.env.AI_TASK_CAP,
+    };
+  }
+  private async scheduleLearning(bid: string) {
+    if (this.env.ENABLE_LEARNING !== "true" || !this.env.OPENAI_API_KEY) {
+      return;
+    }
+    const row = this.state.storage.sql
+      .exec(
+        "SELECT min(CASE WHEN state='running' THEN lease_until ELSE due_at END) AS due FROM learning_jobs WHERE business_id=? AND state IN ('pending','running') AND attempts<3",
+        bid,
+      )
+      .toArray()[0];
+    if (typeof row?.due === "string") {
+      await this.scheduler.schedule("learning", Date.parse(row.due));
+    }
+    await this.scheduler.arm();
+  }
+  private database(bid: string) {
+    return workspaceDatabase(
       {
         execute: (sql, values) =>
           this.state.storage.sql.exec(sql, ...values).toArray(),
@@ -121,20 +236,5 @@ export class BusinessWorkspace extends DurableObject<WorkerEnv> {
       },
       bid,
     );
-    return createApp({
-      db,
-      authenticate: async () => identity?.principal.userId ?? null,
-      ...(identity ? { principal: identity.principal } : {}),
-      publicTokenScope: bid,
-      env: {
-        WEB_ORIGIN: this.env.WEB_ORIGIN,
-        ENABLE_LIVE: "false",
-        GOOGLE_CLIENT_ID: this.env.GOOGLE_CLIENT_ID,
-        GOOGLE_CLIENT_SECRET: this.env.GOOGLE_CLIENT_SECRET,
-        GOOGLE_TEST_MAILBOX: this.env.GOOGLE_TEST_MAILBOX,
-        TOKEN_KEY: this.env.TOKEN_KEY,
-      },
-      publicUrl: this.env.PUBLIC_URL,
-    }).fetch(request);
   }
 }

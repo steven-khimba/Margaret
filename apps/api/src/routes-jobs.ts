@@ -1,3 +1,4 @@
+import { sourceForJob } from "./learning-sources";
 import { required } from "../../../packages/domain/src/required";
 import { z } from "zod";
 import {
@@ -7,6 +8,7 @@ import {
   canApprove,
   canTransition,
 } from "../../../packages/domain/src/index";
+import { insertJob } from "./job-creation";
 import { ProviderUnavailable } from "./providers";
 import { type Services, id, fail } from "./context";
 export function registerJobs(services: Services) {
@@ -46,7 +48,7 @@ export function registerJobs(services: Services) {
             ? []
             : (
                 await tx.query(
-                  "SELECT * FROM memories WHERE business_id=$1 ORDER BY created_at DESC",
+                  "SELECT * FROM memories WHERE business_id=$1 AND scope_id='business' AND status IN ('confirmed','learned') ORDER BY created_at DESC",
                   [p.businessId],
                 )
               ).rows;
@@ -81,26 +83,7 @@ export function registerJobs(services: Services) {
     const p = c.get("principal");
     office(p);
     const input = JobInput.parse(await c.req.json());
-    return c.json(
-      await scoped(p, async (tx) => {
-        const jobId = id();
-        const { rows } = await tx.query(
-          "INSERT INTO jobs(id,business_id,customer,email,title,site,trade) VALUES($1,$2,$3,$4,$5,$6,$7) RETURNING *",
-          [
-            jobId,
-            p.businessId,
-            input.customer,
-            input.email || "",
-            input.title,
-            input.site,
-            input.trade,
-          ],
-        );
-        await audit(tx, p, "job.created", jobId);
-        return rows[0];
-      }),
-      201,
-    );
+    return c.json(await scoped(p, (tx) => insertJob(tx, p, input, audit)), 201);
   });
   app.get("/api/jobs/:id", async (c) => {
     const p = c.get("principal");
@@ -183,7 +166,20 @@ export function registerJobs(services: Services) {
           "INSERT INTO notes(id,business_id,job_id,author_id,body) VALUES($1,$2,$3,$4,$5) RETURNING *",
           [id(), p.businessId, c.req.param("id"), p.userId, input.text],
         );
-        await audit(tx, p, "note.created", required(rows[0]).id);
+        await sourceForJob(
+          tx,
+          p,
+          c.req.param("id"),
+          "note:" + z.string().parse(required(rows[0]).id),
+          input.text,
+          input.excludeLearning,
+        );
+        await audit(
+          tx,
+          p,
+          "note.created",
+          z.string().parse(required(rows[0]).id),
+        );
         return rows[0];
       }),
       201,

@@ -1,3 +1,14 @@
+import { CustomerLink } from "./CustomerLink";
+import { CustomerField } from "./CustomerField";
+import { LearningWorkspace } from "./LearningWorkspace";
+import { z } from "zod";
+import {
+  actionRecord,
+  workspaceRecord,
+  jobDetail,
+  messageRecord,
+} from "../../../packages/domain/src/contracts";
+import type { QuoteLines } from "../../../packages/domain/src/index";
 import { Sidebar } from "./Sidebar";
 import { JobList, QuoteForm, Empty } from "./components";
 import { required } from "../../../packages/domain/src/required";
@@ -14,53 +25,58 @@ import {
 } from "lucide-react";
 import { formatMoney } from "../../../packages/domain/src/index";
 import "./style.css";
-import { api } from "./client";
+import { api, createRetryableRequest } from "./client";
 import { AuthGate } from "./AuthGate";
 const stage = (s: string) => s.replaceAll("_", " ");
 function App() {
-  const [data, setData] = useState<any>(null),
+  const [retryRequest] = useState(createRetryableRequest);
+  const [data, setData] = useState<z.infer<typeof workspaceRecord> | null>(
+      null,
+    ),
     [error, setError] = useState(""),
     [view, setView] = useState("Today"),
-    [selected, setSelected] = useState<any>(null),
+    [selected, setSelected] = useState<z.infer<typeof jobDetail> | null>(null),
     [modal, setModal] = useState(""),
     [busy, setBusy] = useState(false),
     [notice, setNotice] = useState(""),
     [filter, setFilter] = useState(""),
     [menu, setMenu] = useState(false),
-    [reply, setReply] = useState(""),
-    [messages, setMessages] = useState<any[]>([]);
+    [messages, setMessages] = useState<z.infer<typeof messageRecord>[]>([]);
   const refresh = async () => {
     setError("");
     try {
-      setData(await api("/bootstrap"));
+      setData(workspaceRecord.parse(await api("/bootstrap")));
     } catch (e) {
       setError((e as Error).message);
     }
   };
   useEffect(() => {
-    void refresh();
+    refresh().catch(() => setError("Could not refresh your workspace."));
   }, []);
-  async function run(fn: () => Promise<void>) {
+  function run(fn: () => Promise<void>) {
     setBusy(true);
     setError("");
-    try {
-      await fn();
-      await refresh();
-    } catch (e) {
-      setError((e as Error).message);
-    } finally {
-      setBusy(false);
-    }
+    Promise.resolve()
+      .then(fn)
+      .then(refresh)
+      .finally(() => setBusy(false))
+      .catch((error: unknown) => {
+        setError(
+          error instanceof Error
+            ? error.message
+            : "The request could not be completed.",
+        );
+      });
   }
-  async function openJob(id: string) {
-    await run(async () => {
-      setSelected(await api("/jobs/" + id));
+  function openJob(id: string) {
+    run(async () => {
+      setSelected(jobDetail.parse(await api("/jobs/" + id)));
       setView("Jobs");
     });
   }
   const pending =
-    data?.actions.filter((a: any) => a.status === "awaiting_approval") || [];
-  const jobs = (data?.jobs || []).filter((j: any) =>
+    data?.actions.filter((a) => a.status === "awaiting_approval") || [];
+  const jobs = (data?.jobs || []).filter((j) =>
     (j.title + " " + j.customer + " " + j.site)
       .toLowerCase()
       .includes(filter.toLowerCase()),
@@ -174,8 +190,7 @@ function App() {
                     <dd>
                       {
                         jobs.filter(
-                          (j: any) =>
-                            !["completed", "cancelled"].includes(j.status),
+                          (j) => !["completed", "cancelled"].includes(j.status),
                         ).length
                       }
                     </dd>
@@ -187,7 +202,7 @@ function App() {
                   <div>
                     <dt>Completed</dt>
                     <dd>
-                      {jobs.filter((j: any) => j.status === "completed").length}
+                      {jobs.filter((j) => j.status === "completed").length}
                     </dd>
                   </div>
                 </dl>
@@ -196,7 +211,7 @@ function App() {
             <JobList
               jobs={jobs.slice(0, 6)}
               open={(id) => {
-                void openJob(id);
+                openJob(id);
               }}
               title="Jobs"
             />
@@ -228,7 +243,7 @@ function App() {
             <JobList
               jobs={jobs}
               open={(id) => {
-                void openJob(id);
+                openJob(id);
               }}
               title="All jobs"
             />
@@ -243,11 +258,23 @@ function App() {
             <div className="detail-grid">
               <section className="panel">
                 <h2>Job notebook</h2>
+                {data.principal.role === "owner" && (
+                  <CustomerLink
+                    key={selected.id + ":" + selected.version}
+                    job={selected}
+                    refreshed={async () => {
+                      setSelected(
+                        jobDetail.parse(await api("/jobs/" + selected.id)),
+                      );
+                      await refresh();
+                    }}
+                  />
+                )}
                 <span className={"status " + selected.status}>
                   {stage(selected.status)}
                 </span>
                 <p>{selected.site || "No site address yet"}</p>
-                {selected.notes.map((n: any) => (
+                {selected.notes.map((n) => (
                   <article className="note" key={n.id}>
                     <p>{n.body}</p>
                     <small>
@@ -259,12 +286,16 @@ function App() {
                   onSubmit={(e) => {
                     e.preventDefault();
                     const f = e.currentTarget;
-                    const text = String(new FormData(f).get("text"));
-                    void run(async () => {
+                    const fields = new FormData(f);
+                    const text = String(fields.get("text"));
+                    run(async () => {
                       await api("/jobs/" + selected.id + "/notes", "POST", {
                         text,
+                        excludeLearning: fields.get("excludeLearning") === "on",
                       });
-                      setSelected(await api("/jobs/" + selected.id));
+                      setSelected(
+                        jobDetail.parse(await api("/jobs/" + selected.id)),
+                      );
                       f.reset();
                     });
                   }}
@@ -277,12 +308,16 @@ function App() {
                       placeholder="Work needed, measurements, materials…"
                     />
                   </label>
+                  <label className="checkbox-field">
+                    <input type="checkbox" name="excludeLearning" /> Don’t learn
+                    from this note
+                  </label>
                   <button disabled={busy}>Save note</button>
                 </form>
               </section>
               <section className="panel">
                 <h2>Quote and next steps</h2>
-                {selected.quotes.map((q: any) => (
+                {selected.quotes.map((q) => (
                   <article className="quote-row" key={q.id}>
                     <div>
                       Quote {q.version}
@@ -298,12 +333,14 @@ function App() {
                 {selected.status === "accepted" && (
                   <button
                     onClick={() =>
-                      void run(async () => {
+                      run(async () => {
                         await api("/jobs/" + selected.id, "PATCH", {
                           version: selected.version,
                           status: "in_progress",
                         });
-                        setSelected(await api("/jobs/" + selected.id));
+                        setSelected(
+                          jobDetail.parse(await api("/jobs/" + selected.id)),
+                        );
                       })
                     }
                   >
@@ -313,12 +350,14 @@ function App() {
                 {selected.status === "in_progress" && (
                   <button
                     onClick={() =>
-                      void run(async () => {
+                      run(async () => {
                         await api("/jobs/" + selected.id, "PATCH", {
                           version: selected.version,
                           status: "completed",
                         });
-                        setSelected(await api("/jobs/" + selected.id));
+                        setSelected(
+                          jobDetail.parse(await api("/jobs/" + selected.id)),
+                        );
                       })
                     }
                   >
@@ -328,7 +367,7 @@ function App() {
                 {selected.status === "completed" && (
                   <button
                     onClick={() =>
-                      void run(async () => {
+                      run(async () => {
                         await api("/jobs/" + selected.id + "/invoice", "POST");
                       })
                     }
@@ -352,7 +391,7 @@ function App() {
                 text="New quotes will appear here with the exact scope and price to approve."
               />
             )}
-            {pending.map((a: any) => (
+            {pending.map((a) => (
               <article className="approval" key={a.id}>
                 <div>
                   <span className="status">
@@ -360,7 +399,7 @@ function App() {
                   </span>
                   <h3>{a.payload.title}</h3>
                   <p>{a.payload.customer}</p>
-                  {a.payload.input.lines.map((l: any, i: number) => (
+                  {a.payload.input.lines.map((l, i: number) => (
                     <p key={i}>
                       {l.description} · {l.quantity} ×{" "}
                       {formatMoney(l.unitMinor, a.payload.currency)}
@@ -380,7 +419,7 @@ function App() {
                     className="primary"
                     disabled={busy}
                     onClick={() =>
-                      void run(async () => {
+                      run(async () => {
                         const r = await api(
                           "/actions/" + a.id + "/approve",
                           "POST",
@@ -389,7 +428,11 @@ function App() {
                         setNotice(
                           "Quote approved. Share the customer link below; no email has been sent.",
                         );
-                        setModal(r.result.url);
+                        setModal(
+                          z
+                            .object({ result: z.object({ url: z.string() }) })
+                            .parse(r).result.url,
+                        );
                       })
                     }
                   >
@@ -398,7 +441,7 @@ function App() {
                   <button
                     disabled={busy}
                     onClick={() =>
-                      void run(async () => {
+                      run(async () => {
                         await api("/actions/" + a.id + "/reject", "POST");
                       })
                     }
@@ -410,8 +453,8 @@ function App() {
             ))}
             <h2 className="history-title">Recent decisions</h2>
             {data.actions
-              .filter((a: any) => a.status !== "awaiting_approval")
-              .map((a: any) => (
+              .filter((a) => a.status !== "awaiting_approval")
+              .map((a) => (
                 <div className="quote-row" key={a.id}>
                   <div>
                     {a.payload.title}
@@ -429,63 +472,10 @@ function App() {
           </section>
         )}
         {data && view === "Memory" && (
-          <section className="panel">
-            <h2>What Margaret remembers</h2>
-            <p className="muted">
-              Only instructions you confirm are saved here. Customer messages
-              cannot change these.
-            </p>
-            {data.memories.map((m: any) => (
-              <div className="memory" key={m.id}>
-                <div>
-                  <span className="status">{m.kind}</span>
-                  <p>{m.body}</p>
-                </div>
-                <button
-                  onClick={() =>
-                    void run(async () => {
-                      await api("/memories/" + m.id, "DELETE");
-                    })
-                  }
-                >
-                  Forget
-                </button>
-              </div>
-            ))}
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                const f = e.currentTarget;
-                const fd = new FormData(f);
-                void run(async () => {
-                  await api("/memories", "POST", {
-                    body: fd.get("body"),
-                    kind: fd.get("kind"),
-                    confirmed: true,
-                  });
-                  f.reset();
-                });
-              }}
-            >
-              <label>
-                Remember this
-                <textarea
-                  name="body"
-                  required
-                  placeholder="For example: keep Friday afternoons free for paperwork."
-                />
-              </label>
-              <label>
-                Type
-                <select name="kind">
-                  <option value="preference">Preference</option>
-                  <option value="fact">Business fact</option>
-                  <option value="procedure">Procedure</option>
-                </select>
-              </label>
-              <button disabled={busy}>Confirm and remember</button>
-            </form>
-          </section>
+          <LearningWorkspace
+            jobs={data.jobs}
+            owner={data.principal.role === "owner"}
+          />
         )}
         {data && view === "Settings" && (
           <section className="panel">
@@ -501,22 +491,23 @@ function App() {
                   <small>
                     {name === "Xero"
                       ? "Deferred for this pilot"
-                      : data.connections.find(
-                          (x: any) => x.provider === "google",
-                        )?.external_id || "Not connected"}
+                      : data.connections.find((x) => x.provider === "google")
+                          ?.external_id || "Not connected"}
                   </small>
                 </div>
                 <button
                   onClick={() =>
-                    void run(async () => {
+                    run(async () => {
                       const connection = await api(
                         "/connections/" +
                           (name === "Xero" ? "xero" : "google") +
                           "/connect",
                         "POST",
                       );
-                      if (connection.url) {
-                        window.location.assign(connection.url);
+                      if (z.object({ url: z.string() }).parse(connection).url) {
+                        window.location.assign(
+                          z.object({ url: z.string() }).parse(connection).url,
+                        );
                       }
                     })
                   }
@@ -525,13 +516,17 @@ function App() {
                 </button>
               </div>
             ))}
-            {data.connections.some((x: any) => x.provider === "google") && (
+            {data.connections.some((x) => x.provider === "google") && (
               <>
                 <button
                   disabled={busy}
                   onClick={() =>
-                    void run(async () => {
-                      setMessages((await api("/gmail/messages")).messages);
+                    run(async () => {
+                      setMessages(
+                        z
+                          .object({ messages: z.array(messageRecord) })
+                          .parse(await api("/gmail/messages")).messages,
+                      );
                     })
                   }
                 >
@@ -540,7 +535,7 @@ function App() {
                 <button
                   disabled={busy}
                   onClick={() =>
-                    void run(async () => {
+                    run(async () => {
                       await api("/connections/google", "DELETE");
                       setMessages([]);
                     })
@@ -560,12 +555,19 @@ function App() {
                     <button
                       disabled={busy}
                       onClick={() =>
-                        void run(async () => {
+                        run(async () => {
                           const j = await api(
                             "/gmail/messages/" + m.id + "/import",
                             "POST",
                           );
-                          setSelected(await api("/jobs/" + j.id));
+                          setSelected(
+                            jobDetail.parse(
+                              await api(
+                                "/jobs/" +
+                                  z.object({ id: z.string() }).parse(j).id,
+                              ),
+                            ),
+                          );
                           setView("Jobs");
                         })
                       }
@@ -583,7 +585,7 @@ function App() {
             </p>
             <button
               onClick={() =>
-                void run(async () => {
+                run(async () => {
                   const result = await api("/export");
                   const url = URL.createObjectURL(
                     new Blob([JSON.stringify(result, null, 2)], {
@@ -637,22 +639,25 @@ function App() {
                   onSubmit={(e) => {
                     e.preventDefault();
                     const fd = new FormData(e.currentTarget);
-                    void run(async () => {
+                    run(async () => {
                       const j = await api(
                         "/jobs",
                         "POST",
                         Object.fromEntries(fd),
                       );
                       setModal("");
-                      setSelected(await api("/jobs/" + j.id));
+                      setSelected(
+                        jobDetail.parse(
+                          await api(
+                            "/jobs/" + z.object({ id: z.string() }).parse(j).id,
+                          ),
+                        ),
+                      );
                       setView("Jobs");
                     });
                   }}
                 >
-                  <label>
-                    Customer
-                    <input name="customer" required />
-                  </label>
+                  <CustomerField />
                   <label>
                     Email
                     <input name="email" type="email" />
@@ -681,19 +686,24 @@ function App() {
             )}
             {modal === "quote" && (
               <QuoteForm
-                currency={data.business.currency}
+                currency={required(data).business.currency}
                 busy={busy}
-                submit={(lines: any, terms: string) =>
-                  void run(async () => {
-                    await api(
-                      "/jobs/" + selected.id + "/quotes",
-                      "POST",
+                submit={(
+                  lines: QuoteLines,
+                  terms: string,
+                  excludeLearning: boolean,
+                ) =>
+                  run(async () => {
+                    await retryRequest(
+                      "/jobs/" + required(selected).id + "/quotes",
                       {
-                        version: (selected.quotes[0]?.version || 0) + 1,
+                        version:
+                          (required(selected).quotes[0]?.version || 0) + 1,
                         lines,
                         terms,
+                        excludeLearning,
                       },
-                      crypto.randomUUID(),
+                      (value) => actionRecord.parse(value),
                     );
                     setModal("");
                     setSelected(null);
@@ -702,40 +712,11 @@ function App() {
                 }
               />
             )}
-            {modal === "assistant" && (
-              <>
-                <h2>Talk it through.</h2>
-                <p>
-                  Margaret can discuss your jobs and confirmed preferences. This
-                  conversation cannot change records or contact customers.
-                </p>
-                <form
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    const message = String(
-                      new FormData(e.currentTarget).get("message"),
-                    );
-                    void run(async () => {
-                      const result = await api(
-                        "/assistant",
-                        "POST",
-                        { message },
-                        crypto.randomUUID(),
-                      );
-                      setReply(result.text);
-                    });
-                  }}
-                >
-                  <label>
-                    Your message
-                    <textarea name="message" required maxLength={4000} />
-                  </label>
-                  <button disabled={busy}>
-                    {busy ? "Thinking…" : "Ask Margaret"}
-                  </button>
-                </form>
-                {reply && <p className="assistant-reply">{reply}</p>}
-              </>
+            {modal === "assistant" && data && (
+              <LearningWorkspace
+                jobs={data.jobs}
+                owner={data.principal.role === "owner"}
+              />
             )}
             {modal === "note" && (
               <>
@@ -744,13 +725,13 @@ function App() {
                   Choose a job to add a written site note. Live voice and audio
                   upload are not connected yet.
                 </p>
-                {jobs.map((j: any) => (
+                {jobs.map((j) => (
                   <button
                     className="job-choice"
                     key={j.id}
                     onClick={() => {
                       setModal("");
-                      void openJob(j.id);
+                      openJob(j.id);
                     }}
                   >
                     {j.title}

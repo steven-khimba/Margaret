@@ -1,0 +1,80 @@
+import { learningContext } from "../../../packages/domain/src/learning";
+import { resolveScope, selectedContext } from "./learning-context";
+import { reserveVoiceLearning } from "./voice-learning";
+import { z } from "zod";
+import { JobInput } from "../../../packages/domain/src/index";
+import { confirmedVoiceJob } from "./job-creation";
+import type { Services } from "./context";
+import { fail } from "./context";
+
+export function registerVoice(services: Services) {
+  const { app, config, office, scoped } = services;
+  app.post("/api/voice/jobs", async (c) => {
+    const p = c.get("principal");
+    office(p);
+    const input = z
+      .object({
+        operation: z.uuid(),
+        confirmed: z.literal(true),
+        job: JobInput.strict(),
+      })
+      .strict()
+      .parse(await c.req.json());
+    return c.json(
+      await confirmedVoiceJob(services, p, input.operation, input.job),
+      201,
+    );
+  });
+  app.get("/api/voice", (c) => {
+    const principal = c.get("principal");
+    return c.json({
+      available: principal.role !== "crew" && !!config.voice?.available,
+    });
+  });
+  app.post("/api/voice/sessions", async (c) => {
+    const principal = c.get("principal");
+    office(principal);
+    const input = z
+      .object({
+        operation: z.uuid(),
+        context: learningContext.default({}),
+        excludeLearning: z.boolean().default(false),
+        sdp: z.string().startsWith("v=0").max(100_000),
+      })
+      .strict()
+      .parse(await c.req.json());
+    if (!config.voice?.available) {
+      fail(503, "Calling Margaret is not set up yet.");
+    }
+    const context = await scoped(principal, async (tx) => {
+      const scope = await resolveScope(tx, principal, input.context);
+      await reserveVoiceLearning(
+        tx,
+        principal,
+        scope,
+        input.operation,
+        input.excludeLearning,
+      );
+      const selected = await selectedContext(tx, principal, scope, "");
+      return JSON.stringify(selected);
+    });
+    return c.json(
+      await config.voice.create(
+        principal.userId,
+        input.operation,
+        input.sdp,
+        context,
+      ),
+      201,
+    );
+  });
+  app.post("/api/voice/sessions/:operation/end", async (c) => {
+    const principal = c.get("principal");
+    office(principal);
+    const operation = z.uuid().parse(c.req.param("operation"));
+    if (!config.voice) {
+      fail(503, "Calling Margaret is not set up yet.");
+    }
+    return c.json(await config.voice.stop(principal.userId, operation));
+  });
+}

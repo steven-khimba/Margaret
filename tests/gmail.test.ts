@@ -1,7 +1,8 @@
+import { z } from "zod";
 import { migrationNames } from "../packages/db/src/migrations";
 import { required } from "../packages/domain/src/required";
 import { beforeAll, afterAll, it, expect, vi } from "vitest";
-import { PGlite } from "@electric-sql/pglite";
+import { PGlite, type Transaction } from "@electric-sql/pglite";
 import { readFile } from "node:fs/promises";
 import { createApp } from "../apps/api/src/server";
 import { decrypt } from "../apps/api/src/providers";
@@ -10,9 +11,12 @@ let pg: PGlite;
 let db: Database;
 let app: ReturnType<typeof createApp>;
 const key = btoa(String.fromCharCode(...new Uint8Array(32).fill(7)));
-const adapt = (p: any): Database => ({
-  query: (s, v) => p.query(s, v),
-  transaction: (fn) => p.transaction((t: any) => fn(adapt(t))),
+const adapt = (p: PGlite | Transaction): Database => ({
+  query: (s, v) => p.query<Record<string, unknown>>(s, v),
+  transaction: (fn) =>
+    "transaction" in p
+      ? p.transaction((t: Transaction) => fn(adapt(t)))
+      : fn(adapt(p)),
 });
 beforeAll(async () => {
   pg = new PGlite();
@@ -96,7 +100,11 @@ it("binds the Google callback to browser state and encrypts tokens", async () =>
     ).rows[0];
     expect(required(row).encrypted_tokens).not.toContain("access-test");
     expect(
-      (await decrypt<any>(required(row).encrypted_tokens, key)).refresh_token,
+      z
+        .object({ refresh_token: z.string() })
+        .parse(
+          await decrypt(z.string().parse(required(row).encrypted_tokens), key),
+        ).refresh_token,
     ).toBe("refresh-test");
     expect(
       (

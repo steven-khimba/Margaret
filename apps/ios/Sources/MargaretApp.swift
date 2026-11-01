@@ -7,6 +7,8 @@ import SwiftUI
       Group {
         if session.loading {
           ProgressView("Opening Margaret…")
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(MargaretTheme.ground)
         } else if session.user == nil {
           SignInView(session: session)
         } else if let businessID = session.businessID {
@@ -15,7 +17,7 @@ import SwiftUI
           BusinessView(session: session)
         }
       }
-      .tint(MargaretTheme.accent)
+      .tint(MargaretTheme.ink)
       .task { await session.restore() }
     }
   }

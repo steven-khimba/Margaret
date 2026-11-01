@@ -1,0 +1,54 @@
+{
+  "verifiedAtUTC": "2026-11-01T19:10:51.720Z",
+  "origin": "https://margaret-api.stevenkearney.workers.dev",
+  "tlsVerification": true,
+  "checks": [
+    {
+      "path": "/",
+      "status": 200,
+      "cacheControl": "public, max-age=0, must-revalidate",
+      "contentType": "text/html"
+    },
+    {
+      "asset": "/assets/index-tmtAbfFr.js",
+      "sha256": "5f355bc67cf84161e76c7ade35a8369c3f846dd7a5aa9b959eb9bc4d53bae8bf",
+      "matchesCheckedBuild": true
+    },
+    {
+      "path": "/health",
+      "status": 200,
+      "cacheControl": null,
+      "contentType": "application/json"
+    },
+    {
+      "path": "/api/bootstrap",
+      "status": 401,
+      "cacheControl": "no-store",
+      "contentType": "application/json"
+    },
+    {
+      "path": "/api/jobs",
+      "status": 401,
+      "cacheControl": "no-store",
+      "contentType": "application/json"
+    },
+    {
+      "path": "/auth/session",
+      "status": 200,
+      "cacheControl": "no-store",
+      "contentType": "application/json"
+    }
+  ],
+  "workerVersionId": "f87703fb-21a7-4241-b64b-cd337320f91e",
+  "deploymentLog": "/tmp/margaret6-deploy.log",
+  "repositoryCheck": "/tmp/margaret6-check-clean.log",
+  "repositoryTests": 79,
+  "guardAssertions": 65,
+  "browserJourneys": 7,
+  "browserTestLog": "/tmp/margaret6-e2e-final.log",
+  "auditVulnerabilities": 0,
+  "workerDryRun": true,
+  "marketingSmoke": "/tmp/margaret6-site-smoke.log",
+  "renderEvidence": "artifacts/releases/cloudflare-build-6-rendered.jpg",
+  "gmailEvidence": "SQLite schema and mocked provider regression passed; live mailbox not verified"
+}

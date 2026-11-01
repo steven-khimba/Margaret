@@ -2,7 +2,7 @@
 
 A voice-first assistant for independent contractors and small crews in Ireland and the UK.
 
-This repository contains the first working local implementation of the agreed architecture. It is **not a production-ready implementation of the full launch plan**. The implemented journey is enquiry → site notes → quote → owner approval → customer acceptance. Live provider verification, voice execution, invoicing, calendar synchronisation, paid subscriptions and autonomous learning remain incomplete. See [implementation status](docs/implementation-status.md).
+This repository contains the first working local implementation of the agreed architecture. It is **not a production-ready implementation of the full launch plan**. The implemented journey is enquiry → site notes → quote → owner approval → customer acceptance. Live provider verification, voice execution, invoicing, calendar synchronisation, paid subscriptions remain incomplete. Customer-isolated learning is implemented behind server flags and owner opt-in; live model evaluation and voice acceptance remain pending. See [self-learning](docs/self-learning.md). See [implementation status](docs/implementation-status.md).
 
 ## Run locally
 
@@ -21,7 +21,7 @@ The local API binds to loopback and requires authentication. It saves business r
 
 Create an enquiry, add a note, prepare a quote, then approve it in Approvals. Open the customer link to accept the quote. This sends no email. Data starts empty: no invented customers or sales figures are included.
 
-Optional text AI: export `OPENAI_API_KEY` before starting the API. “Ask Margaret” retrieves confirmed memories and recent jobs and produces a response without tools. It does not save notes, learn automatically, send messages or approve anything. Requests use `store:false` and a configurable 100-task monthly local allowance. An attempted provider request counts toward the allowance, including failures.
+Optional text AI: export `OPENAI_API_KEY` before starting the API. “Ask Margaret” retrieves scoped business/customer/job memories and produces a response without business-action tools. Owner-enabled learning can extract preferences in the background; it never sends messages or approves actions. History remains until deleted. Customer identities are never merged by name or email. Requests use `store:false` and a configurable 100-task monthly local allowance. An attempted provider request counts toward the allowance, including failures.
 
 ## Verification
 
@@ -38,6 +38,8 @@ Browser tests use installed Google Chrome, isolated in-memory databases and a te
 A read-only OAuth connector and manual enquiry import are implemented. Google app credentials and human consent are still required. Follow [Google setup](docs/google-setup.md). Xero is deferred for the current pilot.
 
 ## Native apps
+
+Unreleased iOS source includes a native **Call Margaret** flow and a bounded server coordinator. A restricted server key was created and real synthetic-audio job creation passed in isolated WebSocket and WebRTC tests. The matching API has voice enabled for the build 10 TestFlight release. Physical-device verification remains outstanding. See [native calling](docs/native-voice.md).
 
 - iOS: open `apps/ios/Margaret.xcodeproj`, or regenerate it with `xcodegen generate` in `apps/ios`. The current source requires sign-in, stores sessions in Keychain, and uses the authenticated service for jobs and notes. Configure `MARGARET_SERVICE_URL` for a real HTTPS backend. Debug UI tests use the loopback-only `MARGARET_AUTH_URL` override. See [TestFlight release status](docs/ios-testflight.md).
 - Android: open `apps/android` in Android Studio with JDK 17, Android SDK 36 and Gradle 8.13. The emulator uses `10.0.2.2:8787`. The Compose foundation supports the same basic jobs/notes flow. Android compilation has not been verified on this machine.

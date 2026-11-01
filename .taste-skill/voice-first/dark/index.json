@@ -1,0 +1,22 @@
+[
+  {
+    "test": "testLargeTextLayout",
+    "name": "Large text home",
+    "file": "testLargeTextLayout-large-text-home.png"
+  },
+  {
+    "test": "testLargeTextLayout",
+    "name": "Voice first home",
+    "file": "testLargeTextLayout-voice-first-home.png"
+  },
+  {
+    "test": "testLargeTextLayout",
+    "name": "Calling unavailable without a server key",
+    "file": "testLargeTextLayout-calling-unavailable-without-a-server-key.png"
+  },
+  {
+    "test": "testLargeTextLayout",
+    "name": "Your jobs",
+    "file": "testLargeTextLayout-your-jobs.png"
+  }
+]

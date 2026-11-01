@@ -3,22 +3,22 @@ import SwiftUI
 struct JobView: View {
   var store: MargaretStore
   let job: Job
-  var justCreated = false
   @State private var notes: [SiteNote] = []
   @State private var error: String?
   @State private var saving = false
   @State private var loading = true
-  @State private var confirmation: String?
   @State private var clearedDraft: String?
   @State private var saveCount = 0
+  @State private var excludeLearning = false
+  @State private var showCustomerLink = false
   @FocusState private var editingNote: Bool
+  @Environment(\.dismiss) private var dismiss
 
   private var draft: Binding<String> {
     Binding(
       get: { store.memory.notes[job.id] ?? "" },
       set: {
         store.memory.notes[job.id] = $0
-        confirmation = nil
         clearedDraft = nil
       })
   }
@@ -39,12 +39,11 @@ struct JobView: View {
     error = nil
     defer { saving = false }
     do {
-      let note = try await store.saveNote(jobID: job.id, text: draft.wrappedValue)
+      let note = try await store.saveNote(
+        jobID: job.id, text: draft.wrappedValue, excludeLearning: excludeLearning)
       notes.append(note)
-      store.memory.notes[job.id] = nil
       clearedDraft = nil
       editingNote = false
-      confirmation = "Saved to this job"
       saveCount += 1
     } catch is CancellationError {} catch {
       self.error =
@@ -52,104 +51,103 @@ struct JobView: View {
     }
   }
 
+  private func dismissKeyboard() { editingNote = false }
+
   var body: some View {
-    Form {
-      Section {
+    VStack(spacing: 0) {
+      MargaretHeader(
+        title: "Job details", back: { dismiss() }, busy: loading,
+        activityLabel: "Getting your notes")
+      MargaretPage(keyboardActive: editingNote, dismissKeyboard: dismissKeyboard) {
         VStack(alignment: .leading, spacing: 10) {
           Text(job.title).font(.title2.weight(.semibold))
-          Text(job.customer).font(.body)
+          Text(job.customer).font(.body).foregroundStyle(MargaretTheme.muted)
           if !job.site.isEmpty {
-            Label(job.site, systemImage: "mappin.and.ellipse").foregroundStyle(.secondary)
+            Text(job.site).foregroundStyle(MargaretTheme.muted)
           }
           JobStatus(status: job.status)
         }
-        .padding(.vertical, 8)
-        if justCreated && confirmation == nil && saveCount == 0 {
-          Label("Job saved. Add a note whenever you’re ready.", systemImage: "checkmark.circle")
-            .foregroundStyle(MargaretTheme.accent)
-        }
-      }
-      Section {
-        if loading { ProgressView("Getting your notes…") }
-        ForEach(notes) { note in
-          Text(note.body).padding(.vertical, 6).textSelection(.enabled)
-        }
-        ZStack(alignment: .topLeading) {
-          if draft.wrappedValue.isEmpty {
-            Text("Anything to remember about this job?")
-              .foregroundStyle(.secondary)
-              .padding(.top, 8).padding(.leading, 5)
-              .allowsHitTesting(false)
-              .accessibilityHidden(true)
-          }
-          TextEditor(text: draft)
-            .scrollContentBackground(.hidden)
-            .frame(minHeight: 140)
-            .accessibilityLabel("Site note")
-            .focused($editingNote)
-            .disabled(saving)
-        }
-        if let confirmation {
-          HStack {
-            Label(
-              confirmation,
-              systemImage: clearedDraft == nil ? "checkmark.circle" : "arrow.uturn.backward")
-            Spacer()
-            if let clearedDraft {
-              Button("Undo") {
-                store.memory.notes[job.id] = clearedDraft
-                self.clearedDraft = nil
-                self.confirmation = nil
+        Button("Customer record") { showCustomerLink = true }
+          .buttonStyle(MargaretButtonStyle(primary: false))
+        noteComposer
+        if !notes.isEmpty {
+          MargaretSection(title: "Saved notes") {
+            VStack(alignment: .leading, spacing: 20) {
+              ForEach(notes) { note in
+                Text(note.body).textSelection(.enabled)
+                  .frame(maxWidth: .infinity, alignment: .leading)
               }
             }
           }
-          .foregroundStyle(MargaretTheme.accent)
-          .accessibilityIdentifier("note-feedback")
         }
-        if let error {
-          Label(error, systemImage: "exclamationmark.circle")
-          Button("Check saved notes") { Task { await load() } }.disabled(saving || loading)
+      }
+    }
+    .background(MargaretTheme.ground)
+    .toolbar(.hidden, for: .navigationBar)
+    .sheet(isPresented: $showCustomerLink) { CustomerLinkView(store: store, job: job) }
+    .sensoryFeedback(.success, trigger: saveCount)
+    .task(id: store.completedNoteSaves[job.id]) {
+      store.memory.lastJobID = job.id
+      await load()
+    }
+  }
+
+  private var noteComposer: some View {
+    VStack(alignment: .leading, spacing: 16) {
+      Text("Add a note").font(.headline).accessibilityAddTraits(.isHeader)
+      ZStack(alignment: .topLeading) {
+        if draft.wrappedValue.isEmpty {
+          Text("Anything to remember about this job?")
+            .foregroundStyle(MargaretTheme.muted)
+            .padding(.top, 8).padding(.leading, 5)
+            .allowsHitTesting(false).accessibilityHidden(true)
         }
-        if let warning = store.memory.storageWarning {
-          Label(warning, systemImage: "exclamationmark.circle")
-        }
-        Button {
-          Task { await save() }
-        } label: {
-          HStack {
-            if saving { ProgressView() }
-            Text(saving ? "Saving…" : "Save note")
+        TextEditor(text: draft)
+          .scrollContentBackground(.hidden)
+          .frame(minHeight: 120)
+          .accessibilityLabel("Site note")
+          .focused($editingNote)
+          .disabled(saving)
+      }
+      .padding(12)
+      .background(
+        MargaretTheme.surface,
+        in: RoundedRectangle(cornerRadius: MargaretTheme.fieldRadius))
+      Toggle("Don’t learn from this note", isOn: $excludeLearning).tint(MargaretTheme.ink)
+      Button {
+        Task { await save() }
+      } label: {
+        MargaretActionLabel(title: "Save note", busy: store.savingNoteIDs.contains(job.id))
+      }
+      .accessibilityIdentifier("save-note")
+      .buttonStyle(MargaretButtonStyle())
+      .disabled(
+        draft.wrappedValue.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+          || store.savingNoteIDs.contains(job.id) || loading)
+      HStack {
+        if let clearedDraft {
+          Button("Undo") {
+            store.memory.notes[job.id] = clearedDraft
+            self.clearedDraft = nil
           }
-          .frame(maxWidth: .infinity, minHeight: 44)
-        }
-        .modifier(MargaretPrimaryButton())
-        .disabled(
-          draft.wrappedValue.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || saving
-            || loading)
-        if !draft.wrappedValue.isEmpty {
+          .buttonStyle(.plain).frame(minHeight: 44)
+        } else if !draft.wrappedValue.isEmpty {
           Button("Clear draft", role: .destructive) {
             clearedDraft = draft.wrappedValue
             store.memory.notes[job.id] = nil
-            confirmation = "Draft cleared"
-          }.disabled(saving)
+          }
+          .buttonStyle(.plain).frame(minHeight: 44).foregroundStyle(MargaretTheme.danger)
         }
-      } header: {
-        Text("Notes").textCase(nil)
       }
-    }
-    .formStyle(.grouped)
-    .navigationTitle("Job details")
-    .navigationBarTitleDisplayMode(.inline)
-    .sensoryFeedback(.success, trigger: saveCount)
-    .toolbar {
-      ToolbarItemGroup(placement: .keyboard) {
-        Spacer()
-        Button("Done") { editingNote = false }
+      .frame(minHeight: 44)
+      .disabled(saving)
+      if let error {
+        MargaretFeedback(text: error)
+        Button("Check saved notes") { Task { await load() } }
+          .buttonStyle(MargaretButtonStyle(primary: false))
+          .disabled(saving || loading)
       }
-    }
-    .task {
-      store.memory.lastJobID = job.id
-      await load()
+      if let warning = store.memory.storageWarning { MargaretFeedback(text: warning) }
     }
   }
 }

@@ -1,3 +1,11 @@
+import { sourceForJob } from "./learning-sources";
+import {
+  actionRecord,
+  quoteRecord,
+} from "../../../packages/domain/src/contracts";
+const storedAction = actionRecord
+  .extend({ job_id: z.string(), expires_at: z.union([z.string(), z.date()]) })
+  .passthrough();
 import { required } from "../../../packages/domain/src/required";
 import { z } from "zod";
 import {
@@ -39,7 +47,9 @@ export function registerQuotes(services: Services) {
         if (existing) {
           if (
             existing.job_id !== j.id ||
-            canonical(existing.payload.input) !== canonical(input)
+            canonical(
+              z.object({ input: QuoteInput }).parse(existing.payload).input,
+            ) !== canonical(input)
           ) {
             fail(409, "Operation key was already used for different content");
           }
@@ -51,7 +61,7 @@ export function registerQuotes(services: Services) {
             [j.id, p.businessId],
           )
         ).rows[0]?.version;
-        if (input.version !== latest + 1) {
+        if (input.version !== z.number().int().parse(latest) + 1) {
           fail(
             409,
             "Quote version is stale. Refresh before creating another version.",
@@ -104,6 +114,14 @@ export function registerQuotes(services: Services) {
             operation,
           ],
         );
+        await sourceForJob(
+          tx,
+          p,
+          j.id,
+          "quote:" + quoteId,
+          input.lines.map((line) => line.description).join("\n"),
+          input.excludeLearning,
+        );
         await audit(tx, p, "quote.proposed", quoteId);
         return rows[0];
       }),
@@ -127,17 +145,20 @@ export function registerQuotes(services: Services) {
               [c.req.param("id"), p.businessId],
             )
           ).rows[0] || fail(404, "Action not found");
-        const j = await job(tx, p, discovered.job_id, { lock: true });
-        const a =
+        const j = await job(tx, p, z.string().parse(discovered.job_id), {
+          lock: true,
+        });
+        const rawAction =
           (
             await tx.query(
               "SELECT * FROM actions WHERE id=$1 AND business_id=$2 FOR UPDATE",
               [c.req.param("id"), p.businessId],
             )
           ).rows[0] || fail(404, "Action not found");
+        const a = storedAction.parse(rawAction);
         if (
           a.payload_hash !== input.payloadHash ||
-          (await digest(canonical(a.payload))) !== input.payloadHash
+          (await digest(canonical(rawAction.payload))) !== input.payloadHash
         ) {
           fail(409, "The proposed action has changed");
         }
@@ -154,7 +175,7 @@ export function registerQuotes(services: Services) {
           fail(409, "This job no longer accepts quote publication");
         }
         if (a.kind !== "quote.publish") {
-          throw new ProviderUnavailable(a.kind);
+          throw new ProviderUnavailable(z.string().parse(a.kind));
         }
         const q =
           (
@@ -197,7 +218,7 @@ export function registerQuotes(services: Services) {
           "UPDATE actions SET status='succeeded',approved_by=$1,result=$2 WHERE id=$3 AND business_id=$4 RETURNING *",
           [p.userId, JSON.stringify(result), a.id, p.businessId],
         );
-        await audit(tx, p, "quote.approved", q.id);
+        await audit(tx, p, "quote.approved", z.string().parse(q.id));
         return rows[0];
       }),
     );
@@ -216,7 +237,7 @@ export function registerQuotes(services: Services) {
               [c.req.param("id"), p.businessId],
             )
           ).rows[0] || fail(404, "Action not found");
-        await job(tx, p, discovered.job_id, { lock: true });
+        await job(tx, p, z.string().parse(discovered.job_id), { lock: true });
         const { rows } = await tx.query(
           "UPDATE actions SET status='rejected' WHERE id=$1 AND business_id=$2 AND status='awaiting_approval' RETURNING *",
           [c.req.param("id"), p.businessId],
@@ -226,30 +247,40 @@ export function registerQuotes(services: Services) {
         }
         await tx.query(
           "UPDATE quotes SET status='rejected' WHERE id=$1 AND business_id=$2 AND status='draft'",
-          [required(rows[0]).payload.quoteId, p.businessId],
+          [
+            z.object({ quoteId: z.string() }).parse(required(rows[0]).payload)
+              .quoteId,
+            p.businessId,
+          ],
         );
-        await audit(tx, p, "action.rejected", required(rows[0]).id);
+        await audit(
+          tx,
+          p,
+          "action.rejected",
+          z.string().parse(required(rows[0]).id),
+        );
         return rows[0];
       }),
     );
   });
   app.get("/q/:token", async (c) => {
     // Public lookup uses a narrow database function in production; never accepts business IDs.
-    const q = (
+    const rawQuote = (
       await db.query("SELECT * FROM public_quote($1)", [
         await digest(c.req.param("token")),
       ])
     ).rows[0];
-    if (!q) {
+    if (!rawQuote) {
       fail(404, "This quote is unavailable or expired");
     }
+    const q = quoteRecord.omit({ net: true, tax: true }).parse(rawQuote);
     const money = (v: number) =>
       new Intl.NumberFormat("en-IE", {
         style: "currency",
         currency: q.currency,
       }).format(v / 100);
     return c.html(
-      `<!doctype html><html lang="en"><meta name="viewport" content="width=device-width"><title>Quote · Margaret</title><style>body{font:18px system-ui;max-width:700px;margin:60px auto;padding:24px;color:#172b24}li{margin:20px 0}button,input{padding:14px;font:inherit}button{background:#172b24;color:white;border:0}label{display:block;margin:20px 0}</style><h1>Your quote</h1><p>Version ${q.version}</p><ul>${q.lines.map((l: any) => `<li>${esc(l.description)} · ${l.quantity} × ${money(l.unitMinor)}</li>`).join("")}</ul><h2>${money(q.total)}</h2><p>${esc(q.terms)}</p>${q.status === "accepted" ? "<p>This quote has been accepted.</p>" : `<form method="post"><label>Your full name <input name="name" required maxlength="160"></label><button>Accept this quote</button></form>`}</html>`,
+      `<!doctype html><html lang="en"><meta name="viewport" content="width=device-width"><title>Quote · Margaret</title><style>body{font:18px system-ui;max-width:700px;margin:60px auto;padding:24px;color:#172b24}li{margin:20px 0}button,input{padding:14px;font:inherit}button{background:#172b24;color:white;border:0}label{display:block;margin:20px 0}</style><h1>Your quote</h1><p>Version ${q.version}</p><ul>${q.lines.map((l) => `<li>${esc(l.description)} · ${l.quantity} × ${money(l.unitMinor)}</li>`).join("")}</ul><h2>${money(q.total)}</h2><p>${esc(q.terms)}</p>${q.status === "accepted" ? "<p>This quote has been accepted.</p>" : `<form method="post"><label>Your full name <input name="name" required maxlength="160"></label><button>Accept this quote</button></form>`}</html>`,
     );
   });
   app.post("/q/:token", async (c) => {

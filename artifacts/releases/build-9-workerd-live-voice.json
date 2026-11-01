@@ -1,0 +1,25 @@
+{
+  "testedAt": "2026-11-01T21:51:09.930Z",
+  "scope": "Real WebRTC synthetic audio through the frozen production Worker in local workerd, private SQLite Durable Object, provider sideband and confirmed-save routes. Isolated sample workspace, no iPhone microphone.",
+  "job": {
+    "id": "6d0ebc0c-dde2-4e19-908d-c4131fcc95f9",
+    "customer": "Test Customer",
+    "title": "paint the garden gate",
+    "site": "Test Cottage"
+  },
+  "jobsSaved": 1,
+  "media": {
+    "connection": "connected",
+    "channel": "open",
+    "audio": [
+      {
+        "bytesReceived": 86782,
+        "totalSamplesReceived": 0
+      }
+    ],
+    "errors": []
+  },
+  "hangup": {
+    "ended": true
+  }
+}

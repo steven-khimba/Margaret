@@ -1,0 +1,127 @@
+[
+  {
+    "test": "testCallStatesInLightDarkAndAccessibilityText",
+    "name": "Connecting light regular",
+    "file": "testCallStatesInLightDarkAndAccessibilityText-connecting-light-regular.png"
+  },
+  {
+    "test": "testCallStatesInLightDarkAndAccessibilityText",
+    "name": "Connected light regular",
+    "file": "testCallStatesInLightDarkAndAccessibilityText-connected-light-regular.png"
+  },
+  {
+    "test": "testCallStatesInLightDarkAndAccessibilityText",
+    "name": "Muted on speaker light regular",
+    "file": "testCallStatesInLightDarkAndAccessibilityText-muted-on-speaker-light-regular.png"
+  },
+  {
+    "test": "testCallStatesInLightDarkAndAccessibilityText",
+    "name": "Ended light regular",
+    "file": "testCallStatesInLightDarkAndAccessibilityText-ended-light-regular.png"
+  },
+  {
+    "test": "testCallStatesInLightDarkAndAccessibilityText",
+    "name": "Connecting light accessibility",
+    "file": "testCallStatesInLightDarkAndAccessibilityText-connecting-light-accessibility.png"
+  },
+  {
+    "test": "testCallStatesInLightDarkAndAccessibilityText",
+    "name": "Connected light accessibility",
+    "file": "testCallStatesInLightDarkAndAccessibilityText-connected-light-accessibility.png"
+  },
+  {
+    "test": "testCallStatesInLightDarkAndAccessibilityText",
+    "name": "Muted on speaker light accessibility",
+    "file": "testCallStatesInLightDarkAndAccessibilityText-muted-on-speaker-light-accessibility.png"
+  },
+  {
+    "test": "testCallStatesInLightDarkAndAccessibilityText",
+    "name": "Ended light accessibility",
+    "file": "testCallStatesInLightDarkAndAccessibilityText-ended-light-accessibility.png"
+  },
+  {
+    "test": "testCallStatesInLightDarkAndAccessibilityText",
+    "name": "Connecting dark regular",
+    "file": "testCallStatesInLightDarkAndAccessibilityText-connecting-dark-regular.png"
+  },
+  {
+    "test": "testCallStatesInLightDarkAndAccessibilityText",
+    "name": "Connected dark regular",
+    "file": "testCallStatesInLightDarkAndAccessibilityText-connected-dark-regular.png"
+  },
+  {
+    "test": "testCallStatesInLightDarkAndAccessibilityText",
+    "name": "Muted on speaker dark regular",
+    "file": "testCallStatesInLightDarkAndAccessibilityText-muted-on-speaker-dark-regular.png"
+  },
+  {
+    "test": "testCallStatesInLightDarkAndAccessibilityText",
+    "name": "Ended dark regular",
+    "file": "testCallStatesInLightDarkAndAccessibilityText-ended-dark-regular.png"
+  },
+  {
+    "test": "testCallStatesInLightDarkAndAccessibilityText",
+    "name": "Connecting dark accessibility",
+    "file": "testCallStatesInLightDarkAndAccessibilityText-connecting-dark-accessibility.png"
+  },
+  {
+    "test": "testCallStatesInLightDarkAndAccessibilityText",
+    "name": "Connected dark accessibility",
+    "file": "testCallStatesInLightDarkAndAccessibilityText-connected-dark-accessibility.png"
+  },
+  {
+    "test": "testCallStatesInLightDarkAndAccessibilityText",
+    "name": "Muted on speaker dark accessibility",
+    "file": "testCallStatesInLightDarkAndAccessibilityText-muted-on-speaker-dark-accessibility.png"
+  },
+  {
+    "test": "testCallStatesInLightDarkAndAccessibilityText",
+    "name": "Ended dark accessibility",
+    "file": "testCallStatesInLightDarkAndAccessibilityText-ended-dark-accessibility.png"
+  },
+  {
+    "test": "testDraftRecoverySaveFeedbackAndSignOut",
+    "name": "Voice first home",
+    "file": "testDraftRecoverySaveFeedbackAndSignOut-voice-first-home.png"
+  },
+  {
+    "test": "testDraftRecoverySaveFeedbackAndSignOut",
+    "name": "Calling unavailable without a server key",
+    "file": "testDraftRecoverySaveFeedbackAndSignOut-calling-unavailable-without-a-server-key.png"
+  },
+  {
+    "test": "testDraftRecoverySaveFeedbackAndSignOut",
+    "name": "Your jobs",
+    "file": "testDraftRecoverySaveFeedbackAndSignOut-your-jobs.png"
+  },
+  {
+    "test": "testDraftRecoverySaveFeedbackAndSignOut",
+    "name": "Recent and other jobs",
+    "file": "testDraftRecoverySaveFeedbackAndSignOut-recent-and-other-jobs.png"
+  },
+  {
+    "test": "testLargeTextLayout",
+    "name": "Large text home",
+    "file": "testLargeTextLayout-large-text-home.png"
+  },
+  {
+    "test": "testLargeTextLayout",
+    "name": "Voice first home",
+    "file": "testLargeTextLayout-voice-first-home.png"
+  },
+  {
+    "test": "testLargeTextLayout",
+    "name": "Calling unavailable without a server key",
+    "file": "testLargeTextLayout-calling-unavailable-without-a-server-key.png"
+  },
+  {
+    "test": "testLargeTextLayout",
+    "name": "Your jobs",
+    "file": "testLargeTextLayout-your-jobs.png"
+  },
+  {
+    "test": "testLateNoteSavePreservesNewDraftAcrossNavigation",
+    "name": "Your jobs",
+    "file": "testLateNoteSavePreservesNewDraftAcrossNavigation-your-jobs.png"
+  }
+]

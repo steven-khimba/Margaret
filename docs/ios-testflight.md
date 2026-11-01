@@ -1,6 +1,88 @@
 # iOS TestFlight release
 
-Current candidate: **0.1.0 (2)**, bundle **ie.margaret.app**, Apple team **Q7B779J9VA**.
+Current candidate: **0.1.0 (10)**, bundle **ie.margaret.app**, Apple team **Q7B779J9VA**.
+
+On 1 November 2026, builds **2, 3, 4 and 5** were expired at the user’s request. Build 6 was the only verified active TestFlight build before this upload; it has not been expired by the build 7 release. Apple retains expired build records. Evidence: `artifacts/releases/testflight-older-builds-expired.jpg`; receipt: `artifacts/releases/testflight-older-builds-expired.json`.
+
+## Build 10 — accepted, Apple processing
+
+Apple accepted **0.1.0 (10)** at **22:10:45 UTC on 1 November 2026**, with `EXPORT SUCCEEDED`. **Do not upload build 10 again.** Apple processing and Margaret Internal assignment remain in progress.
+
+Build **0.1.0 (10)** carries the verified voice release below and adds the camera-purpose metadata required by the WebRTC SDK. Margaret makes audio-only calls and does not request camera access. Build 9 was accepted for upload but failed Apple processing with **90683**, missing `NSCameraUsageDescription`; it was never distributed. Evidence: `artifacts/releases/testflight-build-9-failed.png`.
+
+The final build 10 archive contains the camera and microphone purpose strings, native Apple entitlement, privacy manifests and live HTTPS service origin. Signature and exclusion of the debug auth URL passed. Application behaviour is unchanged from the final simulator-tested source. [What to Test](release-notes/0.1.0-10.md); receipt: `artifacts/releases/testflight-build-10.json`.
+
+## Build 9 — failed processing, superseded by build 10
+
+Build **0.1.0 (9)** adds **Call Margaret**, native WebRTC audio, call-context selection, microphone/mute/speaker controls and explicit review before saving a job by voice. Uncertain saves retain their operation key. The account and memory screens refresh server membership after business creation and provide keyboard Done and distinct correction-sheet close controls. [What to Test](release-notes/0.1.0-9.md); exact frozen source and signed archive: `artifacts/releases/testflight-build-9.json`.
+
+The matching API is live as Worker **3a42cf77-733c-4bbd-bb51-9e87f8b81cdd**, with a restricted server-only OpenAI key and voice enabled. Automatic learning and text generation remain disabled. A real OpenAI WebRTC call through the frozen Worker in local workerd saved one sample enquiry in private SQLite and confirmed hangup; this used recorded speech and an isolated workspace, not an iPhone microphone. Live HTTPS health, rendered app/asset hash, anonymous API denial and the separate marketing calculator passed.
+
+Release checks passed: `npm run check` (103 tests, 65 guard assertions), eight browser journeys, native lint, zero audit vulnerabilities and the Worker dry run. Thirty-three native unit tests passed. Five existing light UI journeys passed, and the corrected owner/memory keyboard/error journey passed on final source; screenshots cover light/dark and maximum text. Initial failing runs are retained in the receipt alongside their successful corrections. The simulator evidence does not establish physical-device installation, microphone, Bluetooth or earpiece acceptance.
+
+Apple accepted build 9 at **22:02:30 UTC on 1 November 2026**, with `EXPORT SUCCEEDED`. Apple subsequently rejected processing for the missing camera-purpose string. **Do not upload build 9 again; build 10 supersedes it.** The upload reported a missing WebRTC framework dSYM warning; the app package was accepted, while framework crash symbolication is limited.
+
+## Build 8 — distributed to Margaret Internal
+
+Build **0.1.0 (8)** removes routine job/note success messages. Loading uses reserved header space and button overlays, and saved notes sit below the composer. Useful errors, draft recovery and Undo remain available. [What to Test](release-notes/0.1.0-8.md); release receipt: `artifacts/releases/testflight-build-8.json`.
+
+Apple accepted **0.1.0 (8)** at **20:32:21 UTC on 1 November 2026**, with `EXPORT SUCCEEDED`. Do not upload build 8 again. Apple finished processing, the testing notes show **Saved**, and the iOS Builds page shows **Build 8 — Testing — Margaret Internal**, with the existing one tester. Evidence: `artifacts/releases/testflight-build-8-distributed.png` and `artifacts/releases/testflight-build-8-notes-saved.png`.
+
+Preflight passed: `npm run check` (81 tests, 65 guard assertions), seven browser journeys, native lint, zero audit vulnerabilities and the Worker dry run. The final simulator runs passed 18 native unit tests, six light UI journeys and three dark UI journeys. The held-request regression verifies identical editor and Save note frames through loading and delayed saving in both themes. Maximum accessibility text, keyboard, errors, Undo and relaunch were reviewed. See `.taste-skill/stable-layout/review.md`.
+
+The signed archive embeds the live HTTPS service origin and retains native Apple Sign In. Signature, version, bundle, icon/privacy resources, Apple entitlement/provisioning and exclusion of the debug URL override passed. No production backend code changed for this release. The existing live service passed HTTPS health and anonymous API denial checks. Physical-device installation and layout remain unverified.
+
+## Previous build 7 — distributed to Margaret Internal
+
+Apple accepted **0.1.0 (7)** at **19:46:16 UTC on 1 November 2026**, and Xcode completed with `EXPORT SUCCEEDED`. Do not upload build 7 again. Apple finished processing. App Store Connect now shows **Build 7 — Testing — Margaret Internal**, with the existing one tester; the testing notes show **Saved**. Browser access was restored and the final assignment was completed without adding testers or changing permissions. [What to Test](release-notes/0.1.0-7.md); release receipt: `artifacts/releases/testflight-build-7.json`. Evidence: `artifacts/releases/testflight-build-7-distributed.png` and `artifacts/releases/testflight-build-7-notes-saved.png`.
+
+Apple sign-in now uses the native iOS authorization controller directly over Margaret. The welcome says “Continue with:” once above Apple, Google, Microsoft and Email. The signed archive and provisioning profile both contain `com.apple.developer.applesignin`, and the HTTPS application origin is embedded. The source snapshot and hashes are recorded in the receipt; this release includes the checked uncommitted source.
+
+Preflight passed: `npm run check` (81 tests, 65 guard assertions), seven browser journeys, SwiftLint/Kotlin checks, zero audit vulnerabilities and the Worker dry run. The preceding native verification passed 18 unit tests and native Apple presentation/dismissal tests in light, dark and maximum accessibility text. The simulators have no Apple account, so native credential issuance and real-device login remain unverified.
+
+The backend audience update is live as Worker version `200de03f-4020-4560-a9ec-43b5aca9bfec`, with HTTPS, rendered-page, checked-asset, invalid-token rejection and private-API denial checks passed. The separate marketing calculator and API denial passed too. See `artifacts/releases/cloudflare-build-7-live.json`.
+
+## Previous build 6 — distributed to Margaret Internal
+
+Apple accepted the upload at **19:17:46 UTC on 1 November 2026**, with `EXPORT SUCCEEDED`. Apple finished processing, the testing notes show **Saved**, and the iOS Builds page shows **Build 6 — Testing — Margaret Internal**. The existing group has one tester; no testers or permissions were added. Evidence: `artifacts/releases/testflight-build-6-notes-saved.jpg` and `artifacts/releases/testflight-build-6-distributed.jpg`. Do not upload build 6 again.
+
+Build **0.1.0 (6)** fixes late note-save completion clearing a newer draft after navigation. Pending saves now remain visible across job views and prevent duplicate submissions; saved notes refresh when completion arrives. The current welcome also includes the separately requested Continue with buttons. [What to Test](release-notes/0.1.0-6.md).
+
+Preflight passed: `npm run check` (79 tests, 65 guard assertions), seven browser journeys, SwiftLint/Kotlin checks, all 13 native unit tests, five native UI journeys and a separate dark-mode delayed-save regression. The simulator tests cover large text, uncertain-save feedback, navigation and app restart. Screenshots and the visual review are in `.taste-skill/review-fixes/`. Audit reported zero vulnerabilities and the Worker dry run passed.
+
+The signed archive, HTTPS service URL, icon, privacy manifest and release configuration were verified. Native sources still matched the recorded source hashes immediately before upload. Exact source and binary hashes are in `artifacts/releases/testflight-build-6.json`. Tests used isolated fixture ports because another user-requested design task was running in the same checkout; production code and security configuration were unchanged by that isolation.
+
+The web/API fixes are live on `margaret-api.stevenkearney.workers.dev`: Gmail accepts both existing SQLite hexadecimal connection generations and UUIDs, and quote/assistant retries retain the original idempotency key after an uncertain response. Worker version: `f87703fb-21a7-4241-b64b-cd337320f91e`. See [Cloudflare verification](cloudflare-setup.md). Provider regressions used fixtures. Live workspace/provider sign-in and physical-device installation remain unverified.
+
+## Previous build 5 — distributed to Margaret Internal
+
+Apple accepted **0.1.0 (5)** at **18:49:37 UTC on 1 November 2026**, with `EXPORT SUCCEEDED`. Apple finished processing, the testing notes show **Saved**, and the iOS Builds page shows **Build 5 — Testing — Margaret Internal**. The existing group has one tester; no testers or permissions were added. Evidence: `artifacts/releases/testflight-build-5-notes-saved.jpg` and `artifacts/releases/testflight-build-5-distributed.jpg`. Do not upload build 5 again.
+
+Welcome now contains just **Margaret.** and plain Apple, Google, Microsoft and Email links. Email opens its own full-screen flow with Back; the entry is preserved when returning. Provider links call the existing external authentication flows directly. The tagline, Get started button and provider disclosure are removed. [What to Test](release-notes/0.1.0-5.md); screenshot review: `.taste-skill/welcome-links/review.md`.
+
+Verification: `npm run check` (77 tests, 65 guard assertions), five browser journeys, SwiftLint, all 12 native unit tests and four native UI journeys, plus dark portrait/landscape. Changed screens were reviewed at normal and maximum accessibility text. Audit found zero vulnerabilities and Worker dry run passed. The signed build, HTTPS service URL, icon, privacy manifest and release configuration were verified; exact source and binary hashes are in `artifacts/releases/testflight-build-5.json`. No Worker was published. Live provider/workspace sign-in and physical-device installation remain unverified.
+
+## Previous build 4 — distributed to Margaret Internal
+
+Apple accepted **0.1.0 (4)** at **18:35:13 UTC on 1 November 2026**. Xcode completed with `EXPORT SUCCEEDED`. Apple finished processing, the testing notes show **Saved**, and the iOS Builds page shows **Build 4 — Testing — Margaret Internal**. The existing group has one tester; no testers or permissions were added. Evidence: `artifacts/releases/testflight-build-4-notes-saved.jpg` and `artifacts/releases/testflight-build-4-distributed.jpg`. Do not upload build 4 again.
+
+The app now uses one native design system across welcome, sign-in, business setup/selection, jobs, enquiry entry, notes and account. Email leads sign-in, compact sheets expand when needed, fields retain their labels, and editable screens share one keyboard Done control. Saved notes and drafts have separate sections; the recent job is not duplicated in the other-jobs list. See the [native design rules](native-design.md), `.taste-skill/app-review/review.md` and [What to Test](release-notes/0.1.0-4.md).
+
+The signed release archive's bundle ID, version/build, Apple team, HTTPS service origin, icon, privacy manifest and exclusion of the Debug authentication override were verified. Exact source and executable hashes are recorded in `artifacts/releases/testflight-build-4.json`; this release includes the current uncommitted iOS source.
+
+Preflight passed: `npm run check` (77 tests and 65 guard assertions), five browser journeys, SwiftLint, all 12 native unit tests and four native UI journeys. The complete maximum-text journey passed on a 390-point light iPhone and a 440-point dark iPhone; portrait/landscape and all screen screenshots were reviewed. The final simulator suite ran sequentially on a fresh fixture server after concurrent runs reached the unchanged email-code rate limit. Audit found zero vulnerabilities; Worker dry run passed. Live HTTPS health returned 200 and anonymous jobs access returned 401 with valid TLS. No Worker was published in this design pass. These checks do not establish live workspace/provider sign-in or physical-device installation.
+
+## Previous build 3 — distributed to Margaret Internal
+
+Apple accepted **0.1.0 (3)** at **17:32:07 UTC on 1 November 2026** and reported “Uploaded package is processing”. Xcode completed with `EXPORT SUCCEEDED`. The new native welcome uses a centred wordmark, one primary Apple action and a separate sheet for Google, Microsoft and email codes. [What to Test](release-notes/0.1.0-3.md) is saved in App Store Connect; the portal shows **Saved**.
+
+The archive’s bundle ID, build/version, Apple team, HTTPS backend, signature, icon and privacy manifest were verified. The release binary excludes the Debug-only authentication URL override. The release includes the current uncommitted iOS source; its exact source snapshot and per-file hashes are recorded in `artifacts/releases/testflight-build-3.json`, alongside the executable hash. The snapshot is `apps/ios/.build/releases/Margaret-0.1.0-3-source.tar.gz`.
+
+Preflight passed: `npm run check` (68 tests and 46 guard assertions), five browser journeys, SwiftLint, all 12 native unit tests, zero moderate-or-higher audit findings, and the Worker dry run. Three native UI journeys and the final welcome layout review passed during the preceding design task. Live HTTPS health returned 200, and anonymous jobs access returned 401 with valid TLS. These checks do not establish live account or provider sign-in.
+
+**Distribution verified on 1 November 2026:** Apple finished processing build 3, and it is assigned to the existing **Margaret Internal** group with one tester. The iOS Builds page shows **Build 3 — Testing — Margaret Internal**. Evidence is saved in `artifacts/releases/testflight-build-3-notes-saved.jpg` and `artifacts/releases/testflight-build-3-distributed.jpg`. The Codex in-app browser connection recovered and completed the assignment. No new testers were invited or group settings changed. Physical-device installation and live workspace sign-in remain unverified. Do not upload build 3 again.
+
+## Previous build 2
 
 **Distributed to `stevenkearney@gmail.com`; invitation received in Gmail.** Apple accepted build 0.1.0 (2) at 16:35 UTC on 1 November 2026. The signed archive embeds `https://margaret-api.stevenkearney.workers.dev`; signature, bundle ID, version/build, icon and privacy manifest were verified. The source is commit `c30cc34aab6fe65d39c79ea4bbce863303549c36`, whose GitHub web/API, browser and native checks all passed.
 

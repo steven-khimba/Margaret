@@ -1,0 +1,12 @@
+{
+  "app": "Margaret: Jobs & Notes",
+  "appStoreId": "6829481757",
+  "version": "0.1.0",
+  "expiredBuilds": [2, 3, 4, 5],
+  "activeBuild": 6,
+  "activeStatus": "Testing",
+  "group": "Margaret Internal",
+  "verifiedAtUTC": "2026-11-01T19:23:08.271012+00:00",
+  "evidence": "artifacts/releases/testflight-older-builds-expired.jpg",
+  "action": "Expired superseded TestFlight builds at user request; no local archives deleted."
+}

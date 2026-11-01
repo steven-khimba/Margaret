@@ -2,13 +2,25 @@ import type { Database } from "../../../packages/db/src/index";
 import { z } from "zod";
 import { fail } from "./context";
 import { decrypt, encrypt, ProviderUnavailable } from "./providers";
-export interface GoogleTokens {
-  access_token: string;
-  refresh_token: string;
-  expires_at: number;
-  scope: string;
-}
-export async function googleJson(url: string, token: string) {
+// Generations are opaque consent identifiers. SQLite and existing PostgreSQL
+// connections use different encodings; preserve both without rewriting stored data.
+const connectionGeneration = z.union([
+  z.uuid(),
+  z.string().regex(/^[0-9a-f]{32}$/),
+]);
+export const googleTokens = z.object({
+  access_token: z.string().min(1),
+  refresh_token: z.string().min(1),
+  expires_at: z.number().finite(),
+  scope: z.string(),
+});
+export const tokenResponse = z.object({
+  access_token: z.string().min(1),
+  refresh_token: z.string().optional(),
+  expires_in: z.number().positive().optional(),
+  scope: z.string().optional(),
+});
+export async function googleJson(url: string, token: string): Promise<unknown> {
   const r = await fetch(url, {
     headers: { Authorization: "Bearer " + token },
     signal: AbortSignal.timeout(15000),
@@ -37,10 +49,9 @@ export async function mailboxToken(
   if (!connection) {
     throw new ProviderUnavailable("Gmail");
   }
-  const generation = z.string().uuid().parse(connection.generation);
-  const tokens = await decrypt<GoogleTokens>(
-    connection.encrypted_tokens,
-    env.TOKEN_KEY,
+  const generation = connectionGeneration.parse(connection.generation);
+  const tokens = googleTokens.parse(
+    await decrypt(z.string().parse(connection.encrypted_tokens), env.TOKEN_KEY),
   );
   if (tokens.expires_at > Date.now() + 60000) {
     return { token: tokens.access_token, generation };
@@ -62,7 +73,7 @@ export async function mailboxToken(
   if (!r.ok) {
     throw new ProviderUnavailable("Gmail access; reconnect your mailbox");
   }
-  const next: any = await r.json();
+  const next = tokenResponse.parse(await r.json());
   if (!next.access_token) {
     throw new ProviderUnavailable("Gmail access");
   }
@@ -89,7 +100,10 @@ export async function assertMailboxCurrent(
     "SELECT generation FROM connections WHERE business_id=$1 AND provider='google'",
     [businessId],
   );
-  if (!rows[0] || z.string().uuid().parse(rows[0].generation) !== generation) {
+  if (
+    !rows[0] ||
+    connectionGeneration.parse(rows[0].generation) !== generation
+  ) {
     fail(
       409,
       "Gmail access changed. Check the current connection and try again.",
@@ -100,16 +114,31 @@ export async function messageMetadata(token: string, messageId: string) {
   if (!/^[a-zA-Z0-9_-]{1,100}$/.test(messageId)) {
     throw new Error("Invalid message ID");
   }
-  const msg = await googleJson(
-    "https://gmail.googleapis.com/gmail/v1/users/me/messages/" +
-      messageId +
-      "?format=metadata&metadataHeaders=From&metadataHeaders=Subject&metadataHeaders=Date",
-    token,
-  );
+  const msg = z
+    .object({
+      id: z.string(),
+      threadId: z.string().optional(),
+      snippet: z.string().optional(),
+      payload: z
+        .object({
+          headers: z
+            .array(z.object({ name: z.string(), value: z.string() }))
+            .optional(),
+        })
+        .optional(),
+    })
+    .parse(
+      await googleJson(
+        "https://gmail.googleapis.com/gmail/v1/users/me/messages/" +
+          messageId +
+          "?format=metadata&metadataHeaders=From&metadataHeaders=Subject&metadataHeaders=Date",
+        token,
+      ),
+    );
   const header = (name: string) =>
     String(
       msg.payload?.headers?.find(
-        (h: any) => h.name.toLowerCase() === name.toLowerCase(),
+        (h) => h.name.toLowerCase() === name.toLowerCase(),
       )?.value || "",
     );
   return {

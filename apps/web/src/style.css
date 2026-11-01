@@ -400,3 +400,37 @@ h1,
   padding: 0 28px;
   color: var(--text);
 }
+
+.learning-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-block: 12px;
+}
+.panel[data-ui] > section {
+  margin-block: 32px;
+}
+.panel[data-ui] textarea {
+  min-height: 100px;
+}
+.panel[data-ui] input[type="checkbox"] {
+  width: auto;
+  margin-right: 8px;
+}
+.panel[data-ui] blockquote {
+  margin: 16px 0;
+  padding: 16px;
+  background: var(--surface);
+}
+
+.panel[data-ui] label:has(input[type="checkbox"]),
+.checkbox-field {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  font-weight: 400;
+}
+.checkbox-field input[type="checkbox"] {
+  width: auto;
+}

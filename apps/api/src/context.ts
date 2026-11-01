@@ -1,8 +1,10 @@
+import { jobRecord } from "../../../packages/domain/src/contracts";
 import { required } from "../../../packages/domain/src/required";
 import type { Hono } from "hono";
-import { HTTPException } from "hono/http-exception";
+import { fail } from "./http-error";
 import { type Principal } from "../../../packages/domain/src/index";
 import type { Database } from "../../../packages/db/src/index";
+import type { VoiceCalls } from "./voice-calls";
 export type Config = {
   db: Database;
   authenticate?: (
@@ -12,18 +14,14 @@ export type Config = {
   authHandler?: (request: Request) => Promise<Response>;
   local?: boolean;
   env: Record<string, string | undefined>;
+  voice?: VoiceCalls;
   publicUrl: string;
   // Supplied only by the private Durable Object gateway after session and membership checks.
   principal?: Principal;
   publicTokenScope?: string;
 };
 export const id = () => crypto.randomUUID();
-export function fail(
-  status: 400 | 401 | 403 | 404 | 409 | 503,
-  message: string,
-): never {
-  throw new HTTPException(status, { message });
-}
+export { fail };
 export const esc = (s: string) =>
   s.replace(/[&<>"']/g, (c) =>
     required(
@@ -69,7 +67,7 @@ export function createServices(
         ? [jobId, p.businessId, p.userId]
         : [jobId, p.businessId],
     );
-    return rows[0] || fail(404, "Job not found");
+    return jobRecord.passthrough().parse(rows[0] || fail(404, "Job not found"));
   };
   const office = (p: Principal) => {
     if (p.role === "crew") {

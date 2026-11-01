@@ -1,0 +1,62 @@
+[
+  {
+    "test": "MargaretUITests/testLearningReviewKeyboardAndErrors()",
+    "name": "Conversation unavailable error_0_EDF9BE02-7A85-4CA0-A84C-0C9A8447936B.png",
+    "file": "78AABD0C-5CB7-4576-A4EF-A0404544DA19.png"
+  },
+  {
+    "test": "MargaretUITests/testLearningReviewKeyboardAndErrors()",
+    "name": "Conversation keyboard_0_656D8783-6F4B-4AE5-ACBA-DC90663109B3.png",
+    "file": "1F89B6DF-53FC-472B-B23B-EE1BEDDF26BB.png"
+  },
+  {
+    "test": "MargaretUITests/testLearningReviewKeyboardAndErrors()",
+    "name": "Conversation disabled action_0_BED4CDE0-1EC1-43B1-B97E-024C510C7012.png",
+    "file": "7A9F78F7-2E20-4617-9D39-00ABA8F62A6E.png"
+  },
+  {
+    "test": "MargaretUITests/testLearningReviewKeyboardAndErrors()",
+    "name": "Memory correction sheet_0_0D85DC80-8C33-4514-9D96-79B965A94C95.png",
+    "file": "227E6EEA-3B06-4CF7-BBE1-BC189DCB3EB6.png"
+  },
+  {
+    "test": "MargaretUITests/testLearningReviewKeyboardAndErrors()",
+    "name": "Learning confirmed memory_0_ECA4FA9D-6904-471D-84D1-991A710A1A32.png",
+    "file": "5A4AC812-BF1B-4941-8BAF-85CB1F989240.png"
+  },
+  {
+    "test": "MargaretUITests/testLearningReviewKeyboardAndErrors()",
+    "name": "Learning keyboard_0_3B636C7C-EB5F-478B-A26E-ACFCA4658CF1.png",
+    "file": "6C441521-661C-4219-90D5-1F8BD4341F8A.png"
+  },
+  {
+    "test": "MargaretUITests/testLearningReviewKeyboardAndErrors()",
+    "name": "Learning empty and disabled_0_0673DC59-72A0-473D-B245-A0EAE65DCD53.png",
+    "file": "6ED00C3A-41BB-4C52-9C4E-B47D9CAB1F88.png"
+  },
+  {
+    "test": "MargaretUITests/testLearningReviewKeyboardAndErrors()",
+    "name": "Business setup keyboard_0_37C71CD3-DCC3-4719-8D2B-1165DCD6FEFF.png",
+    "file": "FF21AEC2-E017-4037-B098-5401BB8FBB7A.png"
+  },
+  {
+    "test": "MargaretUITests/testLearningReviewKeyboardAndErrors()",
+    "name": "Business setup_0_00ECEAD2-99EB-4B23-A2C2-0E275F5D1C93.png",
+    "file": "DA2008DB-6DFF-4E0E-9CEB-CE266D9CC09E.png"
+  },
+  {
+    "test": "MargaretUITests/testLearningReviewKeyboardAndErrors()",
+    "name": "Email code_0_1412C2D8-288D-4C69-95AE-EB4033C68622.png",
+    "file": "B2AD95D5-73A9-41CF-991A-E0B24E93E353.png"
+  },
+  {
+    "test": "MargaretUITests/testLearningReviewKeyboardAndErrors()",
+    "name": "Email sign-in screen_0_3F1C4CEE-7D8A-403A-8729-74F2A18C4506.png",
+    "file": "E2CBDC96-E4CF-42CF-8602-77716657E767.png"
+  },
+  {
+    "test": "MargaretUITests/testLearningReviewKeyboardAndErrors()",
+    "name": "Welcome sign-in buttons_0_F210A8DC-3CC1-490B-A02A-0CB66463B3C9.png",
+    "file": "784E0DD8-1754-49F5-A9EB-9809ACC3C5FF.png"
+  }
+]

@@ -1,0 +1,89 @@
+import { z } from "zod";
+import type { JobInput } from "../../../packages/domain/src/index";
+import { type Principal } from "../../../packages/domain/src/index";
+import { jobRecord } from "../../../packages/domain/src/contracts";
+import type { Database } from "../../../packages/db/src/index";
+import { type Services, id, fail } from "./context";
+import { digest } from "./providers";
+
+export async function insertJob(
+  tx: Database,
+  p: Principal,
+  input: z.infer<typeof JobInput>,
+  audit: Services["audit"],
+) {
+  const jobId = id();
+  const customerId = input.customerId ?? id();
+  let customerName = input.customer;
+  if (input.customerId) {
+    const row =
+      (
+        await tx.query(
+          "SELECT name FROM customers WHERE business_id=$1 AND id=$2",
+          [p.businessId, customerId],
+        )
+      ).rows[0] ?? fail(404, "Customer not found");
+    customerName = z.string().parse(row.name);
+  } else {
+    await tx.query(
+      "INSERT INTO customers(id,business_id,name,email,site) VALUES($1,$2,$3,$4,$5)",
+      [customerId, p.businessId, input.customer, input.email || "", input.site],
+    );
+  }
+  const { rows } = await tx.query(
+    "INSERT INTO jobs(id,business_id,customer,email,title,site,trade,customer_id) VALUES($1,$2,$3,$4,$5,$6,$7,$8) RETURNING *",
+    [
+      jobId,
+      p.businessId,
+      customerName,
+      input.email || "",
+      input.title,
+      input.site,
+      input.trade,
+      customerId,
+    ],
+  );
+  const job = jobRecord.passthrough().parse(rows[0]);
+  await audit(tx, p, "job.created", jobId);
+  return job;
+}
+
+/** The record, audit and replay result commit together. A lost HTTP reply can safely be retried. */
+export async function confirmedVoiceJob(
+  services: Services,
+  p: Principal,
+  operation: string,
+  input: z.infer<typeof JobInput>,
+) {
+  const key = "voice-job:" + operation;
+  const hash = await digest(JSON.stringify(input));
+  return services.scoped(p, async (tx) => {
+    await tx.query("SELECT id FROM businesses WHERE id=$1 FOR UPDATE", [
+      p.businessId,
+    ]);
+    const existing = (
+      await tx.query(
+        "SELECT user_id,input_hash,state,result FROM assistant_tasks WHERE business_id=$1 AND operation_id=$2",
+        [p.businessId, key],
+      )
+    ).rows[0];
+    if (existing) {
+      if (existing.user_id !== p.userId || existing.input_hash !== hash) {
+        fail(
+          409,
+          "This job confirmation already belongs to different details.",
+        );
+      }
+      if (existing.state !== "succeeded") {
+        fail(409, "This job confirmation is still pending.");
+      }
+      return jobRecord.passthrough().parse(existing.result);
+    }
+    const job = await insertJob(tx, p, input, services.audit);
+    await tx.query(
+      "INSERT INTO assistant_tasks(id,business_id,user_id,operation_id,input_hash,state,result) VALUES($1,$2,$3,$4,$5,'succeeded',$6)",
+      [id(), p.businessId, p.userId, key, hash, JSON.stringify(job)],
+    );
+    return job;
+  });
+}

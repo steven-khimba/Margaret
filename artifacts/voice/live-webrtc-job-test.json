@@ -1,0 +1,24 @@
+{
+  "testedAt": "2026-11-01T21:35:03.780Z",
+  "scope": "Real WebRTC media with synthetic speech and production VoiceCalls + confirmed-save routes; ephemeral test DB; no iPhone microphone",
+  "job": {
+    "id": "95df3bc6-3d19-4803-94f2-d9e0658a73f3",
+    "customer": "Test Customer",
+    "title": "Paint the garden gate",
+    "site": "Test Cottage"
+  },
+  "media": {
+    "connection": "connected",
+    "channel": "open",
+    "audio": [
+      {
+        "bytesReceived": 94967,
+        "totalSamplesReceived": 0
+      }
+    ],
+    "errors": []
+  },
+  "hangup": {
+    "ended": true
+  }
+}

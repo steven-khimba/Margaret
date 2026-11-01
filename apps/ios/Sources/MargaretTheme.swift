@@ -1,87 +1,91 @@
 import SwiftUI
 
-/// The Ionic iOS 27 reference expressed with native, adaptive materials.
-/// Content uses system grouped surfaces; the OS supplies glass to navigation.
+/// Shared roles for every native screen. Colour signals an outcome, not navigation.
 enum MargaretTheme {
-    static let accent = Color(uiColor: UIColor { traits in
-        traits.userInterfaceStyle == .dark
-            ? UIColor(red: 0.58, green: 0.84, blue: 0.68, alpha: 1)
-            : UIColor(red: 0.16, green: 0.36, blue: 0.26, alpha: 1)
+  static let ground = Color(uiColor: .systemBackground)
+  static let surface = Color(uiColor: .secondarySystemBackground)
+  static let ink = Color(uiColor: .label)
+  static let muted = Color(uiColor: .label).opacity(0.68)
+  static let controlOutline = Color(uiColor: .label).opacity(0.45)
+  static let accent = Color(
+    uiColor: UIColor { traits in
+      traits.userInterfaceStyle == .dark
+        ? UIColor(red: 0.58, green: 0.84, blue: 0.68, alpha: 1)
+        : UIColor(red: 0.16, green: 0.36, blue: 0.26, alpha: 1)
     })
-    static let onAccent = Color(uiColor: UIColor { traits in
-        traits.userInterfaceStyle == .dark
-            ? UIColor(red: 0.07, green: 0.16, blue: 0.11, alpha: 1)
-            : .white
+  static let danger = Color(
+    uiColor: UIColor { traits in
+      traits.userInterfaceStyle == .dark
+        ? UIColor(red: 1, green: 0.54, blue: 0.50, alpha: 1)
+        : UIColor(red: 0.71, green: 0.14, blue: 0.09, alpha: 1)
     })
+  static let margin: CGFloat = 24
+  static let gap: CGFloat = 28
+  static let controlHeight: CGFloat = 54
+  static let fieldRadius: CGFloat = 12
+  static let columnWidth: CGFloat = 600
 }
 
-struct MargaretPrimaryButton: ViewModifier {
-    func body(content: Content) -> some View {
-        if #available(iOS 26.0, *) {
-            content
-                .buttonStyle(.glassProminent)
-                .buttonBorderShape(.capsule)
-                .controlSize(.large)
-                .tint(MargaretTheme.accent)
-                .foregroundStyle(MargaretTheme.onAccent)
-        } else {
-            content
-                .buttonStyle(.borderedProminent)
-                .buttonBorderShape(.capsule)
-                .controlSize(.large)
-                .tint(MargaretTheme.accent)
-                .foregroundStyle(MargaretTheme.onAccent)
+struct MargaretButtonStyle: ButtonStyle {
+  var primary = true
+  var outlined = false
+  @Environment(\.isEnabled) private var isEnabled
+  @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+  func makeBody(configuration: Configuration) -> some View {
+    configuration.label
+      .font(.body.weight(.semibold))
+      .multilineTextAlignment(.center)
+      .fixedSize(horizontal: false, vertical: true)
+      .padding(.horizontal, 20)
+      .padding(.vertical, 16)
+      .frame(maxWidth: .infinity, minHeight: MargaretTheme.controlHeight)
+      .foregroundStyle(
+        primary && isEnabled
+          ? MargaretTheme.ground
+          : (outlined && isEnabled ? MargaretTheme.ink : MargaretTheme.muted)
+      )
+      .background(
+        primary ? (isEnabled ? MargaretTheme.ink : MargaretTheme.surface) : .clear,
+        in: RoundedRectangle(cornerRadius: MargaretTheme.fieldRadius)
+      )
+      .overlay {
+        if outlined && !primary {
+          RoundedRectangle(cornerRadius: MargaretTheme.fieldRadius)
+            .strokeBorder(
+              isEnabled ? MargaretTheme.controlOutline : MargaretTheme.surface, lineWidth: 1)
         }
-    }
+      }
+      .contentShape(Rectangle())
+      .opacity(configuration.isPressed ? 0.65 : 1)
+      .scaleEffect(configuration.isPressed && !reduceMotion ? 0.99 : 1)
+      .animation(reduceMotion ? nil : .easeOut(duration: 0.15), value: configuration.isPressed)
+  }
 }
 
 struct JobStatus: View {
-    let status: String
-    var body: some View {
-        Text(status.replacingOccurrences(of: "_", with: " ").capitalized)
-            .font(.caption.weight(.medium))
-            .foregroundStyle(MargaretTheme.accent)
-            .padding(.horizontal, 10)
-            .padding(.vertical, 5)
-            .background(MargaretTheme.accent.opacity(0.12), in: Capsule())
-            .fixedSize(horizontal: false, vertical: true)
-    }
+  let status: String
+  var body: some View {
+    Text(status.replacingOccurrences(of: "_", with: " ").capitalized)
+      .font(.caption.weight(.medium))
+      .foregroundStyle(MargaretTheme.muted)
+  }
 }
 
 struct JobRow: View {
-    let job: Job
-    @Environment(\.dynamicTypeSize) private var typeSize
-    var body: some View {
-        HStack(alignment: .top, spacing: 12) {
-            if !typeSize.isAccessibilitySize {
-                Text(String(job.customer.prefix(1)).uppercased())
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(MargaretTheme.accent)
-                    .frame(width: 40, height: 40)
-                    .background(Color(uiColor: .tertiarySystemFill), in: Circle())
-                    .accessibilityHidden(true)
-            }
-            VStack(alignment: .leading, spacing: 7) {
-                Text(job.title).font(.headline).foregroundStyle(.primary)
-                Text(job.customer).font(.subheadline).foregroundStyle(.secondary)
-                JobStatus(status: job.status)
-            }
-        }
-        .padding(.vertical, 8)
+  let job: Job
+  var body: some View {
+    HStack(alignment: .center, spacing: 16) {
+      VStack(alignment: .leading, spacing: 6) {
+        Text(job.title).font(.headline).foregroundStyle(MargaretTheme.ink)
+        Text(job.customer).font(.subheadline).foregroundStyle(MargaretTheme.muted)
+        JobStatus(status: job.status)
+      }
+      .frame(maxWidth: .infinity, alignment: .leading)
+      Image(systemName: "chevron.right")
+        .font(.footnote.weight(.medium)).foregroundStyle(MargaretTheme.muted)
     }
-}
-
-struct PilotNotice: View {
-    let text: String
-    var body: some View {
-        Label {
-            Text(text).fixedSize(horizontal: false, vertical: true)
-        } icon: {
-            Image(systemName: "internaldrive")
-        }
-        .font(.footnote)
-        .foregroundStyle(.secondary)
-        .labelStyle(.titleAndIcon)
-        .padding(.vertical, 4)
-    }
+    .padding(.vertical, 16)
+    .contentShape(Rectangle())
+  }
 }

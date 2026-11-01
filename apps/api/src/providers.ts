@@ -1,3 +1,4 @@
+import { z } from "zod";
 export class ProviderUnavailable extends Error {
   constructor(provider: string) {
     super(`${provider} is not connected. No external action was performed.`);
@@ -12,9 +13,13 @@ export async function digest(text: string) {
     .map((b) => b.toString(16).padStart(2, "0"))
     .join("");
 }
-export function canonical(value: any): string {
+export function canonical(value: unknown): string {
   if (value === null || typeof value !== "object") {
-    return JSON.stringify(value);
+    const serialized = JSON.stringify(value);
+    if (serialized === undefined) {
+      throw new Error("Value is not JSON serializable");
+    }
+    return serialized;
   }
   if (Array.isArray(value)) {
     return "[" + value.map(canonical).join(",") + "]";
@@ -23,7 +28,12 @@ export function canonical(value: any): string {
     "{" +
     Object.keys(value)
       .sort()
-      .map((k) => JSON.stringify(k) + ":" + canonical(value[k]))
+      .map(
+        (k) =>
+          JSON.stringify(k) +
+          ":" +
+          canonical(z.record(z.string(), z.unknown()).parse(value)[k]),
+      )
       .join(",") +
     "}"
   );
@@ -48,7 +58,10 @@ export async function encrypt(value: unknown, secret: string) {
     body: btoa(String.fromCharCode(...new Uint8Array(body))),
   });
 }
-export async function googleSend(accessToken: string, raw: string) {
+export async function googleSend(
+  accessToken: string,
+  raw: string,
+): Promise<unknown> {
   const r = await fetch(
     "https://gmail.googleapis.com/gmail/v1/users/me/messages/send",
     {
@@ -70,7 +83,7 @@ export async function xeroInvoices(
   tenantId: string,
   invoices: unknown,
   key: string,
-) {
+): Promise<unknown> {
   const r = await fetch("https://api.xero.com/api.xro/2.0/Invoices", {
     method: "POST",
     headers: {
@@ -87,8 +100,10 @@ export async function xeroInvoices(
   }
   return r.json();
 }
-export async function decrypt<T>(value: string, secret: string): Promise<T> {
-  const stored = JSON.parse(value);
+export async function decrypt(value: string, secret: string): Promise<unknown> {
+  const stored = z
+    .object({ v: z.literal(1), iv: z.string(), body: z.string() })
+    .parse(JSON.parse(value));
   if (stored.v !== 1) {
     throw new Error("Unsupported token key version");
   }

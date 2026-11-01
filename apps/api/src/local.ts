@@ -1,10 +1,11 @@
+import { processLearning } from "./learning-engine";
 import { DatabaseSync } from "node:sqlite";
 import { getMigrations } from "better-auth/db/migration";
 import { createAuth } from "./auth";
 import { authService, nativeSchema } from "./auth-native";
 import { migrationNames } from "../../../packages/db/src/migrations";
 import { serve } from "@hono/node-server";
-import { PGlite } from "@electric-sql/pglite";
+import { PGlite, type Transaction } from "@electric-sql/pglite";
 import { readFile, mkdir, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { createApp } from "./server";
@@ -15,8 +16,8 @@ const data =
 await mkdir(data, { recursive: true });
 try {
   process.loadEnvFile(fileURLToPath(new URL("../../../.env", import.meta.url)));
-} catch (e: any) {
-  if (e.code !== "ENOENT") {
+} catch (e: unknown) {
+  if (!(e instanceof Error) || !("code" in e) || e.code !== "ENOENT") {
     throw e;
   }
 }
@@ -24,8 +25,8 @@ if (!process.env.TOKEN_KEY) {
   const keyPath = data + "/token-key";
   try {
     process.env.TOKEN_KEY = await readFile(keyPath, "utf8");
-  } catch (e: any) {
-    if (e.code !== "ENOENT") {
+  } catch (e: unknown) {
+    if (!(e instanceof Error) || !("code" in e) || e.code !== "ENOENT") {
       throw e;
     }
     process.env.TOKEN_KEY = btoa(
@@ -55,9 +56,12 @@ await pg.transaction(async (tx) => {
     await tx.query("INSERT INTO schema_migrations(name) VALUES($1)", [name]);
   }
 });
-const adapt = (p: any): Database => ({
-  query: (sql, params) => p.query(sql, params),
-  transaction: (fn) => p.transaction((tx: any) => fn(adapt(tx))),
+const adapt = (p: PGlite | Transaction): Database => ({
+  query: (sql, params) => p.query<Record<string, unknown>>(sql, params),
+  transaction: (fn) =>
+    "transaction" in p
+      ? p.transaction((tx: Transaction) => fn(adapt(tx)))
+      : fn(adapt(p)),
 });
 const db = adapt(pg);
 await db.query(
@@ -109,3 +113,17 @@ serve(
       `Margaret local API http://127.0.0.1:${info.port} — sign-in required`,
     ),
 );
+
+// The local composition root drives the same durable jobs as production.
+let processingLearning = false;
+setInterval(() => {
+  if (processingLearning) {
+    return;
+  }
+  processingLearning = true;
+  processLearning(db, "local-business", process.env)
+    .catch(() => console.error("learning_worker_failed"))
+    .finally(() => {
+      processingLearning = false;
+    });
+}, 5000).unref();

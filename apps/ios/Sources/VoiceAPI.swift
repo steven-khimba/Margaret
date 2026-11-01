@@ -1,0 +1,65 @@
+import Foundation
+
+struct VoiceAvailability: Decodable { let available: Bool }
+struct VoiceAnswer: Decodable {
+  let operation: String
+  let sdp: String
+  let expiresAt: Double
+}
+struct VoiceEnded: Decodable { let ended: Bool }
+struct VoiceOffer: Encodable {
+  let operation: String
+  let sdp: String
+  var context = LearningSelection()
+  var excludeLearning = false
+}
+struct VoiceServiceFailure: Decodable, LocalizedError {
+  let error: String
+  var errorDescription: String? { error }
+}
+
+/// Credentials are captured at call start, so late cleanup cannot target another account.
+@MainActor struct VoiceAPI {
+  var context = LearningSelection()
+  var excludeLearning = false
+  let send: (String, String, (any Encodable)?) async throws -> Data
+  func available() async throws -> Bool {
+    try await JSONDecoder().decode(VoiceAvailability.self, from: send("api/voice", "GET", nil))
+      .available
+  }
+  func connect(operation: String, sdp: String) async throws -> VoiceAnswer {
+    try await JSONDecoder().decode(
+      VoiceAnswer.self,
+      from: send(
+        "api/voice/sessions", "POST",
+        VoiceOffer(
+          operation: operation, sdp: sdp, context: context, excludeLearning: excludeLearning)))
+  }
+  func saveJob(_ proposal: VoiceJobProposal) async throws -> Job {
+    try await JSONDecoder().decode(
+      Job.self,
+      from: send(
+        "api/voice/jobs", "POST",
+        VoiceJobSubmission(operation: proposal.operation, job: proposal.details)))
+  }
+  func end(operation: String) async throws -> Bool {
+    try await JSONDecoder().decode(
+      VoiceEnded.self, from: send("api/voice/sessions/\(operation)/end", "POST", nil)
+    ).ended
+  }
+}
+
+enum VoiceError: LocalizedError {
+  case unavailable, microphone, connection, ended, unconfirmed
+  var errorDescription: String? {
+    switch self {
+    case .unavailable:
+      "Calling Margaret isn’t set up yet. Your jobs and written notes are available."
+    case .microphone:
+      "Microphone access is off. Enable it for Margaret in iPhone Settings to make a call."
+    case .connection: "The call couldn’t connect. Check your connection and try again."
+    case .ended: "The call ended. You can call Margaret again."
+    case .unconfirmed: "The microphone is off. The server disconnect couldn’t be confirmed."
+    }
+  }
+}

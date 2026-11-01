@@ -16,7 +16,7 @@ NSRect(x: 0, y: 0, width: 1024, height: 1024).fill()
 let font = NSFont(name: "Georgia", size: 640) ?? NSFont.boldSystemFont(ofSize: 640)
 let attributes: [NSAttributedString.Key: Any] = [
   .font: font,
-  .foregroundColor: NSColor(calibratedRed: 0.97, green: 0.95, blue: 0.88, alpha: 1),
+  .foregroundColor: NSColor(calibratedRed: 0.97, green: 0.95, blue: 0.88, alpha: 1)
 ]
 let letter = "M" as NSString
 let size = letter.size(withAttributes: attributes)

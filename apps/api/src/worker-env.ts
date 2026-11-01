@@ -27,6 +27,10 @@ export interface WorkerEnv {
   PUBLIC_URL: string;
   OPENAI_API_KEY?: string;
   ENABLE_LIVE?: string;
+  ENABLE_ASSISTANT?: string;
+  ENABLE_LEARNING?: string;
+  LEARNING_MODE?: string;
+  LEARNING_TASK_CAP?: string;
   REASONING_MODEL?: string;
   AI_TASK_CAP?: string;
   GOOGLE_CLIENT_ID?: string;

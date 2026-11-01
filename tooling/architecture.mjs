@@ -1,4 +1,7 @@
 import ts from "typescript";
+import { checkNativePolicy } from "./native-policy.mjs";
+import { checkSourceRestrictions } from "./source-restrictions.mjs";
+import { checkSiteGraph } from "./site-graph.mjs";
 import { readFile, readdir } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { relative, join } from "node:path";
@@ -21,12 +24,17 @@ async function walk(dir) {
       continue;
     const path = join(dir, entry.name);
     if (entry.isDirectory()) await walk(path);
-    else if (/\.(ts|tsx|astro)$/.test(path)) await check(path);
+    else if (/\.([cm]?[jt]sx?|astro)$/.test(path)) await check(path);
   }
 }
 async function check(path) {
   const source = await readFile(path, "utf8"),
     file = relative(root, path).replaceAll("\\", "/");
+  if (/^(apps|packages)\//.test(file) && /\.[cm]?jsx?$/.test(file)) {
+    problems.push(
+      `${file}: runtime source must use TypeScript so typed lint cannot be bypassed.`,
+    );
+  }
   const sf = ts.createSourceFile(
     file,
     source,
@@ -54,37 +62,11 @@ async function check(path) {
             .slice(0, 16);
         debt[key] = (debt[key] || 0) + 1;
       }
-      if (
-        ts.isCallExpression(n) &&
-        ts.isIdentifier(n.expression) &&
-        n.expression.text === "fetch" &&
-        file.startsWith("apps/web/src/") &&
-        file !== "apps/web/src/client.ts"
-      )
-        problems.push(`${file}: all browser HTTP must use client.ts.`);
-      if (
-        ts.isIdentifier(n) &&
-        n.text === "process" &&
-        file.startsWith("packages/domain/")
-      )
-        problems.push(`${file}: domain code cannot read process state.`);
-      if (
-        ts.isCallExpression(n) &&
-        ts.isIdentifier(n.expression) &&
-        n.expression.text === "fetch" &&
-        file.startsWith("packages/")
-      )
-        problems.push(`${file}: shared packages cannot perform network IO.`);
       ts.forEachChild(n, visit);
     }
     visit(sf);
+    checkSourceRestrictions(sf, file, problems);
   }
-  if (
-    file.startsWith("apps/") &&
-    /src\//.test(file) &&
-    /eslint-disable|@ts-ignore|@ts-nocheck/.test(source)
-  )
-    problems.push(`${file}: inline suppression is forbidden.`);
   if (file.startsWith("apps/web/") || file.startsWith("apps/site/")) {
     if (
       /\b(?:OPENAI_API_KEY|GOOGLE_CLIENT_SECRET|TOKEN_KEY|MIGRATION_DATABASE_URL)\b/.test(
@@ -97,6 +79,8 @@ async function check(path) {
   }
 }
 for (const dir of ["apps", "packages", "scripts", "tests"]) await walk(dir);
+await checkSiteGraph(problems);
+await checkNativePolicy(problems);
 const siteConfig = ts.parseConfigFileTextToJson(
   "apps/site/wrangler.jsonc",
   await readFile("apps/site/wrangler.jsonc", "utf8"),

@@ -7,18 +7,19 @@ export function SignIn({ onSignedIn }: { onSignedIn: () => Promise<void> }) {
   const [sent, setSent] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  async function run(action: () => Promise<void>) {
+  function run(action: () => Promise<void>) {
     setBusy(true);
     setError("");
-    try {
-      await action();
-    } catch (e) {
-      setError(
-        e instanceof Error ? e.message : "Sign-in could not be completed.",
-      );
-    } finally {
-      setBusy(false);
-    }
+    Promise.resolve()
+      .then(action)
+      .finally(() => setBusy(false))
+      .catch((error: unknown) => {
+        setError(
+          error instanceof Error
+            ? error.message
+            : "Sign-in could not be completed.",
+        );
+      });
   }
   return (
     <div className="auth-screen">
@@ -36,7 +37,7 @@ export function SignIn({ onSignedIn }: { onSignedIn: () => Promise<void> }) {
             key={provider}
             disabled={busy}
             onClick={() =>
-              void run(async () => {
+              run(async () => {
                 const callback = new URL(location.href);
                 callback.searchParams.delete("signin");
                 callback.searchParams.delete("error");
@@ -61,7 +62,7 @@ export function SignIn({ onSignedIn }: { onSignedIn: () => Promise<void> }) {
       <form
         onSubmit={(e) => {
           e.preventDefault();
-          void run(async () => {
+          run(async () => {
             if (sent) {
               await authRequest("/sign-in/email-otp", "POST", {
                 email,

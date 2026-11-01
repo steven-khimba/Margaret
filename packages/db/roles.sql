@@ -28,3 +28,5 @@ REVOKE CREATE ON SCHEMA public FROM margaret_quote_owner;
 REVOKE ALL ON FUNCTION public_quote(text) FROM PUBLIC;
 REVOKE ALL ON FUNCTION accept_public_quote(text,text) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION public_quote(text),accept_public_quote(text,text) TO margaret_runtime;
+
+GRANT SELECT,INSERT,UPDATE,DELETE ON customers,learning_scopes,learning_settings,conversations,conversation_items,learning_sources,learning_jobs,learning_evidence,learning_usage,memory_suppressions,generated_drafts TO margaret_runtime;

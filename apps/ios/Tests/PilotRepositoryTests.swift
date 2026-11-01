@@ -1,4 +1,5 @@
 import XCTest
+import os
 
 @testable import Margaret
 
@@ -9,7 +10,11 @@ final class PilotRepositoryTests: XCTestCase {
   }
   func testEnquiryAndNotesSurviveRepositoryRestart() async throws {
     let url = location()
-    let repository = PilotRepository(fileURL: url)
+    let writes = OSAllocatedUnfairLock(initialState: [Data.WritingOptions]())
+    let repository = PilotRepository(fileURL: url) { data, target, options in
+      writes.withLock { $0.append(options) }
+      try data.write(to: target, options: options)
+    }
     try await repository.createEnquiry(
       customer: "  Test customer  ", title: " Paint hall ", site: "Dublin")
     let snapshot = try await repository.load()
@@ -20,7 +25,17 @@ final class PilotRepositoryTests: XCTestCase {
     let notes = try await restarted.notes(jobID: job.id)
     XCTAssertEqual(notes.map(\.body), ["Two coats."])
     let attributes = try FileManager.default.attributesOfItem(atPath: url.path)
-    XCTAssertEqual(attributes[.protectionKey] as? FileProtectionType, .complete)
+    let requested = writes.withLock { $0 }
+    XCTAssertEqual(requested.count, 2)
+    for options in requested {
+      XCTAssertTrue(options.contains(.atomic))
+      XCTAssertTrue(options.contains(.completeFileProtection))
+    }
+    // Simulators do not expose Data Protection metadata. Verify actual metadata
+    // whenever the filesystem supports it, and the write contract on every run.
+    if let protection = attributes[.protectionKey] as? String {
+      XCTAssertEqual(protection, FileProtectionType.complete.rawValue)
+    }
   }
   func testConcurrentEnquiriesDoNotOverwriteEachOther() async throws {
     let repository = PilotRepository(fileURL: location())

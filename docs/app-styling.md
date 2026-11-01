@@ -46,3 +46,13 @@ Final web inspection at 1440, 768, and 390px reported zero failures. Its one des
 ## Required sign-in
 
 The web and iOS entry screens now offer Apple, Google, Microsoft and one-time email code sign-in, using the existing grouped surfaces and system typography. Access to the workspace requires a verified session. Updated screenshots and validation boundaries are described in `docs/authentication.md`; prior standalone simulator captures above remain historical.
+
+## Minimal native welcome
+
+The native sign-in screen now uses a centred Margaret wordmark in the system serif, an unboxed welcome, one primary Apple action and a secondary “More ways to sign in” action. Google, Microsoft and the email-code form open in a native sheet. Sending a code simplifies the sheet to the code task. Typed email and code values survive sheet dismissal. Busy states prevent duplicate actions and dismissal; errors stay beside the sign-in controls. The backend and provider integrations are unchanged.
+
+The design-taste app direction is Editorial greeting, seed `1318796537`, with no redraws. It adapts the existing system palette and type to a single native column; the serif has one job, Margaret’s name. The idea is less admin expressed as one decision at a time. Controls have at least 56pt targets, feedback respects reduced motion, and Dynamic Type can wrap and scroll. Native navigation retains the existing OS material. Review notes and screenshots are under `.taste-skill/welcome/`; no imagery or invented product data was added.
+
+Verification: `npm run check` passed, including 68 tests and 46 guard assertions. All five browser journeys passed. SwiftLint reported zero violations, and the signed simulator build passed. The three native UI tests passed, covering email-code sign-in, preserving an email across sheet dismissal, business setup, job/note recovery, sign-out, maximum accessibility text and portrait/landscape layouts (`/tmp/margaret-welcome-ui-final.xcresult`). After a final text-contrast adjustment, the focused portrait/landscape test passed again (`/tmp/margaret-welcome-layout-verified.xcresult`). Visual review covered 390pt and 440pt portrait screens and 956pt landscape, in light/dark appearance and large text. The full-screen capture helper avoids XCTest’s incorrectly cropped landscape app screenshots.
+
+This is local and simulator evidence using the test backend. The browser-only taste inspector and linter cannot inspect SwiftUI, so no DOM inspection pass is claimed. No live provider acceptance, physical-device installation, deployment or TestFlight update was performed.

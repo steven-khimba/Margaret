@@ -1,0 +1,12 @@
+included:
+  - apps/ios/Sources
+  - apps/ios/Tests
+  - apps/ios/UITests
+  - scripts/ios-icon.swift
+opt_in_rules:
+  - force_unwrapping
+  - empty_count
+  - empty_string
+  - explicit_init
+  - fatal_error_message
+  - identical_operands

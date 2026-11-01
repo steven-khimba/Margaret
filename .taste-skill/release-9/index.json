@@ -1,0 +1,237 @@
+[
+  {
+    "test": "LearningVisualTests/testLearningScreensInLightDarkAndAccessibility()",
+    "name": "Call context true true_0_D22143B4-E4DB-479F-9F33-8E1A665408D1.png",
+    "file": "050FAC38-0DFC-40DE-9091-0B0917A89756.png"
+  },
+  {
+    "test": "LearningVisualTests/testLearningScreensInLightDarkAndAccessibility()",
+    "name": "Conversation true true_0_D9013783-CFD5-4DF8-B210-445B0838F897.png",
+    "file": "50A73426-0411-4847-A9AD-56EF2EDFEECD.png"
+  },
+  {
+    "test": "LearningVisualTests/testLearningScreensInLightDarkAndAccessibility()",
+    "name": "Learning true true_0_D14A4D9B-E512-4BAF-99B3-D6C77ABB6D62.png",
+    "file": "7706692A-10FD-4521-B816-CFDE65EDA329.png"
+  },
+  {
+    "test": "LearningVisualTests/testLearningScreensInLightDarkAndAccessibility()",
+    "name": "Call context true false_0_3092F35A-C53C-4328-A7D5-FB1B3C2F0497.png",
+    "file": "7AF84C7C-EBC1-4D56-A996-BA0A6DF9CED9.png"
+  },
+  {
+    "test": "LearningVisualTests/testLearningScreensInLightDarkAndAccessibility()",
+    "name": "Conversation true false_0_C77FD9F0-3D91-46F0-A097-578D8185D6D5.png",
+    "file": "AEC20EEF-E3C4-4CF7-B0F3-63779D36259E.png"
+  },
+  {
+    "test": "LearningVisualTests/testLearningScreensInLightDarkAndAccessibility()",
+    "name": "Learning true false_0_3974D9FF-BB61-40F7-8893-708488C3CE2F.png",
+    "file": "9D2547B5-BBF9-4892-AB7B-318590C33311.png"
+  },
+  {
+    "test": "LearningVisualTests/testLearningScreensInLightDarkAndAccessibility()",
+    "name": "Call context false true_0_27555EBE-0706-4807-97DB-1AC5F08FA656.png",
+    "file": "C038E9C3-8C20-4929-A0C4-BF5FE65BAD65.png"
+  },
+  {
+    "test": "LearningVisualTests/testLearningScreensInLightDarkAndAccessibility()",
+    "name": "Conversation false true_0_3116AB3A-003A-4CE3-AB09-F81096636BA5.png",
+    "file": "CF69EA2D-8BF4-4984-94BD-5E1E29FB9E63.png"
+  },
+  {
+    "test": "LearningVisualTests/testLearningScreensInLightDarkAndAccessibility()",
+    "name": "Learning false true_0_EA51965A-6395-4822-92F6-CB0EE845B90B.png",
+    "file": "B003BD30-DBB4-4919-8963-EFE84A390DA3.png"
+  },
+  {
+    "test": "LearningVisualTests/testLearningScreensInLightDarkAndAccessibility()",
+    "name": "Call context false false_0_64A6CB7E-7E86-4D78-A312-AA16C98389E1.png",
+    "file": "A0AB47AA-1C4C-454D-9667-79C304615D3B.png"
+  },
+  {
+    "test": "LearningVisualTests/testLearningScreensInLightDarkAndAccessibility()",
+    "name": "Conversation false false_0_BA80AD08-62D8-4E6D-ABC6-AFA5C3CB25B8.png",
+    "file": "CFB047E9-5B68-4E64-A226-E202195F7DC4.png"
+  },
+  {
+    "test": "LearningVisualTests/testLearningScreensInLightDarkAndAccessibility()",
+    "name": "Learning false false_0_1833B749-6941-4E85-B102-F2BCB62029AF.png",
+    "file": "516A3251-E409-4E96-A080-B059E718415D.png"
+  },
+  {
+    "test": "VoiceJobVisualTests/testJobReviewSavingAndErrorInLightDarkAndLargeText()",
+    "name": "Save error lower dark accessibility_0_DC9240E1-7CD9-4F7C-9D30-B35725694B20.png",
+    "file": "30ACFCC6-7277-4AF5-8C6C-13B54454BE14.png"
+  },
+  {
+    "test": "VoiceJobVisualTests/testJobReviewSavingAndErrorInLightDarkAndLargeText()",
+    "name": "Save error dark accessibility_0_A3326431-692E-4AEA-975A-548188387A2A.png",
+    "file": "E0A4E301-4571-42FA-8C95-26F6F3975DEF.png"
+  },
+  {
+    "test": "VoiceJobVisualTests/testJobReviewSavingAndErrorInLightDarkAndLargeText()",
+    "name": "Saving job dark accessibility_0_398FD422-F712-4717-9C1C-CF3C62795E9E.png",
+    "file": "3EB5A3D3-25B0-4F18-B161-EDA46B527F78.png"
+  },
+  {
+    "test": "VoiceJobVisualTests/testJobReviewSavingAndErrorInLightDarkAndLargeText()",
+    "name": "Review job dark accessibility_0_F74C0EB2-02FA-42C1-A405-FC3BDB2C3DAF.png",
+    "file": "2CE5293C-72F4-4899-BAE7-C301B9F036E0.png"
+  },
+  {
+    "test": "VoiceJobVisualTests/testJobReviewSavingAndErrorInLightDarkAndLargeText()",
+    "name": "Save error lower dark regular_0_D090BF0B-ABD4-4F0D-A8B0-47FD663DC3C5.png",
+    "file": "7BA42166-6439-4971-A72D-040E883B251A.png"
+  },
+  {
+    "test": "VoiceJobVisualTests/testJobReviewSavingAndErrorInLightDarkAndLargeText()",
+    "name": "Save error dark regular_0_686DFBA5-D368-4322-890F-A89965BCEE92.png",
+    "file": "FA6A26B7-156C-48F4-8CB0-D56A19A53DD3.png"
+  },
+  {
+    "test": "VoiceJobVisualTests/testJobReviewSavingAndErrorInLightDarkAndLargeText()",
+    "name": "Saving job dark regular_0_CEAF093C-D1C4-4699-A1D0-F88BEFB83468.png",
+    "file": "1F31580C-6B0A-479A-91BE-FF6A663AF504.png"
+  },
+  {
+    "test": "VoiceJobVisualTests/testJobReviewSavingAndErrorInLightDarkAndLargeText()",
+    "name": "Review job dark regular_0_F6E1EE9B-3A56-4842-BBC5-17A1486CC651.png",
+    "file": "75F2806B-DC64-4E6C-A0C7-4320988B672C.png"
+  },
+  {
+    "test": "VoiceJobVisualTests/testJobReviewSavingAndErrorInLightDarkAndLargeText()",
+    "name": "Save error lower light accessibility_0_6148D17C-5059-4A8C-AC97-07FD597121BF.png",
+    "file": "51467231-436E-4A5F-B07B-726FDDD9C077.png"
+  },
+  {
+    "test": "VoiceJobVisualTests/testJobReviewSavingAndErrorInLightDarkAndLargeText()",
+    "name": "Save error light accessibility_0_03E769D8-2951-47B0-B8F6-99957C911F6B.png",
+    "file": "E4AFF4F5-C7ED-43C1-A8E8-12CB57926044.png"
+  },
+  {
+    "test": "VoiceJobVisualTests/testJobReviewSavingAndErrorInLightDarkAndLargeText()",
+    "name": "Saving job light accessibility_0_C8179809-00D8-4591-8799-A6AFCC61BF53.png",
+    "file": "0D2CB8DD-145C-428F-AE38-714EA04B40AA.png"
+  },
+  {
+    "test": "VoiceJobVisualTests/testJobReviewSavingAndErrorInLightDarkAndLargeText()",
+    "name": "Review job light accessibility_0_6C6CFD9D-37FC-4D9B-931B-981061F92EAB.png",
+    "file": "5BDE394D-37C2-4C84-9078-BCFDFA1FB0AE.png"
+  },
+  {
+    "test": "VoiceJobVisualTests/testJobReviewSavingAndErrorInLightDarkAndLargeText()",
+    "name": "Save error lower light regular_0_0F4978B5-1B8E-4B1A-B6E6-9F7F0D23F482.png",
+    "file": "761A4154-40DB-4A4C-8C3A-D396F555A61D.png"
+  },
+  {
+    "test": "VoiceJobVisualTests/testJobReviewSavingAndErrorInLightDarkAndLargeText()",
+    "name": "Save error light regular_0_77779B0E-F515-492D-A705-60D817AF83FC.png",
+    "file": "EFB160C7-E441-4356-8AE8-93859B2D09D8.png"
+  },
+  {
+    "test": "VoiceJobVisualTests/testJobReviewSavingAndErrorInLightDarkAndLargeText()",
+    "name": "Saving job light regular_0_3B7058A9-1D90-4CB1-8B24-C31A115E58E1.png",
+    "file": "4D1CADD7-E934-474A-B885-A67615F80C68.png"
+  },
+  {
+    "test": "VoiceJobVisualTests/testJobReviewSavingAndErrorInLightDarkAndLargeText()",
+    "name": "Review job light regular_0_873BDDB4-FE27-468E-BB15-410DC3105C2E.png",
+    "file": "7594FA0F-52E8-4B22-81F4-DB726CA9BB82.png"
+  },
+  {
+    "test": "MargaretUITests/testDraftRecoverySaveFeedbackAndSignOut()",
+    "name": "Your account_0_620CB7F6-48E8-4015-82CA-00B8E84E0E35.png",
+    "file": "DD6B1F61-732B-4EF2-863F-24EFE923F69F.png"
+  },
+  {
+    "test": "MargaretUITests/testDraftRecoverySaveFeedbackAndSignOut()",
+    "name": "Recent and other jobs_0_1D0895B0-DCF6-4A69-8F8A-2D6D2F9B6521.png",
+    "file": "3614AB91-FEF4-4DA9-B5E4-F79EF30E5FA9.png"
+  },
+  {
+    "test": "MargaretUITests/testDraftRecoverySaveFeedbackAndSignOut()",
+    "name": "Restored saved job_0_6D229127-752D-4F5F-9116-9D1E17521DCF.png",
+    "file": "4A0C0F47-C093-4519-816A-43C3FA51BE22.png"
+  },
+  {
+    "test": "MargaretUITests/testDraftRecoverySaveFeedbackAndSignOut()",
+    "name": "Saved note_0_AD329A8B-0E85-400A-AB86-2007F375CC33.png",
+    "file": "ED451375-B181-4ECE-9BCE-0B22AD4A4130.png"
+  },
+  {
+    "test": "MargaretUITests/testDraftRecoverySaveFeedbackAndSignOut()",
+    "name": "Cleared note with undo_0_49D57DD7-C389-4E7B-9282-7A1F84A26C0F.png",
+    "file": "E321B65C-049A-4B56-A7FD-5FEDB34AA244.png"
+  },
+  {
+    "test": "MargaretUITests/testDraftRecoverySaveFeedbackAndSignOut()",
+    "name": "Pick up where you left off_0_3996D5AE-7A7A-49F2-AD4C-A6E240CB3373.png",
+    "file": "188468AC-6254-4FB6-BC72-98189CB95A7F.png"
+  },
+  {
+    "test": "MargaretUITests/testDraftRecoverySaveFeedbackAndSignOut()",
+    "name": "Note kept after connection failure_0_6B884143-91DE-42C1-9E21-2906DD5714B7.png",
+    "file": "48F9A259-65FD-4DE0-B5BF-D177348C91E9.png"
+  },
+  {
+    "test": "MargaretUITests/testDraftRecoverySaveFeedbackAndSignOut()",
+    "name": "Note keyboard_0_CB923777-55C1-410B-AA66-B9480C99C0FD.png",
+    "file": "29AD248A-7520-4822-95D4-63CFF4E9AC37.png"
+  },
+  {
+    "test": "MargaretUITests/testDraftRecoverySaveFeedbackAndSignOut()",
+    "name": "New job details_0_2FC076AE-2CDA-4D22-9BDB-01FB69AFE226.png",
+    "file": "F87BD854-DCA9-4325-8631-BE89501B98EB.png"
+  },
+  {
+    "test": "MargaretUITests/testDraftRecoverySaveFeedbackAndSignOut()",
+    "name": "Add a job_0_44737512-011A-48FD-AF91-0F5F90514DBE.png",
+    "file": "4A0FDCDB-17A6-4DBB-8C37-DD0579CB5E2E.png"
+  },
+  {
+    "test": "MargaretUITests/testDraftRecoverySaveFeedbackAndSignOut()",
+    "name": "Empty job form_0_8893151D-99D1-4A64-97BC-84693211EE46.png",
+    "file": "FBD2986C-E234-44BF-9FAE-A14177BA9994.png"
+  },
+  {
+    "test": "MargaretUITests/testDraftRecoverySaveFeedbackAndSignOut()",
+    "name": "Your jobs_0_F999E46D-288D-4867-864C-C239C42FE32C.png",
+    "file": "9B5D9EAF-6675-4CDC-9BFD-98DBAE31C7A0.png"
+  },
+  {
+    "test": "MargaretUITests/testDraftRecoverySaveFeedbackAndSignOut()",
+    "name": "Calling unavailable without a server key_0_E6900E79-55EB-4224-991D-E9C5982DBCE0.png",
+    "file": "C87F7FBB-6C19-46B5-B870-AB3B6189EE32.png"
+  },
+  {
+    "test": "MargaretUITests/testDraftRecoverySaveFeedbackAndSignOut()",
+    "name": "Voice first home_0_EA0EB703-DB18-4659-BEAC-DD72FCB50078.png",
+    "file": "F6AA6519-A8C2-444C-AFE1-E564C917D67E.png"
+  },
+  {
+    "test": "MargaretUITests/testDraftRecoverySaveFeedbackAndSignOut()",
+    "name": "Business setup keyboard_0_C746AC4B-720C-4649-8B6A-EAAED8CABC47.png",
+    "file": "5B2DFB64-E554-4597-A054-0381C16BCC0A.png"
+  },
+  {
+    "test": "MargaretUITests/testDraftRecoverySaveFeedbackAndSignOut()",
+    "name": "Business setup_0_6739E7F7-69A5-4590-9FBA-3C6F7598B651.png",
+    "file": "DF70AE43-6E9F-49DB-B9B7-2FCEA1EF5245.png"
+  },
+  {
+    "test": "MargaretUITests/testDraftRecoverySaveFeedbackAndSignOut()",
+    "name": "Email code_0_AA581E7E-6967-4501-B5D9-81CBC5F018A7.png",
+    "file": "E63750CC-5E3D-46E6-A6D4-4BA20EF05E2F.png"
+  },
+  {
+    "test": "MargaretUITests/testDraftRecoverySaveFeedbackAndSignOut()",
+    "name": "Email sign-in screen_0_CC24BE39-0DC2-45CD-98BD-5D436E4E090A.png",
+    "file": "46B1E736-6442-4060-A866-C4AF064F36F4.png"
+  },
+  {
+    "test": "MargaretUITests/testDraftRecoverySaveFeedbackAndSignOut()",
+    "name": "Welcome sign-in buttons_0_B8AAC537-EE10-4F49-9376-4DDA3CAC8B41.png",
+    "file": "BBD5A7CB-4FB4-4A34-83AA-2955A5F137EE.png"
+  }
+]

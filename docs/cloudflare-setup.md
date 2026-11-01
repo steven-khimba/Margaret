@@ -1,8 +1,20 @@
 # Margaret application service — 1 November 2026
 
-Status: **Cloudflare-only backend deployed; live sign-in and provider verification pending**.
+Status: **Cloudflare-only backend deployed; Apple provider configured; successful user sign-in and workspace verification pending**.
 
 The application origin is <https://margaret-api.stevenkearney.workers.dev>. The marketing Worker at <https://margaret.khimba.ai> remains separate and has no business database binding.
+
+## Native Apple sign-in backend deployed — 1 November 2026
+
+Worker version `200de03f-4020-4560-a9ec-43b5aca9bfec` now accepts Apple's native iOS bundle audience `ie.margaret.app` alongside the existing web Services ID. Better Auth continues to verify Apple's signature, issuer, time claims and nonce. Existing web Apple redirects remain valid; no database migration, credential change or business-storage change was required.
+
+Release checks passed: `npm run check` (81 tests, 65 guard assertions), seven browser journeys, native lint, zero audit vulnerabilities and the Worker dry run. Live TLS, rendered sign-in, checked JavaScript assets, health, anonymous API denial, anonymous session and rejection of a fabricated Apple identity all passed. The separate marketing page, calculator (€450.00), pilot page and private-API denial also passed. Receipt: `artifacts/releases/cloudflare-build-7-live.json`; rendered evidence: `artifacts/releases/cloudflare-build-7-rendered.png`. Successful real-device native Apple sign-in remains unverified.
+
+## Previous review fixes deployed — 1 November 2026
+
+The application Worker and web assets were deployed as version `f87703fb-21a7-4241-b64b-cd337320f91e`. Gmail consent-generation validation now accepts both existing PostgreSQL UUIDs and Cloudflare SQLite hex identifiers, retaining exact generation comparisons and reconnect fencing. No data migration or connection reset was required. Quote and assistant retries retain their operation key after an uncertain response, scoped to the business and exact request content; a validated success ends the operation.
+
+Verification passed: `npm run check` (79 tests and 65 guard assertions), seven browser journeys including lost-response recovery, zero audit vulnerabilities and a Worker dry run. The browser suite used a separate fixture port because another native test session was active. Live HTTPS checks returned 200 for the page and health, 401/no-store for anonymous workspace routes, and null for the anonymous session. The deployed JavaScript hash matches the checked build and the live sign-in screen renders. The separate marketing hostname, calculator (€450.00), pilot page and private-API denial all passed. Evidence: `artifacts/releases/cloudflare-build-6-live.json` and `artifacts/releases/cloudflare-build-6-rendered.jpg`. Gmail and assistant regressions used fixtures; no live mailbox or assistant request was made.
 
 ## Provisioned
 
@@ -24,7 +36,7 @@ The previous deployed Worker version `40f4c9e3-5f9e-4aee-9832-b8bece38da07` serv
 
 1. Completed: `npm run check` passed (68 tests, strict types, architecture, 36 guard assertions, contracts, builds and artifact checks); five browser journeys passed; audit reported zero vulnerabilities; Worker dry run passed; directory migration and Durable Object deployment succeeded. The focused migration was additionally checked from an isolated Git index snapshot: the complete baseline gate, 68 tests, five browser journeys and Worker dry run passed. This snapshot was deployed separately so concurrent native/tooling edits are not part of the release.
 2. HTTPS, anonymous API denial, the rendered application and real email delivery are verified. User code entry is pending. Verify workspace creation, jobs, notes, isolation and session revocation after sign-in. Local captured-email tests do not prove live business storage.
-3. Register Margaret's Apple, Google and Microsoft login applications and install their secrets. Callback URLs are the application origin plus `/auth/callback/apple`, `/auth/callback/google`, and `/auth/callback/microsoft`. No provider credentials are configured yet.
+3. Apple completed at 18:39 UTC on 1 November 2026: Services ID `ie.margaret.app.auth` is associated with `ie.margaret.app`; its exact HTTPS callback is registered and both Apple credentials are installed as Worker secrets. The secret change deployed version `b6b47c8d-9453-4c73-95c9-2e52fa086b2c`, retaining the existing Worker code and assets. The live native start now returns 302 to Apple, and Apple's rendered page identifies Margaret. User authentication and the return to the iPhone remain unverified. See the [Apple configuration, evidence and expiry receipt](apple-sign-in.md). Google and Microsoft still need registration and credentials; their callback paths remain `/auth/callback/google` and `/auth/callback/microsoft`.
 4. [TestFlight distribution](ios-testflight.md) is complete for `stevenkearney@gmail.com`: Margaret Internal has build 0.1.0 (2) and one invited tester; the invitation arrived in Gmail. Physical-device installation and live workspace verification remain pending. Its embedded backend URL matches this application origin.
 
 Do not put credentials into chat, tracked configuration, screenshots or release notes. Cloudflare Email Routing forwards messages to an existing inbox; it does not create a separate mailbox application.

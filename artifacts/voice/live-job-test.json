@@ -1,0 +1,34 @@
+{
+  "testedAt": "2026-11-01T21:33:16.780Z",
+  "provider": "OpenAI GPT-Live + Responses",
+  "input": "Synthetic spoken audio, PCM16 mono 24kHz",
+  "audioSeconds": 8.932208333333334,
+  "outputAudioBytes": 953280,
+  "job": {
+    "id": "5a766007-ad88-44bc-940f-cf693394bbe6",
+    "title": "paint the garden gate",
+    "customer": "Test Customer",
+    "site": "Test Cottage",
+    "status": "enquiry",
+    "version": 1,
+    "email": "",
+    "published_quote_id": null
+  },
+  "jobsSaved": 1,
+  "idempotentReplay": true,
+  "otherBusinessJobs": 0,
+  "usage": {
+    "seconds": 20
+  },
+  "events": {
+    "session.started": 1,
+    "session.output_audio.delta": 199,
+    "session.input_transcript.delta": 25,
+    "session.delegation.created": 1,
+    "response.event": 55,
+    "session.output_transcript.delta": 23,
+    "session.usage.updated": 1,
+    "session.closed": 1
+  },
+  "scope": "Real provider WebSocket audio and production confirmed-save handler; isolated in-memory PostgreSQL. Save confirmation simulated under explicit test approval. Not an iPhone microphone/WebRTC test."
+}
