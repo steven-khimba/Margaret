@@ -1,0 +1,37 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "margaret-api",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-10-30",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 0.1,
+    // Quote URLs contain bearer credentials. Keep only sanitized application logs.
+    "logs": { "enabled": true, "invocation_logs": false },
+    "traces": { "enabled": false },
+  },
+  "assets": {
+    "directory": "../web/dist",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "not_found_handling": "single-page-application",
+  },
+  "d1_databases": [
+    {
+      "binding": "AUTH_DB",
+      "database_name": "margaret-auth",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "../../packages/db/auth-migrations",
+    },
+  ],
+  "send_email": [{ "name": "EMAIL" }],
+  "vars": {
+    "AUTH_EMAIL_FROM": "",
+    "WEB_ORIGIN": "",
+    "PUBLIC_URL": "",
+    "ENABLE_LIVE": "false",
+  },
+  // Add a real HYPERDRIVE binding after provisioning an EU Neon database with a runtime role.
+  // Requests intentionally fail closed without this binding. Never substitute production credentials locally.
+}

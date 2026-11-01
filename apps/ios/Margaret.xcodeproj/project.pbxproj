@@ -1,0 +1,562 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0B3FC17F778BB26EAA4395E0 /* AuthSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E3CFB75F6D2D18C8EFC016B /* AuthSession.swift */; };
+		3F647E09184152A5470BB327 /* WebSignIn.swift in Sources */ = {isa = PBXBuildFile; fileRef = 570C09C9B81F5F29BC54A30F /* WebSignIn.swift */; };
+		47050EF3634F82C61AF8681F /* SessionKeychain.swift in Sources */ = {isa = PBXBuildFile; fileRef = 943290620ADDC78A941344D5 /* SessionKeychain.swift */; };
+		4F0BEAA1ADD2EBED1A508EBE /* MargaretUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BCB3AEB61C7DA3DB5352C46 /* MargaretUITests.swift */; };
+		546AB555129218CAF0761B5F /* MargaretApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78C26D9CD550A6B337542687 /* MargaretApp.swift */; };
+		60AEF6436B3ABCEC2673E5BD /* JobView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB866A2AFFD9007E1FEA2237 /* JobView.swift */; };
+		7BDAFCB5253311919ECEBDA3 /* AuthSessionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0635218A0AC6E9444C2B17A /* AuthSessionTests.swift */; };
+		957BBF51D2622FE00C09060F /* PilotRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6F9C6B5A2F5520C872DFEAA /* PilotRepository.swift */; };
+		9D905001A36E1CFED3775F3F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 2D7A8D0B716896D466073493 /* Assets.xcassets */; };
+		B314E1FB67D6661AAD25267F /* EnquiryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26FB63971FC0BA7250CBC06C /* EnquiryView.swift */; };
+		C463739C280A63D635E423E2 /* MargaretTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = CFBE990BD0DD9CFEDAB96343 /* MargaretTheme.swift */; };
+		D864823090C09C25A1886DA8 /* MargaretStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B9FEED37D34D33EC59BAE9D /* MargaretStore.swift */; };
+		E614C710A74AE34AA0A9ADBC /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 2206E2FA782455769261237C /* PrivacyInfo.xcprivacy */; };
+		F46549927A2897A17D047906 /* SignInView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3372C895D2317CDF0683CCF /* SignInView.swift */; };
+		FC1CB0CE31B99717C116B995 /* PilotRepositoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83B5ACF436184E6F2119DDB0 /* PilotRepositoryTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		2BCE80F0C26E21DD3C448693 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 3E1F22CDB20AD2C2DE77657C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A519488ED9FEE7580BD79B3A;
+			remoteInfo = Margaret;
+		};
+		469E5A88BB6AC6A4C2A69874 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 3E1F22CDB20AD2C2DE77657C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A519488ED9FEE7580BD79B3A;
+			remoteInfo = Margaret;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		0B8D26D782A5365FCCA6AC09 /* Margaret.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Margaret.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		2206E2FA782455769261237C /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		26FB63971FC0BA7250CBC06C /* EnquiryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EnquiryView.swift; sourceTree = "<group>"; };
+		2D7A8D0B716896D466073493 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		570C09C9B81F5F29BC54A30F /* WebSignIn.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebSignIn.swift; sourceTree = "<group>"; };
+		6B9FEED37D34D33EC59BAE9D /* MargaretStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MargaretStore.swift; sourceTree = "<group>"; };
+		6BCB3AEB61C7DA3DB5352C46 /* MargaretUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MargaretUITests.swift; sourceTree = "<group>"; };
+		6E3CFB75F6D2D18C8EFC016B /* AuthSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthSession.swift; sourceTree = "<group>"; };
+		78C26D9CD550A6B337542687 /* MargaretApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MargaretApp.swift; sourceTree = "<group>"; };
+		83B5ACF436184E6F2119DDB0 /* PilotRepositoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PilotRepositoryTests.swift; sourceTree = "<group>"; };
+		943290620ADDC78A941344D5 /* SessionKeychain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionKeychain.swift; sourceTree = "<group>"; };
+		A0635218A0AC6E9444C2B17A /* AuthSessionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthSessionTests.swift; sourceTree = "<group>"; };
+		A3372C895D2317CDF0683CCF /* SignInView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignInView.swift; sourceTree = "<group>"; };
+		BB866A2AFFD9007E1FEA2237 /* JobView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JobView.swift; sourceTree = "<group>"; };
+		C6F9C6B5A2F5520C872DFEAA /* PilotRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PilotRepository.swift; sourceTree = "<group>"; };
+		CB0E564892629418203D94C3 /* MargaretUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = MargaretUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		CC2007824A8AC02DF1887952 /* MargaretTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = MargaretTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		CFBE990BD0DD9CFEDAB96343 /* MargaretTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MargaretTheme.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		40E3C9695D35E2BBCA80B841 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				2D7A8D0B716896D466073493 /* Assets.xcassets */,
+				6E3CFB75F6D2D18C8EFC016B /* AuthSession.swift */,
+				26FB63971FC0BA7250CBC06C /* EnquiryView.swift */,
+				BB866A2AFFD9007E1FEA2237 /* JobView.swift */,
+				78C26D9CD550A6B337542687 /* MargaretApp.swift */,
+				6B9FEED37D34D33EC59BAE9D /* MargaretStore.swift */,
+				CFBE990BD0DD9CFEDAB96343 /* MargaretTheme.swift */,
+				C6F9C6B5A2F5520C872DFEAA /* PilotRepository.swift */,
+				2206E2FA782455769261237C /* PrivacyInfo.xcprivacy */,
+				943290620ADDC78A941344D5 /* SessionKeychain.swift */,
+				A3372C895D2317CDF0683CCF /* SignInView.swift */,
+				570C09C9B81F5F29BC54A30F /* WebSignIn.swift */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		56D43D035D976C5BEB69CBDE /* UITests */ = {
+			isa = PBXGroup;
+			children = (
+				6BCB3AEB61C7DA3DB5352C46 /* MargaretUITests.swift */,
+			);
+			path = UITests;
+			sourceTree = "<group>";
+		};
+		7845451164EF3112850E3446 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				0B8D26D782A5365FCCA6AC09 /* Margaret.app */,
+				CC2007824A8AC02DF1887952 /* MargaretTests.xctest */,
+				CB0E564892629418203D94C3 /* MargaretUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		D7919E853A5D249537B07B69 = {
+			isa = PBXGroup;
+			children = (
+				40E3C9695D35E2BBCA80B841 /* Sources */,
+				E2BCBF4C5A01F1906B54739D /* Tests */,
+				56D43D035D976C5BEB69CBDE /* UITests */,
+				7845451164EF3112850E3446 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		E2BCBF4C5A01F1906B54739D /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				A0635218A0AC6E9444C2B17A /* AuthSessionTests.swift */,
+				83B5ACF436184E6F2119DDB0 /* PilotRepositoryTests.swift */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		578F064415796E73F8C7ABA8 /* MargaretTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AF31B0766DA1F1B577670B39 /* Build configuration list for PBXNativeTarget "MargaretTests" */;
+			buildPhases = (
+				F2F88B51FC40162D47FEB8C9 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				1C00711CA73557F442415609 /* PBXTargetDependency */,
+			);
+			name = MargaretTests;
+			packageProductDependencies = (
+			);
+			productName = MargaretTests;
+			productReference = CC2007824A8AC02DF1887952 /* MargaretTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		7B198E8AA44C903CD9FFA64B /* MargaretUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B963E2B16D90F6436057364B /* Build configuration list for PBXNativeTarget "MargaretUITests" */;
+			buildPhases = (
+				9269A46E6CE7D17EA34EA76C /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				F36142BE7800AA52B9BA516D /* PBXTargetDependency */,
+			);
+			name = MargaretUITests;
+			packageProductDependencies = (
+			);
+			productName = MargaretUITests;
+			productReference = CB0E564892629418203D94C3 /* MargaretUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		A519488ED9FEE7580BD79B3A /* Margaret */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9B2115AFEB382C758BFAD68A /* Build configuration list for PBXNativeTarget "Margaret" */;
+			buildPhases = (
+				3FF8B4B10BBE9B5E285770CB /* Sources */,
+				689F386489A960C8FE200360 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Margaret;
+			packageProductDependencies = (
+			);
+			productName = Margaret;
+			productReference = 0B8D26D782A5365FCCA6AC09 /* Margaret.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		3E1F22CDB20AD2C2DE77657C /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					578F064415796E73F8C7ABA8 = {
+						DevelopmentTeam = Q7B779J9VA;
+						ProvisioningStyle = Automatic;
+					};
+					7B198E8AA44C903CD9FFA64B = {
+						DevelopmentTeam = Q7B779J9VA;
+						ProvisioningStyle = Automatic;
+						TestTargetID = A519488ED9FEE7580BD79B3A;
+					};
+					A519488ED9FEE7580BD79B3A = {
+						DevelopmentTeam = Q7B779J9VA;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = E69BA0F0251ACEE45E5C71B2 /* Build configuration list for PBXProject "Margaret" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = D7919E853A5D249537B07B69;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 7845451164EF3112850E3446 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A519488ED9FEE7580BD79B3A /* Margaret */,
+				578F064415796E73F8C7ABA8 /* MargaretTests */,
+				7B198E8AA44C903CD9FFA64B /* MargaretUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		689F386489A960C8FE200360 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9D905001A36E1CFED3775F3F /* Assets.xcassets in Resources */,
+				E614C710A74AE34AA0A9ADBC /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		3FF8B4B10BBE9B5E285770CB /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0B3FC17F778BB26EAA4395E0 /* AuthSession.swift in Sources */,
+				B314E1FB67D6661AAD25267F /* EnquiryView.swift in Sources */,
+				60AEF6436B3ABCEC2673E5BD /* JobView.swift in Sources */,
+				546AB555129218CAF0761B5F /* MargaretApp.swift in Sources */,
+				D864823090C09C25A1886DA8 /* MargaretStore.swift in Sources */,
+				C463739C280A63D635E423E2 /* MargaretTheme.swift in Sources */,
+				957BBF51D2622FE00C09060F /* PilotRepository.swift in Sources */,
+				47050EF3634F82C61AF8681F /* SessionKeychain.swift in Sources */,
+				F46549927A2897A17D047906 /* SignInView.swift in Sources */,
+				3F647E09184152A5470BB327 /* WebSignIn.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9269A46E6CE7D17EA34EA76C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4F0BEAA1ADD2EBED1A508EBE /* MargaretUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F2F88B51FC40162D47FEB8C9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7BDAFCB5253311919ECEBDA3 /* AuthSessionTests.swift in Sources */,
+				FC1CB0CE31B99717C116B995 /* PilotRepositoryTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		1C00711CA73557F442415609 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A519488ED9FEE7580BD79B3A /* Margaret */;
+			targetProxy = 469E5A88BB6AC6A4C2A69874 /* PBXContainerItemProxy */;
+		};
+		F36142BE7800AA52B9BA516D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A519488ED9FEE7580BD79B3A /* Margaret */;
+			targetProxy = 2BCE80F0C26E21DD3C448693 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		2C7DB1123C21DEC7B2CF4524 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = Q7B779J9VA;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARGARET_SERVICE_URL = "";
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		A1BB556C14955C25A5EEF078 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = Q7B779J9VA;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARGARET_SERVICE_URL = "";
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		C01006C79983BA85C70C1044 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = ie.margaret.app.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Margaret;
+			};
+			name = Debug;
+		};
+		C826BB71519A1B482FA820EC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Info-Debug.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = ie.margaret.app;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		C944D07457D00DD5591B8C64 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = ie.margaret.app;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		D4D6CB399E75306E5D014CD9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = ie.margaret.app.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Margaret;
+			};
+			name = Release;
+		};
+		D9B46448BF1AE7420A69C828 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = ie.margaret.app.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Margaret.app/Margaret";
+			};
+			name = Debug;
+		};
+		E690979BA711D86AAF30D1DD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = ie.margaret.app.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Margaret.app/Margaret";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		9B2115AFEB382C758BFAD68A /* Build configuration list for PBXNativeTarget "Margaret" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C826BB71519A1B482FA820EC /* Debug */,
+				C944D07457D00DD5591B8C64 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		AF31B0766DA1F1B577670B39 /* Build configuration list for PBXNativeTarget "MargaretTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D9B46448BF1AE7420A69C828 /* Debug */,
+				E690979BA711D86AAF30D1DD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		B963E2B16D90F6436057364B /* Build configuration list for PBXNativeTarget "MargaretUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C01006C79983BA85C70C1044 /* Debug */,
+				D4D6CB399E75306E5D014CD9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E69BA0F0251ACEE45E5C71B2 /* Build configuration list for PBXProject "Margaret" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A1BB556C14955C25A5EEF078 /* Debug */,
+				2C7DB1123C21DEC7B2CF4524 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 3E1F22CDB20AD2C2DE77657C /* Project object */;
+}

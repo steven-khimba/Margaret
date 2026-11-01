@@ -1,0 +1,83 @@
+import { z } from "zod";
+export type Role = "owner" | "admin" | "crew";
+export type Principal = { userId: string; businessId: string; role: Role };
+export const JobInput = z.object({
+  customer: z.string().trim().min(1).max(160),
+  email: z.email().optional().or(z.literal("")),
+  title: z.string().trim().min(1).max(200),
+  site: z.string().max(500).default(""),
+  trade: z
+    .enum(["painting", "plumbing", "tree_garden", "unspecified"])
+    .default("painting"),
+});
+export const NoteInput = z.object({
+  text: z.string().trim().min(1).max(10000),
+});
+export const QuoteInput = z.object({
+  version: z.number().int().positive(),
+  lines: z
+    .array(
+      z.object({
+        description: z.string().trim().min(1).max(500),
+        quantity: z.number().int().positive().max(10000),
+        unitMinor: z.number().int().nonnegative().max(100000000),
+        taxBps: z.number().int().min(0).max(10000).default(0),
+      }),
+    )
+    .min(1)
+    .max(100),
+  terms: z
+    .string()
+    .max(5000)
+    .default("Valid for 30 days. Additional work requires agreement."),
+});
+export type QuoteLines = z.infer<typeof QuoteInput>["lines"];
+export function totals(lines: QuoteLines) {
+  let net = 0n,
+    tax = 0n;
+  for (const l of lines) {
+    if (
+      ![l.quantity, l.unitMinor, l.taxBps].every(
+        (value) => Number.isSafeInteger(value) && value >= 0,
+      )
+    ) {
+      throw new Error("Amounts must be nonnegative safe integers");
+    }
+    const n = BigInt(l.quantity) * BigInt(l.unitMinor);
+    net += n;
+    tax += (n * BigInt(l.taxBps) + 5000n) / 10000n;
+  }
+  if (net + tax > BigInt(Number.MAX_SAFE_INTEGER)) {
+    throw new Error("Amount exceeds supported precision");
+  }
+  return { net: Number(net), tax: Number(tax), total: Number(net + tax) };
+}
+export const JobStatus = z.enum([
+  "enquiry",
+  "visit_planned",
+  "quoted",
+  "accepted",
+  "in_progress",
+  "completed",
+  "cancelled",
+]);
+const transitions: Record<string, string[]> = {
+  enquiry: ["visit_planned", "quoted", "cancelled"],
+  visit_planned: ["quoted", "cancelled"],
+  quoted: ["accepted", "cancelled"],
+  accepted: ["in_progress", "cancelled"],
+  in_progress: ["completed", "cancelled"],
+  completed: [],
+  cancelled: [],
+};
+export function canTransition(from: string, to: string) {
+  return transitions[from]?.includes(to) ?? false;
+}
+export function canApprove(role: Role) {
+  return role === "owner";
+}
+export function formatMoney(minor: number, currency = "EUR") {
+  return new Intl.NumberFormat("en-IE", { style: "currency", currency }).format(
+    minor / 100,
+  );
+}

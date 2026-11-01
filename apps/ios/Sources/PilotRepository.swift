@@ -1,0 +1,84 @@
+import Foundation
+
+struct Job: Codable, Identifiable, Sendable {
+  let id: String
+  let title: String
+  let customer: String
+  let site: String
+  let status: String
+}
+struct SiteNote: Codable, Identifiable, Sendable {
+  let id: String
+  let body: String
+}
+struct PilotSnapshot: Codable, Sendable {
+  var version = 1
+  var jobs: [Job] = []
+  var notes: [String: [SiteNote]] = [:]
+}
+enum PilotError: LocalizedError {
+  case invalidField(String)
+  case jobUnavailable
+  case unsupportedVersion
+  var errorDescription: String? {
+    switch self {
+    case .invalidField(let field): "Check the \(field) and try again."
+    case .jobUnavailable: "This job is unavailable. Go back and refresh the job list."
+    case .unsupportedVersion:
+      "These records need a newer version of Margaret. Your saved data has not been changed."
+    }
+  }
+}
+actor PilotRepository {
+  private let fileURL: URL
+  init(fileURL: URL = URL.applicationSupportDirectory.appending(path: "margaret-pilot.json")) {
+    self.fileURL = fileURL
+  }
+  func load() throws -> PilotSnapshot {
+    let data: Data
+    do { data = try Data(contentsOf: fileURL) } catch CocoaError.fileReadNoSuchFile {
+      return PilotSnapshot()
+    }
+    let snapshot = try JSONDecoder().decode(PilotSnapshot.self, from: data)
+    guard snapshot.version == 1 else { throw PilotError.unsupportedVersion }
+    return snapshot
+  }
+  func createEnquiry(customer: String, title: String, site: String) throws {
+    let job = Job(
+      id: UUID().uuidString,
+      title: try Self.field(title, name: "work requested", max: 200),
+      customer: try Self.field(customer, name: "customer", max: 160),
+      site: try Self.field(site, name: "site address", max: 500, required: false), status: "enquiry"
+    )
+    var snapshot = try load()
+    snapshot.jobs.insert(job, at: 0)
+    try save(snapshot)
+  }
+  func notes(jobID: String) throws -> [SiteNote] {
+    let snapshot = try load()
+    guard snapshot.jobs.contains(where: { $0.id == jobID }) else { throw PilotError.jobUnavailable }
+    return snapshot.notes[jobID] ?? []
+  }
+  func addNote(jobID: String, text: String) throws {
+    let body = try Self.field(text, name: "site note", max: 10_000)
+    var snapshot = try load()
+    guard snapshot.jobs.contains(where: { $0.id == jobID }) else { throw PilotError.jobUnavailable }
+    snapshot.notes[jobID, default: []].append(SiteNote(id: UUID().uuidString, body: body))
+    try save(snapshot)
+  }
+  private func save(_ snapshot: PilotSnapshot) throws {
+    try FileManager.default.createDirectory(
+      at: fileURL.deletingLastPathComponent(), withIntermediateDirectories: true)
+    try JSONEncoder().encode(snapshot).write(
+      to: fileURL, options: [.atomic, .completeFileProtection])
+  }
+  private static func field(_ value: String, name: String, max: Int, required: Bool = true) throws
+    -> String
+  {
+    let trimmed = value.trimmingCharacters(in: .whitespacesAndNewlines)
+    guard trimmed.count <= max, !required || !trimmed.isEmpty else {
+      throw PilotError.invalidField(name)
+    }
+    return trimmed
+  }
+}

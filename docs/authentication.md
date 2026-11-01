@@ -1,0 +1,60 @@
+# Required sign-in
+
+The web and iOS sources require an authenticated session before opening a workspace. The available methods are Apple, Google, Microsoft and a six-digit email code. Codes expire after five minutes; successful use consumes the code. The configured attempt limit is five, with an additional three authentication requests per minute per client on OTP endpoints.
+
+Cloudflare Workers runs Better Auth 1.7.15. Cloudflare D1 stores accounts, hashed email codes, sessions, rate limits and temporary native handoff grants. Cloudflare Email Service sends codes. This replaces Auth0 and the implicit development-owner access path. The existing business API still uses tenant-scoped PostgreSQL through Cloudflare Hyperdrive; business data has not been migrated into D1.
+
+## Sessions and isolation
+
+The browser uses an HttpOnly session cookie. iOS stores its bearer session in Keychain, scoped to the service URL, with `WhenUnlockedThisDeviceOnly` protection. Apple, Google and Microsoft open a system authentication browser; the return URL contains only a one-time code and state. An atomic, 60-second handoff exchange requires the original PKCE verifier before returning a session token. Logout revokes the server session. Expired sessions return users to sign-in and unmount the workspace.
+
+Account linking by matching provider email is disabled. Microsoft email is not an authorization identity. Workspace access continues to resolve server-side from membership records, with business predicates and transaction-scoped RLS. Existing customer quote links retain their deliberately limited bearer-link acceptance flow; they do not grant workspace access.
+
+The iOS working screens now call the authenticated backend. Existing on-device pilot files are retained, but are neither shown before sign-in nor silently uploaded into a new account. Prior signed archives still contain their old behavior and have not been replaced or uploaded by this change.
+
+## Production configuration still required
+
+The marketing Worker remains independent. Deploy the authenticated workspace as the separate `margaret-api` Worker, which now serves the web build as well as authentication and business routes. Select a workspace hostname, configure it as both `WEB_ORIGIN` and `PUBLIC_URL`, and point the iOS build setting `MARGARET_SERVICE_URL` to that HTTPS origin. The setting is deliberately blank until a working service is provisioned.
+
+1. Create the `margaret-auth` D1 database, replace the placeholder database ID in `apps/api/wrangler.jsonc`, and apply `packages/db/auth-migrations/0001_auth.sql`. `node --import tsx scripts/auth-schema.ts` regenerates the initial schema from the pinned configuration; future deployed changes need forward migrations instead of replacing this file.
+2. Set `AUTH_SECRET` as a Worker secret with at least 32 random characters. Do not put it in Wrangler vars or client configuration.
+3. Onboard the sending domain in Cloudflare Email Service, enable its `EMAIL` binding, and set `AUTH_EMAIL_FROM`. The connected Wrangler account was inspected read-only: it currently lacks the `email_sending:write` scope. Refresh authorization before provisioning email sending. No live email was sent during implementation.
+4. Register Apple Services ID credentials (`APPLE_CLIENT_ID`, `APPLE_CLIENT_SECRET`), Google web credentials (`LOGIN_GOOGLE_CLIENT_ID`, `LOGIN_GOOGLE_CLIENT_SECRET`), and Microsoft credentials (`MICROSOFT_CLIENT_ID`, `MICROSOFT_CLIENT_SECRET`) as appropriate Worker secrets. Google login credentials are separate from the read-only Gmail connector credentials. Microsoft should allow the intended organizational and personal accounts and supply its email claim. Apple’s client-secret JWT must be rotated before expiry, at most six months. Temporary state cookies use Secure, HttpOnly and SameSite=None for Apple's cross-site POST; the ordinary session cookie retains its default SameSite policy.
+5. Register these exact HTTPS callback paths on the chosen workspace origin: `/auth/callback/apple`, `/auth/callback/google`, and `/auth/callback/microsoft`.
+6. Provision the existing restricted Hyperdrive/Postgres business connection, apply business migrations and verify tenant roles before enabling real workspace use. D1 authentication alone does not configure the business database.
+
+Email delivery is awaited, and delivery failures return an error rather than claiming a code was sent. No provider credentials were invented, reused from unrelated applications, or published. Missing configuration fails closed. No new deployment or TestFlight release is part of this change.
+
+## Local verification
+
+`npm run check` covers typed authentication boundaries, the existing business workflows, OTP hashing/reuse/expiry/attempts, session revocation, native PKCE consumption, social redirect state, Apple cookie attributes, anonymous denial and cross-business denial. `npm run test:e2e` uses `tests/e2e/server.ts`, an isolated in-memory backend that captures email codes instead of sending them, and signs in through the real browser form before each journey. This test-only inbox endpoint is outside the application graph. Test clients use distinct simulated Cloudflare IP addresses so production rate limits remain enabled.
+
+For native UI tests, run `node --import tsx tests/e2e/server.ts` on loopback port 8799, then run the MargaretUITests scheme on the iPhone 18 Pro Max simulator. Keep simulator code signing enabled: unsigned builds cannot access Keychain. Only Debug builds accept the `MARGARET_AUTH_URL` loopback override. The UI test enters a captured email code, creates or selects its workspace, saves an enquiry and note, verifies persistence after relaunch, and signs out. Test email delivery and provider redirect checks are not live provider acceptance.
+
+Ordinary `npm run dev` also requires authentication. Its local SQLite authentication store supports configured social providers; it deliberately refuses outbound email without the Cloudflare Email binding. It no longer provides automatic owner access.
+
+## Session and retry behavior
+
+The unused HTTP OTP checking endpoint is disabled in the shared authentication configuration. Clients submit codes through email sign-in, which atomically consumes a successful code and enforces the attempt limit. Browser session reads and authenticated business requests forward renewed session cookies to the browser and use `Cache-Control: no-store`.
+
+Native sign-out immediately removes the local user and Keychain token, then attempts server revocation with the previous token. If the network is unavailable, the device remains signed out and reports that server revocation could not be confirmed; the remote session can remain valid until expiry or revocation. Responses from an earlier session cannot clear a newly signed-in account. Failed social sign-in retries retain the native state and PKCE challenge so successful recovery can return to the app.
+
+Gmail connection callbacks under `/oauth/` reach the API in both the Worker and local web proxy. Google account sign-in continues to use the separate `/auth/callback/google` route.
+
+## Verified result (1 November 2026)
+
+- `npm run check`: 63 tests, lint, types, module boundaries, guard regression fixtures, contracts, production builds and public artifact checks passed.
+- `npm run test:e2e`: all five browser journeys passed, including a mocked social-provider failure/retry preserving the native handoff. The workspace journeys use real session authentication and a captured test mailbox. `npm audit --audit-level=moderate` reported zero vulnerabilities.
+- Native authentication unit tests: four tests passed on the iPhone 18 Pro Max simulator with signed Keychain access, covering current and stale HTTP 401s, offline sign-out, and delayed revocation after switching accounts. Report: `/tmp/margaret-fixes-unit.xcresult`. CI also runs these focused native tests.
+- iPhone 18 Pro Max / iOS 27.0: the required-sign-in, enquiry, note, relaunch and sign-out UI journey passed again after the session fixes with normal simulator signing. Report: `/tmp/margaret-fixes-ui.xcresult`. This is simulator evidence, not a physical-device or TestFlight release. The older file-protection unit-test limitation was not retested.
+- Cloudflare local workerd and D1: initial migration applied; real Worker session lookup, email-code sign-in, consumed-code rejection, PKCE handoff, replay rejection and logout revocation passed. The isolated `tests/e2e/cloudflare.ts` entrypoint captures test mail; it is outside the production graph. Missing email delivery reports failure. Oversized authentication bodies return 413. Missing business storage returns 503. No live email, social-provider completion, or hosted business storage was exercised.
+- Worker compatibility is pinned to 2026-10-30, supported by the installed local runtime. Production dry run succeeds with placeholder bindings; this does not provision them.
+- Web sign-in reviewed at 1440, 768 and 390px; native sign-in and workflow captures reviewed under `.taste-skill/auth/`. The inspector's single desktop whitespace warning is intentional: a focused sign-in form has no surrounding marketing content.
+
+## References
+
+- [Better Auth email OTP](https://better-auth.com/docs/plugins/email-otp)
+- [Apple configuration](https://better-auth.com/docs/authentication/apple)
+- [Google configuration](https://better-auth.com/docs/authentication/google)
+- [Microsoft configuration](https://better-auth.com/docs/authentication/microsoft)
+- [Cloudflare Email Workers API](https://developers.cloudflare.com/email-service/api/send-emails/workers-api/)

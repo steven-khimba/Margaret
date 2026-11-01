@@ -1,0 +1,810 @@
+---
+const appUrl = import.meta.env.PUBLIC_APP_URL || "/workspace";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta
+      name="description"
+      content="View pilot status, the voice-first assistant being built for independent contractors and small crews."
+    />
+    <title>Margaret · More time for the work</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <nav>
+      <a class="wordmark" href="/">
+        Margaret.
+      </a>
+      <div>
+        <a href="#how">How she helps</a>
+        <a href="#questions">Questions</a>
+        <a href={appUrl}>Pilot status ↗</a>
+      </div>
+    </nav>
+    <main>
+      <section class="hero">
+        <h1>
+          Margaret.
+          <br />
+          More time for the work.
+        </h1>
+        <div class="intro">
+          <p>
+            An assistant for the jobs between jobs. Keep enquiries, site notes
+            and quotes together, with your say on the decisions that matter.
+          </p>
+          <a class="button" href={appUrl}>
+            View the pilot ↗
+          </a>
+        </div>
+        <div class="demo" data-ui>
+          <div>
+            <h2>Rough notes. Clear quote.</h2>
+            <p>
+              A sample quote, calculated here. No AI or customer data is used.
+            </p>
+            <label for="notes">From the site notebook</label>
+            <blockquote id="notes">
+              “Hall and landing. Prepare the walls, two coats. Paint included.
+              Two days at €250 a day.”
+            </blockquote>
+          </div>
+          <form id="calculator">
+            <h3>Hall and landing</h3>
+            <label>
+              Days
+              <input
+                name="days"
+                type="number"
+                min="1"
+                max="100"
+                value="2"
+                required
+              />
+            </label>
+            <label>
+              Daily price (€)
+              <input
+                name="rate"
+                type="number"
+                min="0"
+                max="100000"
+                step="0.01"
+                value="250"
+                required
+              />
+            </label>
+            <p class="total">
+              Quote subtotal <output id="total">€500.00</output>
+            </p>
+            <small>
+              Tax and final terms need the contractor’s confirmation.
+            </small>
+            <button type="submit">Update quote</button>
+            <p id="result" aria-live="polite"></p>
+          </form>
+        </div>
+        <figure class="workspace-shot">
+          <img
+            src="/screens/workspace.png"
+            alt="Margaret local workspace showing the jobs queue"
+            width="1280"
+            height="720"
+            loading="lazy"
+          />
+          <figcaption>
+            Actual local workspace. Screens below use sample records from the
+            browser test.
+          </figcaption>
+        </figure>
+      </section>
+      <section id="how" class="how">
+        <h2>Keep the whole job together.</h2>
+        <div>
+          <article>
+            <h3>Start with the enquiry.</h3>
+            <p>
+              Save the customer and the work requested. Add the address and the
+              details as they come in.
+            </p>
+            <img
+              src="/screens/notebook.png"
+              alt="Job notebook with a saved sample site note"
+              width="1280"
+              height="720"
+              loading="lazy"
+            />
+          </article>
+          <article>
+            <h3>Leave a note from the site.</h3>
+            <p>
+              The measurements, the materials, the little thing the customer
+              mentioned. Keep them beside the job.
+            </p>
+            <img
+              src="/screens/approvals.png"
+              alt="A sample quote waiting for owner approval"
+              width="1280"
+              height="720"
+              loading="lazy"
+            />
+          </article>
+          <article>
+            <h3>Give the price your approval.</h3>
+            <p>
+              Review the exact scope and amount. Share a quote the customer can
+              read and accept.
+            </p>
+            <img
+              src="/screens/customer.png"
+              alt="Customer view of an accepted sample quote"
+              width="1280"
+              height="720"
+              loading="lazy"
+            />
+          </article>
+        </div>
+      </section>
+      <section class="roadmap">
+        <div>
+          <h2>Built around your working day.</h2>
+          <p>
+            The first working version covers enquiries, written site notes,
+            quotes and customer acceptance.
+          </p>
+        </div>
+        <div>
+          <h3>Coming through the pilot</h3>
+          <p>
+            Live voice, Google email and calendar, Xero invoices, payment
+            follow-up, and native mobile apps are in development. The Gmail
+            pilot requires setup. Paid subscriptions are not available in this
+            local build.
+          </p>
+        </div>
+      </section>
+      <section id="questions" class="questions">
+        <h2>A few things to know.</h2>
+        <div>
+          <details>
+            <summary>Who is Margaret for?</summary>
+            <p>
+              Independent painters, plumbers, tree surgeons and garden
+              contractors, and small teams with an owner, office administrator
+              and field crew.
+            </p>
+          </details>
+          <details>
+            <summary>Does she decide my prices?</summary>
+            <p>
+              You set the price and approve the quote. The current workspace
+              calculates the amount from the line items you enter.
+            </p>
+          </details>
+          <details>
+            <summary>What does she remember?</summary>
+            <p>
+              You can confirm business facts, preferences and procedures in the
+              Memory screen. You can also forget them at any time.
+            </p>
+          </details>
+          <details>
+            <summary>Can I connect my email now?</summary>
+            <p>
+              The read-only Gmail pilot requires a Google OAuth app and your
+              consent. You can then view recent messages and import selected
+              enquiries. Sending and background sync are still in development.
+            </p>
+          </details>
+        </div>
+      </section>
+      <section class="closing">
+        <h2>
+          Next
+          <br />
+          job.
+        </h2>
+        <div>
+          <p>The private workspace is being prepared for the pilot.</p>
+          <a class="button" href={appUrl}>
+            View pilot status ↗
+          </a>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <span>Margaret.</span>
+      <p>In development for contractors in Ireland and the UK.</p>
+    </footer>
+    <script>
+      const observer = new IntersectionObserver(
+        (entries) =>
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("shown");
+              observer.unobserve(entry.target);
+            }
+          }),
+        { threshold: 0.12 },
+      );
+      document
+        .querySelectorAll(
+          ".how article,.roadmap > div,.questions details,.closing > div",
+        )
+        .forEach((element) => {
+          element.classList.add("reveal");
+          observer.observe(element);
+        });
+      const form = document.querySelector<HTMLFormElement>("#calculator")!;
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const data = new FormData(form);
+        const value =
+          Number(data.get("days")) * Math.round(Number(data.get("rate")) * 100);
+        document.querySelector("#total")!.textContent = new Intl.NumberFormat(
+          "en-IE",
+          { style: "currency", currency: "EUR" },
+        ).format(value / 100);
+        document.querySelector("#result")!.textContent =
+          "Subtotal updated. Ready for the contractor to review.";
+      });
+    </script>
+  </body>
+</html>
+<style is:global>
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    background: #f7f9f8;
+    color: #233b2d;
+    font-family: "DM Sans", sans-serif;
+  }
+  nav,
+  main,
+  footer {
+    margin: 0 auto;
+    max-width: 1450px;
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 28px;
+    padding-bottom: 28px;
+    gap: 20px;
+  }
+  nav div {
+    display: flex;
+    gap: 30px;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+  .wordmark {
+    font-size: 30px;
+    font-weight: 600;
+    letter-spacing: -1px;
+  }
+  nav div a {
+    font-size: 14px;
+  }
+  .hero {
+    padding: 70px 0 0;
+  }
+  h1 {
+    font-size: clamp(48px, 6.2vw, 88px);
+    line-height: 1.03;
+    letter-spacing: -0.055em;
+    font-weight: 500;
+    margin: 0 0 38px;
+  }
+  .intro {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 40px;
+  }
+  .intro p {
+    max-width: 610px;
+    font-size: 20px;
+    line-height: 1.6;
+    margin: 0;
+  }
+  .button {
+    display: inline-block;
+    background: #243c30;
+    color: white;
+    padding: 17px 24px;
+    white-space: nowrap;
+    font-size: 16px;
+    border-radius: 6px;
+  }
+  .button:hover {
+    background: #365a43;
+    text-decoration: none;
+  }
+  .demo {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 70px;
+    margin-top: 50px;
+    background: #e6eee8;
+    padding: 45px;
+    border-radius: 8px;
+  }
+  .demo h2 {
+    font-size: 26px;
+    margin: 0 0 12px;
+    letter-spacing: -0.6px;
+  }
+  .demo p {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .demo label {
+    font-size: 13px;
+    display: block;
+    margin-top: 20px;
+  }
+  .demo blockquote {
+    font-size: 24px;
+    line-height: 1.6;
+    margin: 20px 0;
+    max-width: 460px;
+  }
+  .demo form {
+    background: white;
+    padding: 28px;
+    border-radius: 7px;
+  }
+  .demo h3 {
+    font-size: 18px;
+    margin: 0;
+  }
+  .demo input {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-top: 7px;
+    border: 1px solid #c9d3cc;
+    border-radius: 4px;
+    font: inherit;
+  }
+  .demo .total {
+    display: flex;
+    justify-content: space-between;
+    font-size: 17px;
+    margin-top: 28px;
+  }
+  .total output {
+    font-size: 22px;
+    font-variant-numeric: tabular-nums;
+  }
+  .demo small {
+    display: block;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #233b2d;
+  }
+  .demo button {
+    background: #243c30;
+    color: white;
+    font: inherit;
+    border: 0;
+    border-radius: 4px;
+    padding: 12px 18px;
+    margin-top: 24px;
+    cursor: pointer;
+  }
+  .how {
+    padding: 110px 0;
+  }
+  .how h2,
+  .roadmap h2,
+  .questions h2 {
+    font-size: 36px;
+    font-weight: 500;
+    letter-spacing: -1px;
+    margin: 0 0 40px;
+  }
+  .how > div {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 45px;
+  }
+  .how h3,
+  .roadmap h3 {
+    font-size: 22px;
+    font-weight: 500;
+  }
+  .how p,
+  .roadmap p,
+  .questions p {
+    font-size: 17px;
+    line-height: 1.7;
+    color: #233b2d;
+  }
+  .roadmap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    background: #e6eee8;
+    padding: 45px;
+  }
+  .roadmap h2 {
+    margin-bottom: 24px;
+  }
+  .roadmap h3 {
+    margin-top: 0;
+  }
+  .questions {
+    padding: 110px 0;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 50px;
+  }
+  .questions details {
+    margin-bottom: 22px;
+  }
+  .questions summary {
+    font-size: 20px;
+    cursor: pointer;
+  }
+  .closing {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 60px;
+    padding: 55px;
+    background: #dbe8dd;
+  }
+  .closing h2 {
+    font-size: 72px;
+    line-height: 1.03;
+    font-weight: 500;
+    letter-spacing: -3px;
+    margin: 0;
+  }
+  .closing p {
+    font-size: 18px;
+    line-height: 1.6;
+    max-width: 350px;
+  }
+  .closing .button {
+    margin-top: 10px;
+  }
+  footer {
+    padding-top: 55px;
+    padding-bottom: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  footer span {
+    font-size: 38px;
+    font-weight: 500;
+    letter-spacing: -1px;
+  }
+  footer p {
+    font-size: 13px;
+    color: #233b2d;
+  }
+  :focus-visible {
+    outline: 3px solid #779e80;
+    outline-offset: 5px;
+  }
+  button,
+  a {
+    transition: background-color 0.15s ease;
+  }
+  @media (max-width: 900px) {
+    nav,
+    main,
+    footer {
+      padding-left: 24px;
+      padding-right: 24px;
+    }
+    .demo {
+      gap: 30px;
+      padding: 28px;
+    }
+    .roadmap {
+      gap: 35px;
+    }
+    .how > div {
+      gap: 26px;
+    }
+    .closing h2 {
+      font-size: 56px;
+    }
+    .intro {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  }
+  @media (max-width: 600px) {
+    nav,
+    main,
+    footer {
+      padding-left: 18px;
+      padding-right: 18px;
+    }
+    nav div a:not(:last-child) {
+      display: none;
+    }
+    nav div a {
+      font-size: 13px;
+    }
+    .hero {
+      padding-top: 40px;
+    }
+    h1 {
+      font-size: clamp(36px, 8.2vw, 49px);
+      letter-spacing: -1.8px;
+    }
+    .intro p {
+      font-size: 17px;
+    }
+    .intro {
+      gap: 22px;
+    }
+    .demo {
+      grid-template-columns: 1fr;
+      padding: 22px;
+      gap: 25px;
+      margin-top: 35px;
+    }
+    .demo blockquote {
+      font-size: 21px;
+    }
+    .demo form {
+      padding: 22px;
+    }
+    .how {
+      padding: 65px 0;
+    }
+    .how > div,
+    .roadmap,
+    .questions {
+      grid-template-columns: 1fr;
+    }
+    .how > div {
+      gap: 15px;
+    }
+    .how h2,
+    .roadmap h2,
+    .questions h2 {
+      font-size: 28px;
+      margin-bottom: 24px;
+    }
+    .roadmap {
+      padding: 25px;
+      gap: 18px;
+    }
+    .questions {
+      padding: 65px 0;
+      gap: 12px;
+    }
+    .closing {
+      padding: 28px;
+      display: block;
+    }
+    .closing h2 {
+      font-size: 52px;
+      letter-spacing: -2px;
+    }
+    footer {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+    footer p {
+      margin: 0 0 12px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      transition: none !important;
+    }
+  }
+
+  .workspace-shot {
+    margin: 60px 0 0;
+  }
+  .workspace-shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .workspace-shot figcaption {
+    font-size: 13px;
+    margin-top: 12px;
+  }
+  .how > div {
+    display: block;
+  }
+  .how article {
+    display: grid;
+    grid-template-columns: 1fr 1.7fr;
+    column-gap: 55px;
+    margin: 50px 0;
+    align-items: start;
+  }
+  .how article h3 {
+    grid-column: 1;
+    margin-top: 0;
+  }
+  .how article p {
+    grid-column: 1;
+  }
+  .how article img {
+    grid-column: 2;
+    grid-row: 1/3;
+    width: 100%;
+    height: auto;
+  }
+  .closing h2 {
+    font-size: clamp(36px, 4.8vw, 68px);
+  }
+  @keyframes arrive {
+    from {
+      opacity: 0.65;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .hero h1,
+  .intro,
+  .demo {
+    animation: arrive 0.6s both;
+  }
+  .intro {
+    animation-delay: 0.1s;
+  }
+  .demo {
+    animation-delay: 0.2s;
+  }
+  section,
+  .workspace-shot {
+    animation: arrive 0.6s both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 20%;
+  }
+  @media (max-width: 600px) {
+    .how article {
+      display: block;
+      margin: 35px 0;
+    }
+    .how article img {
+      margin-top: 20px;
+    }
+    .closing h2 {
+      font-size: 42px;
+    }
+    .workspace-shot {
+      margin-top: 35px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation: none !important;
+    }
+  }
+
+  body {
+    font-size: 17px;
+  }
+  .wordmark,
+  footer span {
+    font-size: 22px;
+  }
+  .intro p {
+    font-size: 22px;
+  }
+  .demo h2,
+  .demo blockquote,
+  .total output,
+  .how h3,
+  .roadmap h3,
+  .questions summary {
+    font-size: 22px;
+  }
+  .demo p,
+  .demo .total,
+  .demo h3,
+  .closing p {
+    font-size: 17px;
+  }
+  .demo label,
+  .demo small,
+  nav div a,
+  footer p {
+    font-size: 13px;
+  }
+  .closing h2 {
+    font-size: 36px;
+  }
+  .button {
+    font-size: 17px;
+  }
+  .how h2,
+  .roadmap h2,
+  .questions h2 {
+    font-size: 36px;
+  }
+  @media (max-width: 600px) {
+    .intro p,
+    .demo p,
+    .demo .total,
+    .demo h3,
+    .closing p {
+      font-size: 17px;
+    }
+    .how h2,
+    .roadmap h2,
+    .questions h2,
+    .closing h2 {
+      font-size: 28px;
+    }
+    .demo h2,
+    .demo blockquote,
+    .total output,
+    .how h3,
+    .roadmap h3,
+    .questions summary {
+      font-size: 22px;
+    }
+    nav div a {
+      font-size: 13px;
+    }
+  }
+
+  .closing {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+  .reveal {
+    opacity: 1;
+    transform: translateY(20px);
+    transition:
+      opacity 0.55s ease,
+      transform 0.55s ease;
+  }
+  .reveal.shown {
+    opacity: 1;
+    transform: none;
+  }
+  @media (max-width: 600px) {
+    .closing {
+      display: block;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+</style>

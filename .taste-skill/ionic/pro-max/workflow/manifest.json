@@ -1,0 +1,35 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "98ADD33B-9E35-4569-8026-91C33BB1223B",
+        "deviceName" : "iPhone 18 Pro Max",
+        "exportedFileName" : "1FEAA990-D93D-445B-AB1C-B7B8A2DF83D1.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Saved site note_0_F75303F4-CAF4-4D92-9207-F2541534F7B7.png",
+        "timestamp" : 1793543386.482
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "98ADD33B-9E35-4569-8026-91C33BB1223B",
+        "deviceName" : "iPhone 18 Pro Max",
+        "exportedFileName" : "6B196618-4F95-4C6C-92A3-7C816E0D80E0.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Jobs after relaunch_0_4524E47F-E055-43D7-ADCC-5EB53FA1DB18.png",
+        "timestamp" : 1793543384.52
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "98ADD33B-9E35-4569-8026-91C33BB1223B",
+        "deviceName" : "iPhone 18 Pro Max",
+        "exportedFileName" : "13EBDEE9-48BB-4D0F-BAE1-BA05B5FB5036.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Enquiry form_0_990A49EF-1DF2-40A4-BBF0-522BD00FA2E1.png",
+        "timestamp" : 1793543370.914
+      }
+    ],
+    "testIdentifier" : "MargaretUITests/testEnquiryAndNoteRemainAfterRelaunch()",
+    "testIdentifierURL" : "test://com.apple.xcode/Margaret/MargaretUITests/MargaretUITests/testEnquiryAndNoteRemainAfterRelaunch"
+  }
+]
