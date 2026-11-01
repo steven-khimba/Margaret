@@ -258,7 +258,7 @@
   "nativeWebRTCIncluded": true,
   "debugAuthOverrideExcluded": true,
   "signedProfileName": "iOS Team Provisioning Profile: ie.margaret.app",
-  "uploadStatus": "accepted; Apple processing",
+  "uploadStatus": "distributed; Testing",
   "checks": {
     "repositoryTests": 103,
     "guards": 65,
@@ -296,5 +296,11 @@
   "uploadedAtUTC": "2026-11-01T22:10:45Z",
   "uploadWarning": "The WebRTC.framework dSYM is absent for UUID 4C4C44C9-5555-3144-A158-0FFC46D0DB1C. Upload succeeded; framework crash symbolication is limited.",
   "appleBuildId": "789482da-b2f5-40c2-afd7-b6574e25b348",
-  "processingEvidence": "artifacts/releases/testflight-build-10-processing.png"
+  "processingEvidence": "artifacts/releases/testflight-build-10-processing.png",
+  "group": "Margaret Internal",
+  "groupId": "d9a82dd1-e6c1-42bb-8ac0-819f9fad1347",
+  "testerCount": 1,
+  "notesSaved": true,
+  "distributionEvidence": "artifacts/releases/testflight-build-10-distributed.png",
+  "notesEvidence": "artifacts/releases/testflight-build-10-notes-saved.png"
 }

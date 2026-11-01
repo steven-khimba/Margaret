@@ -11,6 +11,7 @@
 		112298BEF8492347543AC10C /* LearningView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CB073C7D2DC98A6F60ABC15 /* LearningView.swift */; };
 		1896BD62D5CEB824D3090194 /* LearningTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D37859E487F4A2B5B233B74D /* LearningTests.swift */; };
 		1B75835BED845DE2C91406DC /* VoiceSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80166884295E29C7E1C2ADB1 /* VoiceSession.swift */; };
+		216EF1B30B0E975D04ACC285 /* VoiceTransportTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4FBF09B7EA10474614D9955B /* VoiceTransportTests.swift */; };
 		261D1461A413769B163DE40A /* CallSetupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1730639030130A3EC40F9A0C /* CallSetupView.swift */; };
 		284A6E87832ABEA6B8664E5B /* CustomerLinkView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12A6E243DA63429E0D6A4DC4 /* CustomerLinkView.swift */; };
 		2F72D40184A1399297364DA8 /* VoiceTransport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A00EB9588880A18B1A78BB8 /* VoiceTransport.swift */; };
@@ -87,6 +88,7 @@
 		3857EAF9F6E043FE7DF15033 /* MargaretChoice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MargaretChoice.swift; sourceTree = "<group>"; };
 		3A00EB9588880A18B1A78BB8 /* VoiceTransport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceTransport.swift; sourceTree = "<group>"; };
 		3C3C4F09EFE931E993945324 /* AppleSignInUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppleSignInUITests.swift; sourceTree = "<group>"; };
+		4FBF09B7EA10474614D9955B /* VoiceTransportTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceTransportTests.swift; sourceTree = "<group>"; };
 		570C09C9B81F5F29BC54A30F /* WebSignIn.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebSignIn.swift; sourceTree = "<group>"; };
 		6A667D39932E31BA4BF8F014 /* AppleSignInTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppleSignInTests.swift; sourceTree = "<group>"; };
 		6B9FEED37D34D33EC59BAE9D /* MargaretStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MargaretStore.swift; sourceTree = "<group>"; };
@@ -209,6 +211,7 @@
 				2B235F854A7C31EBA83331B4 /* VoiceJobTests.swift */,
 				EC5554DA250CBCB83725AC16 /* VoiceJobVisualTests.swift */,
 				B9C55CF92691196217F9FE49 /* VoiceSessionTests.swift */,
+				4FBF09B7EA10474614D9955B /* VoiceTransportTests.swift */,
 				F2D39151483D848831FF5802 /* VoiceVisualTests.swift */,
 				37FB0ADAA23EB89D7F8F855E /* WorkspaceMemoryTests.swift */,
 			);
@@ -415,6 +418,7 @@
 				4A0737E25FF8D88E18F8BC87 /* VoiceJobTests.swift in Sources */,
 				95BBE49FE5CE793C4CE9A18F /* VoiceJobVisualTests.swift in Sources */,
 				33BC20278FD4C83147586954 /* VoiceSessionTests.swift in Sources */,
+				216EF1B30B0E975D04ACC285 /* VoiceTransportTests.swift in Sources */,
 				B0CDF12E2BA38564D4F2771D /* VoiceVisualTests.swift in Sources */,
 				4021BCF7638257F27669392E /* WorkspaceMemoryTests.swift in Sources */,
 			);
@@ -471,7 +475,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 10;
+				CURRENT_PROJECT_VERSION = 11;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = Q7B779J9VA;
 				ENABLE_NS_ASSERTIONS = NO;
@@ -535,7 +539,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 10;
+				CURRENT_PROJECT_VERSION = 11;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = Q7B779J9VA;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;

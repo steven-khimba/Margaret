@@ -93,7 +93,7 @@ enum VoiceEvent: Sendable { case connected, closed, failed; case job(VoiceJobPro
   private func setDescription(_ description: RTCSessionDescription, local: Bool) async throws {
     guard let peer else { throw CancellationError() }
     try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
-      let completion: (Error?) -> Void = { error in
+      let completion: @Sendable (Error?) -> Void = { error in
         if let error { continuation.resume(throwing: error) } else { continuation.resume() }
       }
       if local {

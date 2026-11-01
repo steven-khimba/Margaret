@@ -1,12 +1,16 @@
 # iOS TestFlight release
 
-Current candidate: **0.1.0 (10)**, bundle **ie.margaret.app**, Apple team **Q7B779J9VA**.
+Current candidate: **0.1.0 (11)**, bundle **ie.margaret.app**, Apple team **Q7B779J9VA**.
 
 On 1 November 2026, builds **2, 3, 4 and 5** were expired at the user’s request. Build 6 was the only verified active TestFlight build before this upload; it has not been expired by the build 7 release. Apple retains expired build records. Evidence: `artifacts/releases/testflight-older-builds-expired.jpg`; receipt: `artifacts/releases/testflight-older-builds-expired.json`.
 
-## Build 10 — accepted, Apple processing
+## Build 11 — preparing SDK compatibility update
 
-Apple accepted **0.1.0 (10)** at **22:10:45 UTC on 1 November 2026**, with `EXPORT SUCCEEDED`. **Do not upload build 10 again.** Apple processing and Margaret Internal assignment remain in progress.
+Build **0.1.0 (11)** adds an explicit Sendable completion handler for native WebRTC across Xcode SDK versions. The native SDK itself now has a regression test that creates an audio-only SDP offer and completes its callbacks successfully. Build 10 remains distributed; build 11 keeps the downloadable app aligned with the corrected source. Runtime behaviour and backend configuration otherwise remain unchanged. [What to Test](release-notes/0.1.0-11.md).
+
+## Build 10 — distributed to Margaret Internal
+
+Apple accepted **0.1.0 (10)** at **22:10:45 UTC on 1 November 2026**, with `EXPORT SUCCEEDED`. **Do not upload build 10 again.** Apple finished processing, What to Test shows **Saved**, and the iOS Builds page shows **Build 10 — Testing — Margaret Internal**, with one existing tester. No new testers or permissions were added.
 
 Build **0.1.0 (10)** carries the verified voice release below and adds the camera-purpose metadata required by the WebRTC SDK. Margaret makes audio-only calls and does not request camera access. Build 9 was accepted for upload but failed Apple processing with **90683**, missing `NSCameraUsageDescription`; it was never distributed. Evidence: `artifacts/releases/testflight-build-9-failed.png`.
 
