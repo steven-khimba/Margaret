@@ -21,6 +21,7 @@ struct NoteDraftContext: Codable, Equatable {
 struct SavedNoteDraft {
   let text: String
   let context: NoteDraftContext?
+  var excludeLearning = false
 }
 enum NoteDraftError: LocalizedError {
   case unbound, customerChanged
@@ -36,11 +37,18 @@ enum NoteDraftError: LocalizedError {
 }
 
 private struct WorkspaceDraftSnapshot: Codable {
-  var version = 2
+  var version = 3
   var enquiry = EnquiryDraft()
   var notes: [String: String] = [:]
   var noteContexts: [String: NoteDraftContext] = [:]
-  enum CodingKeys: CodingKey { case version, enquiry, notes, noteContexts, lastJobID }
+  var noteExclusions: [String: Bool] = [:]
+  var noteRevisions: [String: UUID] = [:]
+  var pendingEnquiry: PendingEnquirySave?
+  var pendingNotes: [String: PendingNoteSave] = [:]
+  enum CodingKeys: CodingKey {
+    case version, enquiry, notes, noteContexts, lastJobID, noteExclusions, noteRevisions
+    case pendingEnquiry, pendingNotes
+  }
   init() {}
   init(from decoder: Decoder) throws {
     let values = try decoder.container(keyedBy: CodingKeys.self)
@@ -50,6 +58,11 @@ private struct WorkspaceDraftSnapshot: Codable {
     noteContexts =
       try values.decodeIfPresent([String: NoteDraftContext].self, forKey: .noteContexts) ?? [:]
     lastJobID = try values.decodeIfPresent(String.self, forKey: .lastJobID)
+    noteExclusions = try values.decodeIfPresent([String: Bool].self, forKey: .noteExclusions) ?? [:]
+    noteRevisions = try values.decodeIfPresent([String: UUID].self, forKey: .noteRevisions) ?? [:]
+    pendingEnquiry = try values.decodeIfPresent(PendingEnquirySave.self, forKey: .pendingEnquiry)
+    pendingNotes =
+      try values.decodeIfPresent([String: PendingNoteSave].self, forKey: .pendingNotes) ?? [:]
   }
   var lastJobID: String?
 }
@@ -60,14 +73,29 @@ private struct WorkspaceDraftSnapshot: Codable {
   var enquiry: EnquiryDraft { didSet { persist() } }
   var notes: [String: String] {
     didSet {
+      guard !applyingSnapshot else { return }
       for jobID in Set(oldValue.keys).union(notes.keys) where oldValue[jobID] != notes[jobID] {
         noteRevisions[jobID] = UUID()
-        if notes[jobID] == nil { noteContexts[jobID] = nil }
+        if notes[jobID] == nil {
+          noteContexts[jobID] = nil
+          noteExclusions[jobID] = nil
+        }
       }
       persist()
     }
   }
   private var noteContexts: [String: NoteDraftContext] = [:]
+  private var noteExclusions: [String: Bool] = [:]
+  private(set) var pendingEnquiry: PendingEnquirySave?
+  private var pendingNotes: [String: PendingNoteSave] = [:]
+  func pendingNote(jobID: String) -> PendingNoteSave? { pendingNotes[jobID] }
+  func noteExclusion(jobID: String) -> Bool { noteExclusions[jobID] ?? false }
+  func setNoteExclusion(jobID: String, excluded: Bool) {
+    guard noteExclusion(jobID: jobID) != excluded else { return }
+    noteExclusions[jobID] = excluded
+    noteRevisions[jobID] = UUID()
+    persist()
+  }
   func noteContext(jobID: String) -> NoteDraftContext? { noteContexts[jobID] }
   func updateNote(job: Job, text: String) {
     if notes[job.id] == nil || notes[job.id]?.isEmpty == true {
@@ -79,6 +107,7 @@ private struct WorkspaceDraftSnapshot: Codable {
   }
   func restoreNote(jobID: String, draft: SavedNoteDraft) {
     noteContexts[jobID] = draft.context
+    noteExclusions[jobID] = draft.excludeLearning
     notes[jobID] = draft.text
   }
   private var noteRevisions: [String: UUID] = [:]
@@ -91,6 +120,7 @@ private struct WorkspaceDraftSnapshot: Codable {
   private(set) var storageWarning: String?
   private let fileURL: URL
   private var canWrite = true
+  private var applyingSnapshot = false
 
   static func location(
     service: String, user: String, business: String,
@@ -108,7 +138,7 @@ private struct WorkspaceDraftSnapshot: Codable {
     do {
       let decoded = try JSONDecoder().decode(
         WorkspaceDraftSnapshot.self, from: Data(contentsOf: fileURL))
-      guard [1, 2].contains(decoded.version) else { throw PilotError.unsupportedVersion }
+      guard [1, 2, 3].contains(decoded.version) else { throw PilotError.unsupportedVersion }
       saved = decoded
     } catch CocoaError.fileReadNoSuchFile {
       // A new workspace has no drafts yet.
@@ -119,29 +149,126 @@ private struct WorkspaceDraftSnapshot: Codable {
     }
     enquiry = saved.enquiry
     noteContexts = saved.noteContexts
+    noteExclusions = saved.noteExclusions
+    noteRevisions = saved.noteRevisions
+    pendingEnquiry = saved.pendingEnquiry
+    pendingNotes = saved.pendingNotes
     notes = saved.notes
     lastJobID = saved.lastJobID
   }
 
+  private func snapshot() -> WorkspaceDraftSnapshot {
+    var saved = WorkspaceDraftSnapshot()
+    saved.enquiry = enquiry
+    saved.notes = notes
+    saved.noteContexts = noteContexts
+    saved.noteExclusions = noteExclusions
+    saved.noteRevisions = noteRevisions
+    saved.pendingEnquiry = pendingEnquiry
+    saved.pendingNotes = pendingNotes
+    saved.lastJobID = lastJobID
+    return saved
+  }
+
   private func persist() {
-    guard canWrite else { return }
+    guard !applyingSnapshot, canWrite else { return }
+    do { try write(snapshot()) } catch { reportStorageFailure() }
+  }
+
+  private func reportStorageFailure() {
+    storageWarning =
+      "Your draft is here, but couldn’t be saved on this device. Keep Margaret open for now."
+  }
+
+  private func write(_ snapshot: WorkspaceDraftSnapshot) throws {
+    guard canWrite else { throw SessionError.storage }
+    var directory = fileURL.deletingLastPathComponent()
+    try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+    var values = URLResourceValues()
+    values.isExcludedFromBackup = true
+    try directory.setResourceValues(values)
+    try JSONEncoder().encode(snapshot).write(
+      to: fileURL, options: [.atomic, .completeFileProtection])
+    storageWarning = nil
+  }
+
+  // Commit pending requests and draft completion in the same protected file.
+  private func commit(_ saved: WorkspaceDraftSnapshot) throws {
     do {
-      var directory = fileURL.deletingLastPathComponent()
-      try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-      var values = URLResourceValues()
-      values.isExcludedFromBackup = true
-      try directory.setResourceValues(values)
-      var snapshot = WorkspaceDraftSnapshot()
-      snapshot.enquiry = enquiry
-      snapshot.notes = notes
-      snapshot.noteContexts = noteContexts
-      snapshot.lastJobID = lastJobID
-      try JSONEncoder().encode(snapshot).write(
-        to: fileURL, options: [.atomic, .completeFileProtection])
-      storageWarning = nil
+      try write(saved)
     } catch {
-      storageWarning =
-        "Your draft is here, but couldn’t be saved on this device. Keep Margaret open for now."
+      reportStorageFailure()
+      throw error
     }
+    applyingSnapshot = true
+    defer { applyingSnapshot = false }
+    enquiry = saved.enquiry
+    notes = saved.notes
+    noteContexts = saved.noteContexts
+    noteExclusions = saved.noteExclusions
+    noteRevisions = saved.noteRevisions
+    pendingEnquiry = saved.pendingEnquiry
+    pendingNotes = saved.pendingNotes
+    lastJobID = saved.lastJobID
+  }
+
+  func beginEnquiry(_ draft: EnquiryDraft, operation: String) throws -> PendingEnquirySave {
+    if let pendingEnquiry { return pendingEnquiry }
+    var saved = snapshot()
+    let pending = PendingEnquirySave(operation: operation, draft: draft)
+    saved.pendingEnquiry = pending
+    try commit(saved)
+    return pending
+  }
+  func finishEnquiry(_ pending: PendingEnquirySave, jobID: String) throws {
+    guard pendingEnquiry?.operation == pending.operation else { throw SessionError.request }
+    var saved = snapshot()
+    if saved.enquiry == pending.draft { saved.enquiry = EnquiryDraft() }
+    saved.pendingEnquiry = nil
+    saved.lastJobID = jobID
+    try commit(saved)
+  }
+  func rejectEnquiry() throws {
+    var saved = snapshot()
+    saved.pendingEnquiry = nil
+    try commit(saved)
+  }
+  func beginNote(jobID: String, input: NoteSubmission, operation: String) throws -> PendingNoteSave {
+    var saved = snapshot()
+    if let pending = saved.pendingNotes[jobID] {
+      // An explicit retry can confirm a cleared/undone draft with identical content.
+      // Edits made after this attempt begins still get a different revision.
+      guard pending.input == input, saved.notes[jobID] == input.text else { return pending }
+      let confirmed = PendingNoteSave(
+        operation: pending.operation, input: pending.input,
+        revision: saved.noteRevisions[jobID] ?? UUID())
+      saved.noteRevisions[jobID] = confirmed.revision
+      saved.pendingNotes[jobID] = confirmed
+      try commit(saved)
+      return confirmed
+    }
+    let revision = saved.noteRevisions[jobID] ?? UUID()
+    saved.noteRevisions[jobID] = revision
+    let pending = PendingNoteSave(operation: operation, input: input, revision: revision)
+    saved.pendingNotes[jobID] = pending
+    try commit(saved)
+    return pending
+  }
+  func finishNote(jobID: String, pending: PendingNoteSave) throws {
+    guard pendingNotes[jobID]?.operation == pending.operation else { throw SessionError.request }
+    var saved = snapshot()
+    if saved.noteRevisions[jobID] == pending.revision {
+      saved.notes[jobID] = nil
+      saved.noteContexts[jobID] = nil
+      saved.noteExclusions[jobID] = nil
+      saved.noteRevisions[jobID] = nil
+    }
+    saved.pendingNotes[jobID] = nil
+    try commit(saved)
+  }
+  func rejectNote(jobID: String) throws {
+    var saved = snapshot()
+    saved.pendingNotes[jobID] = nil
+    try commit(saved)
   }
 }

@@ -162,6 +162,7 @@
 		CCFADB520F360D4207C84EFD /* AddressUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3D74228568015447F8F5D22 /* AddressUITests.swift */; };
 		D349103EF3FF0DEC9D15DFC9 /* DocumentSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDCA5BB74DE72ABAAA690CD6 /* DocumentSettingsView.swift */; };
 		D48530B89DA3692EA1C29043 /* MargaretChoice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3857EAF9F6E043FE7DF15033 /* MargaretChoice.swift */; };
+		D4C0855BAF7972F350ED5799 /* DraftSaveTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C47B94DDF0151D457E456A5 /* DraftSaveTests.swift */; };
 		D81E689FF1B9D68BD06E7798 /* JobForecast.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8295D898D57A6F1CD0AE0C32 /* JobForecast.swift */; };
 		D864823090C09C25A1886DA8 /* MargaretStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B9FEED37D34D33EC59BAE9D /* MargaretStore.swift */; };
 		D89C9FFF600A1349A15D9450 /* WeatherWindowTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BD7D98D234AC3C8AFA0E507 /* WeatherWindowTests.swift */; };
@@ -173,6 +174,7 @@
 		E7D68A809331DFCAC727E91E /* ScheduleTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 411B635EB7635C2964C6993D /* ScheduleTests.swift */; };
 		EB9C1F2E5B07F190A741FBC2 /* CallingWelcomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FDFC2C2E9AA54423B342036E /* CallingWelcomeView.swift */; };
 		ED361192DEC1A056D00A389F /* 726da613f055376048f68e1dba9668a8d24f026bec3514d119a2a077167424f1.json in Resources */ = {isa = PBXBuildFile; fileRef = 4F5BDF4C84EC59733D363769 /* 726da613f055376048f68e1dba9668a8d24f026bec3514d119a2a077167424f1.json */; };
+		EDDC24BFE753F9557A7EBC27 /* DraftSaves.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5104A2E86F95C016FA3985E /* DraftSaves.swift */; };
 		EE6648E972D3B6D39D871018 /* SpokenEircode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40F3D1E98A8D5C79A1CE42AE /* SpokenEircode.swift */; };
 		EF73BD2348844FD8D7CFEE92 /* 5b649e90dc4c51ed047afeac30489ac3060aed570b5d793975db333f41e90571.json in Resources */ = {isa = PBXBuildFile; fileRef = B2A2D7922C1B63F670F964F3 /* 5b649e90dc4c51ed047afeac30489ac3060aed570b5d793975db333f41e90571.json */; };
 		F028E38E0EC61FCA568EB7B7 /* CustomerIsolationUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64314C03366679623DF471C7 /* CustomerIsolationUITests.swift */; };
@@ -222,6 +224,7 @@
 		12A6E243DA63429E0D6A4DC4 /* CustomerLinkView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomerLinkView.swift; sourceTree = "<group>"; };
 		18E66AF7AAFA498E12B6EF4E /* CallEircodeState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CallEircodeState.swift; sourceTree = "<group>"; };
 		194B42BE7835CAACC885F94D /* 4266e33187886c23d159b957e139c9fef2b17d13e7ec8d34165358cf28c4fe62.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = 4266e33187886c23d159b957e139c9fef2b17d13e7ec8d34165358cf28c4fe62.json; sourceTree = "<group>"; };
+		1C47B94DDF0151D457E456A5 /* DraftSaveTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DraftSaveTests.swift; sourceTree = "<group>"; };
 		1C7FCF100451741704059D1C /* AddressFields.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddressFields.swift; sourceTree = "<group>"; };
 		21BC8BC7E3BE565412D674C7 /* MargaretComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MargaretComponents.swift; sourceTree = "<group>"; };
 		2206E2FA782455769261237C /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
@@ -351,6 +354,7 @@
 		C3728D6209A3A00012562503 /* LearningChatView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearningChatView.swift; sourceTree = "<group>"; };
 		C42DCC3EFE37EEA580951F7E /* JobWeatherWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JobWeatherWindow.swift; sourceTree = "<group>"; };
 		C4630A30D2669F2385F52447 /* DocumentPhotoPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentPhotoPicker.swift; sourceTree = "<group>"; };
+		C5104A2E86F95C016FA3985E /* DraftSaves.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DraftSaves.swift; sourceTree = "<group>"; };
 		C6F9C6B5A2F5520C872DFEAA /* PilotRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PilotRepository.swift; sourceTree = "<group>"; };
 		C780F31B4AFC69D80E4A49C5 /* b866018a08a1c9bacfdfce2b0810706ec0bb3451a94b0f9f9f427c4c2bf5d689.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = b866018a08a1c9bacfdfce2b0810706ec0bb3451a94b0f9f9f427c4c2bf5d689.json; sourceTree = "<group>"; };
 		CB0E564892629418203D94C3 /* MargaretUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = MargaretUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -436,6 +440,7 @@
 				DC3015F923F4A8352AF66FDF /* DocumentTemplates.swift */,
 				815D4D85D0A75698F59A960D /* DocumentTemplateView.swift */,
 				2E2DBD8E29918F07412FA2C5 /* DocumentWorkspace.swift */,
+				C5104A2E86F95C016FA3985E /* DraftSaves.swift */,
 				F0AC82C78605D2A403A08F54 /* EircodeLookup.swift */,
 				26FB63971FC0BA7250CBC06C /* EnquiryView.swift */,
 				B2AE345DE3F6D18D1D3F9E1E /* GmailConnection.swift */,
@@ -605,6 +610,7 @@
 				74E2C4EB9143B1087F8FD12A /* CustomerFixtures.swift */,
 				F465C3834772D2E1BFBD357E /* CustomerVisualTests.swift */,
 				CBDCDF4908A6601DF61A29A2 /* DocumentVisualTests.swift */,
+				1C47B94DDF0151D457E456A5 /* DraftSaveTests.swift */,
 				8E52E63BDA119F61CC77EC4B /* EnquiryVisualTests.swift */,
 				8AE0003E7BA57B1EF8407070 /* GmailConnectionTests.swift */,
 				10B1AAFB46FCE4907477EB1A /* HomeVisualTests.swift */,
@@ -866,6 +872,7 @@
 				A975FDF71E4FA4A82EDACCF7 /* DocumentTemplates.swift in Sources */,
 				7C0196E4C839D924D95E3D11 /* DocumentWorkspace.swift in Sources */,
 				99B6162A16E52C91ECBD3A56 /* DocumentsView.swift in Sources */,
+				EDDC24BFE753F9557A7EBC27 /* DraftSaves.swift in Sources */,
 				5BA5FEC23EA394A5A04AA26A /* EircodeLookup.swift in Sources */,
 				B314E1FB67D6661AAD25267F /* EnquiryView.swift in Sources */,
 				6DA01390982666DF64DCFD32 /* GmailConnection.swift in Sources */,
@@ -956,6 +963,7 @@
 				BFB551A3450C233B301EC0CC /* CustomerFixtures.swift in Sources */,
 				A66F03F1A336BF03C7C8AF15 /* CustomerVisualTests.swift in Sources */,
 				2C0EEB15D81FC4C892019FB1 /* DocumentVisualTests.swift in Sources */,
+				D4C0855BAF7972F350ED5799 /* DraftSaveTests.swift in Sources */,
 				92412FD509374CEB650E8531 /* EnquiryVisualTests.swift in Sources */,
 				FC24777A7735A1A40FF18F56 /* GmailConnectionTests.swift in Sources */,
 				31D5D35D076EB5DD483BCC1D /* HomeVisualTests.swift in Sources */,

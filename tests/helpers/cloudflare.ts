@@ -107,6 +107,7 @@ export async function cloudflareWorkspace(
         headers: {
           ...headers,
           Authorization: "Bearer " + account.token,
+          "Idempotency-Key": crypto.randomUUID(),
           ...(businessId ? { "X-Business-Id": businessId } : {}),
           ...extra,
         },

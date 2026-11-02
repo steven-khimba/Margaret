@@ -3,7 +3,6 @@ import SwiftUI
 struct NoteEditorView: View {
   let store: MargaretStore
   let job: Job
-  @Binding var excludeLearning: Bool
   let onSaved: () -> Void
   @State private var error: String?
   @State private var saving = false
@@ -13,6 +12,7 @@ struct NoteEditorView: View {
   @Environment(\.dismiss) private var dismiss
 
   private var currentJob: Job { store.jobs.first { $0.id == job.id } ?? job }
+  private var excludeLearning: Bool { store.memory.noteExclusion(jobID: job.id) }
   private var draftWarning: String? {
     guard !(store.memory.notes[job.id] ?? "").isEmpty else { return nil }
     guard let context = store.memory.noteContext(jobID: job.id) else {
@@ -65,13 +65,21 @@ struct NoteEditorView: View {
                 in: RoundedRectangle(cornerRadius: MargaretTheme.fieldRadius))
             }
             if let draftWarning { MargaretFeedback(text: draftWarning) }
+            if store.memory.pendingNote(jobID: job.id) != nil
+              && !store.savingNoteIDs.contains(job.id) {
+              MargaretFeedback(
+                text:
+                  "An earlier save needs confirmation. Save again to check it before saving new writing."
+              )
+            }
             draftActions
             DisclosureGroup {
               VStack(alignment: .leading, spacing: 12) {
                 Toggle(
                   "Use for future suggestions",
                   isOn: Binding(
-                    get: { !excludeLearning }, set: { excludeLearning = !$0 })
+                    get: { !excludeLearning },
+                    set: { store.memory.setNoteExclusion(jobID: job.id, excluded: !$0) })
                 )
                 .tint(MargaretTheme.ink)
                 Text("Used only if learning is enabled for this business.")
@@ -117,6 +125,11 @@ struct NoteEditorView: View {
     .foregroundStyle(MargaretTheme.ink)
     .background(MargaretTheme.ground)
     .sensoryFeedback(.success, trigger: saveCount)
+    .task {
+      do { try store.restorePendingNote(jobID: job.id) } catch {
+        self.error = error.localizedDescription
+      }
+    }
   }
 
   @ViewBuilder private var draftActions: some View {
@@ -129,7 +142,8 @@ struct NoteEditorView: View {
     } else if !draft.wrappedValue.isEmpty {
       Button("Clear draft", role: .destructive) {
         clearedDraft = SavedNoteDraft(
-          text: draft.wrappedValue, context: store.memory.noteContext(jobID: job.id))
+          text: draft.wrappedValue, context: store.memory.noteContext(jobID: job.id),
+          excludeLearning: excludeLearning)
         store.memory.notes[job.id] = nil
       }
       .buttonStyle(.plain).frame(minHeight: 44)
@@ -143,7 +157,7 @@ struct NoteEditorView: View {
     defer { saving = false }
     do {
       _ = try await store.saveNote(
-        jobID: job.id, text: draft.wrappedValue, excludeLearning: excludeLearning)
+        jobID: job.id, text: draft.wrappedValue)
       clearedDraft = nil
       editingNote = false
       saveCount += 1

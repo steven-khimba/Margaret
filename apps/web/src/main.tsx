@@ -6,6 +6,7 @@ import {
   actionRecord,
   workspaceRecord,
   jobDetail,
+  jobRecord,
   messageRecord,
 } from "../../../packages/domain/src/contracts";
 import type { QuoteLines } from "../../../packages/domain/src/index";
@@ -30,6 +31,9 @@ import { AuthGate } from "./AuthGate";
 const stage = (s: string) => s.replaceAll("_", " ");
 function App() {
   const [retryRequest] = useState(createRetryableRequest);
+  const [quoteJob, setQuoteJob] = useState<z.infer<typeof jobDetail> | null>(
+    null,
+  );
   const [data, setData] = useState<z.infer<typeof workspaceRecord> | null>(
       null,
     ),
@@ -292,16 +296,23 @@ function App() {
                     const fields = new FormData(f);
                     const text = String(fields.get("text"));
                     run(async () => {
-                      await api("/jobs/" + selected.id + "/notes", "POST", {
-                        text,
-                        customerId: selected.customer_id,
-                        contextVersion: selected.context_version,
-                        excludeLearning: fields.get("excludeLearning") === "on",
-                      });
+                      await retryRequest(
+                        "/jobs/" + selected.id + "/notes",
+                        {
+                          text,
+                          customerId: selected.customer_id,
+                          contextVersion: selected.context_version,
+                          excludeLearning:
+                            fields.get("excludeLearning") === "on",
+                        },
+                        (value) => jobDetail.shape.notes.element.parse(value),
+                      );
+                      if (new FormData(f).get("text") === text) {
+                        f.reset();
+                      }
                       setSelected(
                         jobDetail.parse(await api("/jobs/" + selected.id)),
                       );
-                      f.reset();
                     });
                   }}
                 >
@@ -331,7 +342,12 @@ function App() {
                     <strong>{formatMoney(Number(q.total), q.currency)}</strong>
                   </article>
                 ))}
-                <button onClick={() => setModal("quote")}>
+                <button
+                  onClick={() => {
+                    setQuoteJob(selected);
+                    setModal("quote");
+                  }}
+                >
                   <FileText size={16} />
                   Prepare quote
                 </button>
@@ -645,10 +661,10 @@ function App() {
                     e.preventDefault();
                     const fd = new FormData(e.currentTarget);
                     run(async () => {
-                      const j = await api(
+                      const j = await retryRequest(
                         "/jobs",
-                        "POST",
                         Object.fromEntries(fd),
+                        (value) => jobRecord.parse(value),
                       );
                       setModal("");
                       setSelected(
@@ -700,10 +716,12 @@ function App() {
                 ) =>
                   run(async () => {
                     await retryRequest(
-                      "/jobs/" + required(selected).id + "/quotes",
+                      "/jobs/" + required(quoteJob).id + "/quotes",
                       {
+                        customerId: required(quoteJob).customer_id,
+                        contextVersion: required(quoteJob).context_version,
                         version:
-                          (required(selected).quotes[0]?.version || 0) + 1,
+                          (required(quoteJob).quotes[0]?.version || 0) + 1,
                         lines,
                         terms,
                         excludeLearning,

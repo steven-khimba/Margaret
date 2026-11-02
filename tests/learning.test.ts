@@ -385,8 +385,19 @@ describe("customer-isolated learning", () => {
         (await w.db.query("SELECT * FROM conversation_items")).rows,
       ).toHaveLength(0);
       expect(
-        (await w.db.query("SELECT * FROM assistant_tasks")).rows,
+        (
+          await w.db.query(
+            "SELECT * FROM assistant_tasks WHERE operation_id='history'",
+          )
+        ).rows,
       ).toHaveLength(0);
+      expect(
+        (
+          await w.db.query(
+            "SELECT * FROM assistant_tasks WHERE operation_id LIKE 'manual-job:%'",
+          )
+        ).rows,
+      ).toHaveLength(2);
     } finally {
       await w.close();
     }

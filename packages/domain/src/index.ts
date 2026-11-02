@@ -41,6 +41,11 @@ export const QuoteInput = z.object({
     .default("Valid for 30 days. Additional work requires agreement."),
 });
 export type QuoteLines = z.infer<typeof QuoteInput>["lines"];
+// Persisted quote inputs predate customer binding; only new submissions require it.
+export const QuoteSubmission = QuoteInput.extend({
+  customerId: z.string().min(1),
+  contextVersion: z.number().int().positive(),
+});
 export function totals(lines: QuoteLines) {
   let net = 0n,
     tax = 0n;

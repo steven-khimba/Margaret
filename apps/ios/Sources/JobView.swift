@@ -20,7 +20,6 @@ struct JobView: View {
   private struct NoteEditor: Identifiable { let id = UUID() }
   @State private var activeCall: JobCall?
   @State private var activeEditor: NoteEditor?
-  @State private var excludeLearning = false
   @ScaledMetric(relativeTo: .body) private var detailIconWidth: CGFloat = 22
   @Environment(\.dismiss) private var dismiss
   @Environment(\.dynamicTypeSize) private var typeSize
@@ -147,11 +146,10 @@ struct JobView: View {
     .sheet(
       item: $activeEditor, onDismiss: { Task { await load() } },
       content: { editor in
-        NoteEditorView(store: store, job: currentJob, excludeLearning: $excludeLearning) {
+        NoteEditorView(store: store, job: currentJob) {
           // A late save must not close an editor opened after the request began.
           if activeEditor?.id == editor.id {
             activeEditor = nil
-            excludeLearning = false
           }
         }
         .presentationDetents([.large])
@@ -173,8 +171,9 @@ struct JobView: View {
         "Customer and address", icon: "person", identifier: "job-customer-disclosure",
         label: "Customer and address", chevron: customerExpanded ? "chevron.up" : "chevron.down"
       ) { customerExpanded.toggle() }
-        .accessibilityValue(customerExpanded ? "Expanded" : "Collapsed")
-        .accessibilityHint(customerExpanded ? "Hide customer and job address" : "Show customer and job address")
+      .accessibilityValue(customerExpanded ? "Expanded" : "Collapsed")
+      .accessibilityHint(
+        customerExpanded ? "Hide customer and job address" : "Show customer and job address")
       if customerExpanded {
         detailRow(
           currentJob.customer, icon: "person", identifier: "job-customer",
@@ -200,7 +199,8 @@ struct JobView: View {
   }
 
   private func detailRow(
-    _ value: String, icon: String, identifier: String, label: String, chevron: String = "chevron.right",
+    _ value: String, icon: String, identifier: String, label: String,
+    chevron: String = "chevron.right",
     action: @escaping () -> Void
   ) -> some View {
     Button(action: action) {

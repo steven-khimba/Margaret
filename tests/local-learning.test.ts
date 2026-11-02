@@ -22,6 +22,7 @@ async function owner(w: Awaited<ReturnType<typeof workspace>>, user: string) {
       method,
       headers: {
         Authorization: "Bearer fixture",
+        "Idempotency-Key": crypto.randomUUID(),
         "Content-Type": "application/json",
         ...(business ? { "X-Business-Id": business } : {}),
       },

@@ -60,6 +60,7 @@ export async function workspace(env: Record<string, string | undefined> = {}) {
       headers: {
         "Content-Type": "application/json",
         Authorization: "Bearer test-fixture",
+        "Idempotency-Key": crypto.randomUUID(),
         ...headers,
       },
       ...(body ? { body: JSON.stringify(body) } : {}),
@@ -83,6 +84,8 @@ export async function workspace(env: Record<string, string | undefined> = {}) {
           `/api/jobs/${jobId}/quotes`,
           "POST",
           {
+            customerId: (await readJob(jobId)).customer_id,
+            contextVersion: (await readJob(jobId)).context_version,
             version,
             lines: [
               {

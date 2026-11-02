@@ -177,11 +177,14 @@ describe("Cloudflare business storage", () => {
       "CREATE TRIGGER fail_audit BEFORE INSERT ON audit BEGIN SELECT RAISE(ABORT,'fixture failure'); END",
     );
     const input = { customer: "Fixture", title: "Rollback", trade: "painting" };
-    expect((await a.scoped("/api/jobs", "POST", input)).status).toBe(500);
+    const key = { "Idempotency-Key": crypto.randomUUID() };
+    expect((await a.scoped("/api/jobs", "POST", input, key)).status).toBe(500);
     expect(await storage.exec("SELECT id FROM jobs")).toEqual([]);
+    expect(await storage.exec("SELECT id FROM customers")).toEqual([]);
+    expect(await storage.exec("SELECT id FROM assistant_tasks")).toEqual([]);
     await storage.exec("DROP TRIGGER fail_audit");
     const job = jobRecord.parse(
-      await (await a.scoped("/api/jobs", "POST", input)).json(),
+      await (await a.scoped("/api/jobs", "POST", input, key)).json(),
     );
     await runtime.mf.unsafeEvictDurableObject(
       "margaret-test",
@@ -189,6 +192,11 @@ describe("Cloudflare business storage", () => {
       { name: a.business },
     );
     expect((await a.scoped(`/api/jobs/${job.id}`)).status).toBe(200);
+    expect(
+      jobRecord.parse(
+        await (await a.scoped("/api/jobs", "POST", input, key)).json(),
+      ).id,
+    ).toBe(job.id);
     expect((await a.scoped("/api/export")).headers.get("Cache-Control")).toBe(
       "no-store",
     );
@@ -277,6 +285,8 @@ describe("Cloudflare business storage", () => {
       ).json(),
     );
     const input = {
+      customerId: job.customer_id,
+      contextVersion: job.context_version,
       version: 1,
       lines: [
         { description: "Paint", quantity: 1, unitMinor: 12000, taxBps: 0 },

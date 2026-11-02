@@ -27,6 +27,7 @@ private struct EmptyResponse: Decodable {}
   private var token: String?
   private var generation = 0
   private var activity: UUID?
+  private var saveRetryKeys: [URL: SaveRetryKeys] = [:]
   private let configuredURL: URL?
   private let transport: (URLRequest) async throws -> (Data, URLResponse)
   private let appleSignIn: @MainActor () async throws -> AppleIdentity
@@ -93,25 +94,26 @@ private struct EmptyResponse: Decodable {}
     guard let baseURL else { throw SessionError.unavailable }
     var request = URLRequest(url: try requestURL(baseURL, path: path, query: query))
     request.timeoutInterval = 35
-    if let key { request.setValue(key, forHTTPHeaderField: "Idempotency-Key") }
     request.httpMethod = method
     request.httpShouldHandleCookies = false
     request.setValue("application/json", forHTTPHeaderField: "Content-Type")
     if let token { request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization") }
     if let businessID { request.setValue(businessID, forHTTPHeaderField: "X-Business-Id") }
-    if let body { request.httpBody = try JSONEncoder().encode(body) }
+    if let body {
+      let encoder = JSONEncoder()
+      encoder.outputFormatting = [.sortedKeys]
+      request.httpBody = try encoder.encode(body)
+    }
+    let operation = try prepareSave(path: path, method: method, body: request.httpBody, key: key)
+    if let key = operation.key { request.setValue(key, forHTTPHeaderField: "Idempotency-Key") }
     let requestGeneration = generation
     let (data, response) = try await transport(request)
     // A late response from a signed-out account must not affect the next account.
     guard requestGeneration == generation else { throw CancellationError() }
-    guard let response = response as? HTTPURLResponse else { throw SessionError.request }
-    if response.statusCode == 401 {
-      try clear()
-      error = SessionError.expired.localizedDescription
-      throw SessionError.expired
-    }
-    guard (200..<300).contains(response.statusCode) else { throw SessionError.request }
-    return try JSONDecoder().decode(T.self, from: data)
+    try validateResponse(response)
+    let result = try JSONDecoder().decode(T.self, from: data)
+    if let key = operation.key { try operation.keys?.confirmed(key) }
+    return result
   }
   private func requestURL(_ base: URL, path: String, query: [URLQueryItem]) throws -> URL {
     guard
@@ -319,5 +321,47 @@ extension AuthSession {
       }
       return data
     }
+  }
+}
+
+extension AuthSession {
+  private func validateResponse(_ response: URLResponse) throws {
+    guard let response = response as? HTTPURLResponse else { throw SessionError.request }
+    if response.statusCode == 401 {
+      try clear()
+      error = SessionError.expired.localizedDescription
+      throw SessionError.expired
+    }
+    if [400, 404, 409].contains(response.statusCode) {
+      throw SaveRequestRejection(status: response.statusCode)
+    }
+    guard (200..<300).contains(response.statusCode) else { throw SessionError.request }
+  }
+  func existingSaveKey(path: String, body: some Encodable) throws -> String? {
+    let encoder = JSONEncoder()
+    encoder.outputFormatting = [.sortedKeys]
+    return try saveKeyStore().existingKey(path: path, body: encoder.encode(body))
+  }
+  func retireLegacySaveKey(_ operation: String) throws {
+    try saveKeyStore().confirmed(operation)
+  }
+  private func saveKeyStore() throws -> SaveRetryKeys {
+    guard let baseURL else { throw SessionError.unavailable }
+    let scope = WorkspaceMemory.location(
+      service: baseURL.absoluteString, user: user?.id ?? "", business: businessID ?? "")
+    let file = scope.deletingLastPathComponent().appending(
+      path: "save-keys-" + scope.lastPathComponent)
+    let keys = try saveRetryKeys[file] ?? SaveRetryKeys(fileURL: file)
+    saveRetryKeys[file] = keys
+    return keys
+  }
+  private func prepareSave(path: String, method: String, body: Data?, key: String?) throws
+    -> (key: String?, keys: SaveRetryKeys?) {
+    guard key == nil, method == "POST",
+      path == "api/jobs" || (path.hasPrefix("api/jobs/") && path.hasSuffix("/notes")),
+      let body
+    else { return (key, nil) }
+    let keys = try saveKeyStore()
+    return (try keys.key(path: path, body: body), keys)
   }
 }

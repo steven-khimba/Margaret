@@ -260,7 +260,17 @@
           "503": {
             "description": "Provider or configuration unavailable"
           }
-        }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
       }
     },
     "/api/weather/background": {
@@ -806,6 +816,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -953,13 +971,24 @@
                     "default": "Valid for 30 days. Additional work requires agreement.",
                     "type": "string",
                     "maxLength": 5000
+                  },
+                  "customerId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "contextVersion": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991
                   }
                 },
                 "required": [
                   "version",
                   "excludeLearning",
                   "lines",
-                  "terms"
+                  "terms",
+                  "customerId",
+                  "contextVersion"
                 ],
                 "additionalProperties": false
               }

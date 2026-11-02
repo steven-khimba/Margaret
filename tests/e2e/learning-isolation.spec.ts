@@ -17,7 +17,7 @@ test("job selections keep their original customer binding until explicitly reope
     shape.parse(
       await (
         await page.request.post("/api/jobs", {
-          headers,
+          headers: { ...headers, "Idempotency-Key": crypto.randomUUID() },
           data: { customer, title: "Binding fixture " + customer },
         })
       ).json(),
@@ -84,7 +84,7 @@ test("historical conversations remain readable and deletable in their original c
   expect(
     (
       await page.request.post("/api/jobs", {
-        headers,
+        headers: { ...headers, "Idempotency-Key": crypto.randomUUID() },
         data: { customer: "Historical original", title },
       })
     ).status(),

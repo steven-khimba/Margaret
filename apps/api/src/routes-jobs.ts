@@ -9,6 +9,8 @@ import {
   canTransition,
 } from "../../../packages/domain/src/index";
 import { insertJob } from "./job-creation";
+import { jobRecord } from "../../../packages/domain/src/contracts";
+import { mutationKey, recordedMutation } from "./recorded-mutation";
 import { ProviderUnavailable } from "./providers";
 import { type Services, id, fail } from "./context";
 export function registerJobs(services: Services) {
@@ -83,7 +85,18 @@ export function registerJobs(services: Services) {
     const p = c.get("principal");
     office(p);
     const input = JobInput.parse(await c.req.json());
-    return c.json(await scoped(p, (tx) => insertJob(tx, p, input, audit)), 201);
+    const operation = mutationKey(c.req.header("Idempotency-Key"));
+    return c.json(
+      await recordedMutation(
+        services,
+        p,
+        "manual-job:" + operation,
+        input,
+        jobRecord.passthrough(),
+        (tx) => insertJob(tx, p, input, audit),
+      ),
+      201,
+    );
   });
   app.get("/api/jobs/:id", async (c) => {
     const p = c.get("principal");
@@ -176,47 +189,70 @@ export function registerJobs(services: Services) {
   app.post("/api/jobs/:id/notes", async (c) => {
     const p = c.get("principal");
     const input = NoteInput.parse(await c.req.json());
+    const operation = mutationKey(c.req.header("Idempotency-Key"));
+    const jobId = c.req.param("id");
     return c.json(
-      await scoped(p, async (tx) => {
-        const currentJob = await job(tx, p, c.req.param("id"), { lock: true });
-        if (
-          input.customerId === undefined ||
-          input.contextVersion === undefined
-        ) {
-          fail(
-            409,
-            "Refresh or update Margaret and reopen the job before saving a note.",
+      await recordedMutation(
+        services,
+        p,
+        "manual-note:" + operation,
+        { jobId, ...input },
+        z
+          .object({
+            id: z.string(),
+            body: z.string(),
+            created_at: z
+              .union([z.string(), z.date()])
+              .transform((value) =>
+                value instanceof Date ? value.toISOString() : value,
+              ),
+          })
+          .passthrough(),
+        async (tx) => {
+          const { rows } = await tx.query(
+            "INSERT INTO notes(id,business_id,job_id,author_id,body,customer_id,context_version) SELECT $1,$2,$3,$4,$5,customer_id,context_version FROM jobs WHERE business_id=$2 AND id=$3 RETURNING *",
+            [id(), p.businessId, jobId, p.userId, input.text],
           );
-        }
-        if (
-          input.customerId !== currentJob.customer_id ||
-          input.contextVersion !== currentJob.context_version
-        ) {
-          fail(
-            409,
-            "This job's customer changed. Reopen the job before saving a note.",
+          await sourceForJob(
+            tx,
+            p,
+            jobId,
+            "note:" + z.string().parse(required(rows[0]).id),
+            input.text,
+            input.excludeLearning,
           );
-        }
-        const { rows } = await tx.query(
-          "INSERT INTO notes(id,business_id,job_id,author_id,body,customer_id,context_version) SELECT $1,$2,$3,$4,$5,customer_id,context_version FROM jobs WHERE business_id=$2 AND id=$3 RETURNING *",
-          [id(), p.businessId, c.req.param("id"), p.userId, input.text],
-        );
-        await sourceForJob(
-          tx,
-          p,
-          c.req.param("id"),
-          "note:" + z.string().parse(required(rows[0]).id),
-          input.text,
-          input.excludeLearning,
-        );
-        await audit(
-          tx,
-          p,
-          "note.created",
-          z.string().parse(required(rows[0]).id),
-        );
-        return rows[0];
-      }),
+          await audit(
+            tx,
+            p,
+            "note.created",
+            z.string().parse(required(rows[0]).id),
+          );
+          return required(rows[0]);
+        },
+        async (tx) => {
+          const currentJob = await job(tx, p, c.req.param("id"), {
+            lock: true,
+          });
+          if (
+            input.customerId === undefined ||
+            input.contextVersion === undefined
+          ) {
+            fail(
+              409,
+              "Refresh or update Margaret and reopen the job before saving a note.",
+            );
+          }
+          if (
+            input.customerId !== currentJob.customer_id ||
+            input.contextVersion !== currentJob.context_version
+          ) {
+            fail(
+              409,
+              "This job's customer changed. Reopen the job before saving a note.",
+            );
+          }
+        },
+      ),
       201,
     );
   });

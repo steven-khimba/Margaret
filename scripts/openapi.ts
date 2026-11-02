@@ -28,7 +28,11 @@ import {
 import { required } from "../packages/domain/src/required";
 import { writeFile, readFile } from "node:fs/promises";
 import { z } from "zod";
-import { JobInput, QuoteInput, NoteInput } from "../packages/domain/src/index";
+import {
+  JobInput,
+  QuoteSubmission,
+  NoteInput,
+} from "../packages/domain/src/index";
 const { paths, route } = createOpenAPIPaths();
 route("/api/businesses", "get", "List business memberships");
 route(
@@ -111,16 +115,22 @@ route(
   "/api/jobs/{id}/quotes",
   "post",
   "Propose a new quote version",
-  z.toJSONSchema(QuoteInput),
+  z.toJSONSchema(QuoteSubmission),
 );
-required(
-  required(required(paths["/api/jobs/{id}/quotes"]).post).parameters,
-).push({
-  name: "Idempotency-Key",
-  in: "header",
-  required: true,
-  schema: { type: "string" },
-});
+for (const path of [
+  "/api/jobs",
+  "/api/jobs/{id}/notes",
+  "/api/jobs/{id}/quotes",
+]) {
+  const post = required(required(paths[path]).post);
+  post.parameters ??= [];
+  post.parameters.push({
+    name: "Idempotency-Key",
+    in: "header",
+    required: true,
+    schema: { type: "string" },
+  });
+}
 route(
   "/api/actions/{id}/approve",
   "post",

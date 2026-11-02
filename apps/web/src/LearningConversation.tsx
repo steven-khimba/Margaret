@@ -272,13 +272,20 @@ export function ConversationPanel({
               disabled={busy}
               onClick={() => {
                 run(async () => {
-                  await api("/jobs/" + context.jobId + "/notes", "POST", {
-                    text: draft,
-                    excludeLearning: true,
-                    customerId: draftContext.customerId,
-                    contextVersion: draftContext.contextVersion,
-                  });
-                  setDraft("");
+                  await retry(
+                    "/jobs/" + context.jobId + "/notes",
+                    {
+                      text: draft,
+                      excludeLearning: true,
+                      customerId: draftContext.customerId,
+                      contextVersion: draftContext.contextVersion,
+                    },
+                    (value) =>
+                      z
+                        .object({ id: z.string(), body: z.string() })
+                        .parse(value),
+                  );
+                  setDraft((current) => (current === draft ? "" : current));
                 }).catch(() => setError("Could not save note."));
               }}
             >

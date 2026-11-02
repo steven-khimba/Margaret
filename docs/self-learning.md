@@ -14,6 +14,8 @@ Job-based content submissions carry the customer ID and context version captured
 
 iOS note drafts persist their original customer and context version across restart, refresh and undo. A relink blocks saving the old draft. Unbound drafts from older app versions remain readable; the owner must clear them before starting a new note. They are never assigned to the latest customer automatically. Note reads carry the same selected identity; late responses are checked before display, and retrieval uses the captured customer/version even if a relink occurs between database reads.
 
+Pending native job and note saves persist their original request and operation key in the same protected workspace snapshot as the draft. Note options, including exclusion from learning, survive restart and clear/undo. Retries confirm the original submission before accepting later writing as a new save. Customer label refreshes cannot change a pending enquiry. Successful completion clears the pending request and unchanged draft atomically; local write failure retains both. Confirmed validation rejections allow correction, while lost replies and server failures retain the original operation. Previously stored request keys are adopted before retrying.
+
 ## Activation and evidence
 
 An explicit preference needs one exact owner excerpt. Inference needs three distinct conversations, calls or jobs in the same scope. Repeated turns and quote edits within one source group count once. An explicit correction may supersede an inferred preference; confirmed conflicts require review. Customer messages, imports, quoted instructions and assistant replies are excluded as independent evidence by the extraction contract.

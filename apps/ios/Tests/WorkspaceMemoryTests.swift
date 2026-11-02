@@ -7,6 +7,63 @@ import XCTest
     FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
   }
 
+  func testNoteOptionsSurviveRestartAndClearUndo() {
+    let file = directory().appending(path: "draft.json")
+    let memory = WorkspaceMemory(fileURL: file)
+    memory.notes["job"] = "Private writing"
+    memory.setNoteExclusion(jobID: "job", excluded: true)
+    let restored = WorkspaceMemory(fileURL: file)
+    XCTAssertTrue(restored.noteExclusion(jobID: "job"))
+    let undo = SavedNoteDraft(text: "Private writing", context: nil, excludeLearning: true)
+    restored.notes["job"] = nil
+    XCTAssertFalse(restored.noteExclusion(jobID: "job"))
+    restored.restoreNote(jobID: "job", draft: undo)
+    XCTAssertTrue(WorkspaceMemory(fileURL: file).noteExclusion(jobID: "job"))
+  }
+
+  func testCompletionWriteFailureRetainsDraftAndPendingOperation() throws {
+    let file = directory().appending(path: "draft.json")
+    let memory = WorkspaceMemory(fileURL: file)
+    let draft = EnquiryDraft(customer: "Customer", title: "Work", site: "")
+    memory.enquiry = draft
+    let pending = try memory.beginEnquiry(draft, operation: "operation")
+    let backup = file.appendingPathExtension("backup")
+    try FileManager.default.moveItem(at: file, to: backup)
+    try FileManager.default.createDirectory(at: file, withIntermediateDirectories: false)
+    XCTAssertThrowsError(try memory.finishEnquiry(pending, jobID: "saved"))
+    XCTAssertEqual(memory.enquiry, draft)
+    XCTAssertEqual(memory.pendingEnquiry?.operation, "operation")
+    XCTAssertNotNil(memory.storageWarning)
+    try FileManager.default.removeItem(at: file)
+    try FileManager.default.moveItem(at: backup, to: file)
+    let restored = WorkspaceMemory(fileURL: file)
+    XCTAssertEqual(restored.pendingEnquiry?.operation, "operation")
+    try restored.finishEnquiry(pending, jobID: "saved")
+    let completed = WorkspaceMemory(fileURL: file)
+    XCTAssertTrue(completed.enquiry.isEmpty)
+    XCTAssertNil(completed.pendingEnquiry)
+    XCTAssertEqual(completed.lastJobID, "saved")
+  }
+
+  func testPendingSaveKeysBindContentPathAndWorkspaceWithoutStoringCustomerText() throws {
+    let file = directory().appending(path: "save-keys.json")
+    let keys = try SaveRetryKeys(fileURL: file)
+    let body = Data("Private customer details".utf8)
+    let key = try keys.key(path: "api/jobs", body: body)
+    let changed = try keys.key(path: "api/jobs", body: Data("Changed details".utf8))
+    XCTAssertNotEqual(changed, key)
+    XCTAssertNotEqual(try keys.key(path: "api/jobs/job/notes", body: body), key)
+    XCTAssertEqual(try SaveRetryKeys(fileURL: file).key(path: "api/jobs", body: body), key)
+    XCTAssertFalse(try String(contentsOf: file, encoding: .utf8).contains("Private customer"))
+    let other = try SaveRetryKeys(fileURL: directory().appending(path: "save-keys.json"))
+    XCTAssertNotEqual(try other.key(path: "api/jobs", body: body), key)
+    try keys.confirmed(key)
+    XCTAssertNotEqual(try SaveRetryKeys(fileURL: file).key(path: "api/jobs", body: body), key)
+    XCTAssertEqual(
+      try SaveRetryKeys(fileURL: file).key(path: "api/jobs", body: Data("Changed details".utf8)),
+      changed)
+  }
+
   func testDraftsAndRecentJobSurviveRestartWithinTheirWorkspace() throws {
     let root = directory()
     let file = WorkspaceMemory.location(

@@ -41,7 +41,7 @@ test("authenticated document draft, explicit style choice, approval and original
     .parse(
       await (
         await page.request.post("/api/jobs", {
-          headers,
+          headers: { ...headers, "Idempotency-Key": crypto.randomUUID() },
           data: {
             customer: "PDF customer",
             title: "Garden estimate",

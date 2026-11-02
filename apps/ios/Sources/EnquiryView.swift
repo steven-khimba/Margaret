@@ -22,10 +22,11 @@ struct EnquiryView: View {
         + (loadingCustomers ? " · Loading customer…" : " · Customer unavailable"))
   }
   private var canSave: Bool {
-    !store.memory.enquiry.customer.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-      && !store.memory.enquiry.title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-      && !saving && !addressLookup.busy
-      && (store.memory.enquiry.customerId == nil || selectedCustomer != nil)
+    !saving && !addressLookup.busy
+      && (store.memory.pendingEnquiry != nil
+        || (!store.memory.enquiry.customer.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+          && !store.memory.enquiry.title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+          && (store.memory.enquiry.customerId == nil || selectedCustomer != nil)))
   }
 
   private func save() async {
@@ -39,7 +40,6 @@ struct EnquiryView: View {
         customer: draft.customer, title: draft.title, site: draft.site,
         scheduledAt: draft.scheduledAt,
         customerId: draft.customerId, durationMinutes: draft.durationMinutes)
-      store.memory.enquiry = EnquiryDraft()
       saved = true
       onCreated(job)
       dismiss()
@@ -122,7 +122,13 @@ struct EnquiryView: View {
             durationMinutes: $memory.enquiry.durationMinutes)
 
         }
-        .disabled(saving)
+        .disabled(saving || memory.pendingEnquiry != nil)
+        if memory.pendingEnquiry != nil && !saving {
+          MargaretFeedback(
+            text:
+              "An earlier save needs confirmation. Save again to check it before starting another job."
+          )
+        }
         if let error {
           MargaretFeedback(text: error)
           Button("Check saved jobs") {
@@ -154,9 +160,12 @@ struct EnquiryView: View {
     .task {
       defer { loadingCustomers = false }
       do {
+        try store.restorePendingEnquiry()
         customers = try await store.session.request("api/customers")
         if let selectedCustomer {
-          store.memory.enquiry.customer = selectedCustomer.name
+          if store.memory.pendingEnquiry == nil {
+            store.memory.enquiry.customer = selectedCustomer.name
+          }
         } else if store.memory.enquiry.customerId != nil {
           self.error = "The saved customer is unavailable. Choose a customer record before saving."
         }

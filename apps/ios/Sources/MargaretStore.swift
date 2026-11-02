@@ -55,24 +55,32 @@ private struct JobDetail: Decodable {
     customerId: String? = nil, durationMinutes: Int? = nil
   )
     async throws -> Job {
-    struct NewJob: Encodable {
-      let customer: String
-      let title: String
-      let site: String
-      let trade = "painting"
-      let scheduledAt: String?
-      let timeZone = "Europe/Dublin"
-      let customerId: String?
-      let durationMinutes: Int?
+    let draft = EnquiryDraft(
+      customer: customer, title: title, site: site,
+      scheduledAt: scheduledAt, durationMinutes: durationMinutes, customerId: customerId)
+    let legacy = try session.existingSaveKey(path: "api/jobs", body: EnquirySubmission(draft))
+    let pending = try memory.beginEnquiry(draft, operation: legacy ?? UUID().uuidString)
+    try session.retireLegacySaveKey(pending.operation)
+    do {
+      let job: Job = try await session.request(
+        "api/jobs", method: "POST",
+        body: EnquirySubmission(pending.draft), key: pending.operation)
+      try memory.finishEnquiry(pending, jobID: job.id)
+      jobs.removeAll { $0.id == job.id }
+      jobs.insert(job, at: 0)
+      return job
+    } catch let error as SaveRequestRejection {
+      try memory.rejectEnquiry()
+      throw error
     }
-    let job: Job = try await session.request(
-      "api/jobs", method: "POST",
-      body: NewJob(
-        customer: customer, title: title, site: site, scheduledAt: scheduledAt,
-        customerId: customerId, durationMinutes: scheduledAt == nil ? nil : durationMinutes))
-    jobs.insert(job, at: 0)
-    memory.lastJobID = job.id
-    return job
+  }
+  func restorePendingEnquiry() throws {
+    guard memory.pendingEnquiry == nil,
+      let operation = try session.existingSaveKey(
+        path: "api/jobs", body: EnquirySubmission(memory.enquiry))
+    else { return }
+    _ = try memory.beginEnquiry(memory.enquiry, operation: operation)
+    try session.retireLegacySaveKey(operation)
   }
   func notes(job: Job) async throws -> [SiteNote] {
     guard let customerID = job.customerID, let version = job.contextVersion else {
@@ -123,32 +131,61 @@ private struct JobDetail: Decodable {
       jobs[index] = saved
     }
   }
-  func saveNote(jobID: String, text: String, excludeLearning: Bool = false) async throws -> SiteNote {
+  func saveNote(jobID: String, text: String, excludeLearning: Bool? = nil) async throws -> SiteNote {
     guard savingNoteIDs.insert(jobID).inserted else { throw SessionError.request }
     defer { savingNoteIDs.remove(jobID) }
-    guard let context = memory.noteContext(jobID: jobID) else { throw NoteDraftError.unbound }
+    try restorePendingNote(jobID: jobID)
+    let existing = memory.pendingNote(jobID: jobID)
+    guard
+      let context = existing.map({
+        NoteDraftContext(customerId: $0.input.customerId, contextVersion: $0.input.contextVersion)
+      }) ?? memory.noteContext(jobID: jobID)
+    else { throw NoteDraftError.unbound }
     if let job = jobs.first(where: { $0.id == jobID }),
       job.customerID != context.customerId || job.contextVersion != context.contextVersion {
+      try memory.rejectNote(jobID: jobID)
       throw NoteDraftError.customerChanged
     }
-    let revision = memory.noteRevision(jobID: jobID)
-    let note: SiteNote = try await session.request(
-      "api/jobs/" + jobID + "/notes", method: "POST",
-      body: NoteSubmission(
-        text: text, excludeLearning: excludeLearning,
-        customerId: context.customerId,
-        contextVersion: context.contextVersion))
-    memory.clearSavedNote(jobID: jobID, revision: revision)
-    completedNoteSaves[jobID] = UUID()
-    return note
+    if existing == nil, let excludeLearning {
+      memory.setNoteExclusion(jobID: jobID, excluded: excludeLearning)
+    }
+    let input = NoteSubmission(
+      text: text, excludeLearning: memory.noteExclusion(jobID: jobID),
+      customerId: context.customerId, contextVersion: context.contextVersion)
+    let pending = try memory.beginNote(jobID: jobID, input: input, operation: UUID().uuidString)
+    try session.retireLegacySaveKey(pending.operation)
+    do {
+      let note: SiteNote = try await session.request(
+        "api/jobs/" + jobID + "/notes",
+        method: "POST", body: pending.input, key: pending.operation)
+      try memory.finishNote(jobID: jobID, pending: pending)
+      completedNoteSaves[jobID] = UUID()
+      return note
+    } catch let error as SaveRequestRejection {
+      try memory.rejectNote(jobID: jobID)
+      throw error
+    }
   }
-}
-
-private struct NoteSubmission: Encodable {
-  let text: String
-  let excludeLearning: Bool
-  let customerId: String
-  let contextVersion: Int
+  func restorePendingNote(jobID: String) throws {
+    guard memory.pendingNote(jobID: jobID) == nil, let text = memory.notes[jobID],
+      let context = memory.noteContext(jobID: jobID)
+    else { return }
+    var candidates: [(NoteSubmission, String)] = []
+    for excluded in [true, false] {
+      let input = NoteSubmission(
+        text: text, excludeLearning: excluded,
+        customerId: context.customerId, contextVersion: context.contextVersion)
+      if let key = try session.existingSaveKey(path: "api/jobs/" + jobID + "/notes", body: input) {
+        candidates.append((input, key))
+      }
+    }
+    guard candidates.count <= 1 else { throw DraftSaveError.multiplePendingNotes }
+    if let (input, key) = candidates.first {
+      memory.setNoteExclusion(jobID: jobID, excluded: input.excludeLearning)
+      _ = try memory.beginNote(jobID: jobID, input: input, operation: key)
+      try session.retireLegacySaveKey(key)
+    }
+  }
 }
 
 private struct AddressSubmission: Encodable {

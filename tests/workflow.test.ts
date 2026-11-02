@@ -31,6 +31,7 @@ async function request(
     headers: {
       "Content-Type": "application/json",
       Authorization: "Bearer test-fixture",
+      "Idempotency-Key": crypto.randomUUID(),
       ...headers,
     },
     ...(body ? { body: JSON.stringify(body) } : {}),
@@ -114,6 +115,8 @@ describe("Business journey and authority", () => {
       `/api/jobs/${jobId}/quotes`,
       "POST",
       {
+        customerId,
+        contextVersion: 1,
         version: 1,
         lines: [
           {
@@ -135,6 +138,8 @@ describe("Business journey and authority", () => {
       `/api/jobs/${jobId}/quotes`,
       "POST",
       {
+        customerId,
+        contextVersion: 1,
         version: 1,
         lines: [
           { description: "Changed", quantity: 1, unitMinor: 1, taxBps: 0 },
@@ -270,6 +275,8 @@ describe("Business journey and authority", () => {
           `/api/jobs/${j.id}/quotes`,
           "POST",
           {
+            customerId: j.customer_id,
+            contextVersion: j.context_version,
             version,
             lines: [
               {

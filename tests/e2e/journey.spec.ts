@@ -302,7 +302,7 @@ test("same-name customers keep separate memory through review and narrow screens
   const created: { id: string; customer_id: string }[] = [];
   for (const site of ["Learning fixture north", "Learning fixture south"]) {
     const response = await page.request.post("/api/jobs", {
-      headers,
+      headers: { ...headers, "Idempotency-Key": crypto.randomUUID() },
       data: {
         customer: "Same-name customer",
         title: site,

@@ -27,6 +27,12 @@ export class DocumentPdfLayout {
     this.y = this.height - this.margin;
   }
   ensure(height: number) {
+    if (height > this.height - this.margin - 76) {
+      fail(
+        400,
+        "A document section is too tall for a PDF page. Shorten its content before approving",
+      );
+    }
     if (this.y - height < 76) {
       this.newPage();
     }
@@ -100,8 +106,8 @@ export class DocumentPdfLayout {
   heading(text: string) {
     this.ensure(45);
     this.y -= 18;
-    this.at(text, this.margin, this.y, 13, this.accent);
-    this.y -= 23;
+    this.paragraph(text, { size: 13, color: this.accent });
+    this.y -= 3.5;
   }
   rule() {
     this.page.drawLine({

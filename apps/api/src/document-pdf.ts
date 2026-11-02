@@ -236,11 +236,11 @@ function header(
   l.rule();
   l.y -= 8;
 }
-function tableHeader(l: DocumentPdfLayout) {
+function tableHeader(l: DocumentPdfLayout, continued = false) {
   l.ensure(42);
   l.y -= 18;
   for (const [label, x] of [
-    ["Description", 48],
+    [continued ? "Description (continued)" : "Description", 48],
     ["Qty", 299],
     ["Unit ex VAT", 347],
     ["VAT", 430],
@@ -256,29 +256,47 @@ function lineItems(l: DocumentPdfLayout, s: z.infer<typeof documentSnapshot>) {
   tableHeader(l);
   for (const line of s.lines) {
     const words = l.wrap(line.description, 232, 10),
-      height = Math.max(32, words.length * 15 + (l.compact ? 10 : 18));
-    if (l.y - height < 76) {
+      padding = l.compact ? 10 : 18,
+      height = Math.max(32, words.length * 15 + padding),
+      pageSpace = l.height - l.margin - 50 - 76;
+    // Keep ordinary rows together. Oversized descriptions flow across pages.
+    if (l.y - height < 76 && height <= pageSpace) {
       l.newPage();
       tableHeader(l);
     }
-    for (let index = 0; index < words.length; index++) {
-      const word = words[index];
-      if (word !== undefined) {
+    let offset = 0;
+    while (offset < words.length) {
+      const capacity = Math.floor((l.y - 76 - padding) / 15);
+      if (capacity < 1 || l.y - 32 < 76) {
+        l.newPage();
+        tableHeader(l, offset > 0);
+        continue;
+      }
+      const chunk = words.slice(offset, offset + capacity);
+      for (const [index, word] of chunk.entries()) {
         l.at(word, 48, l.y - index * 15, 10);
       }
+      // Amounts belong to the item once, even when its description spans pages.
+      if (offset === 0) {
+        l.right(pdfQuantity(line.quantityMilli), 325, l.y, 9);
+        l.right(pdfMoney(line.unitMinor, s.currency), 410, l.y, 9);
+        l.right((line.taxBps / 100).toString() + "%", 463, l.y, 8);
+        fittedAmount(
+          l,
+          pdfMoney(line.net, s.currency),
+          l.width - l.margin,
+          l.y,
+          76,
+          9,
+        );
+      }
+      offset += chunk.length;
+      l.y -= Math.max(32, chunk.length * 15 + padding);
+      if (offset < words.length) {
+        l.newPage();
+        tableHeader(l, true);
+      }
     }
-    l.right(pdfQuantity(line.quantityMilli), 325, l.y, 9);
-    l.right(pdfMoney(line.unitMinor, s.currency), 410, l.y, 9);
-    l.right((line.taxBps / 100).toString() + "%", 463, l.y, 8);
-    fittedAmount(
-      l,
-      pdfMoney(line.net, s.currency),
-      l.width - l.margin,
-      l.y,
-      76,
-      9,
-    );
-    l.y -= height;
     l.rule();
     l.y -= 18;
   }
@@ -336,9 +354,10 @@ function payment(
   }
   const lines = l.wrap(s.seller.paymentDetails, l.contentWidth, 9),
     height = 48 + lines.length * 13.5;
-  l.ensure(height);
-  if (footer) {
-    l.y = 80 + height;
+  const pageSpace = l.height - l.margin - 76;
+  l.ensure(Math.min(height, pageSpace));
+  if (footer && height <= pageSpace) {
+    l.y = Math.min(l.y, 80 + height);
   }
   l.heading("Payment details");
   l.paragraph(s.seller.paymentDetails, { size: 9 });

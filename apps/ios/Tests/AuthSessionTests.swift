@@ -56,6 +56,43 @@ private struct Reply: Decodable {
     try XCTUnwrap(URL(string: "https://\(UUID().uuidString).example.test"))
   }
 
+  func testManualSavesRetainKeysAcrossLostRepliesInvalidJSONAndRestart() async throws {
+    for path in ["api/jobs", "api/jobs/job-a/notes"] {
+      let url = try location()
+      var attempts: [String] = []
+      var fail = true
+      let transport: (URLRequest) async throws -> (Data, URLResponse) = { request in
+        attempts.append(try XCTUnwrap(request.value(forHTTPHeaderField: "Idempotency-Key")))
+        if attempts.count == 1 { throw URLError(.networkConnectionLost) }
+        let response = try XCTUnwrap(
+          HTTPURLResponse(
+            url: url, statusCode: 201, httpVersion: nil, headerFields: nil))
+        return (Data((fail ? "{}" : "{\"ok\":true}").utf8), response)
+      }
+      let first = AuthSession(serviceURL: url, transport: transport)
+      first.user = AuthUser(id: "owner", email: "owner@example.test")
+      first.businessID = "business"
+      for _ in 0..<2 {
+        do {
+          let _: Reply = try await first.request(
+            path, method: "POST", body: ["text": "Same details"])
+          XCTFail("An uncertain reply must leave the save pending")
+        } catch {}
+      }
+      let restored = AuthSession(serviceURL: url, transport: transport)
+      restored.user = first.user
+      restored.businessID = first.businessID
+      fail = false
+      let saved: Reply = try await restored.request(
+        path, method: "POST", body: ["text": "Same details"])
+      XCTAssertTrue(saved.success)
+      XCTAssertEqual(Set(attempts).count, 1)
+      let _: Reply = try await restored.request(
+        path, method: "POST", body: ["text": "Same details"])
+      XCTAssertNotEqual(attempts.last, attempts.first)
+    }
+  }
+
   func testLateUnauthorizedCannotClearNextAccount() async throws {
     let url = try location()
     let backend = Backend()

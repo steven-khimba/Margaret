@@ -12,6 +12,8 @@ Each business has its own SQLite database. Physical separation and fixed-busines
 
 Commercial writes use SQLite storage transactions inside an object concurrency lock. Rejected operations roll back before typed HTTP errors leave the lock. An audit failure must roll back its business mutation. Exact-content approval hashes, optimistic versions and idempotency keys are unchanged. Owner checks used by deferred Gmail operations consult current directory membership.
 
+Manual enquiry and note creation require an `Idempotency-Key`. Their namespaced receipts share the existing `assistant_tasks` store, binding the verified actor and canonical input to the committed response. Receipt, record, learning source and audit commit or roll back together. Retries recheck note access and customer context. The web workspace retains uncertain keys while mounted; iOS persists each pending request and its key with the draft in the protected signed-in workspace, including its learning preference. Completion clears the pending request and unchanged draft atomically, including across app restarts. New quote submissions also require `customerId` and `contextVersion`; persisted older approval records remain readable. Release the API and updated clients together: older clients without the required keys or quote context fail validation rather than perform an unsafe save.
+
 Public quote tokens and Gmail OAuth state include a business UUID prefix for routing. The remaining random credential and full-token hash validation remain mandatory. Public requests cannot initialize a workspace or obtain general business access. Published quote pointers, expiry, cancellation and idempotent acceptance are checked inside the selected business database.
 
 ## Schema lifecycle

@@ -9,7 +9,7 @@ const storedAction = actionRecord
 import { required } from "../../../packages/domain/src/required";
 import { z } from "zod";
 import {
-  QuoteInput,
+  QuoteSubmission,
   canApprove,
   totals,
 } from "../../../packages/domain/src/index";
@@ -20,7 +20,7 @@ export function registerQuotes(services: Services) {
   app.post("/api/jobs/:id/quotes", async (c) => {
     const p = c.get("principal");
     office(p);
-    const input = QuoteInput.parse(await c.req.json());
+    const input = QuoteSubmission.parse(await c.req.json());
     const operation = c.req.header("Idempotency-Key");
     if (!operation || operation.length > 200) {
       fail(400, "A valid Idempotency-Key is required");
@@ -28,6 +28,15 @@ export function registerQuotes(services: Services) {
     return c.json(
       await scoped(p, async (tx) => {
         const j = await job(tx, p, c.req.param("id"), { lock: true });
+        if (
+          input.customerId !== j.customer_id ||
+          input.contextVersion !== j.context_version
+        ) {
+          fail(
+            409,
+            "This job's customer changed. Reopen the job before preparing a quote.",
+          );
+        }
         if (
           ["accepted", "in_progress", "completed", "cancelled"].includes(
             j.status,
@@ -48,7 +57,8 @@ export function registerQuotes(services: Services) {
           if (
             existing.job_id !== j.id ||
             canonical(
-              z.object({ input: QuoteInput }).parse(existing.payload).input,
+              z.object({ input: QuoteSubmission }).parse(existing.payload)
+                .input,
             ) !== canonical(input)
           ) {
             fail(409, "Operation key was already used for different content");
