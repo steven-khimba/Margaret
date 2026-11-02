@@ -91,7 +91,8 @@ import XCTest
         date: state == "outside range"
           ? WeatherFixtures.now.addingTimeInterval(12 * 86400)
           : state == "past" ? WeatherFixtures.now.addingTimeInterval(-86400) : nil)
-      if ["sun", "rain", "changing", "brief rain", "partial", "night"].contains(state) {
+      if ["sun", "rain", "changing", "brief rain", "partial", "night"].contains(state)
+        || WeatherSymbol.all[state] != nil {
         job.durationMinutes = 480
       }
       if state == "not planned" { job.scheduledAt = nil }
@@ -174,7 +175,8 @@ import XCTest
           || (state == "brief rain" && hour >= 4 && hour < 5) || (state == "partial" && hour >= 2)
         return WeatherFixtures.forecast(
           query,
-          symbol: rain ? "rain" : state == "night" ? "clearsky_night" : "clearsky_day",
+          symbol: WeatherSymbol.all[state]?.code
+            ?? (rain ? "rain" : state == "night" ? "clearsky_night" : "clearsky_day"),
           chance: rain ? (state == "brief rain" ? 1 : 70) : nil)
       }, now: { WeatherFixtures.now })
     let store = MargaretStore(
@@ -251,5 +253,38 @@ private struct WeatherDetailPreview: View {
         JobWeatherView(job: job, store: store).frame(height: 200)
       }
     }.background(MargaretTheme.ground).foregroundStyle(MargaretTheme.ink)
+  }
+}
+
+extension WeatherVisualTests {
+  func testMETLightPrecipitation() async throws {
+    try await variants(
+      dark: false, large: false,
+      states: ["lightrain", "heavyrain", "sleetandthunder", "heavysnowandthunder"], forms: false)
+  }
+  func testMETDarkPrecipitation() async throws {
+    try await variants(
+      dark: true, large: false,
+      states: ["lightrain", "heavyrain", "sleetandthunder", "heavysnowandthunder"], forms: false)
+  }
+  func testMETLightSkies() async throws {
+    try await variants(
+      dark: false, large: false,
+      states: ["fair_day", "partlycloudy_polartwilight", "rainshowers_night", "fog"], forms: false)
+  }
+  func testMETDarkSkies() async throws {
+    try await variants(
+      dark: true, large: false,
+      states: ["fair_day", "partlycloudy_polartwilight", "rainshowers_night", "fog"], forms: false)
+  }
+  func testMETLightAccessibility() async throws {
+    try await variants(
+      dark: false, large: true,
+      states: ["lightssleetshowersandthunder_polartwilight", "heavysnowshowers_day"], forms: false)
+  }
+  func testMETDarkAccessibility() async throws {
+    try await variants(
+      dark: true, large: true,
+      states: ["lightssleetshowersandthunder_polartwilight", "heavysnowshowers_day"], forms: false)
   }
 }

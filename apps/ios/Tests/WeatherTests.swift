@@ -4,6 +4,26 @@ import XCTest
 @testable import Margaret
 
 @MainActor final class WeatherTests: XCTestCase {
+  func testPublishedWeatherVocabularyIsBundledAndPreservesMixedThunderConditions() {
+    XCTAssertEqual(WeatherSymbol.all.count, 83)
+    for (code, metadata) in WeatherSymbol.all {
+      let condition = WeatherCondition(symbol: code)
+      XCTAssertTrue(condition.label.contains(metadata.label))
+      XCTAssertNotNil(UIImage(systemName: condition.icon), code)
+      XCTAssertNotNil(JobWeatherScene(WeatherFixtures.forecast(symbol: code)).asset, code)
+    }
+    XCTAssertEqual(WeatherCondition(symbol: "sleetandthunder").label, "Sleet and thunder")
+    XCTAssertEqual(WeatherCondition(symbol: "heavysnowandthunder").label, "Heavy snow and thunder")
+    XCTAssertEqual(
+      JobWeatherScene(WeatherFixtures.forecast(symbol: "sleetandthunder")).asset, "sleet")
+    XCTAssertEqual(
+      JobWeatherScene(WeatherFixtures.forecast(symbol: "snowandthunder")).asset, "snow")
+    XCTAssertEqual(WeatherCondition(symbol: "rain_night").label, "Conditions unavailable")
+    XCTAssertEqual(WeatherCondition(symbol: "newrain").icon, "questionmark.circle")
+    XCTAssertEqual(
+      WeatherCondition(symbol: "lightssleetshowersandthunder_polartwilight").label,
+      "Light sleet showers and thunder in polar twilight")
+  }
   func testConditionSymbolsAndUnknownProbabilityNeverBecomeACertainForecast() {
     let expected = [
       "clearsky_day": "sun.max", "clearsky_night": "moon.stars", "partlycloudy_night": "cloud.moon",

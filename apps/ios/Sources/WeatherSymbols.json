@@ -1,0 +1,832 @@
+[
+  {
+    "label": "Clear sky",
+    "cloud": "clear",
+    "precipitation": "none",
+    "intensity": "none",
+    "showers": false,
+    "thunder": false,
+    "code": "clearsky_day",
+    "light": "day"
+  },
+  {
+    "label": "Clear sky",
+    "cloud": "clear",
+    "precipitation": "none",
+    "intensity": "none",
+    "showers": false,
+    "thunder": false,
+    "code": "clearsky_night",
+    "light": "night"
+  },
+  {
+    "label": "Clear sky",
+    "cloud": "clear",
+    "precipitation": "none",
+    "intensity": "none",
+    "showers": false,
+    "thunder": false,
+    "code": "clearsky_polartwilight",
+    "light": "twilight"
+  },
+  {
+    "label": "Fair",
+    "cloud": "fair",
+    "precipitation": "none",
+    "intensity": "none",
+    "showers": false,
+    "thunder": false,
+    "code": "fair_day",
+    "light": "day"
+  },
+  {
+    "label": "Fair",
+    "cloud": "fair",
+    "precipitation": "none",
+    "intensity": "none",
+    "showers": false,
+    "thunder": false,
+    "code": "fair_night",
+    "light": "night"
+  },
+  {
+    "label": "Fair",
+    "cloud": "fair",
+    "precipitation": "none",
+    "intensity": "none",
+    "showers": false,
+    "thunder": false,
+    "code": "fair_polartwilight",
+    "light": "twilight"
+  },
+  {
+    "label": "Partly cloudy",
+    "cloud": "partlyCloudy",
+    "precipitation": "none",
+    "intensity": "none",
+    "showers": false,
+    "thunder": false,
+    "code": "partlycloudy_day",
+    "light": "day"
+  },
+  {
+    "label": "Partly cloudy",
+    "cloud": "partlyCloudy",
+    "precipitation": "none",
+    "intensity": "none",
+    "showers": false,
+    "thunder": false,
+    "code": "partlycloudy_night",
+    "light": "night"
+  },
+  {
+    "label": "Partly cloudy",
+    "cloud": "partlyCloudy",
+    "precipitation": "none",
+    "intensity": "none",
+    "showers": false,
+    "thunder": false,
+    "code": "partlycloudy_polartwilight",
+    "light": "twilight"
+  },
+  {
+    "label": "Cloudy",
+    "cloud": "overcast",
+    "precipitation": "none",
+    "intensity": "none",
+    "showers": false,
+    "thunder": false,
+    "code": "cloudy",
+    "light": "constant"
+  },
+  {
+    "label": "Fog",
+    "cloud": "fog",
+    "precipitation": "none",
+    "intensity": "none",
+    "showers": false,
+    "thunder": false,
+    "code": "fog",
+    "light": "constant"
+  },
+  {
+    "label": "Light rain",
+    "cloud": "overcast",
+    "precipitation": "rain",
+    "intensity": "light",
+    "showers": false,
+    "thunder": false,
+    "code": "lightrain",
+    "light": "constant"
+  },
+  {
+    "label": "Light rain and thunder",
+    "cloud": "overcast",
+    "precipitation": "rain",
+    "intensity": "light",
+    "showers": false,
+    "thunder": true,
+    "code": "lightrainandthunder",
+    "light": "constant"
+  },
+  {
+    "label": "Light rain showers",
+    "cloud": "partlyCloudy",
+    "precipitation": "rain",
+    "intensity": "light",
+    "showers": true,
+    "thunder": false,
+    "code": "lightrainshowers_day",
+    "light": "day"
+  },
+  {
+    "label": "Light rain showers",
+    "cloud": "partlyCloudy",
+    "precipitation": "rain",
+    "intensity": "light",
+    "showers": true,
+    "thunder": false,
+    "code": "lightrainshowers_night",
+    "light": "night"
+  },
+  {
+    "label": "Light rain showers",
+    "cloud": "partlyCloudy",
+    "precipitation": "rain",
+    "intensity": "light",
+    "showers": true,
+    "thunder": false,
+    "code": "lightrainshowers_polartwilight",
+    "light": "twilight"
+  },
+  {
+    "label": "Light rain showers and thunder",
+    "cloud": "partlyCloudy",
+    "precipitation": "rain",
+    "intensity": "light",
+    "showers": true,
+    "thunder": true,
+    "code": "lightrainshowersandthunder_day",
+    "light": "day"
+  },
+  {
+    "label": "Light rain showers and thunder",
+    "cloud": "partlyCloudy",
+    "precipitation": "rain",
+    "intensity": "light",
+    "showers": true,
+    "thunder": true,
+    "code": "lightrainshowersandthunder_night",
+    "light": "night"
+  },
+  {
+    "label": "Light rain showers and thunder",
+    "cloud": "partlyCloudy",
+    "precipitation": "rain",
+    "intensity": "light",
+    "showers": true,
+    "thunder": true,
+    "code": "lightrainshowersandthunder_polartwilight",
+    "light": "twilight"
+  },
+  {
+    "label": "Rain",
+    "cloud": "overcast",
+    "precipitation": "rain",
+    "intensity": "moderate",
+    "showers": false,
+    "thunder": false,
+    "code": "rain",
+    "light": "constant"
+  },
+  {
+    "label": "Rain and thunder",
+    "cloud": "overcast",
+    "precipitation": "rain",
+    "intensity": "moderate",
+    "showers": false,
+    "thunder": true,
+    "code": "rainandthunder",
+    "light": "constant"
+  },
+  {
+    "label": "Rain showers",
+    "cloud": "partlyCloudy",
+    "precipitation": "rain",
+    "intensity": "moderate",
+    "showers": true,
+    "thunder": false,
+    "code": "rainshowers_day",
+    "light": "day"
+  },
+  {
+    "label": "Rain showers",
+    "cloud": "partlyCloudy",
+    "precipitation": "rain",
+    "intensity": "moderate",
+    "showers": true,
+    "thunder": false,
+    "code": "rainshowers_night",
+    "light": "night"
+  },
+  {
+    "label": "Rain showers",
+    "cloud": "partlyCloudy",
+    "precipitation": "rain",
+    "intensity": "moderate",
+    "showers": true,
+    "thunder": false,
+    "code": "rainshowers_polartwilight",
+    "light": "twilight"
+  },
+  {
+    "label": "Rain showers and thunder",
+    "cloud": "partlyCloudy",
+    "precipitation": "rain",
+    "intensity": "moderate",
+    "showers": true,
+    "thunder": true,
+    "code": "rainshowersandthunder_day",
+    "light": "day"
+  },
+  {
+    "label": "Rain showers and thunder",
+    "cloud": "partlyCloudy",
+    "precipitation": "rain",
+    "intensity": "moderate",
+    "showers": true,
+    "thunder": true,
+    "code": "rainshowersandthunder_night",
+    "light": "night"
+  },
+  {
+    "label": "Rain showers and thunder",
+    "cloud": "partlyCloudy",
+    "precipitation": "rain",
+    "intensity": "moderate",
+    "showers": true,
+    "thunder": true,
+    "code": "rainshowersandthunder_polartwilight",
+    "light": "twilight"
+  },
+  {
+    "label": "Heavy rain",
+    "cloud": "overcast",
+    "precipitation": "rain",
+    "intensity": "heavy",
+    "showers": false,
+    "thunder": false,
+    "code": "heavyrain",
+    "light": "constant"
+  },
+  {
+    "label": "Heavy rain and thunder",
+    "cloud": "overcast",
+    "precipitation": "rain",
+    "intensity": "heavy",
+    "showers": false,
+    "thunder": true,
+    "code": "heavyrainandthunder",
+    "light": "constant"
+  },
+  {
+    "label": "Heavy rain showers",
+    "cloud": "partlyCloudy",
+    "precipitation": "rain",
+    "intensity": "heavy",
+    "showers": true,
+    "thunder": false,
+    "code": "heavyrainshowers_day",
+    "light": "day"
+  },
+  {
+    "label": "Heavy rain showers",
+    "cloud": "partlyCloudy",
+    "precipitation": "rain",
+    "intensity": "heavy",
+    "showers": true,
+    "thunder": false,
+    "code": "heavyrainshowers_night",
+    "light": "night"
+  },
+  {
+    "label": "Heavy rain showers",
+    "cloud": "partlyCloudy",
+    "precipitation": "rain",
+    "intensity": "heavy",
+    "showers": true,
+    "thunder": false,
+    "code": "heavyrainshowers_polartwilight",
+    "light": "twilight"
+  },
+  {
+    "label": "Heavy rain showers and thunder",
+    "cloud": "partlyCloudy",
+    "precipitation": "rain",
+    "intensity": "heavy",
+    "showers": true,
+    "thunder": true,
+    "code": "heavyrainshowersandthunder_day",
+    "light": "day"
+  },
+  {
+    "label": "Heavy rain showers and thunder",
+    "cloud": "partlyCloudy",
+    "precipitation": "rain",
+    "intensity": "heavy",
+    "showers": true,
+    "thunder": true,
+    "code": "heavyrainshowersandthunder_night",
+    "light": "night"
+  },
+  {
+    "label": "Heavy rain showers and thunder",
+    "cloud": "partlyCloudy",
+    "precipitation": "rain",
+    "intensity": "heavy",
+    "showers": true,
+    "thunder": true,
+    "code": "heavyrainshowersandthunder_polartwilight",
+    "light": "twilight"
+  },
+  {
+    "label": "Light sleet",
+    "cloud": "overcast",
+    "precipitation": "sleet",
+    "intensity": "light",
+    "showers": false,
+    "thunder": false,
+    "code": "lightsleet",
+    "light": "constant"
+  },
+  {
+    "label": "Light sleet and thunder",
+    "cloud": "overcast",
+    "precipitation": "sleet",
+    "intensity": "light",
+    "showers": false,
+    "thunder": true,
+    "code": "lightsleetandthunder",
+    "light": "constant"
+  },
+  {
+    "label": "Light sleet showers",
+    "cloud": "partlyCloudy",
+    "precipitation": "sleet",
+    "intensity": "light",
+    "showers": true,
+    "thunder": false,
+    "code": "lightsleetshowers_day",
+    "light": "day"
+  },
+  {
+    "label": "Light sleet showers",
+    "cloud": "partlyCloudy",
+    "precipitation": "sleet",
+    "intensity": "light",
+    "showers": true,
+    "thunder": false,
+    "code": "lightsleetshowers_night",
+    "light": "night"
+  },
+  {
+    "label": "Light sleet showers",
+    "cloud": "partlyCloudy",
+    "precipitation": "sleet",
+    "intensity": "light",
+    "showers": true,
+    "thunder": false,
+    "code": "lightsleetshowers_polartwilight",
+    "light": "twilight"
+  },
+  {
+    "label": "Light sleet showers and thunder",
+    "cloud": "partlyCloudy",
+    "precipitation": "sleet",
+    "intensity": "light",
+    "showers": true,
+    "thunder": true,
+    "code": "lightssleetshowersandthunder_day",
+    "light": "day"
+  },
+  {
+    "label": "Light sleet showers and thunder",
+    "cloud": "partlyCloudy",
+    "precipitation": "sleet",
+    "intensity": "light",
+    "showers": true,
+    "thunder": true,
+    "code": "lightssleetshowersandthunder_night",
+    "light": "night"
+  },
+  {
+    "label": "Light sleet showers and thunder",
+    "cloud": "partlyCloudy",
+    "precipitation": "sleet",
+    "intensity": "light",
+    "showers": true,
+    "thunder": true,
+    "code": "lightssleetshowersandthunder_polartwilight",
+    "light": "twilight"
+  },
+  {
+    "label": "Sleet",
+    "cloud": "overcast",
+    "precipitation": "sleet",
+    "intensity": "moderate",
+    "showers": false,
+    "thunder": false,
+    "code": "sleet",
+    "light": "constant"
+  },
+  {
+    "label": "Sleet and thunder",
+    "cloud": "overcast",
+    "precipitation": "sleet",
+    "intensity": "moderate",
+    "showers": false,
+    "thunder": true,
+    "code": "sleetandthunder",
+    "light": "constant"
+  },
+  {
+    "label": "Sleet showers",
+    "cloud": "partlyCloudy",
+    "precipitation": "sleet",
+    "intensity": "moderate",
+    "showers": true,
+    "thunder": false,
+    "code": "sleetshowers_day",
+    "light": "day"
+  },
+  {
+    "label": "Sleet showers",
+    "cloud": "partlyCloudy",
+    "precipitation": "sleet",
+    "intensity": "moderate",
+    "showers": true,
+    "thunder": false,
+    "code": "sleetshowers_night",
+    "light": "night"
+  },
+  {
+    "label": "Sleet showers",
+    "cloud": "partlyCloudy",
+    "precipitation": "sleet",
+    "intensity": "moderate",
+    "showers": true,
+    "thunder": false,
+    "code": "sleetshowers_polartwilight",
+    "light": "twilight"
+  },
+  {
+    "label": "Sleet showers and thunder",
+    "cloud": "partlyCloudy",
+    "precipitation": "sleet",
+    "intensity": "moderate",
+    "showers": true,
+    "thunder": true,
+    "code": "sleetshowersandthunder_day",
+    "light": "day"
+  },
+  {
+    "label": "Sleet showers and thunder",
+    "cloud": "partlyCloudy",
+    "precipitation": "sleet",
+    "intensity": "moderate",
+    "showers": true,
+    "thunder": true,
+    "code": "sleetshowersandthunder_night",
+    "light": "night"
+  },
+  {
+    "label": "Sleet showers and thunder",
+    "cloud": "partlyCloudy",
+    "precipitation": "sleet",
+    "intensity": "moderate",
+    "showers": true,
+    "thunder": true,
+    "code": "sleetshowersandthunder_polartwilight",
+    "light": "twilight"
+  },
+  {
+    "label": "Heavy sleet",
+    "cloud": "overcast",
+    "precipitation": "sleet",
+    "intensity": "heavy",
+    "showers": false,
+    "thunder": false,
+    "code": "heavysleet",
+    "light": "constant"
+  },
+  {
+    "label": "Heavy sleet and thunder",
+    "cloud": "overcast",
+    "precipitation": "sleet",
+    "intensity": "heavy",
+    "showers": false,
+    "thunder": true,
+    "code": "heavysleetandthunder",
+    "light": "constant"
+  },
+  {
+    "label": "Heavy sleet showers",
+    "cloud": "partlyCloudy",
+    "precipitation": "sleet",
+    "intensity": "heavy",
+    "showers": true,
+    "thunder": false,
+    "code": "heavysleetshowers_day",
+    "light": "day"
+  },
+  {
+    "label": "Heavy sleet showers",
+    "cloud": "partlyCloudy",
+    "precipitation": "sleet",
+    "intensity": "heavy",
+    "showers": true,
+    "thunder": false,
+    "code": "heavysleetshowers_night",
+    "light": "night"
+  },
+  {
+    "label": "Heavy sleet showers",
+    "cloud": "partlyCloudy",
+    "precipitation": "sleet",
+    "intensity": "heavy",
+    "showers": true,
+    "thunder": false,
+    "code": "heavysleetshowers_polartwilight",
+    "light": "twilight"
+  },
+  {
+    "label": "Heavy sleet showers and thunder",
+    "cloud": "partlyCloudy",
+    "precipitation": "sleet",
+    "intensity": "heavy",
+    "showers": true,
+    "thunder": true,
+    "code": "heavysleetshowersandthunder_day",
+    "light": "day"
+  },
+  {
+    "label": "Heavy sleet showers and thunder",
+    "cloud": "partlyCloudy",
+    "precipitation": "sleet",
+    "intensity": "heavy",
+    "showers": true,
+    "thunder": true,
+    "code": "heavysleetshowersandthunder_night",
+    "light": "night"
+  },
+  {
+    "label": "Heavy sleet showers and thunder",
+    "cloud": "partlyCloudy",
+    "precipitation": "sleet",
+    "intensity": "heavy",
+    "showers": true,
+    "thunder": true,
+    "code": "heavysleetshowersandthunder_polartwilight",
+    "light": "twilight"
+  },
+  {
+    "label": "Light snow",
+    "cloud": "overcast",
+    "precipitation": "snow",
+    "intensity": "light",
+    "showers": false,
+    "thunder": false,
+    "code": "lightsnow",
+    "light": "constant"
+  },
+  {
+    "label": "Light snow and thunder",
+    "cloud": "overcast",
+    "precipitation": "snow",
+    "intensity": "light",
+    "showers": false,
+    "thunder": true,
+    "code": "lightsnowandthunder",
+    "light": "constant"
+  },
+  {
+    "label": "Light snow showers",
+    "cloud": "partlyCloudy",
+    "precipitation": "snow",
+    "intensity": "light",
+    "showers": true,
+    "thunder": false,
+    "code": "lightsnowshowers_day",
+    "light": "day"
+  },
+  {
+    "label": "Light snow showers",
+    "cloud": "partlyCloudy",
+    "precipitation": "snow",
+    "intensity": "light",
+    "showers": true,
+    "thunder": false,
+    "code": "lightsnowshowers_night",
+    "light": "night"
+  },
+  {
+    "label": "Light snow showers",
+    "cloud": "partlyCloudy",
+    "precipitation": "snow",
+    "intensity": "light",
+    "showers": true,
+    "thunder": false,
+    "code": "lightsnowshowers_polartwilight",
+    "light": "twilight"
+  },
+  {
+    "label": "Light snow showers and thunder",
+    "cloud": "partlyCloudy",
+    "precipitation": "snow",
+    "intensity": "light",
+    "showers": true,
+    "thunder": true,
+    "code": "lightssnowshowersandthunder_day",
+    "light": "day"
+  },
+  {
+    "label": "Light snow showers and thunder",
+    "cloud": "partlyCloudy",
+    "precipitation": "snow",
+    "intensity": "light",
+    "showers": true,
+    "thunder": true,
+    "code": "lightssnowshowersandthunder_night",
+    "light": "night"
+  },
+  {
+    "label": "Light snow showers and thunder",
+    "cloud": "partlyCloudy",
+    "precipitation": "snow",
+    "intensity": "light",
+    "showers": true,
+    "thunder": true,
+    "code": "lightssnowshowersandthunder_polartwilight",
+    "light": "twilight"
+  },
+  {
+    "label": "Snow",
+    "cloud": "overcast",
+    "precipitation": "snow",
+    "intensity": "moderate",
+    "showers": false,
+    "thunder": false,
+    "code": "snow",
+    "light": "constant"
+  },
+  {
+    "label": "Snow and thunder",
+    "cloud": "overcast",
+    "precipitation": "snow",
+    "intensity": "moderate",
+    "showers": false,
+    "thunder": true,
+    "code": "snowandthunder",
+    "light": "constant"
+  },
+  {
+    "label": "Snow showers",
+    "cloud": "partlyCloudy",
+    "precipitation": "snow",
+    "intensity": "moderate",
+    "showers": true,
+    "thunder": false,
+    "code": "snowshowers_day",
+    "light": "day"
+  },
+  {
+    "label": "Snow showers",
+    "cloud": "partlyCloudy",
+    "precipitation": "snow",
+    "intensity": "moderate",
+    "showers": true,
+    "thunder": false,
+    "code": "snowshowers_night",
+    "light": "night"
+  },
+  {
+    "label": "Snow showers",
+    "cloud": "partlyCloudy",
+    "precipitation": "snow",
+    "intensity": "moderate",
+    "showers": true,
+    "thunder": false,
+    "code": "snowshowers_polartwilight",
+    "light": "twilight"
+  },
+  {
+    "label": "Snow showers and thunder",
+    "cloud": "partlyCloudy",
+    "precipitation": "snow",
+    "intensity": "moderate",
+    "showers": true,
+    "thunder": true,
+    "code": "snowshowersandthunder_day",
+    "light": "day"
+  },
+  {
+    "label": "Snow showers and thunder",
+    "cloud": "partlyCloudy",
+    "precipitation": "snow",
+    "intensity": "moderate",
+    "showers": true,
+    "thunder": true,
+    "code": "snowshowersandthunder_night",
+    "light": "night"
+  },
+  {
+    "label": "Snow showers and thunder",
+    "cloud": "partlyCloudy",
+    "precipitation": "snow",
+    "intensity": "moderate",
+    "showers": true,
+    "thunder": true,
+    "code": "snowshowersandthunder_polartwilight",
+    "light": "twilight"
+  },
+  {
+    "label": "Heavy snow",
+    "cloud": "overcast",
+    "precipitation": "snow",
+    "intensity": "heavy",
+    "showers": false,
+    "thunder": false,
+    "code": "heavysnow",
+    "light": "constant"
+  },
+  {
+    "label": "Heavy snow and thunder",
+    "cloud": "overcast",
+    "precipitation": "snow",
+    "intensity": "heavy",
+    "showers": false,
+    "thunder": true,
+    "code": "heavysnowandthunder",
+    "light": "constant"
+  },
+  {
+    "label": "Heavy snow showers",
+    "cloud": "partlyCloudy",
+    "precipitation": "snow",
+    "intensity": "heavy",
+    "showers": true,
+    "thunder": false,
+    "code": "heavysnowshowers_day",
+    "light": "day"
+  },
+  {
+    "label": "Heavy snow showers",
+    "cloud": "partlyCloudy",
+    "precipitation": "snow",
+    "intensity": "heavy",
+    "showers": true,
+    "thunder": false,
+    "code": "heavysnowshowers_night",
+    "light": "night"
+  },
+  {
+    "label": "Heavy snow showers",
+    "cloud": "partlyCloudy",
+    "precipitation": "snow",
+    "intensity": "heavy",
+    "showers": true,
+    "thunder": false,
+    "code": "heavysnowshowers_polartwilight",
+    "light": "twilight"
+  },
+  {
+    "label": "Heavy snow showers and thunder",
+    "cloud": "partlyCloudy",
+    "precipitation": "snow",
+    "intensity": "heavy",
+    "showers": true,
+    "thunder": true,
+    "code": "heavysnowshowersandthunder_day",
+    "light": "day"
+  },
+  {
+    "label": "Heavy snow showers and thunder",
+    "cloud": "partlyCloudy",
+    "precipitation": "snow",
+    "intensity": "heavy",
+    "showers": true,
+    "thunder": true,
+    "code": "heavysnowshowersandthunder_night",
+    "light": "night"
+  },
+  {
+    "label": "Heavy snow showers and thunder",
+    "cloud": "partlyCloudy",
+    "precipitation": "snow",
+    "intensity": "heavy",
+    "showers": true,
+    "thunder": true,
+    "code": "heavysnowshowersandthunder_polartwilight",
+    "light": "twilight"
+  }
+]

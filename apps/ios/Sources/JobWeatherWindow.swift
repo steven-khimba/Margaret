@@ -42,42 +42,46 @@ struct JobWeatherScene: Equatable {
   let asset: String?
   let precipitation: Bool
   init(_ forecast: JobForecast) {
-    let code = forecast.symbol.components(separatedBy: "_").first ?? ""
-    let night = forecast.symbol.hasSuffix("_night")
+    let condition = WeatherSymbol.all[forecast.symbol]
+    let night = condition?.light == .night
+    let twilight = condition?.light == .twilight
     precipitation =
       forecast.hasPrecipitationChance == true || (forecast.precipitationChance ?? 0) > 0
       || (forecast.precipitationMm ?? 0) > 0
-      || code.contains("rain") || code.contains("sleet") || code.contains("snow")
-      || code.contains("thunder")
-    if code.contains("thunder") {
-      sky = .wet
-      asset = "thunderstorms-rain"
-    } else if code.contains("snow") || code.contains("sleet") {
+      || (condition.map { $0.precipitation != .none } ?? false)
+    if condition?.precipitation == .snow || condition?.precipitation == .sleet {
       sky = .snow
-      asset = code.contains("sleet") ? "sleet" : "snow"
+      asset = condition?.precipitation == .sleet ? "sleet" : "snow"
     } else if precipitation {
       sky = .wet
-      asset =
-        ["clearsky", "fair", "partlycloudy"].contains(code)
-        ? (night ? "partly-cloudy-night-rain" : "partly-cloudy-day-rain") : "rain"
-    } else {
-      switch code {
-      case "clearsky", "fair":
-        sky = night ? .night : .clear
-        asset = night ? "clear-night" : "clear-day"
-      case "partlycloudy":
-        sky = night ? .night : .clear
-        asset = night ? "partly-cloudy-night" : "partly-cloudy-day"
-      case "cloudy":
+      if condition?.thunder == true {
+        asset = "thunderstorms-rain"
+      } else if let condition, [.clear, .fair, .partlyCloudy].contains(condition.cloud), !twilight {
+        asset = night ? "partly-cloudy-night-rain" : "partly-cloudy-day-rain"
+      } else {
+        asset = "rain"
+      }
+    } else if let condition {
+      switch condition.cloud {
+      case .clear, .fair, .partlyCloudy:
+        sky = twilight ? .cloud : night ? .night : .clear
+        if twilight {
+          asset = "overcast"
+        } else if condition.cloud == .clear {
+          asset = night ? "clear-night" : "clear-day"
+        } else {
+          asset = night ? "partly-cloudy-night" : "partly-cloudy-day"
+        }
+      case .overcast:
         sky = .cloud
         asset = "overcast"
-      case "fog":
+      case .fog:
         sky = .cloud
         asset = "fog"
-      default:
-        sky = .unknown
-        asset = nil
       }
+    } else {
+      sky = .unknown
+      asset = nil
     }
   }
 }

@@ -12,10 +12,11 @@ import UIKit
     let body = try encoder.encode(query)
     let name = SHA256.hash(data: body).map { String(format: "%02x", $0) }.joined()
     let bundle = Bundle(for: WeatherVisualTests.self)
-    if let file = bundle.url(forResource: name, withExtension: "json") {
+    let recording = ProcessInfo.processInfo.environment["MARGARET_RECORD_WEATHER"] == "1"
+    if !recording, let file = bundle.url(forResource: name, withExtension: "json") {
       return try JSONDecoder().decode(WeatherArtwork.self, from: Data(contentsOf: file))
     }
-    if let reference = try artworkReference(query, bundle: bundle, encoder: encoder) {
+    if !recording, let reference = try artworkReference(query, bundle: bundle, encoder: encoder) {
       return reference
     }
     // Recording a new visual size uses the real shared renderer, with synthetic weather only.

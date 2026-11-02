@@ -15,7 +15,7 @@
     "test:e2e": "playwright test",
     "db:init": "tsx scripts/init-db.ts",
     "contracts": "tsx scripts/openapi.ts",
-    "contracts:check": "tsx scripts/openapi.ts --check && tsx scripts/native-address-presets.ts --check",
+    "contracts:check": "tsx scripts/openapi.ts --check && tsx scripts/native-address-presets.ts --check && tsx scripts/native-weather-symbols.ts --check",
     "lint": "eslint apps packages scripts tests tooling *.ts *.mjs --max-warnings=0",
     "lint:fix": "npm run lint -- --fix",
     "format": "prettier --write .",

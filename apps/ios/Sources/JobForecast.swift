@@ -26,7 +26,8 @@ enum ForecastArea {
     let latitude = floor(latitude * 100 / 9 + 0.5) * 0.09
     let columns = max(1, floor(40030.2 * cos(latitude * .pi / 180) / 10 + 0.5))
     let point = floor(longitude * columns / 360 + 0.5) * 360 / columns
-    let longitude = ((point + 180).truncatingRemainder(dividingBy: 360) + 360)
+    let longitude =
+      ((point + 180).truncatingRemainder(dividingBy: 360) + 360)
       .truncatingRemainder(dividingBy: 360) - 180
     return (floor(latitude * 10000 + 0.5) / 10000, floor(longitude * 10000 + 0.5) / 10000)
   }
@@ -70,42 +71,9 @@ struct JobForecast: Codable, Sendable {
   var summary: String {
     condition + " · " + String(Int(temperatureC.rounded())) + "°"
       + (precipitationChance.map {
-        " · " + ($0 == 0 && hasPrecipitationChance == true ? "<1" : String($0)) + "% chance of precipitation"
+        " · " + ($0 == 0 && hasPrecipitationChance == true ? "<1" : String($0))
+          + "% chance of precipitation"
       } ?? "")
-  }
-}
-struct WeatherCondition {
-  let symbol: String
-  private var code: String { symbol.components(separatedBy: "_").first ?? "" }
-  var label: String {
-    if code.contains("thunder") { return "Thunderstorms possible" }
-    if code.contains("sleet") { return "Sleet" }
-    if code.contains("snow") { return "Snow" }
-    if code.contains("heavyrain") { return "Heavy rain" }
-    if code.contains("rain") { return "Rain" }
-    switch code {
-    case "clearsky": return "Clear"
-    case "fair": return "Mostly clear"
-    case "partlycloudy": return "Partly cloudy"
-    case "cloudy": return "Cloudy"
-    case "fog": return "Fog"
-    default: return "Conditions unavailable"
-    }
-  }
-  var icon: String {
-    if code.contains("thunder") { return "cloud.bolt.rain" }
-    if code.contains("sleet") { return "cloud.sleet" }
-    if code.contains("snow") { return "cloud.snow" }
-    if code.contains("heavyrain") { return "cloud.heavyrain" }
-    if code.contains("rain") { return "cloud.rain" }
-    let night = symbol.hasSuffix("_night")
-    switch code {
-    case "clearsky": return night ? "moon.stars" : "sun.max"
-    case "fair", "partlycloudy": return night ? "cloud.moon" : "cloud.sun"
-    case "cloudy": return "cloud"
-    case "fog": return "cloud.fog"
-    default: return "questionmark.circle"
-    }
   }
 }
 struct ForecastQuery: Encodable {

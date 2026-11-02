@@ -1,0 +1,4854 @@
+{
+  "010844eba5e1e0254d5347741d0334f05c855ec6e737aa3fc68793f17d92ae04": {
+    "appearance": "light",
+    "endsAt": "2026-11-02T19:30:00Z",
+    "height": 320,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T13:00:00Z",
+        "periodStart": "2026-11-02T12:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T14:00:00Z",
+        "periodStart": "2026-11-02T13:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T15:00:00Z",
+        "periodStart": "2026-11-02T14:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T16:00:00Z",
+        "periodStart": "2026-11-02T15:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T17:00:00Z",
+        "periodStart": "2026-11-02T16:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T18:00:00Z",
+        "periodStart": "2026-11-02T17:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T19:00:00Z",
+        "periodStart": "2026-11-02T18:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T20:00:00Z",
+        "periodStart": "2026-11-02T19:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "01eec40eb7d48f6f176316c758b44613f50ea60dd742fa5ca36ba4b91b580e73": {
+    "appearance": "dark",
+    "endsAt": "2026-11-02T19:30:00Z",
+    "height": 224,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationMm": 1.5,
+        "symbol": "heavyrain"
+      },
+      {
+        "periodEnd": "2026-11-02T13:00:00Z",
+        "periodStart": "2026-11-02T12:00:00Z",
+        "precipitationMm": 1.5,
+        "symbol": "heavyrain"
+      },
+      {
+        "periodEnd": "2026-11-02T14:00:00Z",
+        "periodStart": "2026-11-02T13:00:00Z",
+        "precipitationMm": 1.5,
+        "symbol": "heavyrain"
+      },
+      {
+        "periodEnd": "2026-11-02T15:00:00Z",
+        "periodStart": "2026-11-02T14:00:00Z",
+        "precipitationMm": 1.5,
+        "symbol": "heavyrain"
+      },
+      {
+        "periodEnd": "2026-11-02T16:00:00Z",
+        "periodStart": "2026-11-02T15:00:00Z",
+        "precipitationMm": 1.5,
+        "symbol": "heavyrain"
+      },
+      {
+        "periodEnd": "2026-11-02T17:00:00Z",
+        "periodStart": "2026-11-02T16:00:00Z",
+        "precipitationMm": 1.5,
+        "symbol": "heavyrain"
+      },
+      {
+        "periodEnd": "2026-11-02T18:00:00Z",
+        "periodStart": "2026-11-02T17:00:00Z",
+        "precipitationMm": 1.5,
+        "symbol": "heavyrain"
+      },
+      {
+        "periodEnd": "2026-11-02T19:00:00Z",
+        "periodStart": "2026-11-02T18:00:00Z",
+        "precipitationMm": 1.5,
+        "symbol": "heavyrain"
+      },
+      {
+        "periodEnd": "2026-11-02T20:00:00Z",
+        "periodStart": "2026-11-02T19:00:00Z",
+        "precipitationMm": 1.5,
+        "symbol": "heavyrain"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "034042a55f0e5e90ac0f5d0ca19e111a0b4548345c3e295be3b385f476f68970": {
+    "appearance": "light",
+    "endsAt": "2026-11-02T19:30:00Z",
+    "height": 224,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T13:00:00Z",
+        "periodStart": "2026-11-02T12:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T14:00:00Z",
+        "periodStart": "2026-11-02T13:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T15:00:00Z",
+        "periodStart": "2026-11-02T14:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T16:00:00Z",
+        "periodStart": "2026-11-02T15:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T17:00:00Z",
+        "periodStart": "2026-11-02T16:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T18:00:00Z",
+        "periodStart": "2026-11-02T17:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T19:00:00Z",
+        "periodStart": "2026-11-02T18:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T20:00:00Z",
+        "periodStart": "2026-11-02T19:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "168fd7ac920b4c304cf4c6a5cb8cdb520db6b7aa5986212d2ede7bfccb3bc467": {
+    "appearance": "dark",
+    "endsAt": "2026-11-02T19:30:00Z",
+    "height": 672,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T13:00:00Z",
+        "periodStart": "2026-11-02T12:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T14:00:00Z",
+        "periodStart": "2026-11-02T13:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T15:00:00Z",
+        "periodStart": "2026-11-02T14:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T16:00:00Z",
+        "periodStart": "2026-11-02T15:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T17:00:00Z",
+        "periodStart": "2026-11-02T16:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T18:00:00Z",
+        "periodStart": "2026-11-02T17:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T19:00:00Z",
+        "periodStart": "2026-11-02T18:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T20:00:00Z",
+        "periodStart": "2026-11-02T19:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "180cb4e0a909ed87b98003a61b37eb9b6e572f0d3ed8bc4d47b1fc1262234be5": {
+    "appearance": "dark",
+    "endsAt": "2026-11-02T19:30:00Z",
+    "height": 384,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T13:00:00Z",
+        "periodStart": "2026-11-02T12:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T14:00:00Z",
+        "periodStart": "2026-11-02T13:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T15:00:00Z",
+        "periodStart": "2026-11-02T14:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T16:00:00Z",
+        "periodStart": "2026-11-02T15:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T17:00:00Z",
+        "periodStart": "2026-11-02T16:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T18:00:00Z",
+        "periodStart": "2026-11-02T17:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T19:00:00Z",
+        "periodStart": "2026-11-02T18:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T20:00:00Z",
+        "periodStart": "2026-11-02T19:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "1bde895d1486607f557f48556cbb519ae52af844c64032bd2b5fb77f91f62ee1": {
+    "appearance": "dark",
+    "endsAt": "2026-11-02T19:30:00Z",
+    "height": 224,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "heavysnowandthunder"
+      },
+      {
+        "periodEnd": "2026-11-02T13:00:00Z",
+        "periodStart": "2026-11-02T12:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "heavysnowandthunder"
+      },
+      {
+        "periodEnd": "2026-11-02T14:00:00Z",
+        "periodStart": "2026-11-02T13:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "heavysnowandthunder"
+      },
+      {
+        "periodEnd": "2026-11-02T15:00:00Z",
+        "periodStart": "2026-11-02T14:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "heavysnowandthunder"
+      },
+      {
+        "periodEnd": "2026-11-02T16:00:00Z",
+        "periodStart": "2026-11-02T15:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "heavysnowandthunder"
+      },
+      {
+        "periodEnd": "2026-11-02T17:00:00Z",
+        "periodStart": "2026-11-02T16:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "heavysnowandthunder"
+      },
+      {
+        "periodEnd": "2026-11-02T18:00:00Z",
+        "periodStart": "2026-11-02T17:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "heavysnowandthunder"
+      },
+      {
+        "periodEnd": "2026-11-02T19:00:00Z",
+        "periodStart": "2026-11-02T18:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "heavysnowandthunder"
+      },
+      {
+        "periodEnd": "2026-11-02T20:00:00Z",
+        "periodStart": "2026-11-02T19:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "heavysnowandthunder"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "1c153616de47a764cc77b3876a74fd503bf9a70d7f0a77803290f5153460cd55": {
+    "appearance": "dark",
+    "endsAt": "2026-11-02T19:30:00Z",
+    "height": 224,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "fair_day"
+      },
+      {
+        "periodEnd": "2026-11-02T13:00:00Z",
+        "periodStart": "2026-11-02T12:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "fair_day"
+      },
+      {
+        "periodEnd": "2026-11-02T14:00:00Z",
+        "periodStart": "2026-11-02T13:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "fair_day"
+      },
+      {
+        "periodEnd": "2026-11-02T15:00:00Z",
+        "periodStart": "2026-11-02T14:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "fair_day"
+      },
+      {
+        "periodEnd": "2026-11-02T16:00:00Z",
+        "periodStart": "2026-11-02T15:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "fair_day"
+      },
+      {
+        "periodEnd": "2026-11-02T17:00:00Z",
+        "periodStart": "2026-11-02T16:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "fair_day"
+      },
+      {
+        "periodEnd": "2026-11-02T18:00:00Z",
+        "periodStart": "2026-11-02T17:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "fair_day"
+      },
+      {
+        "periodEnd": "2026-11-02T19:00:00Z",
+        "periodStart": "2026-11-02T18:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "fair_day"
+      },
+      {
+        "periodEnd": "2026-11-02T20:00:00Z",
+        "periodStart": "2026-11-02T19:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "fair_day"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "24fd7c950b1d4754791fb996a8dd3e346ac4cce019496aeed635d759ed9a1a0f": {
+    "appearance": "dark",
+    "endsAt": "2026-11-02T19:30:00Z",
+    "height": 224,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "partlycloudy_polartwilight"
+      },
+      {
+        "periodEnd": "2026-11-02T13:00:00Z",
+        "periodStart": "2026-11-02T12:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "partlycloudy_polartwilight"
+      },
+      {
+        "periodEnd": "2026-11-02T14:00:00Z",
+        "periodStart": "2026-11-02T13:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "partlycloudy_polartwilight"
+      },
+      {
+        "periodEnd": "2026-11-02T15:00:00Z",
+        "periodStart": "2026-11-02T14:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "partlycloudy_polartwilight"
+      },
+      {
+        "periodEnd": "2026-11-02T16:00:00Z",
+        "periodStart": "2026-11-02T15:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "partlycloudy_polartwilight"
+      },
+      {
+        "periodEnd": "2026-11-02T17:00:00Z",
+        "periodStart": "2026-11-02T16:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "partlycloudy_polartwilight"
+      },
+      {
+        "periodEnd": "2026-11-02T18:00:00Z",
+        "periodStart": "2026-11-02T17:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "partlycloudy_polartwilight"
+      },
+      {
+        "periodEnd": "2026-11-02T19:00:00Z",
+        "periodStart": "2026-11-02T18:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "partlycloudy_polartwilight"
+      },
+      {
+        "periodEnd": "2026-11-02T20:00:00Z",
+        "periodStart": "2026-11-02T19:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "partlycloudy_polartwilight"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "2500f6b838eb6c224b5c6b948fbda19fdf3872aa7854ae8d37a2fcc3ce6893c6": {
+    "appearance": "light",
+    "endsAt": "2026-11-02T19:30:00Z",
+    "height": 224,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "sleetandthunder"
+      },
+      {
+        "periodEnd": "2026-11-02T13:00:00Z",
+        "periodStart": "2026-11-02T12:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "sleetandthunder"
+      },
+      {
+        "periodEnd": "2026-11-02T14:00:00Z",
+        "periodStart": "2026-11-02T13:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "sleetandthunder"
+      },
+      {
+        "periodEnd": "2026-11-02T15:00:00Z",
+        "periodStart": "2026-11-02T14:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "sleetandthunder"
+      },
+      {
+        "periodEnd": "2026-11-02T16:00:00Z",
+        "periodStart": "2026-11-02T15:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "sleetandthunder"
+      },
+      {
+        "periodEnd": "2026-11-02T17:00:00Z",
+        "periodStart": "2026-11-02T16:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "sleetandthunder"
+      },
+      {
+        "periodEnd": "2026-11-02T18:00:00Z",
+        "periodStart": "2026-11-02T17:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "sleetandthunder"
+      },
+      {
+        "periodEnd": "2026-11-02T19:00:00Z",
+        "periodStart": "2026-11-02T18:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "sleetandthunder"
+      },
+      {
+        "periodEnd": "2026-11-02T20:00:00Z",
+        "periodStart": "2026-11-02T19:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "sleetandthunder"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "2503ba893ca9f32b2f65ad38f760193591bcc7f1335284e153129fff675b5391": {
+    "appearance": "light",
+    "endsAt": "2026-11-02T19:30:00Z",
+    "height": 320,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T13:00:00Z",
+        "periodStart": "2026-11-02T12:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T14:00:00Z",
+        "periodStart": "2026-11-02T13:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T15:00:00Z",
+        "periodStart": "2026-11-02T14:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T16:00:00Z",
+        "periodStart": "2026-11-02T15:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T17:00:00Z",
+        "periodStart": "2026-11-02T16:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T18:00:00Z",
+        "periodStart": "2026-11-02T17:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T19:00:00Z",
+        "periodStart": "2026-11-02T18:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T20:00:00Z",
+        "periodStart": "2026-11-02T19:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "2543bf578ef26ff34e589663750977ab267c7dd227ecf1cabdbbb8368ec91398": {
+    "appearance": "dark",
+    "endsAt": "2026-11-02T19:30:00Z",
+    "height": 960,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T13:00:00Z",
+        "periodStart": "2026-11-02T12:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T14:00:00Z",
+        "periodStart": "2026-11-02T13:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T15:00:00Z",
+        "periodStart": "2026-11-02T14:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T16:00:00Z",
+        "periodStart": "2026-11-02T15:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T17:00:00Z",
+        "periodStart": "2026-11-02T16:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T18:00:00Z",
+        "periodStart": "2026-11-02T17:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T19:00:00Z",
+        "periodStart": "2026-11-02T18:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T20:00:00Z",
+        "periodStart": "2026-11-02T19:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "262142086cb683aadada98e5c22dcbddcfd77a810978d67544a61ca0c4d3db1a": {
+    "appearance": "light",
+    "endsAt": "2026-11-02T19:30:00Z",
+    "height": 224,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "fog"
+      },
+      {
+        "periodEnd": "2026-11-02T13:00:00Z",
+        "periodStart": "2026-11-02T12:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "fog"
+      },
+      {
+        "periodEnd": "2026-11-02T14:00:00Z",
+        "periodStart": "2026-11-02T13:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "fog"
+      },
+      {
+        "periodEnd": "2026-11-02T15:00:00Z",
+        "periodStart": "2026-11-02T14:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "fog"
+      },
+      {
+        "periodEnd": "2026-11-02T16:00:00Z",
+        "periodStart": "2026-11-02T15:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "fog"
+      },
+      {
+        "periodEnd": "2026-11-02T17:00:00Z",
+        "periodStart": "2026-11-02T16:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "fog"
+      },
+      {
+        "periodEnd": "2026-11-02T18:00:00Z",
+        "periodStart": "2026-11-02T17:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "fog"
+      },
+      {
+        "periodEnd": "2026-11-02T19:00:00Z",
+        "periodStart": "2026-11-02T18:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "fog"
+      },
+      {
+        "periodEnd": "2026-11-02T20:00:00Z",
+        "periodStart": "2026-11-02T19:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "fog"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "27724fb1dcaa67d1e387d70ae4156102c7a98e76190b603494c1387af898daf0": {
+    "appearance": "dark",
+    "endsAt": "2026-11-02T19:30:00Z",
+    "height": 128,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T13:00:00Z",
+        "periodStart": "2026-11-02T12:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T14:00:00Z",
+        "periodStart": "2026-11-02T13:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T15:00:00Z",
+        "periodStart": "2026-11-02T14:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T16:00:00Z",
+        "periodStart": "2026-11-02T15:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T17:00:00Z",
+        "periodStart": "2026-11-02T16:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T18:00:00Z",
+        "periodStart": "2026-11-02T17:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T19:00:00Z",
+        "periodStart": "2026-11-02T18:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T20:00:00Z",
+        "periodStart": "2026-11-02T19:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "2b68c8ab5970da15be4864ec70403012982469693dcc019e1ef213c6f301a157": {
+    "appearance": "light",
+    "endsAt": "2026-11-02T19:30:00Z",
+    "height": 384,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T13:00:00Z",
+        "periodStart": "2026-11-02T12:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T14:00:00Z",
+        "periodStart": "2026-11-02T13:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T15:00:00Z",
+        "periodStart": "2026-11-02T14:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T16:00:00Z",
+        "periodStart": "2026-11-02T15:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T17:00:00Z",
+        "periodStart": "2026-11-02T16:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T18:00:00Z",
+        "periodStart": "2026-11-02T17:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T19:00:00Z",
+        "periodStart": "2026-11-02T18:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T20:00:00Z",
+        "periodStart": "2026-11-02T19:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "2b69d639d8ceddeee4bd2e6638df01786aab8a916039b36ec59508dd51087618": {
+    "appearance": "light",
+    "endsAt": "2026-11-02T19:30:00Z",
+    "height": 224,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T13:00:00Z",
+        "periodStart": "2026-11-02T12:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T14:00:00Z",
+        "periodStart": "2026-11-02T13:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T15:00:00Z",
+        "periodStart": "2026-11-02T14:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T16:00:00Z",
+        "periodStart": "2026-11-02T15:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T17:00:00Z",
+        "periodStart": "2026-11-02T16:00:00Z",
+        "precipitationChance": 1,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T18:00:00Z",
+        "periodStart": "2026-11-02T17:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T19:00:00Z",
+        "periodStart": "2026-11-02T18:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T20:00:00Z",
+        "periodStart": "2026-11-02T19:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "32407e9bfe88d18e7467ca03777abd55f02f313f0619f6951be91407069cd6ff": {
+    "appearance": "light",
+    "endsAt": "2026-11-02T19:30:00Z",
+    "height": 224,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationMm": 1.5,
+        "symbol": "heavyrain"
+      },
+      {
+        "periodEnd": "2026-11-02T13:00:00Z",
+        "periodStart": "2026-11-02T12:00:00Z",
+        "precipitationMm": 1.5,
+        "symbol": "heavyrain"
+      },
+      {
+        "periodEnd": "2026-11-02T14:00:00Z",
+        "periodStart": "2026-11-02T13:00:00Z",
+        "precipitationMm": 1.5,
+        "symbol": "heavyrain"
+      },
+      {
+        "periodEnd": "2026-11-02T15:00:00Z",
+        "periodStart": "2026-11-02T14:00:00Z",
+        "precipitationMm": 1.5,
+        "symbol": "heavyrain"
+      },
+      {
+        "periodEnd": "2026-11-02T16:00:00Z",
+        "periodStart": "2026-11-02T15:00:00Z",
+        "precipitationMm": 1.5,
+        "symbol": "heavyrain"
+      },
+      {
+        "periodEnd": "2026-11-02T17:00:00Z",
+        "periodStart": "2026-11-02T16:00:00Z",
+        "precipitationMm": 1.5,
+        "symbol": "heavyrain"
+      },
+      {
+        "periodEnd": "2026-11-02T18:00:00Z",
+        "periodStart": "2026-11-02T17:00:00Z",
+        "precipitationMm": 1.5,
+        "symbol": "heavyrain"
+      },
+      {
+        "periodEnd": "2026-11-02T19:00:00Z",
+        "periodStart": "2026-11-02T18:00:00Z",
+        "precipitationMm": 1.5,
+        "symbol": "heavyrain"
+      },
+      {
+        "periodEnd": "2026-11-02T20:00:00Z",
+        "periodStart": "2026-11-02T19:00:00Z",
+        "precipitationMm": 1.5,
+        "symbol": "heavyrain"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "341400c2a5863a11c24c9adbf865ae7189d7a3fb3b0dec34fdde10b133811dd6": {
+    "appearance": "dark",
+    "endsAt": "2026-11-02T19:30:00Z",
+    "height": 960,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T13:00:00Z",
+        "periodStart": "2026-11-02T12:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T14:00:00Z",
+        "periodStart": "2026-11-02T13:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T15:00:00Z",
+        "periodStart": "2026-11-02T14:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T16:00:00Z",
+        "periodStart": "2026-11-02T15:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T17:00:00Z",
+        "periodStart": "2026-11-02T16:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T18:00:00Z",
+        "periodStart": "2026-11-02T17:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T19:00:00Z",
+        "periodStart": "2026-11-02T18:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T20:00:00Z",
+        "periodStart": "2026-11-02T19:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "3450bc38c5cd212808caffde1ea00b4f07b1851b820437d9c152887847ab3df5": {
+    "appearance": "dark",
+    "endsAt": "2026-11-02T19:30:00Z",
+    "height": 224,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationMm": 1.5,
+        "symbol": "rainshowers_night"
+      },
+      {
+        "periodEnd": "2026-11-02T13:00:00Z",
+        "periodStart": "2026-11-02T12:00:00Z",
+        "precipitationMm": 1.5,
+        "symbol": "rainshowers_night"
+      },
+      {
+        "periodEnd": "2026-11-02T14:00:00Z",
+        "periodStart": "2026-11-02T13:00:00Z",
+        "precipitationMm": 1.5,
+        "symbol": "rainshowers_night"
+      },
+      {
+        "periodEnd": "2026-11-02T15:00:00Z",
+        "periodStart": "2026-11-02T14:00:00Z",
+        "precipitationMm": 1.5,
+        "symbol": "rainshowers_night"
+      },
+      {
+        "periodEnd": "2026-11-02T16:00:00Z",
+        "periodStart": "2026-11-02T15:00:00Z",
+        "precipitationMm": 1.5,
+        "symbol": "rainshowers_night"
+      },
+      {
+        "periodEnd": "2026-11-02T17:00:00Z",
+        "periodStart": "2026-11-02T16:00:00Z",
+        "precipitationMm": 1.5,
+        "symbol": "rainshowers_night"
+      },
+      {
+        "periodEnd": "2026-11-02T18:00:00Z",
+        "periodStart": "2026-11-02T17:00:00Z",
+        "precipitationMm": 1.5,
+        "symbol": "rainshowers_night"
+      },
+      {
+        "periodEnd": "2026-11-02T19:00:00Z",
+        "periodStart": "2026-11-02T18:00:00Z",
+        "precipitationMm": 1.5,
+        "symbol": "rainshowers_night"
+      },
+      {
+        "periodEnd": "2026-11-02T20:00:00Z",
+        "periodStart": "2026-11-02T19:00:00Z",
+        "precipitationMm": 1.5,
+        "symbol": "rainshowers_night"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "38af175f099c67d05a90ed0b985e71ff92b36fa127f5bc6e0d4b4755e9d9b02f": {
+    "appearance": "dark",
+    "endsAt": "2026-11-02T19:30:00Z",
+    "height": 240,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T13:00:00Z",
+        "periodStart": "2026-11-02T12:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T14:00:00Z",
+        "periodStart": "2026-11-02T13:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T15:00:00Z",
+        "periodStart": "2026-11-02T14:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T16:00:00Z",
+        "periodStart": "2026-11-02T15:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T17:00:00Z",
+        "periodStart": "2026-11-02T16:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T18:00:00Z",
+        "periodStart": "2026-11-02T17:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T19:00:00Z",
+        "periodStart": "2026-11-02T18:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T20:00:00Z",
+        "periodStart": "2026-11-02T19:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "4138ea21515f3a29b6ba6a1ed83db9d69cf4be55599dcecdf9491ad8d0a43222": {
+    "appearance": "dark",
+    "endsAt": "2026-11-02T19:30:00Z",
+    "height": 320,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T13:00:00Z",
+        "periodStart": "2026-11-02T12:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T14:00:00Z",
+        "periodStart": "2026-11-02T13:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T15:00:00Z",
+        "periodStart": "2026-11-02T14:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T16:00:00Z",
+        "periodStart": "2026-11-02T15:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T17:00:00Z",
+        "periodStart": "2026-11-02T16:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T18:00:00Z",
+        "periodStart": "2026-11-02T17:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T19:00:00Z",
+        "periodStart": "2026-11-02T18:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T20:00:00Z",
+        "periodStart": "2026-11-02T19:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "4221f010f1c22ffad543b3ef98d4c2acf7b0c7f4c44250a4f5e6a8276f1f2abb": {
+    "appearance": "dark",
+    "endsAt": "2026-11-02T19:30:00Z",
+    "height": 224,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T13:00:00Z",
+        "periodStart": "2026-11-02T12:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T14:00:00Z",
+        "periodStart": "2026-11-02T13:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T15:00:00Z",
+        "periodStart": "2026-11-02T14:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T16:00:00Z",
+        "periodStart": "2026-11-02T15:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T17:00:00Z",
+        "periodStart": "2026-11-02T16:00:00Z",
+        "precipitationChance": 1,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T18:00:00Z",
+        "periodStart": "2026-11-02T17:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T19:00:00Z",
+        "periodStart": "2026-11-02T18:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T20:00:00Z",
+        "periodStart": "2026-11-02T19:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "4266e33187886c23d159b957e139c9fef2b17d13e7ec8d34165358cf28c4fe62": {
+    "appearance": "light",
+    "endsAt": "2026-11-02T19:30:00Z",
+    "height": 960,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T13:00:00Z",
+        "periodStart": "2026-11-02T12:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T14:00:00Z",
+        "periodStart": "2026-11-02T13:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T15:00:00Z",
+        "periodStart": "2026-11-02T14:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T16:00:00Z",
+        "periodStart": "2026-11-02T15:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T17:00:00Z",
+        "periodStart": "2026-11-02T16:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T18:00:00Z",
+        "periodStart": "2026-11-02T17:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T19:00:00Z",
+        "periodStart": "2026-11-02T18:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T20:00:00Z",
+        "periodStart": "2026-11-02T19:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "443cace46f9165f92d22925a27d8f878b3a2b33dc9e278f74c8a56c865507345": {
+    "appearance": "light",
+    "endsAt": "2026-11-02T19:30:00Z",
+    "height": 128,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T13:00:00Z",
+        "periodStart": "2026-11-02T12:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T14:00:00Z",
+        "periodStart": "2026-11-02T13:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T15:00:00Z",
+        "periodStart": "2026-11-02T14:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T16:00:00Z",
+        "periodStart": "2026-11-02T15:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T17:00:00Z",
+        "periodStart": "2026-11-02T16:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T18:00:00Z",
+        "periodStart": "2026-11-02T17:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T19:00:00Z",
+        "periodStart": "2026-11-02T18:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T20:00:00Z",
+        "periodStart": "2026-11-02T19:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "452e3d2273a2bab1b7d50f079bc7ff4aab53cc547cf5498dc33c4c8dd82631f8": {
+    "appearance": "dark",
+    "endsAt": "2026-11-02T19:30:00Z",
+    "height": 320,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T13:00:00Z",
+        "periodStart": "2026-11-02T12:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T14:00:00Z",
+        "periodStart": "2026-11-02T13:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T15:00:00Z",
+        "periodStart": "2026-11-02T14:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "465962fc948dfbc6c59bf651a28f7a3400c8c43e79ad2f3d4f64f79ae445fa63": {
+    "appearance": "light",
+    "endsAt": "2026-11-02T19:30:00Z",
+    "height": 224,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "fair_day"
+      },
+      {
+        "periodEnd": "2026-11-02T13:00:00Z",
+        "periodStart": "2026-11-02T12:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "fair_day"
+      },
+      {
+        "periodEnd": "2026-11-02T14:00:00Z",
+        "periodStart": "2026-11-02T13:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "fair_day"
+      },
+      {
+        "periodEnd": "2026-11-02T15:00:00Z",
+        "periodStart": "2026-11-02T14:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "fair_day"
+      },
+      {
+        "periodEnd": "2026-11-02T16:00:00Z",
+        "periodStart": "2026-11-02T15:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "fair_day"
+      },
+      {
+        "periodEnd": "2026-11-02T17:00:00Z",
+        "periodStart": "2026-11-02T16:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "fair_day"
+      },
+      {
+        "periodEnd": "2026-11-02T18:00:00Z",
+        "periodStart": "2026-11-02T17:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "fair_day"
+      },
+      {
+        "periodEnd": "2026-11-02T19:00:00Z",
+        "periodStart": "2026-11-02T18:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "fair_day"
+      },
+      {
+        "periodEnd": "2026-11-02T20:00:00Z",
+        "periodStart": "2026-11-02T19:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "fair_day"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "4843d050a74c8902c1d082a906531a864a57666ea8d824fc2c67046b13a67f58": {
+    "appearance": "light",
+    "endsAt": "2026-11-02T19:30:00Z",
+    "height": 672,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T13:00:00Z",
+        "periodStart": "2026-11-02T12:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T14:00:00Z",
+        "periodStart": "2026-11-02T13:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T15:00:00Z",
+        "periodStart": "2026-11-02T14:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T16:00:00Z",
+        "periodStart": "2026-11-02T15:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T17:00:00Z",
+        "periodStart": "2026-11-02T16:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T18:00:00Z",
+        "periodStart": "2026-11-02T17:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T19:00:00Z",
+        "periodStart": "2026-11-02T18:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T20:00:00Z",
+        "periodStart": "2026-11-02T19:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "4ba12630f0cfef6022d1657d1381002521ef754aa046315a611fb29a57dca2a7": {
+    "appearance": "light",
+    "endsAt": "2026-11-02T19:30:00Z",
+    "height": 224,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T13:00:00Z",
+        "periodStart": "2026-11-02T12:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T14:00:00Z",
+        "periodStart": "2026-11-02T13:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T15:00:00Z",
+        "periodStart": "2026-11-02T14:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T16:00:00Z",
+        "periodStart": "2026-11-02T15:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T17:00:00Z",
+        "periodStart": "2026-11-02T16:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T18:00:00Z",
+        "periodStart": "2026-11-02T17:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T19:00:00Z",
+        "periodStart": "2026-11-02T18:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T20:00:00Z",
+        "periodStart": "2026-11-02T19:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "4ff490aa132b022807ccf62bc9854be50bd8fe1332075e32c56a9396d2c1f6ee": {
+    "appearance": "dark",
+    "endsAt": "2026-11-02T12:00:00Z",
+    "height": 960,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "59a5d6943ae91fae997e6ee39ae975a9ff5aa7798e829f8e78788b7c1c146f5d": {
+    "appearance": "dark",
+    "endsAt": "2026-11-02T19:30:00Z",
+    "height": 224,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationMm": 1.5,
+        "symbol": "lightrain"
+      },
+      {
+        "periodEnd": "2026-11-02T13:00:00Z",
+        "periodStart": "2026-11-02T12:00:00Z",
+        "precipitationMm": 1.5,
+        "symbol": "lightrain"
+      },
+      {
+        "periodEnd": "2026-11-02T14:00:00Z",
+        "periodStart": "2026-11-02T13:00:00Z",
+        "precipitationMm": 1.5,
+        "symbol": "lightrain"
+      },
+      {
+        "periodEnd": "2026-11-02T15:00:00Z",
+        "periodStart": "2026-11-02T14:00:00Z",
+        "precipitationMm": 1.5,
+        "symbol": "lightrain"
+      },
+      {
+        "periodEnd": "2026-11-02T16:00:00Z",
+        "periodStart": "2026-11-02T15:00:00Z",
+        "precipitationMm": 1.5,
+        "symbol": "lightrain"
+      },
+      {
+        "periodEnd": "2026-11-02T17:00:00Z",
+        "periodStart": "2026-11-02T16:00:00Z",
+        "precipitationMm": 1.5,
+        "symbol": "lightrain"
+      },
+      {
+        "periodEnd": "2026-11-02T18:00:00Z",
+        "periodStart": "2026-11-02T17:00:00Z",
+        "precipitationMm": 1.5,
+        "symbol": "lightrain"
+      },
+      {
+        "periodEnd": "2026-11-02T19:00:00Z",
+        "periodStart": "2026-11-02T18:00:00Z",
+        "precipitationMm": 1.5,
+        "symbol": "lightrain"
+      },
+      {
+        "periodEnd": "2026-11-02T20:00:00Z",
+        "periodStart": "2026-11-02T19:00:00Z",
+        "precipitationMm": 1.5,
+        "symbol": "lightrain"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "5b649e90dc4c51ed047afeac30489ac3060aed570b5d793975db333f41e90571": {
+    "appearance": "dark",
+    "endsAt": "2026-11-02T19:30:00Z",
+    "height": 960,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_night"
+      },
+      {
+        "periodEnd": "2026-11-02T13:00:00Z",
+        "periodStart": "2026-11-02T12:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_night"
+      },
+      {
+        "periodEnd": "2026-11-02T14:00:00Z",
+        "periodStart": "2026-11-02T13:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_night"
+      },
+      {
+        "periodEnd": "2026-11-02T15:00:00Z",
+        "periodStart": "2026-11-02T14:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_night"
+      },
+      {
+        "periodEnd": "2026-11-02T16:00:00Z",
+        "periodStart": "2026-11-02T15:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_night"
+      },
+      {
+        "periodEnd": "2026-11-02T17:00:00Z",
+        "periodStart": "2026-11-02T16:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_night"
+      },
+      {
+        "periodEnd": "2026-11-02T18:00:00Z",
+        "periodStart": "2026-11-02T17:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_night"
+      },
+      {
+        "periodEnd": "2026-11-02T19:00:00Z",
+        "periodStart": "2026-11-02T18:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_night"
+      },
+      {
+        "periodEnd": "2026-11-02T20:00:00Z",
+        "periodStart": "2026-11-02T19:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_night"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "5c5de0b59ed6cff86d6ddba223fd0fc02056bd3520d66b52f2b15601774039ec": {
+    "appearance": "dark",
+    "endsAt": "2026-11-02T19:30:00Z",
+    "height": 672,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T13:00:00Z",
+        "periodStart": "2026-11-02T12:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T14:00:00Z",
+        "periodStart": "2026-11-02T13:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T15:00:00Z",
+        "periodStart": "2026-11-02T14:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T16:00:00Z",
+        "periodStart": "2026-11-02T15:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T17:00:00Z",
+        "periodStart": "2026-11-02T16:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T18:00:00Z",
+        "periodStart": "2026-11-02T17:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T19:00:00Z",
+        "periodStart": "2026-11-02T18:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T20:00:00Z",
+        "periodStart": "2026-11-02T19:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "5faa50b26cf28b693853f5440f7649067ffd54967a112a2ec53476cd63c14ec9": {
+    "appearance": "light",
+    "endsAt": "2026-11-02T19:30:00Z",
+    "height": 224,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "partlycloudy_polartwilight"
+      },
+      {
+        "periodEnd": "2026-11-02T13:00:00Z",
+        "periodStart": "2026-11-02T12:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "partlycloudy_polartwilight"
+      },
+      {
+        "periodEnd": "2026-11-02T14:00:00Z",
+        "periodStart": "2026-11-02T13:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "partlycloudy_polartwilight"
+      },
+      {
+        "periodEnd": "2026-11-02T15:00:00Z",
+        "periodStart": "2026-11-02T14:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "partlycloudy_polartwilight"
+      },
+      {
+        "periodEnd": "2026-11-02T16:00:00Z",
+        "periodStart": "2026-11-02T15:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "partlycloudy_polartwilight"
+      },
+      {
+        "periodEnd": "2026-11-02T17:00:00Z",
+        "periodStart": "2026-11-02T16:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "partlycloudy_polartwilight"
+      },
+      {
+        "periodEnd": "2026-11-02T18:00:00Z",
+        "periodStart": "2026-11-02T17:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "partlycloudy_polartwilight"
+      },
+      {
+        "periodEnd": "2026-11-02T19:00:00Z",
+        "periodStart": "2026-11-02T18:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "partlycloudy_polartwilight"
+      },
+      {
+        "periodEnd": "2026-11-02T20:00:00Z",
+        "periodStart": "2026-11-02T19:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "partlycloudy_polartwilight"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "5ff856b4cc8a6294f05cf65c6b96fa313183e4d54e1b72a6c605293c73e64272": {
+    "appearance": "light",
+    "endsAt": "2026-11-02T19:30:00Z",
+    "height": 224,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationMm": 1.5,
+        "symbol": "lightrain"
+      },
+      {
+        "periodEnd": "2026-11-02T13:00:00Z",
+        "periodStart": "2026-11-02T12:00:00Z",
+        "precipitationMm": 1.5,
+        "symbol": "lightrain"
+      },
+      {
+        "periodEnd": "2026-11-02T14:00:00Z",
+        "periodStart": "2026-11-02T13:00:00Z",
+        "precipitationMm": 1.5,
+        "symbol": "lightrain"
+      },
+      {
+        "periodEnd": "2026-11-02T15:00:00Z",
+        "periodStart": "2026-11-02T14:00:00Z",
+        "precipitationMm": 1.5,
+        "symbol": "lightrain"
+      },
+      {
+        "periodEnd": "2026-11-02T16:00:00Z",
+        "periodStart": "2026-11-02T15:00:00Z",
+        "precipitationMm": 1.5,
+        "symbol": "lightrain"
+      },
+      {
+        "periodEnd": "2026-11-02T17:00:00Z",
+        "periodStart": "2026-11-02T16:00:00Z",
+        "precipitationMm": 1.5,
+        "symbol": "lightrain"
+      },
+      {
+        "periodEnd": "2026-11-02T18:00:00Z",
+        "periodStart": "2026-11-02T17:00:00Z",
+        "precipitationMm": 1.5,
+        "symbol": "lightrain"
+      },
+      {
+        "periodEnd": "2026-11-02T19:00:00Z",
+        "periodStart": "2026-11-02T18:00:00Z",
+        "precipitationMm": 1.5,
+        "symbol": "lightrain"
+      },
+      {
+        "periodEnd": "2026-11-02T20:00:00Z",
+        "periodStart": "2026-11-02T19:00:00Z",
+        "precipitationMm": 1.5,
+        "symbol": "lightrain"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "61ecc56825fd8236158a428b0514f142aeef10bf0f7276e31d973f06ae815dda": {
+    "appearance": "dark",
+    "endsAt": "2026-11-02T19:30:00Z",
+    "height": 224,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T13:00:00Z",
+        "periodStart": "2026-11-02T12:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T14:00:00Z",
+        "periodStart": "2026-11-02T13:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T15:00:00Z",
+        "periodStart": "2026-11-02T14:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T16:00:00Z",
+        "periodStart": "2026-11-02T15:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T17:00:00Z",
+        "periodStart": "2026-11-02T16:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T18:00:00Z",
+        "periodStart": "2026-11-02T17:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T19:00:00Z",
+        "periodStart": "2026-11-02T18:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T20:00:00Z",
+        "periodStart": "2026-11-02T19:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "63295ff95c585c8d6e714eb05d049e3e343e030280f3e2404442bb232c056d58": {
+    "appearance": "light",
+    "endsAt": "2026-11-02T12:00:00Z",
+    "height": 592,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "659d8cbb9b0403e713b6ac0d9f2f9974537eac86ff42f72964ce3f18a5d1b585": {
+    "appearance": "dark",
+    "endsAt": "2026-11-02T19:30:00Z",
+    "height": 672,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_night"
+      },
+      {
+        "periodEnd": "2026-11-02T13:00:00Z",
+        "periodStart": "2026-11-02T12:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_night"
+      },
+      {
+        "periodEnd": "2026-11-02T14:00:00Z",
+        "periodStart": "2026-11-02T13:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_night"
+      },
+      {
+        "periodEnd": "2026-11-02T15:00:00Z",
+        "periodStart": "2026-11-02T14:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_night"
+      },
+      {
+        "periodEnd": "2026-11-02T16:00:00Z",
+        "periodStart": "2026-11-02T15:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_night"
+      },
+      {
+        "periodEnd": "2026-11-02T17:00:00Z",
+        "periodStart": "2026-11-02T16:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_night"
+      },
+      {
+        "periodEnd": "2026-11-02T18:00:00Z",
+        "periodStart": "2026-11-02T17:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_night"
+      },
+      {
+        "periodEnd": "2026-11-02T19:00:00Z",
+        "periodStart": "2026-11-02T18:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_night"
+      },
+      {
+        "periodEnd": "2026-11-02T20:00:00Z",
+        "periodStart": "2026-11-02T19:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_night"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "6c915e770b60e068cd816899b46921d9a4022152a066eff634ffb00c45334d44": {
+    "appearance": "dark",
+    "endsAt": "2026-11-02T19:30:00Z",
+    "height": 224,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_night"
+      },
+      {
+        "periodEnd": "2026-11-02T13:00:00Z",
+        "periodStart": "2026-11-02T12:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_night"
+      },
+      {
+        "periodEnd": "2026-11-02T14:00:00Z",
+        "periodStart": "2026-11-02T13:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_night"
+      },
+      {
+        "periodEnd": "2026-11-02T15:00:00Z",
+        "periodStart": "2026-11-02T14:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_night"
+      },
+      {
+        "periodEnd": "2026-11-02T16:00:00Z",
+        "periodStart": "2026-11-02T15:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_night"
+      },
+      {
+        "periodEnd": "2026-11-02T17:00:00Z",
+        "periodStart": "2026-11-02T16:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_night"
+      },
+      {
+        "periodEnd": "2026-11-02T18:00:00Z",
+        "periodStart": "2026-11-02T17:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_night"
+      },
+      {
+        "periodEnd": "2026-11-02T19:00:00Z",
+        "periodStart": "2026-11-02T18:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_night"
+      },
+      {
+        "periodEnd": "2026-11-02T20:00:00Z",
+        "periodStart": "2026-11-02T19:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_night"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "6ccda82eb9d8cb3f277c93fa5d7fa8d32c12a2bccb51146b045737a91b2d3632": {
+    "appearance": "light",
+    "endsAt": "2026-11-02T19:30:00Z",
+    "height": 224,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T13:00:00Z",
+        "periodStart": "2026-11-02T12:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T14:00:00Z",
+        "periodStart": "2026-11-02T13:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T15:00:00Z",
+        "periodStart": "2026-11-02T14:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T16:00:00Z",
+        "periodStart": "2026-11-02T15:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T17:00:00Z",
+        "periodStart": "2026-11-02T16:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T18:00:00Z",
+        "periodStart": "2026-11-02T17:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T19:00:00Z",
+        "periodStart": "2026-11-02T18:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T20:00:00Z",
+        "periodStart": "2026-11-02T19:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "6d362716cb0525da25f023c79e52065da7b4b1df7415d0197d74ca14f02b53c7": {
+    "appearance": "light",
+    "endsAt": "2026-11-02T19:30:00Z",
+    "height": 224,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationMm": 1.5,
+        "symbol": "rainshowers_night"
+      },
+      {
+        "periodEnd": "2026-11-02T13:00:00Z",
+        "periodStart": "2026-11-02T12:00:00Z",
+        "precipitationMm": 1.5,
+        "symbol": "rainshowers_night"
+      },
+      {
+        "periodEnd": "2026-11-02T14:00:00Z",
+        "periodStart": "2026-11-02T13:00:00Z",
+        "precipitationMm": 1.5,
+        "symbol": "rainshowers_night"
+      },
+      {
+        "periodEnd": "2026-11-02T15:00:00Z",
+        "periodStart": "2026-11-02T14:00:00Z",
+        "precipitationMm": 1.5,
+        "symbol": "rainshowers_night"
+      },
+      {
+        "periodEnd": "2026-11-02T16:00:00Z",
+        "periodStart": "2026-11-02T15:00:00Z",
+        "precipitationMm": 1.5,
+        "symbol": "rainshowers_night"
+      },
+      {
+        "periodEnd": "2026-11-02T17:00:00Z",
+        "periodStart": "2026-11-02T16:00:00Z",
+        "precipitationMm": 1.5,
+        "symbol": "rainshowers_night"
+      },
+      {
+        "periodEnd": "2026-11-02T18:00:00Z",
+        "periodStart": "2026-11-02T17:00:00Z",
+        "precipitationMm": 1.5,
+        "symbol": "rainshowers_night"
+      },
+      {
+        "periodEnd": "2026-11-02T19:00:00Z",
+        "periodStart": "2026-11-02T18:00:00Z",
+        "precipitationMm": 1.5,
+        "symbol": "rainshowers_night"
+      },
+      {
+        "periodEnd": "2026-11-02T20:00:00Z",
+        "periodStart": "2026-11-02T19:00:00Z",
+        "precipitationMm": 1.5,
+        "symbol": "rainshowers_night"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "726da613f055376048f68e1dba9668a8d24f026bec3514d119a2a077167424f1": {
+    "appearance": "dark",
+    "endsAt": "2026-11-02T19:30:00Z",
+    "height": 320,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T13:00:00Z",
+        "periodStart": "2026-11-02T12:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T14:00:00Z",
+        "periodStart": "2026-11-02T13:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T15:00:00Z",
+        "periodStart": "2026-11-02T14:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T16:00:00Z",
+        "periodStart": "2026-11-02T15:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T17:00:00Z",
+        "periodStart": "2026-11-02T16:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T18:00:00Z",
+        "periodStart": "2026-11-02T17:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T19:00:00Z",
+        "periodStart": "2026-11-02T18:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T20:00:00Z",
+        "periodStart": "2026-11-02T19:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "75c1d977e68f115e17c5f25026aa91933a035a92bb5050a2d75b7c5fd357ec7d": {
+    "appearance": "light",
+    "endsAt": "2026-11-02T19:30:00Z",
+    "height": 224,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T13:00:00Z",
+        "periodStart": "2026-11-02T12:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T14:00:00Z",
+        "periodStart": "2026-11-02T13:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T15:00:00Z",
+        "periodStart": "2026-11-02T14:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "776e1b45f91b7563539e5066aaf202f36c5e6233486f85b10fd5c811cacb8434": {
+    "appearance": "light",
+    "endsAt": "2026-11-02T19:30:00Z",
+    "height": 672,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "heavysnowshowers_day"
+      },
+      {
+        "periodEnd": "2026-11-02T13:00:00Z",
+        "periodStart": "2026-11-02T12:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "heavysnowshowers_day"
+      },
+      {
+        "periodEnd": "2026-11-02T14:00:00Z",
+        "periodStart": "2026-11-02T13:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "heavysnowshowers_day"
+      },
+      {
+        "periodEnd": "2026-11-02T15:00:00Z",
+        "periodStart": "2026-11-02T14:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "heavysnowshowers_day"
+      },
+      {
+        "periodEnd": "2026-11-02T16:00:00Z",
+        "periodStart": "2026-11-02T15:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "heavysnowshowers_day"
+      },
+      {
+        "periodEnd": "2026-11-02T17:00:00Z",
+        "periodStart": "2026-11-02T16:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "heavysnowshowers_day"
+      },
+      {
+        "periodEnd": "2026-11-02T18:00:00Z",
+        "periodStart": "2026-11-02T17:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "heavysnowshowers_day"
+      },
+      {
+        "periodEnd": "2026-11-02T19:00:00Z",
+        "periodStart": "2026-11-02T18:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "heavysnowshowers_day"
+      },
+      {
+        "periodEnd": "2026-11-02T20:00:00Z",
+        "periodStart": "2026-11-02T19:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "heavysnowshowers_day"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "7e49eed6d1d4dfd00efafcb5f2b604f688f00e94d329419583772d5ac5e318f0": {
+    "appearance": "dark",
+    "endsAt": "2026-11-02T19:30:00Z",
+    "height": 960,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T13:00:00Z",
+        "periodStart": "2026-11-02T12:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T14:00:00Z",
+        "periodStart": "2026-11-02T13:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T15:00:00Z",
+        "periodStart": "2026-11-02T14:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "7ee7950a02a3abc7b0ca6870bb8b4443fda59b4b848ab5bee8b91a8c3074753f": {
+    "appearance": "dark",
+    "endsAt": "2026-11-02T19:30:00Z",
+    "height": 672,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "lightssleetshowersandthunder_polartwilight"
+      },
+      {
+        "periodEnd": "2026-11-02T13:00:00Z",
+        "periodStart": "2026-11-02T12:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "lightssleetshowersandthunder_polartwilight"
+      },
+      {
+        "periodEnd": "2026-11-02T14:00:00Z",
+        "periodStart": "2026-11-02T13:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "lightssleetshowersandthunder_polartwilight"
+      },
+      {
+        "periodEnd": "2026-11-02T15:00:00Z",
+        "periodStart": "2026-11-02T14:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "lightssleetshowersandthunder_polartwilight"
+      },
+      {
+        "periodEnd": "2026-11-02T16:00:00Z",
+        "periodStart": "2026-11-02T15:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "lightssleetshowersandthunder_polartwilight"
+      },
+      {
+        "periodEnd": "2026-11-02T17:00:00Z",
+        "periodStart": "2026-11-02T16:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "lightssleetshowersandthunder_polartwilight"
+      },
+      {
+        "periodEnd": "2026-11-02T18:00:00Z",
+        "periodStart": "2026-11-02T17:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "lightssleetshowersandthunder_polartwilight"
+      },
+      {
+        "periodEnd": "2026-11-02T19:00:00Z",
+        "periodStart": "2026-11-02T18:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "lightssleetshowersandthunder_polartwilight"
+      },
+      {
+        "periodEnd": "2026-11-02T20:00:00Z",
+        "periodStart": "2026-11-02T19:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "lightssleetshowersandthunder_polartwilight"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "814469fc7010d006c4b7cfc936355865de9c9736c04689e3e790b8937f99893c": {
+    "appearance": "light",
+    "endsAt": "2026-11-02T19:30:00Z",
+    "height": 672,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_night"
+      },
+      {
+        "periodEnd": "2026-11-02T13:00:00Z",
+        "periodStart": "2026-11-02T12:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_night"
+      },
+      {
+        "periodEnd": "2026-11-02T14:00:00Z",
+        "periodStart": "2026-11-02T13:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_night"
+      },
+      {
+        "periodEnd": "2026-11-02T15:00:00Z",
+        "periodStart": "2026-11-02T14:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_night"
+      },
+      {
+        "periodEnd": "2026-11-02T16:00:00Z",
+        "periodStart": "2026-11-02T15:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_night"
+      },
+      {
+        "periodEnd": "2026-11-02T17:00:00Z",
+        "periodStart": "2026-11-02T16:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_night"
+      },
+      {
+        "periodEnd": "2026-11-02T18:00:00Z",
+        "periodStart": "2026-11-02T17:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_night"
+      },
+      {
+        "periodEnd": "2026-11-02T19:00:00Z",
+        "periodStart": "2026-11-02T18:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_night"
+      },
+      {
+        "periodEnd": "2026-11-02T20:00:00Z",
+        "periodStart": "2026-11-02T19:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_night"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "8b848c774469310cb3fffc4986c7d31b2ae542d56644de97f53122f8c306ff4f": {
+    "appearance": "dark",
+    "endsAt": "2026-11-02T19:30:00Z",
+    "height": 320,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T13:00:00Z",
+        "periodStart": "2026-11-02T12:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T14:00:00Z",
+        "periodStart": "2026-11-02T13:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T15:00:00Z",
+        "periodStart": "2026-11-02T14:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T16:00:00Z",
+        "periodStart": "2026-11-02T15:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T17:00:00Z",
+        "periodStart": "2026-11-02T16:00:00Z",
+        "precipitationChance": 1,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T18:00:00Z",
+        "periodStart": "2026-11-02T17:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T19:00:00Z",
+        "periodStart": "2026-11-02T18:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T20:00:00Z",
+        "periodStart": "2026-11-02T19:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "8c94057cbb07f260992d5dd1ea10c32658434f39da0b34c2937972d0e63d1e88": {
+    "appearance": "light",
+    "endsAt": "2026-11-02T19:30:00Z",
+    "height": 672,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T13:00:00Z",
+        "periodStart": "2026-11-02T12:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T14:00:00Z",
+        "periodStart": "2026-11-02T13:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T15:00:00Z",
+        "periodStart": "2026-11-02T14:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "8cac3bec007fa175265b04b4cdf2b68e0ae1b5805927619d2443d6ee5ff63907": {
+    "appearance": "dark",
+    "endsAt": "2026-11-02T19:30:00Z",
+    "height": 400,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T13:00:00Z",
+        "periodStart": "2026-11-02T12:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T14:00:00Z",
+        "periodStart": "2026-11-02T13:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T15:00:00Z",
+        "periodStart": "2026-11-02T14:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T16:00:00Z",
+        "periodStart": "2026-11-02T15:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T17:00:00Z",
+        "periodStart": "2026-11-02T16:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T18:00:00Z",
+        "periodStart": "2026-11-02T17:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T19:00:00Z",
+        "periodStart": "2026-11-02T18:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T20:00:00Z",
+        "periodStart": "2026-11-02T19:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "979f35a5aefc8ae00e4e40b9ce2d9dbc9c8ca9758e8f900eddd060cbbfc2adf1": {
+    "appearance": "dark",
+    "endsAt": "2026-11-02T19:30:00Z",
+    "height": 224,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "fog"
+      },
+      {
+        "periodEnd": "2026-11-02T13:00:00Z",
+        "periodStart": "2026-11-02T12:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "fog"
+      },
+      {
+        "periodEnd": "2026-11-02T14:00:00Z",
+        "periodStart": "2026-11-02T13:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "fog"
+      },
+      {
+        "periodEnd": "2026-11-02T15:00:00Z",
+        "periodStart": "2026-11-02T14:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "fog"
+      },
+      {
+        "periodEnd": "2026-11-02T16:00:00Z",
+        "periodStart": "2026-11-02T15:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "fog"
+      },
+      {
+        "periodEnd": "2026-11-02T17:00:00Z",
+        "periodStart": "2026-11-02T16:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "fog"
+      },
+      {
+        "periodEnd": "2026-11-02T18:00:00Z",
+        "periodStart": "2026-11-02T17:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "fog"
+      },
+      {
+        "periodEnd": "2026-11-02T19:00:00Z",
+        "periodStart": "2026-11-02T18:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "fog"
+      },
+      {
+        "periodEnd": "2026-11-02T20:00:00Z",
+        "periodStart": "2026-11-02T19:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "fog"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "9b52c68007f843b365a80efe336b3d9039604a12b6fc8b195f177342b9bfc035": {
+    "appearance": "dark",
+    "endsAt": "2026-11-02T19:30:00Z",
+    "height": 224,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T13:00:00Z",
+        "periodStart": "2026-11-02T12:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T14:00:00Z",
+        "periodStart": "2026-11-02T13:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T15:00:00Z",
+        "periodStart": "2026-11-02T14:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T16:00:00Z",
+        "periodStart": "2026-11-02T15:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T17:00:00Z",
+        "periodStart": "2026-11-02T16:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T18:00:00Z",
+        "periodStart": "2026-11-02T17:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T19:00:00Z",
+        "periodStart": "2026-11-02T18:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T20:00:00Z",
+        "periodStart": "2026-11-02T19:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "9cf49a1edfcb5b5918a98d1f5bf4666a134196b9a3f3978fcf37fec36abfe7cb": {
+    "appearance": "light",
+    "endsAt": "2026-11-02T19:30:00Z",
+    "height": 960,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T13:00:00Z",
+        "periodStart": "2026-11-02T12:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T14:00:00Z",
+        "periodStart": "2026-11-02T13:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T15:00:00Z",
+        "periodStart": "2026-11-02T14:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "9f21c8c4c0ff5f143cc506eae109ab43dcdcc1552f710da9e2d71bf7e64f92d5": {
+    "appearance": "light",
+    "endsAt": "2026-11-02T19:30:00Z",
+    "height": 320,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T13:00:00Z",
+        "periodStart": "2026-11-02T12:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T14:00:00Z",
+        "periodStart": "2026-11-02T13:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T15:00:00Z",
+        "periodStart": "2026-11-02T14:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T16:00:00Z",
+        "periodStart": "2026-11-02T15:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T17:00:00Z",
+        "periodStart": "2026-11-02T16:00:00Z",
+        "precipitationChance": 1,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T18:00:00Z",
+        "periodStart": "2026-11-02T17:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T19:00:00Z",
+        "periodStart": "2026-11-02T18:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T20:00:00Z",
+        "periodStart": "2026-11-02T19:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "9f297a3a47caa63b9c829f8ca168fc592f0cfce1808e678cc8c057c948ad0cc8": {
+    "appearance": "dark",
+    "endsAt": "2026-11-02T19:30:00Z",
+    "height": 320,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_night"
+      },
+      {
+        "periodEnd": "2026-11-02T13:00:00Z",
+        "periodStart": "2026-11-02T12:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_night"
+      },
+      {
+        "periodEnd": "2026-11-02T14:00:00Z",
+        "periodStart": "2026-11-02T13:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_night"
+      },
+      {
+        "periodEnd": "2026-11-02T15:00:00Z",
+        "periodStart": "2026-11-02T14:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_night"
+      },
+      {
+        "periodEnd": "2026-11-02T16:00:00Z",
+        "periodStart": "2026-11-02T15:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_night"
+      },
+      {
+        "periodEnd": "2026-11-02T17:00:00Z",
+        "periodStart": "2026-11-02T16:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_night"
+      },
+      {
+        "periodEnd": "2026-11-02T18:00:00Z",
+        "periodStart": "2026-11-02T17:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_night"
+      },
+      {
+        "periodEnd": "2026-11-02T19:00:00Z",
+        "periodStart": "2026-11-02T18:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_night"
+      },
+      {
+        "periodEnd": "2026-11-02T20:00:00Z",
+        "periodStart": "2026-11-02T19:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_night"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "a18066cdefca3ad19b5b1d52aaea4d4e38109600abf20d3ca4657fa95e3871d4": {
+    "appearance": "light",
+    "endsAt": "2026-11-02T19:30:00Z",
+    "height": 320,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T13:00:00Z",
+        "periodStart": "2026-11-02T12:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T14:00:00Z",
+        "periodStart": "2026-11-02T13:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T15:00:00Z",
+        "periodStart": "2026-11-02T14:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T16:00:00Z",
+        "periodStart": "2026-11-02T15:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T17:00:00Z",
+        "periodStart": "2026-11-02T16:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T18:00:00Z",
+        "periodStart": "2026-11-02T17:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T19:00:00Z",
+        "periodStart": "2026-11-02T18:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T20:00:00Z",
+        "periodStart": "2026-11-02T19:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "a3d58208cddb6d795b77c234d5115e0d44b462cc18a58eac2f65d2bf7467b196": {
+    "appearance": "dark",
+    "endsAt": "2026-11-02T12:00:00Z",
+    "height": 320,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "a412449b8aab913b168cd4e0d46b65c77cd1a264bcc4a891409dc1c6e0b9910e": {
+    "appearance": "light",
+    "endsAt": "2026-11-02T19:30:00Z",
+    "height": 224,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_night"
+      },
+      {
+        "periodEnd": "2026-11-02T13:00:00Z",
+        "periodStart": "2026-11-02T12:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_night"
+      },
+      {
+        "periodEnd": "2026-11-02T14:00:00Z",
+        "periodStart": "2026-11-02T13:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_night"
+      },
+      {
+        "periodEnd": "2026-11-02T15:00:00Z",
+        "periodStart": "2026-11-02T14:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_night"
+      },
+      {
+        "periodEnd": "2026-11-02T16:00:00Z",
+        "periodStart": "2026-11-02T15:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_night"
+      },
+      {
+        "periodEnd": "2026-11-02T17:00:00Z",
+        "periodStart": "2026-11-02T16:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_night"
+      },
+      {
+        "periodEnd": "2026-11-02T18:00:00Z",
+        "periodStart": "2026-11-02T17:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_night"
+      },
+      {
+        "periodEnd": "2026-11-02T19:00:00Z",
+        "periodStart": "2026-11-02T18:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_night"
+      },
+      {
+        "periodEnd": "2026-11-02T20:00:00Z",
+        "periodStart": "2026-11-02T19:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_night"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "a650ecdf9655f44248a9da286416eb077b1df4c3a2f02cd211af8b9d574c77ac": {
+    "appearance": "light",
+    "endsAt": "2026-11-02T19:30:00Z",
+    "height": 672,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "lightssleetshowersandthunder_polartwilight"
+      },
+      {
+        "periodEnd": "2026-11-02T13:00:00Z",
+        "periodStart": "2026-11-02T12:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "lightssleetshowersandthunder_polartwilight"
+      },
+      {
+        "periodEnd": "2026-11-02T14:00:00Z",
+        "periodStart": "2026-11-02T13:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "lightssleetshowersandthunder_polartwilight"
+      },
+      {
+        "periodEnd": "2026-11-02T15:00:00Z",
+        "periodStart": "2026-11-02T14:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "lightssleetshowersandthunder_polartwilight"
+      },
+      {
+        "periodEnd": "2026-11-02T16:00:00Z",
+        "periodStart": "2026-11-02T15:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "lightssleetshowersandthunder_polartwilight"
+      },
+      {
+        "periodEnd": "2026-11-02T17:00:00Z",
+        "periodStart": "2026-11-02T16:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "lightssleetshowersandthunder_polartwilight"
+      },
+      {
+        "periodEnd": "2026-11-02T18:00:00Z",
+        "periodStart": "2026-11-02T17:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "lightssleetshowersandthunder_polartwilight"
+      },
+      {
+        "periodEnd": "2026-11-02T19:00:00Z",
+        "periodStart": "2026-11-02T18:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "lightssleetshowersandthunder_polartwilight"
+      },
+      {
+        "periodEnd": "2026-11-02T20:00:00Z",
+        "periodStart": "2026-11-02T19:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "lightssleetshowersandthunder_polartwilight"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "abc292154148f79c3d34ee819f8fe43361560600ed043fbea459dc3e2b471d5c": {
+    "appearance": "light",
+    "endsAt": "2026-11-02T19:30:00Z",
+    "height": 672,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T13:00:00Z",
+        "periodStart": "2026-11-02T12:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T14:00:00Z",
+        "periodStart": "2026-11-02T13:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T15:00:00Z",
+        "periodStart": "2026-11-02T14:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T16:00:00Z",
+        "periodStart": "2026-11-02T15:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T17:00:00Z",
+        "periodStart": "2026-11-02T16:00:00Z",
+        "precipitationChance": 1,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T18:00:00Z",
+        "periodStart": "2026-11-02T17:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T19:00:00Z",
+        "periodStart": "2026-11-02T18:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T20:00:00Z",
+        "periodStart": "2026-11-02T19:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "ac42e9ec9266098ae06d4846896f8134be6b1577b9e3afbc3b14877acc913a2d": {
+    "appearance": "dark",
+    "endsAt": "2026-11-02T19:30:00Z",
+    "height": 672,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T13:00:00Z",
+        "periodStart": "2026-11-02T12:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T14:00:00Z",
+        "periodStart": "2026-11-02T13:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T15:00:00Z",
+        "periodStart": "2026-11-02T14:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T16:00:00Z",
+        "periodStart": "2026-11-02T15:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T17:00:00Z",
+        "periodStart": "2026-11-02T16:00:00Z",
+        "precipitationChance": 1,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T18:00:00Z",
+        "periodStart": "2026-11-02T17:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T19:00:00Z",
+        "periodStart": "2026-11-02T18:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T20:00:00Z",
+        "periodStart": "2026-11-02T19:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "b412356809b60b5d7215baf9b0ab6e646428e825e6893b6d447080c2f715d423": {
+    "appearance": "light",
+    "endsAt": "2026-11-02T19:30:00Z",
+    "height": 960,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T13:00:00Z",
+        "periodStart": "2026-11-02T12:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T14:00:00Z",
+        "periodStart": "2026-11-02T13:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T15:00:00Z",
+        "periodStart": "2026-11-02T14:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T16:00:00Z",
+        "periodStart": "2026-11-02T15:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T17:00:00Z",
+        "periodStart": "2026-11-02T16:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T18:00:00Z",
+        "periodStart": "2026-11-02T17:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T19:00:00Z",
+        "periodStart": "2026-11-02T18:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T20:00:00Z",
+        "periodStart": "2026-11-02T19:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "b616d499b49a30c3832b82bdaa9bff3835dead79d9ce9c01f71bf5cbc4456935": {
+    "appearance": "dark",
+    "endsAt": "2026-11-02T19:30:00Z",
+    "height": 224,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T13:00:00Z",
+        "periodStart": "2026-11-02T12:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T14:00:00Z",
+        "periodStart": "2026-11-02T13:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T15:00:00Z",
+        "periodStart": "2026-11-02T14:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T16:00:00Z",
+        "periodStart": "2026-11-02T15:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T17:00:00Z",
+        "periodStart": "2026-11-02T16:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T18:00:00Z",
+        "periodStart": "2026-11-02T17:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T19:00:00Z",
+        "periodStart": "2026-11-02T18:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T20:00:00Z",
+        "periodStart": "2026-11-02T19:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "b743f50dc939d3c136069b6bf3256f177d39e685e5240327a84850fb30473f26": {
+    "appearance": "light",
+    "endsAt": "2026-11-02T19:30:00Z",
+    "height": 400,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T13:00:00Z",
+        "periodStart": "2026-11-02T12:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T14:00:00Z",
+        "periodStart": "2026-11-02T13:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T15:00:00Z",
+        "periodStart": "2026-11-02T14:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T16:00:00Z",
+        "periodStart": "2026-11-02T15:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T17:00:00Z",
+        "periodStart": "2026-11-02T16:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T18:00:00Z",
+        "periodStart": "2026-11-02T17:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T19:00:00Z",
+        "periodStart": "2026-11-02T18:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T20:00:00Z",
+        "periodStart": "2026-11-02T19:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "b866018a08a1c9bacfdfce2b0810706ec0bb3451a94b0f9f9f427c4c2bf5d689": {
+    "appearance": "light",
+    "endsAt": "2026-11-02T12:00:00Z",
+    "height": 320,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "b88303fa4fffb388642e05aba35608c148270f08ef8c2043db8e028033145208": {
+    "appearance": "dark",
+    "endsAt": "2026-11-02T19:30:00Z",
+    "height": 320,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T13:00:00Z",
+        "periodStart": "2026-11-02T12:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T14:00:00Z",
+        "periodStart": "2026-11-02T13:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T15:00:00Z",
+        "periodStart": "2026-11-02T14:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T16:00:00Z",
+        "periodStart": "2026-11-02T15:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T17:00:00Z",
+        "periodStart": "2026-11-02T16:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T18:00:00Z",
+        "periodStart": "2026-11-02T17:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T19:00:00Z",
+        "periodStart": "2026-11-02T18:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T20:00:00Z",
+        "periodStart": "2026-11-02T19:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "b90ec668c1644d4765ada5357f2fe89fcafa800a32a17c76fbcb21782c60f7c1": {
+    "appearance": "light",
+    "endsAt": "2026-11-02T19:30:00Z",
+    "height": 240,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T13:00:00Z",
+        "periodStart": "2026-11-02T12:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T14:00:00Z",
+        "periodStart": "2026-11-02T13:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T15:00:00Z",
+        "periodStart": "2026-11-02T14:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T16:00:00Z",
+        "periodStart": "2026-11-02T15:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T17:00:00Z",
+        "periodStart": "2026-11-02T16:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T18:00:00Z",
+        "periodStart": "2026-11-02T17:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T19:00:00Z",
+        "periodStart": "2026-11-02T18:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T20:00:00Z",
+        "periodStart": "2026-11-02T19:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "b9c03024d54be170c11660330d6504f3c22507f0ab7321c25e5f2488883e5c00": {
+    "appearance": "light",
+    "endsAt": "2026-11-02T19:30:00Z",
+    "height": 224,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "heavysnowandthunder"
+      },
+      {
+        "periodEnd": "2026-11-02T13:00:00Z",
+        "periodStart": "2026-11-02T12:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "heavysnowandthunder"
+      },
+      {
+        "periodEnd": "2026-11-02T14:00:00Z",
+        "periodStart": "2026-11-02T13:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "heavysnowandthunder"
+      },
+      {
+        "periodEnd": "2026-11-02T15:00:00Z",
+        "periodStart": "2026-11-02T14:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "heavysnowandthunder"
+      },
+      {
+        "periodEnd": "2026-11-02T16:00:00Z",
+        "periodStart": "2026-11-02T15:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "heavysnowandthunder"
+      },
+      {
+        "periodEnd": "2026-11-02T17:00:00Z",
+        "periodStart": "2026-11-02T16:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "heavysnowandthunder"
+      },
+      {
+        "periodEnd": "2026-11-02T18:00:00Z",
+        "periodStart": "2026-11-02T17:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "heavysnowandthunder"
+      },
+      {
+        "periodEnd": "2026-11-02T19:00:00Z",
+        "periodStart": "2026-11-02T18:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "heavysnowandthunder"
+      },
+      {
+        "periodEnd": "2026-11-02T20:00:00Z",
+        "periodStart": "2026-11-02T19:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "heavysnowandthunder"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "befb2ce7a9b06f9b8b60456956ab0e4e2b644175e98f64c5930e7e74b168070f": {
+    "appearance": "light",
+    "endsAt": "2026-11-02T19:30:00Z",
+    "height": 672,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T13:00:00Z",
+        "periodStart": "2026-11-02T12:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T14:00:00Z",
+        "periodStart": "2026-11-02T13:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T15:00:00Z",
+        "periodStart": "2026-11-02T14:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T16:00:00Z",
+        "periodStart": "2026-11-02T15:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T17:00:00Z",
+        "periodStart": "2026-11-02T16:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T18:00:00Z",
+        "periodStart": "2026-11-02T17:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T19:00:00Z",
+        "periodStart": "2026-11-02T18:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T20:00:00Z",
+        "periodStart": "2026-11-02T19:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "c05ee29341283e3a4672bdb95b35241896ede18d0f46d39b60f42720a885bad1": {
+    "appearance": "dark",
+    "endsAt": "2026-11-02T19:30:00Z",
+    "height": 672,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T13:00:00Z",
+        "periodStart": "2026-11-02T12:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T14:00:00Z",
+        "periodStart": "2026-11-02T13:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T15:00:00Z",
+        "periodStart": "2026-11-02T14:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "c33d44891c450cb9c13e7728751ea87157a53fe7afaafdd7a8948a661012e3a8": {
+    "appearance": "dark",
+    "endsAt": "2026-11-02T19:30:00Z",
+    "height": 224,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "sleetandthunder"
+      },
+      {
+        "periodEnd": "2026-11-02T13:00:00Z",
+        "periodStart": "2026-11-02T12:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "sleetandthunder"
+      },
+      {
+        "periodEnd": "2026-11-02T14:00:00Z",
+        "periodStart": "2026-11-02T13:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "sleetandthunder"
+      },
+      {
+        "periodEnd": "2026-11-02T15:00:00Z",
+        "periodStart": "2026-11-02T14:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "sleetandthunder"
+      },
+      {
+        "periodEnd": "2026-11-02T16:00:00Z",
+        "periodStart": "2026-11-02T15:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "sleetandthunder"
+      },
+      {
+        "periodEnd": "2026-11-02T17:00:00Z",
+        "periodStart": "2026-11-02T16:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "sleetandthunder"
+      },
+      {
+        "periodEnd": "2026-11-02T18:00:00Z",
+        "periodStart": "2026-11-02T17:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "sleetandthunder"
+      },
+      {
+        "periodEnd": "2026-11-02T19:00:00Z",
+        "periodStart": "2026-11-02T18:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "sleetandthunder"
+      },
+      {
+        "periodEnd": "2026-11-02T20:00:00Z",
+        "periodStart": "2026-11-02T19:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "sleetandthunder"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "c56686c9aba01f14830d702d66cf85d0cb26f3b8b41408ed152a88a770ca5231": {
+    "appearance": "light",
+    "endsAt": "2026-11-02T19:30:00Z",
+    "height": 320,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_night"
+      },
+      {
+        "periodEnd": "2026-11-02T13:00:00Z",
+        "periodStart": "2026-11-02T12:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_night"
+      },
+      {
+        "periodEnd": "2026-11-02T14:00:00Z",
+        "periodStart": "2026-11-02T13:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_night"
+      },
+      {
+        "periodEnd": "2026-11-02T15:00:00Z",
+        "periodStart": "2026-11-02T14:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_night"
+      },
+      {
+        "periodEnd": "2026-11-02T16:00:00Z",
+        "periodStart": "2026-11-02T15:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_night"
+      },
+      {
+        "periodEnd": "2026-11-02T17:00:00Z",
+        "periodStart": "2026-11-02T16:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_night"
+      },
+      {
+        "periodEnd": "2026-11-02T18:00:00Z",
+        "periodStart": "2026-11-02T17:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_night"
+      },
+      {
+        "periodEnd": "2026-11-02T19:00:00Z",
+        "periodStart": "2026-11-02T18:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_night"
+      },
+      {
+        "periodEnd": "2026-11-02T20:00:00Z",
+        "periodStart": "2026-11-02T19:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_night"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "c76075f5d6eef5f1c6fbad1390880f5a638ec2ec7dea5418136bdefc132a0264": {
+    "appearance": "light",
+    "endsAt": "2026-11-02T19:30:00Z",
+    "height": 960,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_night"
+      },
+      {
+        "periodEnd": "2026-11-02T13:00:00Z",
+        "periodStart": "2026-11-02T12:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_night"
+      },
+      {
+        "periodEnd": "2026-11-02T14:00:00Z",
+        "periodStart": "2026-11-02T13:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_night"
+      },
+      {
+        "periodEnd": "2026-11-02T15:00:00Z",
+        "periodStart": "2026-11-02T14:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_night"
+      },
+      {
+        "periodEnd": "2026-11-02T16:00:00Z",
+        "periodStart": "2026-11-02T15:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_night"
+      },
+      {
+        "periodEnd": "2026-11-02T17:00:00Z",
+        "periodStart": "2026-11-02T16:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_night"
+      },
+      {
+        "periodEnd": "2026-11-02T18:00:00Z",
+        "periodStart": "2026-11-02T17:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_night"
+      },
+      {
+        "periodEnd": "2026-11-02T19:00:00Z",
+        "periodStart": "2026-11-02T18:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_night"
+      },
+      {
+        "periodEnd": "2026-11-02T20:00:00Z",
+        "periodStart": "2026-11-02T19:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_night"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "ca02bd163e4775cd583a26a5775fceb1f1de0838e498dcabc251e198e129c863": {
+    "appearance": "light",
+    "endsAt": "2026-11-02T19:30:00Z",
+    "height": 960,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T13:00:00Z",
+        "periodStart": "2026-11-02T12:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T14:00:00Z",
+        "periodStart": "2026-11-02T13:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T15:00:00Z",
+        "periodStart": "2026-11-02T14:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T16:00:00Z",
+        "periodStart": "2026-11-02T15:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T17:00:00Z",
+        "periodStart": "2026-11-02T16:00:00Z",
+        "precipitationChance": 1,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T18:00:00Z",
+        "periodStart": "2026-11-02T17:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T19:00:00Z",
+        "periodStart": "2026-11-02T18:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T20:00:00Z",
+        "periodStart": "2026-11-02T19:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "ce77a029258add1612ea5336a7046dd2768c4241233c42dff34d73c89dcdc878": {
+    "appearance": "light",
+    "endsAt": "2026-11-02T19:30:00Z",
+    "height": 960,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T13:00:00Z",
+        "periodStart": "2026-11-02T12:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T14:00:00Z",
+        "periodStart": "2026-11-02T13:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T15:00:00Z",
+        "periodStart": "2026-11-02T14:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T16:00:00Z",
+        "periodStart": "2026-11-02T15:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T17:00:00Z",
+        "periodStart": "2026-11-02T16:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T18:00:00Z",
+        "periodStart": "2026-11-02T17:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T19:00:00Z",
+        "periodStart": "2026-11-02T18:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T20:00:00Z",
+        "periodStart": "2026-11-02T19:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "ce79dbefd756dc9967b5f4ab79febca7c3f562e58e064cc32c567c25d791b252": {
+    "appearance": "dark",
+    "endsAt": "2026-11-02T19:30:00Z",
+    "height": 960,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T13:00:00Z",
+        "periodStart": "2026-11-02T12:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T14:00:00Z",
+        "periodStart": "2026-11-02T13:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T15:00:00Z",
+        "periodStart": "2026-11-02T14:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T16:00:00Z",
+        "periodStart": "2026-11-02T15:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T17:00:00Z",
+        "periodStart": "2026-11-02T16:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T18:00:00Z",
+        "periodStart": "2026-11-02T17:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T19:00:00Z",
+        "periodStart": "2026-11-02T18:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T20:00:00Z",
+        "periodStart": "2026-11-02T19:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "cefdc73e7db436343991f505ecc80a754d2073b2e79d91ea7b0b27030f1b3c8a": {
+    "appearance": "light",
+    "endsAt": "2026-11-02T19:30:00Z",
+    "height": 320,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T13:00:00Z",
+        "periodStart": "2026-11-02T12:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T14:00:00Z",
+        "periodStart": "2026-11-02T13:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T15:00:00Z",
+        "periodStart": "2026-11-02T14:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "d359487b2877e46c98c8c9f34c12a128b1af176f0872e0a816f078dcc9a093c9": {
+    "appearance": "light",
+    "endsAt": "2026-11-02T12:00:00Z",
+    "height": 224,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "de247470e94a9b8cee8e8e9588d07c61f7abd4c4cc4f1eac2a6ec96f409c440c": {
+    "appearance": "dark",
+    "endsAt": "2026-11-02T12:00:00Z",
+    "height": 592,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "e62a1793c25a19fba1d3ca70744b9bf28d61198f386c9881782195f65ad68acd": {
+    "appearance": "dark",
+    "endsAt": "2026-11-02T19:30:00Z",
+    "height": 672,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "heavysnowshowers_day"
+      },
+      {
+        "periodEnd": "2026-11-02T13:00:00Z",
+        "periodStart": "2026-11-02T12:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "heavysnowshowers_day"
+      },
+      {
+        "periodEnd": "2026-11-02T14:00:00Z",
+        "periodStart": "2026-11-02T13:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "heavysnowshowers_day"
+      },
+      {
+        "periodEnd": "2026-11-02T15:00:00Z",
+        "periodStart": "2026-11-02T14:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "heavysnowshowers_day"
+      },
+      {
+        "periodEnd": "2026-11-02T16:00:00Z",
+        "periodStart": "2026-11-02T15:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "heavysnowshowers_day"
+      },
+      {
+        "periodEnd": "2026-11-02T17:00:00Z",
+        "periodStart": "2026-11-02T16:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "heavysnowshowers_day"
+      },
+      {
+        "periodEnd": "2026-11-02T18:00:00Z",
+        "periodStart": "2026-11-02T17:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "heavysnowshowers_day"
+      },
+      {
+        "periodEnd": "2026-11-02T19:00:00Z",
+        "periodStart": "2026-11-02T18:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "heavysnowshowers_day"
+      },
+      {
+        "periodEnd": "2026-11-02T20:00:00Z",
+        "periodStart": "2026-11-02T19:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "heavysnowshowers_day"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "ef1a34c2b091764e6e66c06ce5a3e15106d79ee97e69a833c917cfbe2d4f81ea": {
+    "appearance": "dark",
+    "endsAt": "2026-11-02T19:30:00Z",
+    "height": 672,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T13:00:00Z",
+        "periodStart": "2026-11-02T12:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T14:00:00Z",
+        "periodStart": "2026-11-02T13:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T15:00:00Z",
+        "periodStart": "2026-11-02T14:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T16:00:00Z",
+        "periodStart": "2026-11-02T15:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T17:00:00Z",
+        "periodStart": "2026-11-02T16:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T18:00:00Z",
+        "periodStart": "2026-11-02T17:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T19:00:00Z",
+        "periodStart": "2026-11-02T18:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T20:00:00Z",
+        "periodStart": "2026-11-02T19:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "f0f983e8595bc704961f7c654a447aca3ceff05c4cfd59867915ce228181b5e4": {
+    "appearance": "dark",
+    "endsAt": "2026-11-02T19:30:00Z",
+    "height": 960,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T13:00:00Z",
+        "periodStart": "2026-11-02T12:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T14:00:00Z",
+        "periodStart": "2026-11-02T13:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T15:00:00Z",
+        "periodStart": "2026-11-02T14:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T16:00:00Z",
+        "periodStart": "2026-11-02T15:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T17:00:00Z",
+        "periodStart": "2026-11-02T16:00:00Z",
+        "precipitationChance": 1,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T18:00:00Z",
+        "periodStart": "2026-11-02T17:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T19:00:00Z",
+        "periodStart": "2026-11-02T18:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T20:00:00Z",
+        "periodStart": "2026-11-02T19:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "f5feca5baeae2ffdf29d9fd856a5332f86a41a6c083499171e7d761673927039": {
+    "appearance": "light",
+    "endsAt": "2026-11-02T12:00:00Z",
+    "height": 960,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "f614adcbf118af82dacf6bcbf1e32480283a99f23e397c4273ff1e47d74b88fc": {
+    "appearance": "dark",
+    "endsAt": "2026-11-02T12:00:00Z",
+    "height": 224,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "fd6a70cebbeadcac355cc02cc572db16bbf1a98436a931648679524d16482dd0": {
+    "appearance": "dark",
+    "endsAt": "2026-11-02T19:30:00Z",
+    "height": 224,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T13:00:00Z",
+        "periodStart": "2026-11-02T12:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T14:00:00Z",
+        "periodStart": "2026-11-02T13:00:00Z",
+        "precipitationMm": 0,
+        "symbol": "clearsky_day"
+      },
+      {
+        "periodEnd": "2026-11-02T15:00:00Z",
+        "periodStart": "2026-11-02T14:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  },
+  "ff6f937a9639047841bf7c9cbe94032094523d2e76d831a29e0cea1e378715db": {
+    "appearance": "light",
+    "endsAt": "2026-11-02T19:30:00Z",
+    "height": 672,
+    "periods": [
+      {
+        "periodEnd": "2026-11-02T12:00:00Z",
+        "periodStart": "2026-11-02T11:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T13:00:00Z",
+        "periodStart": "2026-11-02T12:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T14:00:00Z",
+        "periodStart": "2026-11-02T13:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T15:00:00Z",
+        "periodStart": "2026-11-02T14:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T16:00:00Z",
+        "periodStart": "2026-11-02T15:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T17:00:00Z",
+        "periodStart": "2026-11-02T16:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T18:00:00Z",
+        "periodStart": "2026-11-02T17:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T19:00:00Z",
+        "periodStart": "2026-11-02T18:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      },
+      {
+        "periodEnd": "2026-11-02T20:00:00Z",
+        "periodStart": "2026-11-02T19:00:00Z",
+        "precipitationChance": 70,
+        "precipitationMm": 1.5,
+        "symbol": "rain"
+      }
+    ],
+    "startsAt": "2026-11-02T11:30:00Z",
+    "width": 480
+  }
+}

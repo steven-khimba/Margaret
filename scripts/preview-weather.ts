@@ -18,6 +18,7 @@ app.post("/weather", async (c) => {
   const result = await weatherArtwork(input);
   const name = createHash("sha256").update(body).digest("hex");
   await writeFile(new URL(name + ".json", output), JSON.stringify(result));
+  await writeFile(new URL(name + ".request.json", output), body);
   return c.json(result);
 });
 serve({ fetch: app.fetch, hostname: "127.0.0.1", port: 18902 });
