@@ -112,16 +112,18 @@ import XCTest
   }
   func testNativeRingbackStopsBeforeAudioOnlyCallHandoff() async throws {
     executionTimeAllowance = 30
-    let transport = NativeVoiceTransport(permission: { true })
+    guard AVAudioApplication.shared.recordPermission == .granted else {
+      XCTFail("Install the simulator app and grant microphone access before the native audio tests.")
+      return
+    }
+    let transport = NativeVoiceTransport()
     defer { transport.close() }
     XCTAssertEqual(RingbackWave.data.count, 44 + 11025 * 3 * 2)
     let tone = NativeCallTone()
     await tone.start()
     try await Task.sleep(for: .milliseconds(100))
-    XCTAssertEqual(
-      tone.isPlaying, AVAudioApplication.shared.recordPermission == .granted,
-      tone.failure ?? "Ringback did not start")
-    if tone.isPlaying { XCTAssertEqual(tone.duration, 3, accuracy: 0.01) }
+    XCTAssertTrue(tone.isPlaying, tone.failure ?? "Ringback did not start")
+    XCTAssertEqual(tone.duration, 3, accuracy: 0.01)
     await tone.stop()
     XCTAssertFalse(tone.isPlaying)
     let offer = try await transport.offer()
