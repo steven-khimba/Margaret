@@ -1,0 +1,339 @@
+{
+  "source": "https://github.com/metno/weathericons/blob/89e3173756248b4696b9b10677b66c4ef435db53/weather/legend.csv",
+  "checkedOn": "2026-11-02",
+  "conditions": 41,
+  "symbols": [
+    {
+      "symbol": "clearsky_day",
+      "description": "Clear sky"
+    },
+    {
+      "symbol": "clearsky_night",
+      "description": "Clear sky"
+    },
+    {
+      "symbol": "clearsky_polartwilight",
+      "description": "Clear sky"
+    },
+    {
+      "symbol": "fair_day",
+      "description": "Fair"
+    },
+    {
+      "symbol": "fair_night",
+      "description": "Fair"
+    },
+    {
+      "symbol": "fair_polartwilight",
+      "description": "Fair"
+    },
+    {
+      "symbol": "partlycloudy_day",
+      "description": "Partly cloudy"
+    },
+    {
+      "symbol": "partlycloudy_night",
+      "description": "Partly cloudy"
+    },
+    {
+      "symbol": "partlycloudy_polartwilight",
+      "description": "Partly cloudy"
+    },
+    {
+      "symbol": "cloudy",
+      "description": "Cloudy"
+    },
+    {
+      "symbol": "lightrainshowers_day",
+      "description": "Light rain showers"
+    },
+    {
+      "symbol": "lightrainshowers_night",
+      "description": "Light rain showers"
+    },
+    {
+      "symbol": "lightrainshowers_polartwilight",
+      "description": "Light rain showers"
+    },
+    {
+      "symbol": "rainshowers_day",
+      "description": "Rain showers"
+    },
+    {
+      "symbol": "rainshowers_night",
+      "description": "Rain showers"
+    },
+    {
+      "symbol": "rainshowers_polartwilight",
+      "description": "Rain showers"
+    },
+    {
+      "symbol": "heavyrainshowers_day",
+      "description": "Heavy rain showers"
+    },
+    {
+      "symbol": "heavyrainshowers_night",
+      "description": "Heavy rain showers"
+    },
+    {
+      "symbol": "heavyrainshowers_polartwilight",
+      "description": "Heavy rain showers"
+    },
+    {
+      "symbol": "lightrainshowersandthunder_day",
+      "description": "Light rain showers and thunder"
+    },
+    {
+      "symbol": "lightrainshowersandthunder_night",
+      "description": "Light rain showers and thunder"
+    },
+    {
+      "symbol": "lightrainshowersandthunder_polartwilight",
+      "description": "Light rain showers and thunder"
+    },
+    {
+      "symbol": "rainshowersandthunder_day",
+      "description": "Rain showers and thunder"
+    },
+    {
+      "symbol": "rainshowersandthunder_night",
+      "description": "Rain showers and thunder"
+    },
+    {
+      "symbol": "rainshowersandthunder_polartwilight",
+      "description": "Rain showers and thunder"
+    },
+    {
+      "symbol": "heavyrainshowersandthunder_day",
+      "description": "Heavy rain showers and thunder"
+    },
+    {
+      "symbol": "heavyrainshowersandthunder_night",
+      "description": "Heavy rain showers and thunder"
+    },
+    {
+      "symbol": "heavyrainshowersandthunder_polartwilight",
+      "description": "Heavy rain showers and thunder"
+    },
+    {
+      "symbol": "lightsleetshowers_day",
+      "description": "Light sleet showers"
+    },
+    {
+      "symbol": "lightsleetshowers_night",
+      "description": "Light sleet showers"
+    },
+    {
+      "symbol": "lightsleetshowers_polartwilight",
+      "description": "Light sleet showers"
+    },
+    {
+      "symbol": "sleetshowers_day",
+      "description": "Sleet showers"
+    },
+    {
+      "symbol": "sleetshowers_night",
+      "description": "Sleet showers"
+    },
+    {
+      "symbol": "sleetshowers_polartwilight",
+      "description": "Sleet showers"
+    },
+    {
+      "symbol": "heavysleetshowers_day",
+      "description": "Heavy sleet showers"
+    },
+    {
+      "symbol": "heavysleetshowers_night",
+      "description": "Heavy sleet showers"
+    },
+    {
+      "symbol": "heavysleetshowers_polartwilight",
+      "description": "Heavy sleet showers"
+    },
+    {
+      "symbol": "lightssleetshowersandthunder_day",
+      "description": "Light sleet showers and thunder"
+    },
+    {
+      "symbol": "lightssleetshowersandthunder_night",
+      "description": "Light sleet showers and thunder"
+    },
+    {
+      "symbol": "lightssleetshowersandthunder_polartwilight",
+      "description": "Light sleet showers and thunder"
+    },
+    {
+      "symbol": "sleetshowersandthunder_day",
+      "description": "Sleet showers and thunder"
+    },
+    {
+      "symbol": "sleetshowersandthunder_night",
+      "description": "Sleet showers and thunder"
+    },
+    {
+      "symbol": "sleetshowersandthunder_polartwilight",
+      "description": "Sleet showers and thunder"
+    },
+    {
+      "symbol": "heavysleetshowersandthunder_day",
+      "description": "Heavy sleet showers and thunder"
+    },
+    {
+      "symbol": "heavysleetshowersandthunder_night",
+      "description": "Heavy sleet showers and thunder"
+    },
+    {
+      "symbol": "heavysleetshowersandthunder_polartwilight",
+      "description": "Heavy sleet showers and thunder"
+    },
+    {
+      "symbol": "lightsnowshowers_day",
+      "description": "Light snow showers"
+    },
+    {
+      "symbol": "lightsnowshowers_night",
+      "description": "Light snow showers"
+    },
+    {
+      "symbol": "lightsnowshowers_polartwilight",
+      "description": "Light snow showers"
+    },
+    {
+      "symbol": "snowshowers_day",
+      "description": "Snow showers"
+    },
+    {
+      "symbol": "snowshowers_night",
+      "description": "Snow showers"
+    },
+    {
+      "symbol": "snowshowers_polartwilight",
+      "description": "Snow showers"
+    },
+    {
+      "symbol": "heavysnowshowers_day",
+      "description": "Heavy snow showers"
+    },
+    {
+      "symbol": "heavysnowshowers_night",
+      "description": "Heavy snow showers"
+    },
+    {
+      "symbol": "heavysnowshowers_polartwilight",
+      "description": "Heavy snow showers"
+    },
+    {
+      "symbol": "lightssnowshowersandthunder_day",
+      "description": "Light snow showers and thunder"
+    },
+    {
+      "symbol": "lightssnowshowersandthunder_night",
+      "description": "Light snow showers and thunder"
+    },
+    {
+      "symbol": "lightssnowshowersandthunder_polartwilight",
+      "description": "Light snow showers and thunder"
+    },
+    {
+      "symbol": "snowshowersandthunder_day",
+      "description": "Snow showers and thunder"
+    },
+    {
+      "symbol": "snowshowersandthunder_night",
+      "description": "Snow showers and thunder"
+    },
+    {
+      "symbol": "snowshowersandthunder_polartwilight",
+      "description": "Snow showers and thunder"
+    },
+    {
+      "symbol": "heavysnowshowersandthunder_day",
+      "description": "Heavy snow showers and thunder"
+    },
+    {
+      "symbol": "heavysnowshowersandthunder_night",
+      "description": "Heavy snow showers and thunder"
+    },
+    {
+      "symbol": "heavysnowshowersandthunder_polartwilight",
+      "description": "Heavy snow showers and thunder"
+    },
+    {
+      "symbol": "lightrain",
+      "description": "Light rain"
+    },
+    {
+      "symbol": "rain",
+      "description": "Rain"
+    },
+    {
+      "symbol": "heavyrain",
+      "description": "Heavy rain"
+    },
+    {
+      "symbol": "lightrainandthunder",
+      "description": "Light rain and thunder"
+    },
+    {
+      "symbol": "rainandthunder",
+      "description": "Rain and thunder"
+    },
+    {
+      "symbol": "heavyrainandthunder",
+      "description": "Heavy rain and thunder"
+    },
+    {
+      "symbol": "lightsleet",
+      "description": "Light sleet"
+    },
+    {
+      "symbol": "sleet",
+      "description": "Sleet"
+    },
+    {
+      "symbol": "heavysleet",
+      "description": "Heavy sleet"
+    },
+    {
+      "symbol": "lightsleetandthunder",
+      "description": "Light sleet and thunder"
+    },
+    {
+      "symbol": "sleetandthunder",
+      "description": "Sleet and thunder"
+    },
+    {
+      "symbol": "heavysleetandthunder",
+      "description": "Heavy sleet and thunder"
+    },
+    {
+      "symbol": "lightsnow",
+      "description": "Light snow"
+    },
+    {
+      "symbol": "snow",
+      "description": "Snow"
+    },
+    {
+      "symbol": "heavysnow",
+      "description": "Heavy snow"
+    },
+    {
+      "symbol": "lightsnowandthunder",
+      "description": "Light snow and thunder"
+    },
+    {
+      "symbol": "snowandthunder",
+      "description": "Snow and thunder"
+    },
+    {
+      "symbol": "heavysnowandthunder",
+      "description": "Heavy snow and thunder"
+    },
+    {
+      "symbol": "fog",
+      "description": "Fog"
+    }
+  ]
+}
