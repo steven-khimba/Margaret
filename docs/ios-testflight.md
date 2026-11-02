@@ -6,6 +6,10 @@ Current candidate: **0.1.0 (20)**, bundle **ie.margaret.app**, Apple team **Q7B7
 
 On 1 November 2026, builds **2, 3, 4 and 5** were expired at the user’s request. Build 6 was the only verified active TestFlight build before this upload; it has not been expired by the build 7 release. Apple retains expired build records. Evidence: `artifacts/releases/testflight-older-builds-expired.jpg`; receipt: `artifacts/releases/testflight-older-builds-expired.json`.
 
+## Weather service update — 2 November 2026
+
+The atmospheric weather renderer is live as Worker **abdaaa5b-c59d-4eb2-add8-460deeb0b5d5**, deployed at **19:20 UTC** from **3ac8b9c**. Build 20 already supports its PNG contract, so no new TestFlight upload is required. Reopen the job after its existing 30-minute artwork cache expires. The isolated release passed 193 repository tests, 65 guards, 11 browser journeys and 27 local native weather tests, plus audit, dry-run and live checks. Physical-device acceptance remains unverified. [Review](reviews/2026-11-02-weather-service.md); [receipt](../artifacts/releases/weather-service-2026-11-02.json).
+
 ## Build 20 — distributed to Margaret Internal
 
 Build **0.1.0 (20)** simplifies the address sheet to Eircode with an inline Find action, Address, a compact Open in Maps link and Save address. Repeated customer/job headings and routine explanatory copy are removed. Find stacks beneath the Eircode at accessibility text sizes. Shared fields also simplify Add a job. [Review](reviews/2026-11-02-build-20.md); [What to Test](release-notes/0.1.0-20.md).

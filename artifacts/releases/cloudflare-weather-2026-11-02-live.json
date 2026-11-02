@@ -1,0 +1,82 @@
+{
+  "sourceCommit": "3ac8b9c4e55b41e47bbaaa5c1145fccd8ecfd1f0",
+  "workerVersion": "abdaaa5b-c59d-4eb2-add8-460deeb0b5d5",
+  "origin": "https://margaret-api.stevenkearney.workers.dev",
+  "verifiedAtUTC": "2026-11-02T19:20:49.778053+00:00",
+  "tlsVerified": true,
+  "routes": [
+    {
+      "path": "/",
+      "method": "GET",
+      "status": 200,
+      "expected": 200,
+      "noStore": false
+    },
+    {
+      "path": "/health",
+      "method": "GET",
+      "status": 200,
+      "expected": 200,
+      "noStore": false
+    },
+    {
+      "path": "/api/jobs",
+      "method": "GET",
+      "status": 401,
+      "expected": 401,
+      "noStore": true
+    },
+    {
+      "path": "/api/customers",
+      "method": "GET",
+      "status": 401,
+      "expected": 401,
+      "noStore": true
+    },
+    {
+      "path": "/api/learning/settings",
+      "method": "GET",
+      "status": 401,
+      "expected": 401,
+      "noStore": true
+    },
+    {
+      "path": "/api/documents",
+      "method": "GET",
+      "status": 401,
+      "expected": 401,
+      "noStore": true
+    },
+    {
+      "path": "/api/weather/background",
+      "method": "POST",
+      "status": 401,
+      "expected": 401,
+      "noStore": true
+    }
+  ],
+  "assets": [
+    {
+      "path": "/assets/index-DJ1u9QhG.js",
+      "sha256": "26721fc6a2de8037af7a8b1e98b46bcaf04845390f1c672f0e8bce159c72be63",
+      "matchesLocal": true
+    },
+    {
+      "path": "/assets/index-BNd1ppW0.css",
+      "sha256": "8006ea37c70639abda22973c4d1fe244202d939ba6b1e899df76df67a67d8a5b",
+      "matchesLocal": true
+    }
+  ],
+  "databaseReset": false,
+  "credentialsChanged": false,
+  "liveVoiceEnabled": true,
+  "automaticLearningEnabled": false,
+  "assistantTextEnabled": false,
+  "authenticatedLiveProviderAcceptanceVerified": false,
+  "publicSite": {
+    "origin": "https://margaret.khimba.ai",
+    "tlsVerified": true,
+    "privateApiStatus": 503,
+    "developmentAccountExposed": false
+  }
+}

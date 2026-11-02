@@ -1,0 +1,88 @@
+{
+  "releasedAtUTC": "2026-11-02T19:20:01.699752Z",
+  "sourceCommit": "3ac8b9c4e55b41e47bbaaa5c1145fccd8ecfd1f0",
+  "mainIntegrationCommit": "d16947116f52758232a2fe89e774b76820a725a8",
+  "releaseBranch": "release/weather-artwork-2026-11-02",
+  "runtimeBaseCommit": "6f15500e9658819589920bd2e5159b864d1c6b36",
+  "workerVersion": "abdaaa5b-c59d-4eb2-add8-460deeb0b5d5",
+  "previousWorkerVersion": "a1b81b2c-c0ec-4e3c-b550-aa5ebab40863",
+  "deploymentId": "98ff38ba-2ff9-4df6-bd5b-778f0af13885",
+  "trafficPercentage": 100,
+  "origin": "https://margaret-api.stevenkearney.workers.dev",
+  "cause": "The atmospheric renderer was local and had not been deployed. TestFlight build 20 still received the previous server artwork.",
+  "existingNativeBuild": "0.1.0 (20)",
+  "nativeApplicationSourcesChanged": false,
+  "newTestFlightUpload": false,
+  "clientContract": "Unchanged version 1 PNG envelope from authenticated POST /api/weather/background",
+  "deviceCacheMinutes": 30,
+  "refreshInstruction": "Reopen the job after the existing artwork cache expires. A new app binary is not required.",
+  "checks": {
+    "repositoryTests": 193,
+    "testFiles": 44,
+    "guardAssertions": 65,
+    "browserJourneys": 11,
+    "nativeTests": 27,
+    "nativeTestLocation": "local simulator",
+    "nativeScreenshotAttachments": 152,
+    "auditVulnerabilities": 0,
+    "workerDryRun": true,
+    "workerRuntimePixelEquivalence": true,
+    "workerMaximumArtworkDimensions": [480, 960]
+  },
+  "testCorrection": "The first Worker regression compared compressed PNG bytes. Node and workerd encode differently; the corrected regression compares decoded RGBA pixels and retains contract, dimensions, authentication and cache-control assertions.",
+  "nativeEvidence": {
+    "xcresult": "/tmp/margaret-weather-release-native.xcresult",
+    "suites": {
+      "WeatherArtworkTests": 5,
+      "WeatherCacheTests": 6,
+      "WeatherVisualTests": 16
+    },
+    "review": "Light/dark, regular/accessibility text, rain, sun, night and changing-weather simulator images reviewed. Fixture images may resize at unrecorded dimensions; exact maximum-size rendering verified separately in workerd."
+  },
+  "liveChecks": {
+    "receipt": "artifacts/releases/cloudflare-weather-2026-11-02-live.json",
+    "tls": true,
+    "appSignInRendered": true,
+    "assetHashesMatch": true,
+    "marketingRendered": true,
+    "calculator": true,
+    "pilotStatus": true,
+    "privateApiDenial": true,
+    "pageErrors": 0
+  },
+  "boundaries": {
+    "authenticatedProductionArtworkVerified": false,
+    "physicalDeviceVerified": false,
+    "providerAcceptanceVerified": false,
+    "schemaChanged": false,
+    "credentialsChanged": false,
+    "featureFlagsChanged": false,
+    "unrelatedManualSaveAndPdfWorkDeployed": false
+  },
+  "screenshots": [
+    {
+      "path": "artifacts/releases/weather-service-2026-11-02-changing-dark.png",
+      "sha256": "c4ec1368d99e0c28c13880229169c203dae1d6cb4b117cf67367d4e485f648bd"
+    },
+    {
+      "path": "artifacts/releases/weather-service-2026-11-02-live-app.png",
+      "sha256": "2c376a4e9899cbbd2a357396cac92dd0189f873eb645e9909e1d4b37d329d79a"
+    },
+    {
+      "path": "artifacts/releases/weather-service-2026-11-02-night-dark.png",
+      "sha256": "d94b8b82e5e9700005bbfbc36032b8fdb4fc9cace23155922d048eb45d9d4292"
+    },
+    {
+      "path": "artifacts/releases/weather-service-2026-11-02-rain-dark.png",
+      "sha256": "5d0be20e1c2fd10674ce2a6b8ec610b97b2cdccfec4440670a4d3bf1b27a9854"
+    },
+    {
+      "path": "artifacts/releases/weather-service-2026-11-02-rain-light.png",
+      "sha256": "4f4e2e4dc4994f98df648a575af6bfc14fe210f63d573a24ee7bccd96be3b994"
+    },
+    {
+      "path": "artifacts/releases/weather-service-2026-11-02-sun-light.png",
+      "sha256": "e5ded106d287f5bfc0803fd4df956f00aade978919461807b01406eee5c3e0d3"
+    }
+  ]
+}
