@@ -6,13 +6,13 @@ Current candidate: **0.1.0 (24)**, bundle **ie.margaret.app**, Apple team **Q7B7
 
 On 1 November 2026, builds **2, 3, 4 and 5** were expired at the user’s request. Build 6 was the only verified active TestFlight build before this upload; it has not been expired by the build 7 release. Apple retains expired build records. Evidence: `artifacts/releases/testflight-older-builds-expired.jpg`; receipt: `artifacts/releases/testflight-older-builds-expired.json`.
 
-## Build 24 — uploaded; processing
+## Build 24 — distributed to Margaret Internal
 
 Build **0.1.0 (24)** removes Customize PDF style and the style editor from Review document. PDF styling stays in Settings. View draft PDF, Export PDF, Edit draft and approval authorization retain their existing behavior. [What to Test](release-notes/0.1.0-24.md); [review](reviews/2026-11-02-build-24.md).
 
 Source **a1332ea** is committed and pushed. Verification passed 213 repository tests, 65 guard assertions, 14 browser journeys and 16 local native tests, plus SwiftLint, audit with zero vulnerabilities and a Worker dry run. Actual simulator screenshots cover the changed review screen in both themes and regular/maximum text, including disabled approval and PDF sheets. All native builds, tests, archive and signing ran locally.
 
-The signed archive matched its source manifest. Apple accepted the upload at **22:08:32 UTC on 2 November 2026** with **EXPORT SUCCEEDED**. **Do not upload build 24 again.** Apple processing and internal-group assignment are being verified in the Codex browser. The existing WebRTC dSYM warning remains. Physical-device acceptance is unverified. [Receipt](../artifacts/releases/testflight-build-24.json). No API deployment was required; live HTTPS health returned 200 and anonymous private-route access returned 401.
+The signed archive matched its source manifest. Apple accepted the upload at **22:08:32 UTC on 2 November 2026** with **EXPORT SUCCEEDED**. **Do not upload build 24 again.** Processing is complete, testing notes show **Saved**, and App Store Connect shows **Build 24 — Testing — Margaret Internal**, with the existing **one tester**, verified at **22:14 UTC on 2 November 2026** through the Codex browser. No testers or permissions were added. Evidence: [distribution](../artifacts/releases/testflight-build-24-distributed.jpg) and [saved notes and group](../artifacts/releases/testflight-build-24-group-and-notes.jpg). The existing WebRTC dSYM warning remains. Physical-device acceptance is unverified. [Receipt](../artifacts/releases/testflight-build-24.json). No API deployment was required; live HTTPS health returned 200 and anonymous private-route access returned 401.
 
 ## Build 23 — distributed to Margaret Internal
 

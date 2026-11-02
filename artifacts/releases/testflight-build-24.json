@@ -39,7 +39,7 @@
     "anonymousPrivateRoute": 401
   },
   "uploaded": true,
-  "distributionVerified": false,
+  "distributionVerified": true,
   "physicalDeviceVerified": false,
   "backendDeploymentRequired": false,
   "targetInternalGroup": "Margaret Internal",
@@ -48,5 +48,22 @@
   "doNotUploadBuildAgain": true,
   "uploadLog": "/tmp/margaret-build24-upload.log",
   "uploadWarning": "Existing WebRTC framework dSYM is missing; framework crash symbolication is limited.",
-  "betaNotes": "docs/release-notes/0.1.0-24.md"
+  "betaNotes": "docs/release-notes/0.1.0-24.md",
+  "processingVerified": true,
+  "testingNotesSaved": true,
+  "testflightStatus": "Testing \u2014 Margaret Internal",
+  "portalVerifiedAtUTC": "2026-11-02T22:14:27Z",
+  "buildId": "b18ffb16-9b4d-4170-ad36-64301251f9ec",
+  "distributionBrowser": "Codex in-app browser",
+  "internalGroup": {
+    "id": "d9a82dd1-e6c1-42bb-8ac0-819f9fad1347",
+    "name": "Margaret Internal",
+    "testers": 1,
+    "newTestersAdded": false,
+    "permissionsChanged": false
+  },
+  "distributionEvidence": [
+    "artifacts/releases/testflight-build-24-distributed.jpg",
+    "artifacts/releases/testflight-build-24-group-and-notes.jpg"
+  ]
 }
