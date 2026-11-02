@@ -13,7 +13,7 @@ import XCTest
     capture(app, name: "New document before save")
     app.buttons["Save draft"].tap()
     let error = app.staticTexts[
-      "Add a description, quantity and unit price for every line. Use a decimal point for prices."]
+      "Fill in each line’s description, quantity and price."]
     XCTAssertTrue(error.waitForExistence(timeout: 5))
     capture(app, name: "Save draft validation at original scroll position")
     XCTAssertTrue(error.isHittable, "Save must explain missing details without requiring a scroll")
@@ -43,8 +43,7 @@ import XCTest
     app.buttons["New document"].tap()
     XCTAssertTrue(app.buttons["Save draft"].waitForExistence(timeout: 5))
     app.buttons["Save draft"].tap()
-    let feedback = app.descendants(matching: .any).matching(identifier: "document-save-error")
-      .firstMatch
+    let feedback = app.staticTexts["Fill in each line’s description, quantity and price."]
     XCTAssertTrue(feedback.waitForExistence(timeout: 5))
     XCTAssertTrue(feedback.isHittable)
     capture(app, name: "Visible document validation \(large ? "large" : "regular")")
@@ -60,7 +59,7 @@ import XCTest
     let _: Empty = try await fixtureRequest("test/lose-next-document-reply", body: [:])
     app.buttons["Save draft"].tap()
     XCTAssertTrue(app.buttons["Retry save safely"].waitForExistence(timeout: 10))
-    XCTAssertTrue(feedback.isHittable)
+    XCTAssertTrue(app.staticTexts["The save could not be confirmed."].isHittable)
     capture(app, name: "Uncertain document save \(large ? "large" : "regular")")
     app.buttons["Retry save safely"].tap()
     try await verifySavedInvoicePDF(app, large: large)

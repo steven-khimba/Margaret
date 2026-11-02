@@ -54,7 +54,7 @@ enum DocumentFailure: LocalizedError {
     case .invalidPDF: "The PDF could not be verified. Reopen the document and try again."
     case .invalidPhoto: "Choose a photo that can be opened on this iPhone."
     case .incomplete:
-      "Add a description, quantity and unit price for every line. Use a decimal point for prices."
+      "Fill in each line’s description, quantity and price."
     case .changed: "This job or document changed. Close this screen and reopen it before saving."
     case .owner: "The business owner must confirm the style and approve this document."
     }

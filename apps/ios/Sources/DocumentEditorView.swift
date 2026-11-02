@@ -77,8 +77,7 @@ struct DocumentEditorView: View {
       textField("Customer billing address", text: $input.billToAddress, multiline: true)
       textField("Customer VAT number (optional)", text: $input.customerVatNumber)
       textField("Issue date · YYYY-MM-DD", text: $input.issueDate)
-      optionalDate(
-        "Supply date · YYYY-MM-DD (needed for invoice approval)", value: $input.supplyDate)
+      optionalDate("Supply date · YYYY-MM-DD", value: $input.supplyDate)
       optionalDate("Due date · YYYY-MM-DD (optional)", value: $input.dueDate)
       textField("Work to be done", text: $input.workDescription, multiline: true)
     }
@@ -156,7 +155,7 @@ struct DocumentEditorView: View {
       }
       self.error =
         unknown
-        ? "The save could not be confirmed. Retry safely, or close and check Documents before starting another draft."
+        ? "The save could not be confirmed."
         : error.localizedDescription
     }
   }
