@@ -4,6 +4,12 @@ Status: **Cloudflare-only backend deployed; Apple provider configured; successfu
 
 The application origin is <https://margaret-api.stevenkearney.workers.dev>. The marketing Worker at <https://margaret.khimba.ai> remains separate and has no business database binding.
 
+## Build 16 matching API — 2 November 2026
+
+Worker **852b7350-3e51-4af8-90d4-972c4f2ed2d8** serves commit **135d1b5**, matching TestFlight **0.1.0 (16)**. It adds shared weather PNG rendering, customer contact editing, native Gmail handoff and commercial documents. Existing private SQLite workspaces receive additive column/table support. No store was reset and no credential changed. Live voice stays enabled; automatic learning and text generation stay disabled.
+
+Live HTTPS, health, rendered sign-in, exact web asset hashes and anonymous denial of jobs, customers, learning, document and weather-artwork routes passed. The separate marketing calculator returned **€450.00**, its pilot page rendered and its business API remained unavailable (503). Authenticated live provider and physical-device acceptance remain separate. [Receipt](../artifacts/releases/cloudflare-build-16-live.json).
+
 ## Build 12 matching API — 2 November 2026
 
 Worker **990414a1-5a2e-49e1-a6fe-8c03ec7f11e6** deploys the checked customer-isolation and upgrade fixes from commit **9a099bd**, matching the build 12 client. Private workspace migrations advance lazily through the tested forward migration path. No live customer workspace or provider mutation was performed to smoke-test the deployment. Automatic learning and text generation remain disabled; existing voice configuration is retained.

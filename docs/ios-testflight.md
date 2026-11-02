@@ -2,9 +2,19 @@
 
 Build policy: **iOS builds, simulator tests, archives and signing run locally only.** Do not build iOS on GitHub Actions or Xcode Cloud. GitHub runs the web/API and browser checks; release receipts retain local native verification and signing evidence.
 
-Current candidate: **0.1.0 (15)**, bundle **ie.margaret.app**, Apple team **Q7B779J9VA**.
+Current candidate: **0.1.0 (16)**, bundle **ie.margaret.app**, Apple team **Q7B779J9VA**.
 
 On 1 November 2026, builds **2, 3, 4 and 5** were expired at the user’s request. Build 6 was the only verified active TestFlight build before this upload; it has not been expired by the build 7 release. Apple retains expired build records. Evidence: `artifacts/releases/testflight-older-builds-expired.jpg`; receipt: `artifacts/releases/testflight-older-builds-expired.json`.
+
+## Build 16 — distributed to Margaret Internal
+
+Build **0.1.0 (16)** adds subtle weather backgrounds across the full job duration, customer records, native Gmail connections and private commercial document drafts, PDF review and exact-content approval. The API renders the weather image; web and Android workspace weather views are not connected yet. [Review](reviews/2026-11-02-build-16.md); [What to Test](release-notes/0.1.0-16.md).
+
+Application source **135d1b5** is committed and pushed. The frozen source passed **174 repository tests, 65 guard assertions, 11 browser journeys and all 165 native tests**, plus native lint, zero audit vulnerabilities and a Worker dry run. A test-only compiler compatibility fix passed all 16 local weather visual cases. Commit **530f651** records the user's local-only iOS build policy and limits CI database fixture startup concurrency; application and API sources are unchanged. The complete local gate also passed with the CI setting. Native tests, signing and the archive ran locally. Both [GitHub web/API and browser checks](https://github.com/steven-khimba/Margaret/actions/runs/41467975595) passed on commit **530f651**.
+
+The matching API is live as Worker **852b7350-3e51-4af8-90d4-972c4f2ed2d8**. Existing workspaces receive additive schema support without resetting records or changing credentials. HTTPS, rendered sign-in, exact asset hashes, anonymous private-route denial, and the separate marketing calculator and pilot boundary passed. Voice stays enabled; automatic learning and text generation stay disabled. [Live backend receipt](../artifacts/releases/cloudflare-build-16-live.json).
+
+Apple accepted the signed upload at **15:02:31 UTC on 2 November 2026**, with `EXPORT SUCCEEDED`. **Do not upload build 16 again.** Processing is complete, testing notes show **Saved**, and App Store Connect shows **Build 16 — Testing — Margaret Internal**, with the existing **one tester**. No testers or permissions were added. The existing WebRTC dSYM warning limits framework crash symbolication. Physical-device audio, photo import/export and live provider acceptance remain unverified. [Release receipt](../artifacts/releases/testflight-build-16.json).
 
 ## Build 15 — distributed to Margaret Internal
 
