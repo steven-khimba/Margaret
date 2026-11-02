@@ -58,10 +58,10 @@ import XCTest
     struct Empty: Decodable {}
     let _: Empty = try await fixtureRequest("test/lose-next-document-reply", body: [:])
     app.buttons["Save draft"].tap()
-    XCTAssertTrue(app.buttons["Retry save safely"].waitForExistence(timeout: 10))
+    XCTAssertTrue(app.buttons["Retry save"].waitForExistence(timeout: 10))
     XCTAssertTrue(app.staticTexts["The save could not be confirmed."].isHittable)
     capture(app, name: "Uncertain document save \(large ? "large" : "regular")")
-    app.buttons["Retry save safely"].tap()
+    app.buttons["Retry save"].tap()
     try await verifySavedInvoicePDF(app, large: large)
   }
 

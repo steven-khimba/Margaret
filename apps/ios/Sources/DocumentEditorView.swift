@@ -62,7 +62,7 @@ struct DocumentEditorView: View {
           Button {
             Task { await save() }
           } label: {
-            MargaretActionLabel(title: unknown ? "Retry save safely" : "Save draft", busy: busy)
+            MargaretActionLabel(title: unknown ? "Retry save" : "Save draft", busy: busy)
           }.disabled(busy || uploading)
         }
       }
