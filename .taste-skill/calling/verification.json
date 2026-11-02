@@ -78,6 +78,8 @@
     "build": "0.1.0 (12)",
     "githubNativeTestsPassed": 47,
     "receipt": "artifacts/releases/testflight-build-12.json",
-    "groupAssignmentVerified": false
+    "groupAssignmentVerified": true,
+    "notesSaved": true,
+    "distributionVerifiedAtUTC": "2026-11-02T07:04:09Z"
   }
 }

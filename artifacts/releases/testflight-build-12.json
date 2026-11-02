@@ -18,7 +18,7 @@
   "microphonePurposePresent": true,
   "nativeWebRTCIncluded": true,
   "signedProfileName": "iOS Team Provisioning Profile: ie.margaret.app",
-  "uploadStatus": "Apple upload accepted; processing/group assignment not yet verified",
+  "uploadStatus": "Apple processing complete; Testing in Margaret Internal",
   "group": "Margaret Internal",
   "groupId": "d9a82dd1-e6c1-42bb-8ac0-819f9fad1347",
   "physicalDeviceVerified": false,
@@ -52,10 +52,9 @@
     "automaticLearning": false,
     "textGeneration": false
   },
-  "distributionVerified": false,
-  "distributionBlocker": "App Store Connect browser control reports: Local browser use is disabled in Work settings.",
+  "distributionVerified": true,
   "betaNotes": "docs/release-notes/0.1.0-12.md",
-  "notesSaved": false,
+  "notesSaved": true,
   "sourceFrozenAt": "/tmp/margaret-testflight-12-source",
   "marketingSmoke": {
     "passed": true,
@@ -70,5 +69,14 @@
       "pilot status",
       "private API denial"
     ]
-  }
+  },
+  "appleBuildId": "488799cf-c7d9-41d9-a766-dab733ad611c",
+  "processingComplete": true,
+  "distributionVerifiedAtUTC": "2026-11-02T07:04:09Z",
+  "testers": 1,
+  "distributionStatus": "Testing",
+  "evidence": [
+    "artifacts/releases/testflight-build-12-notes-saved.png",
+    "artifacts/releases/testflight-build-12-distributed.png"
+  ]
 }

@@ -1,6 +1,6 @@
 # Native calling
 
-## Direct-call flow — build 12, uploaded 2 November 2026
+## Direct-call flow — build 12, distributed 2 November 2026
 
 The home **Call Margaret** button opens the call immediately and starts local ringback, with no customer-picker or **Start call** page. A job has its own **Call about this job** action; the call captures that job's customer ID and context version, and displays the pinned customer/job label. Home calls use business context without customer records.
 
@@ -8,11 +8,11 @@ After authentication, a native introduction requests microphone access, then cam
 
 Ringback stops on cancellation, failure or the handoff to WebRTC. WebRTC owns its media audio-session activation and teardown; the application owns only the ringback playback lease. Customer memory policy and the server's fixed call context remain authoritative.
 
-The first-run microphone/camera approval journey and the job-call/context/settings-sheet journey pass on the simulator. The native ringback-to-audio handshake test currently stalls inside the iOS 27 simulator's Core Audio driver; this failure remains in the test suite. Build 12 has been accepted for upload by Apple; TestFlight processing and group assignment remain unverified. All source-commit GitHub CI jobs passed; the local iOS 27 simulator failure and physical-device limitation remain recorded. See the [verification receipt and screenshots](../.taste-skill/calling/verification.json).
+The first-run microphone/camera approval journey and the job-call/context/settings-sheet journey pass on the simulator. The native ringback-to-audio handshake test currently stalls inside the iOS 27 simulator's Core Audio driver; this failure remains in the test suite. Apple processing is complete; build 12 is **Testing** in the existing **Margaret Internal** group with one tester, and the testing notes are **Saved**. All source-commit GitHub CI jobs passed; the local iOS 27 simulator failure and physical-device limitation remain recorded. See the [verification receipt and screenshots](../.taste-skill/calling/verification.json).
 
 ## Released state
 
-TestFlight build 11 makes **Call Margaret** the primary home action. Calls use native WebRTC media and a SwiftUI call screen, microphone permission, mute, speaker routing and End call. There is no authentication browser in the calling path. The existing Margaret Internal group has access to build 11.
+TestFlight build 12 makes **Call Margaret** the primary home action and opens directly with local ringing. Calls use native WebRTC media and a SwiftUI call screen, microphone permission, mute, speaker routing and End call. There is no authentication browser in the calling path. The existing Margaret Internal group has access to build 12.
 
 On 1 November 2026 the user explicitly replaced the earlier **Leave it uncreated** decision with **Create key and run voice test**. The restricted **Margaret voice server** key was created in Personal / Default project with Live and Responses read/write, all other permissions off, and expiry **1 December 2026**. It is stored in an ignored file with mode 0600 and was initially used by local test servers. No key was added to the iPhone, tracked files or chat. It is now installed as the server-only Cloudflare secret for the native voice release, and the matching API has voice enabled. Automatic learning and text generation remain disabled. Rotate the key before expiry.
 
