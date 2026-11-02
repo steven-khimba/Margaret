@@ -62,6 +62,7 @@ struct ForecastAttribution: View {
         HStack { links }
       }
     }.font(.caption).foregroundStyle(MargaretTheme.muted)
+      .multilineTextAlignment(.leading)
   }
   private var links: some View {
     Group {

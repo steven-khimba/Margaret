@@ -23,6 +23,7 @@ struct JobView: View {
   @State private var excludeLearning = false
   @ScaledMetric(relativeTo: .body) private var detailIconWidth: CGFloat = 22
   @Environment(\.dismiss) private var dismiss
+  @Environment(\.dynamicTypeSize) private var typeSize
 
   private var currentJob: Job { store.jobs.first { $0.id == job.id } ?? job }
   private var context: NoteDraftContext? {
@@ -204,8 +205,10 @@ struct JobView: View {
   ) -> some View {
     Button(action: action) {
       HStack(alignment: .firstTextBaseline, spacing: 14) {
-        Image(systemName: icon).foregroundStyle(MargaretTheme.muted)
-          .frame(width: detailIconWidth).accessibilityHidden(true)
+        if !typeSize.isAccessibilitySize {
+          Image(systemName: icon).foregroundStyle(MargaretTheme.muted)
+            .frame(width: detailIconWidth).accessibilityHidden(true)
+        }
         Text(value).frame(maxWidth: .infinity, alignment: .leading)
           .fixedSize(horizontal: false, vertical: true)
         Image(systemName: chevron).font(.callout)
