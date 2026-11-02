@@ -4,6 +4,12 @@ Status: **Cloudflare-only backend deployed; Apple provider configured; successfu
 
 The application origin is <https://margaret-api.stevenkearney.workers.dev>. The marketing Worker at <https://margaret.khimba.ai> remains separate and has no business database binding.
 
+## Build 17 weather visibility — 2 November 2026
+
+Worker **652cfcf7-b83c-412c-866a-353a587936b8** serves commit **774a535**, matching TestFlight **0.1.0 (17)**. Shared weather PNGs have clearer sky colours, cloud silhouettes and rain strokes while retaining feathered time transitions. The native client caches forecasts and artwork for 30 minutes on the device. No schema, credentials or feature flags changed.
+
+The frozen source passed the full repository gate, browser journeys, audit and Worker dry run before publication. Live TLS, rendered sign-in, health, exact JavaScript/CSS hashes and anonymous private-API denial passed. The separate marketing calculator confirmed **2 × €250 = €500.00**, the pilot page rendered and its business API remained unavailable (503). Authenticated live weather-provider and physical-device acceptance remain unverified. [Receipt](../artifacts/releases/cloudflare-build-17-live.json).
+
 ## Build 16 matching API — 2 November 2026
 
 Worker **852b7350-3e51-4af8-90d4-972c4f2ed2d8** serves commit **135d1b5**, matching TestFlight **0.1.0 (16)**. It adds shared weather PNG rendering, customer contact editing, native Gmail handoff and commercial documents. Existing private SQLite workspaces receive additive column/table support. No store was reset and no credential changed. Live voice stays enabled; automatic learning and text generation stay disabled.
