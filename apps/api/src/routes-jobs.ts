@@ -1,10 +1,7 @@
-import { sourceForJob } from "./learning-sources";
-import { required } from "../../../packages/domain/src/required";
 import { z } from "zod";
 import {
   JobInput,
   JobStatus,
-  NoteInput,
   canApprove,
   canTransition,
 } from "../../../packages/domain/src/index";
@@ -12,7 +9,7 @@ import { insertJob } from "./job-creation";
 import { jobRecord } from "../../../packages/domain/src/contracts";
 import { mutationKey, recordedMutation } from "./recorded-mutation";
 import { ProviderUnavailable } from "./providers";
-import { type Services, id, fail } from "./context";
+import { type Services, fail } from "./context";
 export function registerJobs(services: Services) {
   const { app, config, scoped, audit, job, office } = services;
   app.get("/api/bootstrap", async (c) => {
@@ -122,7 +119,7 @@ export function registerJobs(services: Services) {
         }
         const notes = (
           await tx.query(
-            "SELECT * FROM notes WHERE business_id=$1 AND job_id=$2 AND customer_id=$3 AND context_version=$4 ORDER BY created_at",
+            "SELECT * FROM notes WHERE business_id=$1 AND job_id=$2 AND customer_id=$3 AND context_version=$4 AND status='active' ORDER BY created_at",
             [p.businessId, j.id, j.customer_id, j.context_version],
           )
         ).rows;
@@ -184,76 +181,6 @@ export function registerJobs(services: Services) {
         await audit(tx, p, "job.updated", j.id);
         return rows[0];
       }),
-    );
-  });
-  app.post("/api/jobs/:id/notes", async (c) => {
-    const p = c.get("principal");
-    const input = NoteInput.parse(await c.req.json());
-    const operation = mutationKey(c.req.header("Idempotency-Key"));
-    const jobId = c.req.param("id");
-    return c.json(
-      await recordedMutation(
-        services,
-        p,
-        "manual-note:" + operation,
-        { jobId, ...input },
-        z
-          .object({
-            id: z.string(),
-            body: z.string(),
-            created_at: z
-              .union([z.string(), z.date()])
-              .transform((value) =>
-                value instanceof Date ? value.toISOString() : value,
-              ),
-          })
-          .passthrough(),
-        async (tx) => {
-          const { rows } = await tx.query(
-            "INSERT INTO notes(id,business_id,job_id,author_id,body,customer_id,context_version) SELECT $1,$2,$3,$4,$5,customer_id,context_version FROM jobs WHERE business_id=$2 AND id=$3 RETURNING *",
-            [id(), p.businessId, jobId, p.userId, input.text],
-          );
-          await sourceForJob(
-            tx,
-            p,
-            jobId,
-            "note:" + z.string().parse(required(rows[0]).id),
-            input.text,
-            input.excludeLearning,
-          );
-          await audit(
-            tx,
-            p,
-            "note.created",
-            z.string().parse(required(rows[0]).id),
-          );
-          return required(rows[0]);
-        },
-        async (tx) => {
-          const currentJob = await job(tx, p, c.req.param("id"), {
-            lock: true,
-          });
-          if (
-            input.customerId === undefined ||
-            input.contextVersion === undefined
-          ) {
-            fail(
-              409,
-              "Refresh or update Margaret and reopen the job before saving a note.",
-            );
-          }
-          if (
-            input.customerId !== currentJob.customer_id ||
-            input.contextVersion !== currentJob.context_version
-          ) {
-            fail(
-              409,
-              "This job's customer changed. Reopen the job before saving a note.",
-            );
-          }
-        },
-      ),
-      201,
     );
   });
   app.post("/api/jobs/:id/invoice", async (c) => {

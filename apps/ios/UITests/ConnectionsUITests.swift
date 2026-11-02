@@ -10,8 +10,10 @@ import XCTest
   private func disconnectJourney(darkLarge: Bool) async throws {
     let app = XCUIApplication()
     if darkLarge {
-      app.launchArguments += ["-AppleInterfaceStyle", "Dark", "-UIPreferredContentSizeCategoryName",
-                              "UICTContentSizeCategoryAccessibilityXXXL"]
+      app.launchArguments += [
+        "-AppleInterfaceStyle", "Dark", "-UIPreferredContentSizeCategoryName",
+        "UICTContentSizeCategoryAccessibilityXXXL"
+      ]
     }
     try await signIn(app)
     var request = URLRequest(url: try XCTUnwrap(URL(string: testBase + "/test/gmail-connection")))
@@ -58,7 +60,9 @@ import XCTest
       let top = scroll.frame.minY + 12
       let bottom = min(scroll.frame.maxY, footer.frame.minY - 20)
       if element.exists && element.isHittable
-        && element.frame.minY >= top && element.frame.maxY <= bottom { return }
+        && element.frame.minY >= top && element.frame.maxY <= bottom {
+        return
+      }
       // The parent Settings sheet remains in the accessibility tree. Drag only
       // this page, above the fixed footer: XCTest can call covered controls hittable.
       let origin = app.coordinate(withNormalizedOffset: .zero)
@@ -93,8 +97,8 @@ import XCTest
     capture(app, name: "Gmail configuration unavailable")
     app.buttons["Back"].tap()
     XCTAssertTrue(app.buttons["Connections"].waitForExistence(timeout: 5))
-    reveal(app.buttons["Business and bank details"], in: app)
-    app.buttons["Business and bank details"].tap()
+    reveal(app.buttons["Business details"], in: app)
+    app.buttons["Business details"].tap()
     XCTAssertTrue(app.textFields["Legal business name"].waitForExistence(timeout: 5))
     capture(app, name: "Business details opened from Settings")
     app.buttons["Back"].tap()
@@ -105,5 +109,126 @@ import XCTest
     app.buttons["Back"].tap()
     app.buttons["Close"].tap()
     XCTAssertTrue(app.buttons["call-margaret"].waitForExistence(timeout: 5))
+  }
+}
+
+@MainActor extension MargaretUITests {
+  func testBusinessDetailsSaveAndReopen() async throws {
+    continueAfterFailure = false
+    try await businessDetailsJourney(large: false)
+  }
+
+  func testBusinessDetailsSaveAndReopenWithDarkAccessibilityText() async throws {
+    continueAfterFailure = false
+    try await businessDetailsJourney(large: true)
+  }
+
+  private func businessDetailsJourney(large: Bool) async throws {
+    let app = XCUIApplication()
+    if large {
+      app.launchArguments += [
+        "-AppleInterfaceStyle", "Dark",
+        "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"
+      ]
+    }
+    try await signIn(app)
+    app.buttons["Settings"].tap()
+    reveal(app.buttons["Business details"], in: app)
+    capture(app, name: "Business settings entry \(large ? "large" : "regular")")
+    app.buttons["Business details"].tap()
+    XCTAssertTrue(app.textFields["Legal business name"].waitForExistence(timeout: 10))
+    editBusinessField("Legal business name", value: "Birch Garden Works", app: app)
+    editBusinessField("Business address", value: "1 Sample Road\nDublin, Ireland", app: app)
+    editBusinessField("Display email", value: "invalid", app: app)
+    dismissBusinessKeyboard(app)
+    app.buttons["Save business details"].tap()
+    XCTAssertTrue(
+      app.descendants(matching: .any)["business-details-error"].waitForExistence(timeout: 5))
+    capture(app, name: "Business validation beside save \(large ? "large" : "regular")")
+    editBusinessField("Display email", value: "accounts@example.test", app: app)
+    editBusinessField("Phone", value: "+353 1 555 0100", app: app)
+    capture(app, name: "Business phone keyboard \(large ? "large" : "regular")")
+    dismissBusinessKeyboard(app)
+    let status = app.buttons.matching(
+      NSPredicate(format: "label CONTAINS %@", "Choose registration status")
+    )
+    .firstMatch
+    reveal(status, in: app)
+    status.tap()
+    app.buttons["VAT registered"].tap()
+    editBusinessField("VAT registration number", value: "IE-EXAMPLE", app: app)
+    editBusinessField("business-vat-rate", value: "13.50", app: app)
+    XCTAssertEqual(businessField("business-vat-rate", app: app).value as? String, "13.50")
+    dismissBusinessKeyboard(app)
+    capture(app, name: "Business VAT fields \(large ? "large" : "regular")")
+    editBusinessField("Payment details", value: "Bank transfer\nIBAN: SAMPLE ACCOUNT", app: app)
+    editBusinessField("Default terms", value: "Payment within 14 days.", app: app)
+    dismissBusinessKeyboard(app)
+    capture(app, name: "Business payment and terms \(large ? "large" : "regular")")
+    app.buttons["Save business details"].tap()
+    XCTAssertTrue(app.buttons["Business details"].waitForExistence(timeout: 10))
+    app.buttons["Business details"].tap()
+    XCTAssertTrue(app.textFields["Legal business name"].waitForExistence(timeout: 10))
+    verifySavedBusinessFields(app, large: large)
+    app.buttons["Back"].tap()
+    app.buttons["Close"].tap()
+    verifyBusinessTermsInNewDocument(app, large: large)
+  }
+
+  private func verifyBusinessTermsInNewDocument(_ app: XCUIApplication, large: Bool) {
+    verifyEnquiryRecovery(app)
+    reveal(app.buttons["Documents"], in: app)
+    app.buttons["Documents"].tap()
+    XCTAssertTrue(app.buttons["New document"].waitForExistence(timeout: 10))
+    app.buttons["New document"].tap()
+    let job = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Hall and stairs"))
+      .firstMatch
+    if job.waitForExistence(timeout: 2) { job.tap() }
+    XCTAssertTrue(app.buttons["Save draft"].waitForExistence(timeout: 5))
+    let terms = app.descendants(matching: .any).matching(
+      NSPredicate(format: "value == %@", "Payment within 14 days.")
+    ).firstMatch
+    reveal(terms, in: app)
+    XCTAssertEqual(terms.value as? String, "Payment within 14 days.")
+    capture(app, name: "New document with saved terms \(large ? "large" : "regular")")
+  }
+
+  private func verifySavedBusinessFields(_ app: XCUIApplication, large: Bool) {
+    for (label, value) in [
+      ("Legal business name", "Birch Garden Works"),
+      ("Business address", "1 Sample Road\nDublin, Ireland"),
+      ("Display email", "accounts@example.test"), ("Phone", "+353 1 555 0100"),
+      ("VAT registration number", "IE-EXAMPLE"), ("business-vat-rate", "13.50"),
+      ("Payment details", "Bank transfer\nIBAN: SAMPLE ACCOUNT"),
+      ("Default terms", "Payment within 14 days.")
+    ] {
+      let field = businessField(label, app: app)
+      reveal(field, in: app)
+      XCTAssertEqual(field.value as? String, value)
+    }
+    capture(app, name: "Persisted business terms \(large ? "large" : "regular")")
+  }
+
+  private func businessField(_ label: String, app: XCUIApplication) -> XCUIElement {
+    let identifier =
+      label == "business-vat-rate"
+      ? label : "business-field-" + label
+    let matches = app.descendants(matching: .any).matching(identifier: identifier)
+    return matches.firstMatch
+  }
+  private func editBusinessField(_ label: String, value: String, app: XCUIApplication) {
+    let field = businessField(label, app: app)
+    reveal(field, in: app)
+    XCTAssertTrue(field.isHittable)
+    let clear = app.buttons["clear-" + field.identifier]
+    if clear.exists { clear.tap() }
+    field.tap()
+    field.typeText(value)
+    XCTAssertEqual(businessField(label, app: app).value as? String, value)
+  }
+  private func dismissBusinessKeyboard(_ app: XCUIApplication) {
+    let done = app.buttons["keyboard-dismiss"]
+    if done.isHittable { done.tap() }
+    XCTAssertTrue(done.waitForNonExistence(timeout: 5))
   }
 }

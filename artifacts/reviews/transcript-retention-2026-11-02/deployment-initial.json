@@ -1,0 +1,41 @@
+{
+  "sourceCommit": "92b2d4d205f6f45cfdc4889912875dd741061dc9",
+  "baseCommit": "5cc02d0b5b5759aba819cec7d8c20b7105ef6f21",
+  "previousVersion": "86daa021-fa3d-4376-8aa7-22afa1cfa76d",
+  "previousBundleMatchesBase": true,
+  "bundleComparison": "Only build-machine node_modules paths normalized; zero remaining differences.",
+  "version": "b2289af7-9054-4a63-aa19-042296f73c3c",
+  "deployedAt": "2026-11-02T22:33:06.177928Z",
+  "origin": "https://margaret-api.stevenkearney.workers.dev",
+  "flags": {
+    "ENABLE_LEARNING": "false",
+    "ENABLE_LIVE": "true",
+    "LEARNING_MODE": "shadow",
+    "RETAIN_VOICE_TRANSCRIPTS": "true"
+  },
+  "workerSha256": "1fd0051b0461c46bd927a8d121b61ee5ebb6ce9270819bba05598e206e59d2ba",
+  "verification": {
+    "check": true,
+    "tests": 215,
+    "testFiles": 48,
+    "guardAssertions": 65,
+    "e2e": 14,
+    "auditVulnerabilities": 0,
+    "workerDryRun": true,
+    "liveApi": {
+      "https": true,
+      "rendered": true,
+      "unauthenticatedApiStatus": 401
+    },
+    "livePublicSite": {
+      "https": true,
+      "rendered": true,
+      "calculator": true,
+      "privateApiDenied": true
+    }
+  },
+  "databaseMigration": false,
+  "webAssetsChanged": false,
+  "nativeRelease": false,
+  "trainingStarted": false
+}

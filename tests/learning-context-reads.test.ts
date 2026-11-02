@@ -33,7 +33,9 @@ it("pins note reads to the selected customer even if relinking occurs between sc
       excludeLearning: true,
     });
     const context = await selectedContext(w.db, p, original, "");
-    expect(context.notes).toEqual([{ body: "A original note" }]);
+    expect(context.notes).toMatchObject([
+      { body: "A original note", version: 1 },
+    ]);
     expect(JSON.stringify(context)).not.toContain("B private note");
     expect(
       (

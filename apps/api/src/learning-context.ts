@@ -152,7 +152,7 @@ export async function selectedContext(
   const notes = scope.job_id
     ? (
         await tx.query(
-          "SELECT body FROM notes WHERE business_id=$1 AND job_id=$2 AND customer_id=$3 AND context_version=$4 ORDER BY created_at DESC LIMIT 10",
+          "SELECT id,body,version FROM notes WHERE business_id=$1 AND job_id=$2 AND customer_id=$3 AND context_version=$4 AND status='active' ORDER BY created_at DESC LIMIT 10",
           [
             p.businessId,
             scope.job_id,

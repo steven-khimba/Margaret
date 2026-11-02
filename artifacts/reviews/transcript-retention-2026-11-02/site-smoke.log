@@ -1,0 +1,5 @@
+
+> smoke:site
+> tsx scripts/smoke-site.ts
+
+{"origin":"https://margaret.khimba.ai","https":true,"render":true,"calculator":true,"pilotStatus":true,"privateApiDenied":true,"pageErrors":0}

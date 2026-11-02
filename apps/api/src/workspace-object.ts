@@ -199,6 +199,21 @@ export class BusinessWorkspace extends DurableObject<WorkerEnv> {
           "ALTER TABLE jobs ADD COLUMN duration_minutes integer CHECK(duration_minutes BETWEEN 1 AND 1440)",
         );
       }
+      const noteColumns = this.state.storage.sql
+        .exec("PRAGMA table_info(notes)")
+        .toArray();
+      this.state.storage.transactionSync(() => {
+        if (!noteColumns.some((column) => column.name === "version")) {
+          this.state.storage.sql.exec(
+            "ALTER TABLE notes ADD COLUMN version integer NOT NULL DEFAULT 1 CHECK(version>0)",
+          );
+        }
+        if (!noteColumns.some((column) => column.name === "status")) {
+          this.state.storage.sql.exec(
+            "ALTER TABLE notes ADD COLUMN status text NOT NULL DEFAULT 'active' CHECK(status IN ('active','archived'))",
+          );
+        }
+      });
       const oauthColumns = this.state.storage.sql
         .exec("PRAGMA table_info(oauth_pending)")
         .toArray();
@@ -233,6 +248,7 @@ export class BusinessWorkspace extends DurableObject<WorkerEnv> {
             ? this.env.OPENAI_API_KEY
             : undefined,
         ENABLE_LIVE: "false",
+        RETAIN_VOICE_TRANSCRIPTS: this.env.RETAIN_VOICE_TRANSCRIPTS,
         GOOGLE_CLIENT_ID: this.env.GOOGLE_CLIENT_ID,
         GOOGLE_CLIENT_SECRET: this.env.GOOGLE_CLIENT_SECRET,
         GOOGLE_TEST_MAILBOX: this.env.GOOGLE_TEST_MAILBOX,

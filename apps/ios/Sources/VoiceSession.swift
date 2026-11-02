@@ -8,8 +8,10 @@ import Observation
   private(set) var speaker = false
   private(set) var error: String?
   private(set) var needsMicrophone = false
+  private(set) var endedByMargaret = false
   let commercial: VoiceCommercialCoordinator
   let jobs: VoiceJobCoordinator
+  let notes: VoiceNoteCoordinator
   let eircode: CallEircodeState
   let codes: VoiceCaptureCoordinator
   private let addresses: VoiceAddressCoordinator
@@ -43,6 +45,7 @@ import Observation
     eircode = display
     codes = VoiceCaptureCoordinator(transport: transport, display: display)
     jobs = VoiceJobCoordinator(api: api, transport: transport)
+    notes = VoiceNoteCoordinator(api: api, transport: transport)
     commercial = VoiceCommercialCoordinator(api: api, transport: transport)
     eircodes = VoiceEircodeCoordinator(transport: transport, display: display)
     addresses = VoiceAddressCoordinator(
@@ -107,24 +110,42 @@ import Observation
   private func receive(_ event: VoiceEvent) {
     guard !cancelled else { return }
     switch event {
-    case .capture, .inputFragment, .captureBoundary: receiveCapture(event)
-    case .commercial(let proposal):
-      commercial.receive(proposal, busy: pendingJob != nil || codes.awaitingConfirmation)
-    case .job(let proposal): receiveJob(proposal)
-    case .address(let lookup): addresses.receive(lookup)
-    case .weather(let call): forecasts.receive(call)
-    case .eircodeCheck(let call): eircodes.receive(call)
+    case .endCall:
+      endedByMargaret = true
+      hangUp()
     case .connected: connected()
     case .closed: remoteClosed()
     case .failed:
       error = VoiceError.connection.localizedDescription
       Task { await end(failed: true) }
+    default: receiveWork(event)
+    }
+  }
+  private func receiveWork(_ event: VoiceEvent) {
+    switch event {
+    case .capture, .inputFragment, .captureBoundary: receiveCapture(event)
+    case .note(let proposal):
+      notes.receive(
+        proposal, busy: pendingJob != nil || commercial.pending != nil || codes.awaitingConfirmation
+      )
+    case .commercial(let proposal):
+      commercial.receive(
+        proposal, busy: pendingJob != nil || notes.pending != nil || codes.awaitingConfirmation)
+    case .job(let proposal): receiveJob(proposal)
+    case .address(let lookup): addresses.receive(lookup)
+    case .weather(let call): forecasts.receive(call)
+    case .eircodeCheck(let call): eircodes.receive(call)
+    default: break
     }
   }
   private func receiveJob(_ proposal: VoiceJobProposal) {
-    guard commercial.pending != nil else { jobs.receive(proposal); return }
+    guard commercial.pending != nil || notes.pending != nil || codes.awaitingConfirmation else {
+      jobs.receive(proposal)
+      return
+    }
     do {
-      try transport.toolResult(callID: proposal.id, output: VoiceToolOutput(status: "busy_reviewing_details"))
+      try transport.toolResult(
+        callID: proposal.id, output: VoiceToolOutput(status: "busy_reviewing_details"))
     } catch { self.error = VoiceError.connection.localizedDescription }
   }
   private func connected() {
@@ -143,11 +164,14 @@ import Observation
   private func receiveCapture(_ event: VoiceEvent) {
     switch event {
     case .capture(let call):
-      if commercial.pending != nil {
+      if commercial.pending != nil || notes.pending != nil {
         do {
-          try transport.toolResult(callID: call.id, output: VoiceToolOutput(status: "busy_reviewing_details"))
+          try transport.toolResult(
+            callID: call.id, output: VoiceToolOutput(status: "busy_reviewing_details"))
         } catch { self.error = VoiceError.connection.localizedDescription }
-      } else { codes.receive(call) }
+      } else {
+        codes.receive(call)
+      }
     case .inputFragment(let fragment): codes.receive(fragment)
     case .captureBoundary(let boundary): codes.receive(boundary)
     default: break
@@ -171,6 +195,7 @@ import Observation
     eircodes.close()
     codes.close()
     commercial.close()
+    notes.close()
     deadline?.cancel()
     transport.onEvent = nil
     transport.close()

@@ -28,6 +28,9 @@ test("authenticated document draft, explicit style choice, approval and original
       vatNumber: "",
       defaultTaxBps: 0,
       paymentDetails: "Bank transfer",
+      displayEmail: "accounts@example.test",
+      phone: "+353 1 555 0100",
+      terms: "Payment within 14 days.",
     },
   });
   expect(saved.status()).toBe(200);
@@ -85,6 +88,12 @@ test("authenticated document draft, explicit style choice, approval and original
   expect(created.status()).toBe(201);
   const doc = commercialDocument.parse(await created.json());
   expect(doc.snapshot.total).toBe(18775);
+  expect(doc.snapshot.seller).toMatchObject({
+    displayEmail: "accounts@example.test",
+    phone: "+353 1 555 0100",
+    terms: "Payment within 14 days.",
+  });
+  expect(doc.snapshot.notes).toBe("Subject to site inspection");
   const templates = z
     .object({
       preference: z.object({

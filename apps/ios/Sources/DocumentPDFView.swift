@@ -5,13 +5,15 @@ import UniformTypeIdentifiers
 struct DocumentPDFView: View {
   let data: Data
   var filename = "Margaret-document"
+  var closed: (() -> Void)?
   @State private var exporting = false
   @State private var error: String?
   @Environment(\.dismiss) private var dismiss
   var body: some View {
     VStack(spacing: 0) {
-      MargaretHeader(title: "PDF preview", close: { dismiss() })
+      MargaretHeader(title: "PDF preview", close: { if let closed { closed() } else { dismiss() } })
       NativeDocumentPDF(data: data)
+        .accessibilityIdentifier("document-pdf-view")
       if let error { MargaretFeedback(text: error).padding(MargaretTheme.margin) }
       MargaretBottomAction {
         Button("Export PDF", systemImage: "square.and.arrow.up") { exporting = true }

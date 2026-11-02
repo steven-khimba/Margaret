@@ -134,9 +134,11 @@ struct JobView: View {
     }
     .foregroundStyle(MargaretTheme.ink)
     .background(MargaretTheme.ground)
-    .fullScreenCover(item: $activeCall) { snapshot in
-      CallView(api: snapshot.api, contextLabel: snapshot.label)
-    }
+    .fullScreenCover(
+      item: $activeCall, onDismiss: { Task { await load() } },
+      content: { snapshot in
+        CallView(api: snapshot.api, contextLabel: snapshot.label)
+      })
     .toolbar(.hidden, for: .navigationBar)
     .sheet(isPresented: $showSchedule) {
       JobScheduleView(store: store, job: currentJob).presentationDetents([.large])

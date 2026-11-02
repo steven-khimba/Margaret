@@ -12,10 +12,11 @@ export async function reserveVoiceLearning(
   scope: MemoryScope,
   operation: string,
   excluded: boolean,
+  retainTranscript = false,
 ) {
   const settings = await learningSettings(tx, p.businessId);
   const excludedFlag = Number(
-    excluded || p.role !== "owner" || !settings.enabled,
+    excluded || p.role !== "owner" || (!settings.enabled && !retainTranscript),
   );
   const previous = (
     await tx.query(

@@ -1,44 +1,39 @@
 import XCTest
 
 @MainActor extension MargaretUITests {
-  func testLearningReviewKeyboardAndErrors() async throws {
+  func testForgetMemoriesFromSettings() async throws {
+    try await forgetMemoriesJourney(large: false)
+  }
+  func testForgetMemoriesWithAccessibilityText() async throws {
+    try await forgetMemoriesJourney(large: true)
+  }
+  private func forgetMemoriesJourney(large: Bool) async throws {
+    continueAfterFailure = false
     let app = XCUIApplication()
+    if large {
+      app.launchArguments += [
+        "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"
+      ]
+    }
     try await signIn(app)
     app.buttons["Settings"].tap()
-    let memoryLink = app.buttons["What Margaret remembers"]
-    reveal(memoryLink, in: app)
-    XCTAssertTrue(memoryLink.waitForExistence(timeout: 5))
-    memoryLink.tap()
-    let preference = app.textFields["Preference"]
-    reveal(preference, in: app)
-    capture(app, name: "Learning empty and disabled")
-    preference.tap()
-    preference.typeText("Keep summaries brief")
-    capture(app, name: "Learning keyboard")
-    reveal(app.buttons["Confirm and remember"], in: app)
-    app.buttons["Confirm and remember"].tap()
-    XCTAssertTrue(app.staticTexts["Keep summaries brief"].waitForExistence(timeout: 5))
-    capture(app, name: "Learning confirmed memory")
-    reveal(app.buttons["Edit"], in: app)
-    app.buttons["Edit"].tap()
-    XCTAssertTrue(app.staticTexts["Correct memory"].waitForExistence(timeout: 5))
-    capture(app, name: "Memory correction sheet")
-    app.buttons["Close correction"].tap()
-    let conversations = app.buttons["Conversations and drafts"]
-    reveal(conversations, in: app)
-    conversations.tap()
-    let message = app.textFields["Message"]
-    reveal(message, in: app)
-    capture(app, name: "Conversation disabled action")
-    message.tap()
-    message.typeText("Keep it brief")
-    capture(app, name: "Conversation keyboard")
-    reveal(app.buttons["Ask Margaret"], in: app)
-    app.buttons["Ask Margaret"].tap()
-    XCTAssertTrue(
-      app.staticTexts["The request could not be completed. Please try again."].waitForExistence(
-        timeout: 5))
-    reveal(app.staticTexts["The request could not be completed. Please try again."], in: app)
-    capture(app, name: "Conversation unavailable error")
+    XCTAssertFalse(app.buttons["What Margaret remembers"].exists)
+    let forget = app.buttons["forget-memories"]
+    reveal(forget, in: app)
+    capture(app, name: "Forget memories settings \(large)")
+    forget.tap()
+    XCTAssertTrue(app.buttons["Cancel"].waitForExistence(timeout: 5))
+    capture(app, name: "Forget memories confirmation \(large)")
+    app.buttons["Cancel"].tap()
+    XCTAssertFalse(app.staticTexts["Memories forgotten."].exists)
+    forget.tap()
+    let confirm = app.alerts.buttons.matching(identifier: "Forget memories").firstMatch
+    XCTAssertTrue(confirm.waitForExistence(timeout: 5))
+    confirm.tap()
+    let result = app.staticTexts["Memories forgotten."]
+    XCTAssertTrue(result.waitForExistence(timeout: 10))
+    reveal(result, in: app)
+    capture(app, name: "Forget memories completed \(large)")
+    XCTAssertFalse(app.textFields["Preference"].exists)
   }
 }

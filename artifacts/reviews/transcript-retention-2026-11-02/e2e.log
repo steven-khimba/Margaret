@@ -1,0 +1,32 @@
+
+> test:e2e
+> playwright test
+
+[WebServer] (node:45597) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:45597) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:45597) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[WebServer] (node:45621) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 14 tests using 1 worker
+
+(node:45625) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 tests/e2e/authentication.spec.ts:4:1 › native provider retries preserve the handoff through failure and recovery (688ms)
+  ✓   2 tests/e2e/documents.spec.ts:7:1 › authenticated document draft, explicit style choice, approval and original PDF (623ms)
+  ✓   3 tests/e2e/journey.spec.ts:6:1 › contractor creates, approves and customer accepts a quote (1.2s)
+  ✓   4 tests/e2e/journey.spec.ts:92:1 › phone navigation and memory confirmation (808ms)
+  ✓   5 tests/e2e/journey.spec.ts:113:1 › phone dock opens every workspace area and keeps dark-mode forms usable (890ms)
+  ✓   6 tests/e2e/journey.spec.ts:161:1 › sign-out removes workspace access and survives reload (544ms)
+  ✓   7 tests/e2e/journey.spec.ts:177:1 › quote submission recovers the same operation after its response is lost (676ms)
+  ✓   8 tests/e2e/journey.spec.ts:214:1 › assistant retries preserve a pending key and changed or completed input starts a new operation (680ms)
+  ✓   9 tests/e2e/journey.spec.ts:292:1 › same-name customers keep separate memory through review and narrow screens (1.1s)
+  ✓  10 tests/e2e/learning-isolation.spec.ts:6:1 › job selections keep their original customer binding until explicitly reopened (834ms)
+  ✓  11 tests/e2e/learning-isolation.spec.ts:74:1 › historical conversations remain readable and deletable in their original customer's history (944ms)
+  ✓  12 tests/e2e/manual-retries.spec.ts:8:1 › a late customer-link refresh cannot rebind wording in an already open quote form (817ms)
+  ✓  13 tests/e2e/manual-retries.spec.ts:69:1 › enquiry and note saves recover the committed record after a lost response (774ms)
+  ✓  14 tests/e2e/manual-retries.spec.ts:144:1 › an open quote form retains its original customer binding after another request relinks the job (640ms)
+
+  14 passed (14.3s)

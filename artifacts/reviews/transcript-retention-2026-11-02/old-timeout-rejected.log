@@ -1,0 +1,33 @@
+
+ RUN  v5.0.5 /private/tmp/margaret-transcripts-release
+
+ ❯ tests/voice-sideband.test.ts (2 tests | 1 failed | 1 skipped) 12ms
+   × limits only the sideband handshake, keeping transcript capture alive after ten seconds 11ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/voice-sideband.test.ts > limits only the sideband handshake, keeping transcript capture alive after ten seconds
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/voice-sideband.test.ts:51:29
+     49|     expect(socket.accept).toHaveBeenCalledOnce();
+     50|     await vi.advanceTimersByTimeAsync(30000);
+     51|     expect(signal?.aborted).toBe(false);
+       |                             ^
+     52|     expect(disconnect).not.toHaveBeenCalled();
+     53|     const event = {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 skipped (2)
+   Start at  22:39:32
+   Duration  111ms (import 41%, transform 35%, tests 20%, worker 3%)
+

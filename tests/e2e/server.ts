@@ -139,6 +139,14 @@ app.post("/test/second-membership", async (c) => {
   );
   return c.json({ ready: true });
 });
+let loseNextDocumentReply = false;
+const documentSaveAttempts: { operation: string; documentId: string }[] = [];
+app.post("/test/lose-next-document-reply", (c) => {
+  loseNextDocumentReply = true;
+  documentSaveAttempts.length = 0;
+  return c.json({});
+});
+app.get("/test/document-save-attempts", (c) => c.json(documentSaveAttempts));
 let holdNextNote = false;
 let holdNextVoice = false;
 let releaseVoice: (() => void) | undefined;
@@ -183,6 +191,32 @@ app.post("/test/fail-next-note", (c) => {
 });
 serve({
   fetch: async (request) => {
+    if (
+      request.method === "POST" &&
+      new URL(request.url).pathname === "/api/documents"
+    ) {
+      const input = z
+        .object({ operation: z.string() })
+        .parse(await request.clone().json());
+      const response = await app.fetch(request);
+      if (response.ok) {
+        const saved = z
+          .object({ id: z.string() })
+          .parse(await response.clone().json());
+        documentSaveAttempts.push({
+          operation: input.operation,
+          documentId: saved.id,
+        });
+        if (loseNextDocumentReply) {
+          loseNextDocumentReply = false;
+          return Response.json(
+            { error: "Test reply lost after saving" },
+            { status: 503 },
+          );
+        }
+      }
+      return response;
+    }
     if (
       holdNextVoice &&
       request.method === "GET" &&

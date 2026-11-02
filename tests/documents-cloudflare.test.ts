@@ -76,6 +76,9 @@ describe("Document PDFs inside private Cloudflare SQLite", () => {
       vatNumber: "",
       defaultTaxBps: 0,
       paymentDetails: "Bank transfer",
+      displayEmail: "accounts@example.test",
+      phone: "+353 1 555 0100",
+      terms: "Payment within 14 days.",
     });
     expect(profile.status).toBe(200);
     expect(
@@ -118,6 +121,11 @@ describe("Document PDFs inside private Cloudflare SQLite", () => {
     });
     expect(response.status).toBe(201);
     const doc = commercialDocument.parse(await response.json());
+    expect(doc.snapshot.seller).toMatchObject({
+      displayEmail: "accounts@example.test",
+      phone: "+353 1 555 0100",
+      terms: "Payment within 14 days.",
+    });
     const approved = await request(`/api/documents/${doc.id}/approve`, "POST", {
       version: doc.version,
       contentHash: doc.contentHash,
@@ -134,6 +142,17 @@ describe("Document PDFs inside private Cloudflare SQLite", () => {
     );
     expect(second).toEqual(original);
     expect(first.headers.get("X-Document-SHA256")).toBe(record.pdfHash);
+    const updated = await request("/api/document-profile", "PUT", {
+      ...doc.snapshot.seller,
+      displayEmail: "changed@example.test",
+      phone: "",
+      terms: "Different future terms.",
+    });
+    expect(updated.status).toBe(200);
+    const unchanged = commercialDocument.parse(
+      await (await request(`/api/documents/${doc.id}`)).json(),
+    );
+    expect(unchanged.snapshot).toEqual(doc.snapshot);
     await expect(
       storage.exec(
         "UPDATE commercial_document_files SET pdf_hash=? WHERE document_id=?",

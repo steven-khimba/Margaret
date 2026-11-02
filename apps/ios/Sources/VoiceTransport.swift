@@ -4,7 +4,9 @@ import WebRTC
 
 enum VoiceEvent: Sendable {
   case connected, closed, failed
+  case endCall(String)
   case job(VoiceJobProposal)
+  case note(VoiceNoteCall)
   case commercial(VoiceCommercialCall)
   case address(VoiceAddressLookup)
   case weather(VoiceWeatherCall)
@@ -37,7 +39,10 @@ extension VoiceTransport {
 private struct VoiceMediaCleanup: @unchecked Sendable {
   let peer: RTCPeerConnection?
   let channel: RTCDataChannel?
-  func close() { channel?.close(); peer?.close() }
+  func close() {
+    channel?.close()
+    peer?.close()
+  }
 }
 
 @MainActor final class NativeVoiceTransport: NSObject, VoiceTransport {
@@ -174,8 +179,9 @@ private struct VoiceMediaCleanup: @unchecked Sendable {
     guard let channel, channel.sendData(RTCDataBuffer(data: data, isBinary: false)) else {
       throw VoiceError.connection
     }
-    if resume && !channel.sendData(
-      RTCDataBuffer(data: Data("{\"type\":\"response.create\"}".utf8), isBinary: false)) {
+    if resume
+      && !channel.sendData(
+        RTCDataBuffer(data: Data("{\"type\":\"response.create\"}".utf8), isBinary: false)) {
       throw VoiceError.connection
     }
   }
@@ -246,10 +252,13 @@ extension NativeVoiceTransport: RTCPeerConnectionDelegate, RTCDataChannelDelegat
       let business: VoiceEvent? =
         event.proposal.map { .job($0) } ?? event.addressLookup.map { .address($0) }
         ?? event.weatherCall.map { .weather($0) } ?? event.eircodeCheck.map { .eircodeCheck($0) }
-      let capture: VoiceEvent? = event.captureCall.map { .capture($0) }
+      let capture: VoiceEvent? =
+        event.captureCall.map { .capture($0) }
         ?? event.inputFragment.map { .inputFragment($0) }
         ?? event.captureBoundary.map { .captureBoundary($0) }
-      value = business ?? capture ?? event.commercialCall.map { .commercial($0) }
+      value =
+        event.endCallID.map { .endCall($0) }
+        ?? business ?? capture ?? event.commercialCall.map { .commercial($0) }
     }
     if let value { Task { @MainActor [weak self] in self?.onEvent?(value) } }
   }

@@ -84,12 +84,14 @@ extension VoiceWireEvent {
 @MainActor @Observable final class VoiceCommercialCoordinator {
   private(set) var pending: VoiceCommercialCall?
   private(set) var error: String?
+  private(set) var draft: VoiceDocumentDraft?
   let api: DocumentAPI?
   let owner: Bool
   let context: LearningSelection
   private let transport: any VoiceTransport
   private var seen: Set<String> = []
   private var closed = false
+  private var reported = false
   init(api: VoiceAPI, transport: any VoiceTransport) {
     self.api = api.documents
     owner = api.documentOwner
@@ -116,16 +118,28 @@ extension VoiceWireEvent {
       reply(call.id, status: "business_owner_required")
       return
     }
+    reported = false
+    if let details = call.document, let api {
+      let draft = VoiceDocumentDraft(
+        workspace: DocumentWorkspace(api: api, owner: owner), context: context, details: details)
+      draft.reported = { [weak self] status in self?.report(status: status) }
+      self.draft = draft
+    }
     pending = call
   }
   func finish(status: String) {
-    guard !closed, let pending else { return }
-    reply(pending.id, status: status)
+    report(status: status)
     self.pending = nil
+    draft = nil
+  }
+  private func report(status: String) {
+    guard !closed, !reported, let pending else { return }
+    reported = true
+    reply(pending.id, status: status)
   }
   func close() {
     closed = true
-    pending = nil
+    if draft?.document == nil && draft?.saving != true { pending = nil; draft = nil }
   }
   private func reply(_ id: String, status: String) {
     do { try transport.toolResult(callID: id, output: VoiceToolOutput(status: status)) } catch {

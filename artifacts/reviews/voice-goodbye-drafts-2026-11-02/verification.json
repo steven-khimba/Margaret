@@ -1,0 +1,72 @@
+{
+  "date": "2026-11-02",
+  "verifiedCheckout": "/tmp/margaret-goodbye-verified",
+  "environment": "local frozen checkout; local iOS simulator; mocked providers except read-only Cloudflare history access",
+  "checks": {
+    "npm run check": {
+      "passed": true,
+      "tests": 224,
+      "files": 51,
+      "guardAssertions": 65,
+      "log": "/tmp/margaret-goodbye-isolated-final-check.log"
+    },
+    "npm run test:e2e": {
+      "passed": true,
+      "journeys": 15,
+      "log": "/tmp/margaret-goodbye-e2e.log"
+    },
+    "nativeRegression": {
+      "passed": true,
+      "tests": 28,
+      "result": "/tmp/margaret-goodbye-final-native.xcresult"
+    },
+    "nativeVisual": {
+      "passed": true,
+      "visualTests": 6,
+      "screenshotsReviewed": 46,
+      "result": "/tmp/margaret-goodbye-verified-native.xcresult"
+    },
+    "swiftlint": {
+      "passed": true,
+      "log": "/tmp/margaret-goodbye-final-swiftlint.log"
+    },
+    "audit": {
+      "passed": true,
+      "vulnerabilities": 0,
+      "log": "/tmp/margaret-goodbye-audit.log"
+    },
+    "workerDryRun": {
+      "passed": true,
+      "log": "/tmp/margaret-goodbye-worker.log"
+    }
+  },
+  "release": {
+    "deployed": false,
+    "testFlightUploaded": false,
+    "physicalDeviceVerified": false,
+    "liveGoodbyePlaybackVerified": false
+  },
+  "sourceSha256": {
+    "apps/api/src/voice-ending-config.ts": "0a463b64fc06148b45816c061fd543b3eecb03719627bf3a2c9a78080d5af353",
+    "apps/api/src/voice-document-config.ts": "bb1f179a42b09e74e744ad6bb8b45a83a6305c2db7b79518842b86cab3ac6074",
+    "apps/api/src/voice-session-config.ts": "950f2a27fcccb3c81a3755ef1a823176f1d1addb896f167b5518425106153e14",
+    "apps/api/src/voice-calls.ts": "b48904b46562c41572893f136f29db10fd5171ebe73f08a2b44b650a1a01b3ea",
+    "apps/api/src/routes-voice.ts": "7e90c6b06223a840fa75d555e704ca3230024ff68b16906a804e59a416d0dff2",
+    "apps/ios/Sources/VoiceAPI.swift": "3b6230682a5ef687f9172bd8f6d1feb665d4f3767bb4568fc5a5063efc6d35af",
+    "apps/ios/Sources/VoiceEnding.swift": "af8df35df3a23bbf89e8f438770e19ecd4ad4816734ff79acad5ce24ecf59093",
+    "apps/ios/Sources/VoiceTransport.swift": "fee5c71d6c118c1b984073905fbbf77fe1f8b49e850b25090d265cda74a6e518",
+    "apps/ios/Sources/VoiceSession.swift": "0e8d910ec0553391746555bd26f866a509593358a5b06c43bccbe859d4064b2f",
+    "apps/ios/Sources/CallView.swift": "c7fee2887ac7e2f24626e6f87cf14525fd1e67c7d88c5cc8f97791efd9a017d8",
+    "apps/ios/Sources/VoiceCommercial.swift": "d49fa4ad99dd873590764e1381582208726d8ed6fe9fd99fcfe229a3486466c7",
+    "apps/ios/Sources/VoiceCommercialView.swift": "dd0eae5bb7d28e2d708896c1a543379d532e9dee6df57cb40df2cb2ccd09c9c5",
+    "apps/ios/Sources/VoiceDocumentDraft.swift": "ccce538747e40f322eae05036890190aa63b804f081fb6a32f6bbe7e47128c49",
+    "apps/ios/Sources/VoiceDocumentView.swift": "44931b5784fa200830a045a63b4795e4e4dafa18b88f4c0a806a4198ed198f30",
+    "apps/ios/Sources/DocumentPDFView.swift": "808934a079756a038964025c7d845ed52bccc8d68d924d1fff0fa519a6b0d487",
+    "apps/ios/Tests/VoiceEndingTests.swift": "48aee0653f398f43f048fe3a7773cf12412bf8c8d1cbb1dd85439f77065beaf3",
+    "apps/ios/Tests/VoiceDocumentDraftTests.swift": "43ca458d327572459f7b60eb66f82cabeb87c1bf7169adf845fe2316baa2f46a",
+    "apps/ios/Tests/VoiceDraftVisualTests.swift": "e7a8a8ea2a434f2768b94451821676e5f21ad71a71fbd45a28767acf6ce79dc4",
+    "tests/voice-ending-drafts.test.ts": "1c248419ba5bdd8693d2290e702cb7cfc563e5a0b7f06b38f0da47c7da6a9652",
+    "scripts/openapi.ts": "2225996fc8d4e11c15a9940fce264f3daa56ed9aa114639603efff0073736927",
+    "docs/openapi.json": "92113250d808162da935e0598ac5afcda74ef4ad0e057e3157a649a2ff02c3e5"
+  }
+}

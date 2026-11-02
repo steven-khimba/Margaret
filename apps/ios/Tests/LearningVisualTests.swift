@@ -4,6 +4,40 @@ import XCTest
 @testable import Margaret
 
 @MainActor final class LearningVisualTests: XCTestCase {
+  func testForgetMemoriesControlStates() async throws {
+    for _ in 0..<40 where UIApplication.shared.connectedScenes.isEmpty {
+      try await Task.sleep(for: .milliseconds(100))
+    }
+    let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.first as? UIWindowScene)
+    let previous = scene.windows.first(where: \.isKeyWindow)
+    let window = UIWindow(windowScene: scene)
+    window.frame = scene.coordinateSpace.bounds
+    window.makeKeyAndVisible()
+    defer {
+      window.isHidden = true
+      previous?.makeKey()
+    }
+    for dark in [false, true] {
+      for large in [false, true] {
+        for state in ["ready", "busy", "error", "complete"] {
+          let model = ForgetMemoriesModel(api: DocumentAPI { _, _, _, _, _ in Data() })
+          model.busy = state == "busy"
+          model.forgotten = state == "complete"
+          if state == "error" {
+            model.error =
+              "Couldn’t confirm that memories were forgotten. Try again to retry safely."
+          }
+          window.overrideUserInterfaceStyle = dark ? .dark : .light
+          window.rootViewController = UIHostingController(
+            rootView: VStack(spacing: 0) {
+              MargaretHeader(title: "Settings")
+              MargaretPage { ForgetMemoriesControl(model: model, business: "Fixture business") }
+            }.environment(\.dynamicTypeSize, large ? .accessibility5 : .large))
+          try await image(window, name: "Forget \(state) \(dark) \(large)")
+        }
+      }
+    }
+  }
   func testLearningScreensInLightDarkAndAccessibility() async throws {
     for dark in [false, true] {
       for large in [false, true] {
@@ -21,19 +55,16 @@ import XCTest
     window.overrideUserInterfaceStyle = dark ? .dark : .light
     let size: DynamicTypeSize = large ? .accessibility5 : .large
     window.rootViewController = UIHostingController(
-      rootView: LearningView(workspace: store).environment(\.dynamicTypeSize, size))
+      rootView: ForgetMemoriesControl(
+        model: ForgetMemoriesModel(api: DocumentAPI { _, _, _, _, _ in Data() }),
+        business: "Fixture business"
+      ).environment(\.dynamicTypeSize, size))
     window.makeKeyAndVisible()
     defer {
       window.isHidden = true
       previous?.makeKey()
     }
-    try await image(window, name: "Learning \(dark) \(large)")
-    window.rootViewController = UIHostingController(
-      rootView: LearningChatView(
-        session: session, context: LearningSelection(customerId: "customer-a"),
-        label: "Fixture customer · North site"
-      ).environment(\.dynamicTypeSize, size))
-    try await image(window, name: "Conversation \(dark) \(large)")
+    try await image(window, name: "Forget memories \(dark) \(large)")
     try await captureCalling(window, dark: dark, large: large, size: size)
     let job = Job(
       id: "fixture-job", title: "Fixture work", customer: "Fixture customer", site: "North site",

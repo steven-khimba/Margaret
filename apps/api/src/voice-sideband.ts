@@ -26,15 +26,24 @@ export async function attachVoiceTranscript(
   transcript: VoiceTranscript,
   changed: () => Promise<void>,
 ) {
-  const response = await fetch(
-    "https://api.openai.com/v1/live/sessions/" +
-      encodeURIComponent(providerId) +
-      "/attach",
-    {
-      headers: { Authorization: "Bearer " + key, Upgrade: "websocket" },
-      signal: AbortSignal.timeout(10000),
-    },
-  );
+  const deadline = new AbortController();
+  const timeout = setTimeout(() => deadline.abort(), 10000);
+  let response: Response;
+  try {
+    response = await fetch(
+      "https://api.openai.com/v1/live/sessions/" +
+        encodeURIComponent(providerId) +
+        "/attach",
+      {
+        headers: { Authorization: "Bearer " + key, Upgrade: "websocket" },
+        signal: deadline.signal,
+      },
+    );
+  } finally {
+    // The deadline covers the handshake only. Aborting an upgraded fetch also
+    // closes its WebSocket, losing the rest of the call and finalisation event.
+    clearTimeout(timeout);
+  }
   if (response.status !== 101 || !("webSocket" in response)) {
     throw new Error("Voice transcript attachment unavailable");
   }

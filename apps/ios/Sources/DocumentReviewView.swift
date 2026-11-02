@@ -8,7 +8,6 @@ struct DocumentReviewView: View {
   @State private var history: [DocumentHistory] = []
   @State private var editor: DocumentEditorItem?
   @State private var preview: DocumentPDFItem?
-  @State private var style = false
   @State private var credit = false
   @State private var copying = false
   @State private var nextDocument: DocumentIdentity?
@@ -23,12 +22,6 @@ struct DocumentReviewView: View {
           DocumentReviewContents(document: document, api: workspace.api)
           if document.status == "draft" { draftActions(document) }
           if document.status == "approved" { approvedActions(document) }
-          Button(
-            document.status == "approved" ? "Open original PDF" : "Preview draft PDF",
-            systemImage: "doc.richtext"
-          ) {
-            Task { await openPDF() }
-          }.buttonStyle(MargaretButtonStyle(primary: false, outlined: true)).disabled(busy)
           if document.status == "approved" {
             MargaretSection(title: "Approval record") {
               Text("Approved by \(document.approvedBy ?? "owner") · \(document.approvedAt ?? "")")
@@ -50,17 +43,9 @@ struct DocumentReviewView: View {
             }
           }
         }
-        if let error { MargaretFeedback(text: error) }
+        if document == nil, let error { MargaretFeedback(text: error) }
       }
-      if let document, document.status == "draft" {
-        MargaretBottomAction {
-          Button {
-            Task { await approve(document) }
-          } label: {
-            MargaretActionLabel(title: "Approve & create fixed PDF", busy: busy)
-          }.disabled(busy || !workspace.owner || !document.templateConfirmed)
-        }
-      }
+      if let document { actions(document) }
     }
     .foregroundStyle(MargaretTheme.ink).tint(MargaretTheme.ink).background(MargaretTheme.ground)
     .toolbar(.hidden, for: .navigationBar)
@@ -86,10 +71,26 @@ struct DocumentReviewView: View {
         }
       }
     }
-    .sheet(isPresented: $style) {
-      NavigationStack {
-        DocumentTemplateView(workspace: workspace, documentID: documentID) { preference in
-          Task { await applyStyle(preference) }
+  }
+  private func actions(_ document: CommercialDocument) -> some View {
+    MargaretBottomAction {
+      VStack(alignment: .leading, spacing: 12) {
+        if let error { MargaretFeedback(text: error) }
+        Button(
+          document.status == "approved" ? "View original PDF" : "View draft PDF",
+          systemImage: "doc.richtext"
+        ) {
+          Task { await openPDF() }
+        }
+        .buttonStyle(
+          MargaretButtonStyle(
+            primary: document.status != "draft", outlined: document.status == "draft")
+        )
+        .accessibilityIdentifier("document-view-pdf")
+        .disabled(busy)
+        if document.status == "draft" {
+          Button("Approve document") { Task { await approve(document) } }
+            .disabled(busy || !workspace.owner || !document.templateConfirmed)
         }
       }
     }
@@ -130,12 +131,8 @@ struct DocumentReviewView: View {
   private func draftActions(_ document: CommercialDocument) -> some View {
     VStack(alignment: .leading, spacing: 16) {
       if !document.templateConfirmed {
-        MargaretFeedback(
-          text: "Your first PDF: preview the layout and choose ‘Use this style’ before approval.")
-      }
-      if workspace.owner {
-        Button("Customize PDF style") { style = true }
-          .buttonStyle(MargaretButtonStyle(primary: false, outlined: true))
+        Text("Confirm your PDF style in Settings before approval.")
+          .font(.footnote).foregroundStyle(MargaretTheme.muted)
       }
       if document.snapshot.kind != "credit_note" {
         Button("Edit draft") { edit(document) }.buttonStyle(MargaretButtonStyle(primary: false))
@@ -167,18 +164,6 @@ struct DocumentReviewView: View {
       document = try await workspace.api.request("api/documents/\(documentID)")
       history = try await workspace.api.request("api/documents/\(documentID)/history")
       try await workspace.settings()
-    }
-  }
-  private func applyStyle(_ preference: DocumentPreference) async {
-    await perform {
-      guard let document, document.status == "draft", document.snapshot.kind != "credit_note",
-        let job = jobs.first(where: { $0.id == document.snapshot.context.jobId }),
-        let profile = workspace.profile
-      else { throw DocumentFailure.changed }
-      var input = DocumentWrite(
-        document: document, profile: profile, context: try DocumentContext(job: job))
-      input.templateId = preference.template.id
-      self.document = try await workspace.save(input, editing: document)
     }
   }
   private func approve(_ current: CommercialDocument) async {
@@ -257,6 +242,10 @@ struct DocumentReviewContents: View {
       MargaretSection(title: "From") {
         Text(snapshot.seller.legalName)
         Text(snapshot.seller.address)
+        if !snapshot.seller.displayContact.isEmpty { Text(snapshot.seller.displayContact) }
+        if snapshot.seller.vatStatus == "registered" {
+          Text("VAT: " + snapshot.seller.vatNumber)
+        }
         if !snapshot.seller.paymentDetails.isEmpty { Text(snapshot.seller.paymentDetails) }
         Text(
           snapshot.template.customized

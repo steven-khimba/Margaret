@@ -28,6 +28,7 @@ export async function saveDocumentProfile(
       fail(409, "Business details changed. Reload before saving");
     }
     const saved = documentProfile.parse({
+      ...current,
       ...input,
       version: current.version + 1,
     });

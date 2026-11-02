@@ -44,3 +44,29 @@ import XCTest
       key: "stable-operation")
   }
 }
+
+@MainActor extension LearningTests {
+  func testForgetMemoriesRetainsOperationAfterAnUncertainReply() async throws {
+    var operations: [String] = []
+    var attempt = 0
+    let model = ForgetMemoriesModel(
+      api: DocumentAPI { path, method, data, _, _ in
+        XCTAssertEqual(path, "api/learning/forget")
+        XCTAssertEqual(method, "POST")
+        let input = try JSONDecoder().decode([String: String].self, from: XCTUnwrap(data))
+        operations.append(try XCTUnwrap(input["operation"]))
+        attempt += 1
+        if attempt == 1 { throw URLError(.networkConnectionLost) }
+        return Data(#"{"ok":true,"forgotten":3}"#.utf8)
+      })
+    await model.forget()
+    XCTAssertNotNil(model.error)
+    XCTAssertFalse(model.forgotten)
+    await model.forget()
+    XCTAssertNil(model.error)
+    XCTAssertTrue(model.forgotten)
+    XCTAssertEqual(operations[0], operations[1])
+    await model.forget()
+    XCTAssertNotEqual(operations[1], operations[2])
+  }
+}

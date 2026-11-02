@@ -1,8 +1,10 @@
+import { noteVoiceInstructions, noteVoiceTool } from "./voice-note-config";
 import {
   documentVoiceInstructions,
   documentVoiceTools,
 } from "./voice-document-config";
 import { voiceWelcome } from "./voice-welcome";
+import { callEndingInstructions, endCallTool } from "./voice-ending-config";
 import {
   checkedEircodeInstructions,
   eircodeSpeechInstructions,
@@ -26,7 +28,13 @@ export function voiceSessionConfig(
   codeCapture = false,
   welcome = voiceWelcome(Date.now()),
   commercialDocuments = false,
+  endCall = false,
+  automaticDocumentDrafts = false,
+  noteManagement = false,
 ) {
+  const documentFlow = commercialDocuments
+    ? documentVoiceInstructions(automaticDocumentDrafts)
+    : "";
   const addressFlow = addressLookup
     ? addressInstructions
     : "Ask whether the caller knows the customer's Eircode and full address. This app version cannot look up addresses. Use only the address provided by the caller, including their Eircode; never invent details. ";
@@ -61,14 +69,20 @@ export function voiceSessionConfig(
       eircodeFlow +
       weatherFlow +
       (codeCapture ? codeCaptureInstructions : "") +
-      (commercialDocuments ? documentVoiceInstructions : "") +
+      documentFlow +
+      (noteManagement ? noteVoiceInstructions : "") +
+      (endCall ? callEndingInstructions : "") +
       "Business context: " +
       context,
     delegation: {
       type: "responses",
       responses: {
         model,
-        max_output_tokens: commercialDocuments ? 4000 : 700,
+        max_output_tokens: noteManagement
+          ? 8000
+          : commercialDocuments
+            ? 4000
+            : 700,
         parallel_tool_calls: false,
         tools: [
           {
@@ -115,7 +129,11 @@ export function voiceSessionConfig(
           ...(spokenEircode && addressLookup ? [eircodeCheckTool] : []),
           ...(weatherLookup ? [weatherTool] : []),
           ...(codeCapture ? codeCaptureTools : []),
-          ...(commercialDocuments ? documentVoiceTools : []),
+          ...(commercialDocuments
+            ? documentVoiceTools(automaticDocumentDrafts)
+            : []),
+          ...(endCall ? [endCallTool] : []),
+          ...(noteManagement ? [noteVoiceTool] : []),
           ...(addressLookup
             ? [
                 {
@@ -152,7 +170,9 @@ export function voiceSessionConfig(
           eircodeFlow +
           weatherFlow +
           (codeCapture ? codeCaptureInstructions : "") +
-          (commercialDocuments ? documentVoiceInstructions : "") +
+          documentFlow +
+          (noteManagement ? noteVoiceInstructions : "") +
+          (endCall ? callEndingInstructions : "") +
           "Business context: " +
           context,
       },

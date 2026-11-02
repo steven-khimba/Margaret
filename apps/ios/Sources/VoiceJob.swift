@@ -37,6 +37,8 @@ struct VoiceJobSubmission: Encodable {
 struct VoiceToolOutput: Encodable {
   let status: String
   var jobID: String?
+  var noteID: String?
+  var note: VoiceNoteRecord?
   var customer: String?
   var eircode: String?
   var address: String?
@@ -46,10 +48,11 @@ struct VoiceToolOutput: Encodable {
   var value: String?
   var captureID: String?
   enum CodingKeys: String, CodingKey {
-    case status, customer, eircode, address, weather, kind, value
+    case status, customer, eircode, address, weather, kind, value, note
     case captureID = "capture_id"
     case readBack = "read_back"
     case jobID = "job_id"
+    case noteID = "note_id"
   }
 }
 struct VoiceToolResult: Encodable {
@@ -75,6 +78,7 @@ struct VoiceWireEvent: Decodable, Sendable {
       let event = try? JSONDecoder().decode(Self.self, from: data),
       event.type == "session.started" || data.count <= 16_384
         || (data.count <= 32_768 && event.commercialCall != nil)
+        || (data.count <= 131_072 && event.noteCall != nil)
     else { return nil }
     return event
   }
