@@ -12,6 +12,7 @@ struct DocumentPDFView: View {
     VStack(spacing: 0) {
       MargaretHeader(title: "PDF preview", close: { dismiss() })
       NativeDocumentPDF(data: data)
+        .accessibilityIdentifier("document-pdf-view")
       if let error { MargaretFeedback(text: error).padding(MargaretTheme.margin) }
       MargaretBottomAction {
         Button("Export PDF", systemImage: "square.and.arrow.up") { exporting = true }

@@ -44,6 +44,13 @@ private func documentListData(_ customer: String) throws -> Data {
     } catch DocumentFailure.invalidPDF {}
     XCTAssertNotNil(PDFDocument(data: original))
   }
+  func testPDFVerificationRejectsUnreadablePDFWithValidHeader() async throws {
+    let api = DocumentAPI { _, _, _, _, _ in Data("%PDF-1.7\ntruncated".utf8) }
+    do {
+      _ = try await api.pdf("fixture")
+      XCTFail("Unreadable PDF accepted")
+    } catch DocumentFailure.invalidPDF {}
+  }
   func testCommercialCallsRequireCompletedItemsAndBoundArguments() throws {
     let arguments =
       #"{"kind":"invoice","workDescription":"Repair gate","notes":"","lines":["#

@@ -52,15 +52,19 @@ struct DocumentEditorView: View {
         }
         if input.kind != "invoice" { photoFields }
         textField("Notes and terms", text: $input.notes, multiline: true)
-        if let error { MargaretFeedback(text: error) }
       }
       .disabled(busy || unknown || uploading)
       MargaretBottomAction {
-        Button {
-          Task { await save() }
-        } label: {
-          MargaretActionLabel(title: unknown ? "Retry save safely" : "Save draft", busy: busy)
-        }.disabled(busy || uploading)
+        VStack(alignment: .leading, spacing: 12) {
+          if let error {
+            MargaretFeedback(text: error).accessibilityIdentifier("document-save-error")
+          }
+          Button {
+            Task { await save() }
+          } label: {
+            MargaretActionLabel(title: unknown ? "Retry save safely" : "Save draft", busy: busy)
+          }.disabled(busy || uploading)
+        }
       }
     }
     .tint(MargaretTheme.ink)
@@ -73,7 +77,8 @@ struct DocumentEditorView: View {
       textField("Customer billing address", text: $input.billToAddress, multiline: true)
       textField("Customer VAT number (optional)", text: $input.customerVatNumber)
       textField("Issue date · YYYY-MM-DD", text: $input.issueDate)
-      optionalDate("Supply date · YYYY-MM-DD", value: $input.supplyDate)
+      optionalDate(
+        "Supply date · YYYY-MM-DD (needed for invoice approval)", value: $input.supplyDate)
       optionalDate("Due date · YYYY-MM-DD (optional)", value: $input.dueDate)
       textField("Work to be done", text: $input.workDescription, multiline: true)
     }
@@ -131,14 +136,17 @@ struct DocumentEditorView: View {
     do {
       guard
         input.lines.allSatisfy({
-          !$0.description.isEmpty && !$0.quantity.isEmpty && !$0.unitPrice.isEmpty
+          !$0.description.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+            && !$0.quantity.isEmpty && !$0.unitPrice.isEmpty
         })
       else { throw DocumentFailure.incomplete }
-      let attempt = try JSONEncoder().encode(input)
+      let encoder = JSONEncoder()
+      encoder.outputFormatting = .sortedKeys
+      let attempt = try encoder.encode(input)
       if let lastAttempt, attempt != lastAttempt {
         input.operation = UUID().uuidString.lowercased()
       }
-      lastAttempt = try JSONEncoder().encode(input)
+      lastAttempt = try encoder.encode(input)
       submitted = true
       saved(try await workspace.save(input, editing: editing))
     } catch is CancellationError {} catch {

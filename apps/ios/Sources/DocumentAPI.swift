@@ -1,5 +1,6 @@
 import CryptoKit
 import Foundation
+import PDFKit
 
 /// One authenticated business, captured before a sheet opens. A response from an old
 /// account is rejected before it can update the next account's interface.
@@ -34,7 +35,9 @@ import Foundation
   }
   func pdf(_ path: String, hash: String? = nil, query: [URLQueryItem] = []) async throws -> Data {
     let data = try await raw(path, "GET", nil, "application/pdf", query)
-    guard data.count <= 1_250_000, data.starts(with: Data("%PDF-".utf8)) else {
+    guard data.count <= 1_250_000, data.starts(with: Data("%PDF-".utf8)),
+      let document = PDFDocument(data: data), document.pageCount > 0
+    else {
       throw DocumentFailure.invalidPDF
     }
     if let hash {

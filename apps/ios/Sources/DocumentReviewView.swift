@@ -23,12 +23,6 @@ struct DocumentReviewView: View {
           DocumentReviewContents(document: document, api: workspace.api)
           if document.status == "draft" { draftActions(document) }
           if document.status == "approved" { approvedActions(document) }
-          Button(
-            document.status == "approved" ? "Open original PDF" : "Preview draft PDF",
-            systemImage: "doc.richtext"
-          ) {
-            Task { await openPDF() }
-          }.buttonStyle(MargaretButtonStyle(primary: false, outlined: true)).disabled(busy)
           if document.status == "approved" {
             MargaretSection(title: "Approval record") {
               Text("Approved by \(document.approvedBy ?? "owner") · \(document.approvedAt ?? "")")
@@ -50,17 +44,9 @@ struct DocumentReviewView: View {
             }
           }
         }
-        if let error { MargaretFeedback(text: error) }
+        if document == nil, let error { MargaretFeedback(text: error) }
       }
-      if let document, document.status == "draft" {
-        MargaretBottomAction {
-          Button {
-            Task { await approve(document) }
-          } label: {
-            MargaretActionLabel(title: "Approve & create fixed PDF", busy: busy)
-          }.disabled(busy || !workspace.owner || !document.templateConfirmed)
-        }
-      }
+      if let document { actions(document) }
     }
     .foregroundStyle(MargaretTheme.ink).tint(MargaretTheme.ink).background(MargaretTheme.ground)
     .toolbar(.hidden, for: .navigationBar)
@@ -90,6 +76,29 @@ struct DocumentReviewView: View {
       NavigationStack {
         DocumentTemplateView(workspace: workspace, documentID: documentID) { preference in
           Task { await applyStyle(preference) }
+        }
+      }
+    }
+  }
+  private func actions(_ document: CommercialDocument) -> some View {
+    MargaretBottomAction {
+      VStack(alignment: .leading, spacing: 12) {
+        if let error { MargaretFeedback(text: error) }
+        Button(
+          document.status == "approved" ? "View original PDF" : "View draft PDF",
+          systemImage: "doc.richtext"
+        ) {
+          Task { await openPDF() }
+        }
+        .buttonStyle(
+          MargaretButtonStyle(
+            primary: document.status != "draft", outlined: document.status == "draft")
+        )
+        .accessibilityIdentifier("document-view-pdf")
+        .disabled(busy)
+        if document.status == "draft" {
+          Button("Approve document") { Task { await approve(document) } }
+            .disabled(busy || !workspace.owner || !document.templateConfirmed)
         }
       }
     }

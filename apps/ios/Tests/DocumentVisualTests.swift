@@ -119,6 +119,9 @@ import XCTest
   private func capture<V: View>(
     _ view: V, name: String, dark: Bool, large: Bool, keyboard: Bool = false
   ) async throws {
+    for _ in 0..<40 where UIApplication.shared.connectedScenes.isEmpty {
+      try await Task.sleep(for: .milliseconds(100))
+    }
     let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.first as? UIWindowScene)
     let original = scene.windows.first(where: \.isKeyWindow)
     let window = UIWindow(windowScene: scene)
