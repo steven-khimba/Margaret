@@ -4,11 +4,13 @@ Current candidate: **0.1.0 (12)**, bundle **ie.margaret.app**, Apple team **Q7B7
 
 On 1 November 2026, builds **2, 3, 4 and 5** were expired at the user’s request. Build 6 was the only verified active TestFlight build before this upload; it has not been expired by the build 7 release. Apple retains expired build records. Evidence: `artifacts/releases/testflight-older-builds-expired.jpg`; receipt: `artifacts/releases/testflight-older-builds-expired.json`.
 
-## Build 12 — preparing internal beta
+## Build 12 — uploaded; group assignment pending
 
 The user requested commit, push and TestFlight distribution on 2 November 2026, after disclosure of the simulator audio handoff timeout. Build 12 removes the pre-call setup screen, adds direct ringing, moves microphone/camera permissions into sign-in, and keeps job calls pinned to their customer context. [What to Test](release-notes/0.1.0-12.md).
 
-The local gate passed 119 tests and 65 guard assertions; all 10 browser journeys and both native UI journeys passed. The native suite recorded 46 passing tests and one Core Audio handoff timeout. The failing test remains enabled. Physical-device audio acceptance is outstanding. Distribution is pending; a successful archive or upload is not tester-group acceptance.
+The local gate passed 119 tests and 65 guard assertions; all 10 browser journeys and both native UI journeys passed. The native suite recorded 46 passing tests and one Core Audio handoff timeout. The failing test remains enabled. Physical-device audio acceptance is outstanding. Apple accepted build **0.1.0 (12)** at **00:28:02 UTC on 2 November 2026**, with `EXPORT SUCCEEDED`. **Do not upload build 12 again.** App Store Connect processing, saved testing notes and assignment to **Margaret Internal** are not yet verified: browser access reports that local browser use is disabled in Work settings. The upload does not establish tester availability.
+
+Source **9a099bd** is committed and pushed; all three GitHub CI jobs passed. The signed archive embeds the live HTTPS origin, native Apple entitlement, camera/microphone purpose strings and privacy resources, and excludes both debug overrides. The matching customer-isolation API is live as Worker **990414a1-5a2e-49e1-a6fe-8c03ec7f11e6**, with automatic learning and text generation disabled. Live TLS, asset hash, health and anonymous API denial passed; the separate marketing render/calculator/pilot checks passed. [Release receipt](../artifacts/releases/testflight-build-12.json).
 
 ## Build 11 — distributed to Margaret Internal
 

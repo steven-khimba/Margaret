@@ -1,0 +1,31 @@
+{
+  "date": "2026-11-02T00:28:33.261Z",
+  "sourceCommit": "9a099bd3087d93db607db68bd228575ff543acb1",
+  "origin": "https://margaret-api.stevenkearney.workers.dev",
+  "tlsVerified": true,
+  "assetSha256": "8d44e9fb59a27576ba32b64270d6f573912fdde5fff6922137652dc96e52c3de",
+  "assetMatchesFrozenSource": true,
+  "checks": [
+    {
+      "path": "/health",
+      "status": 200
+    },
+    {
+      "path": "/api/jobs",
+      "status": 401
+    },
+    {
+      "path": "/api/customers",
+      "status": 401
+    },
+    {
+      "path": "/api/learning/settings",
+      "status": 401
+    }
+  ],
+  "workerVersion": "990414a1-5a2e-49e1-a6fe-8c03ec7f11e6",
+  "automaticLearning": false,
+  "textGeneration": false,
+  "voiceEnabled": true,
+  "authenticatedLiveWorkflowVerified": false
+}

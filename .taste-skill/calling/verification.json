@@ -71,5 +71,13 @@
     "callPermissionFailureBundle": "/tmp/margaret-calling-denied-visuals.xcresult"
   },
   "boundary": "No physical iPhone is connected. No live provider call or TestFlight upload was performed in this change. Photo capture and upload are separate from this permission setup.",
-  "remaining": "The native ringback-to-audio SDP handoff test times out in iOS 27 Simulator Core Audio/HAL. The failing test remains enabled."
+  "remaining": "The native ringback-to-audio SDP handoff test times out in iOS 27 Simulator Core Audio/HAL. The failing test remains enabled.",
+  "internalBetaFollowup": {
+    "sourceCommit": "9a099bd3087d93db607db68bd228575ff543acb1",
+    "appleUploadAccepted": "2026-11-02T00:28:02Z",
+    "build": "0.1.0 (12)",
+    "githubNativeTestsPassed": 47,
+    "receipt": "artifacts/releases/testflight-build-12.json",
+    "groupAssignmentVerified": false
+  }
 }

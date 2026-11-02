@@ -1,0 +1,74 @@
+{
+  "version": "0.1.0",
+  "build": "12",
+  "bundleId": "ie.margaret.app",
+  "appStoreId": "6829481757",
+  "team": "Q7B779J9VA",
+  "sourceCommit": "9a099bd3087d93db607db68bd228575ff543acb1",
+  "archivePath": "apps/ios/.build/releases/Margaret-0.1.0-12.xcarchive",
+  "archiveVerified": true,
+  "embeddedServiceUrl": "https://margaret-api.stevenkearney.workers.dev",
+  "binarySha256": "482273eb50a7e810cb9be0b385dc6ffceb92a0c8241bb4451bf29d008fceac44",
+  "sourceArchive": "apps/ios/.build/releases/Margaret-0.1.0-12-source.tar.gz",
+  "sourceArchiveSha256": "f1c20ec96c9e9ef6aaab98a884fbc87c2aa5b9420008a3eda409cd192f478ea3",
+  "debugAuthOverrideExcluded": true,
+  "debugPermissionOverrideExcluded": true,
+  "nativeAppleEntitlement": true,
+  "cameraPurposePresent": true,
+  "microphonePurposePresent": true,
+  "nativeWebRTCIncluded": true,
+  "signedProfileName": "iOS Team Provisioning Profile: ie.margaret.app",
+  "uploadStatus": "Apple upload accepted; processing/group assignment not yet verified",
+  "group": "Margaret Internal",
+  "groupId": "d9a82dd1-e6c1-42bb-8ac0-819f9fad1347",
+  "physicalDeviceVerified": false,
+  "knownFailure": "Native ringback-to-WebRTC handoff test times out in iOS 27 Simulator Core Audio; test remains enabled.",
+  "checks": {
+    "repositoryTests": 119,
+    "guards": 65,
+    "browserJourneys": 10,
+    "nativeUnitPassed": 46,
+    "nativeUnitFailed": 1,
+    "nativeUIJourneys": 2,
+    "notePreservationJourney": "passed",
+    "nativeLint": "passed",
+    "auditVulnerabilities": 0,
+    "workerDryRun": "passed"
+  },
+  "uploadedAtUTC": "2026-11-02T00:28:02Z",
+  "uploadLog": "/tmp/margaret-testflight12-upload.log",
+  "uploadWarning": "WebRTC framework dSYM missing for UUID 4C4C44C9-5555-3144-A158-0FFC46D0DB1C; Apple accepted the package.",
+  "githubCI": {
+    "sourceCommit": "9a099bd3087d93db607db68bd228575ff543acb1",
+    "conclusion": "success",
+    "jobs": ["ios", "browser", "web-and-api"],
+    "url": "https://github.com/steven-khimba/Margaret/actions/runs/41366990488",
+    "nativeUnitTestsPassed": 47,
+    "nativeUnitTestsFailed": 0
+  },
+  "workerDeployment": {
+    "version": "990414a1-5a2e-49e1-a6fe-8c03ec7f11e6",
+    "evidence": "artifacts/releases/cloudflare-build-12-live.json",
+    "automaticLearning": false,
+    "textGeneration": false
+  },
+  "distributionVerified": false,
+  "distributionBlocker": "App Store Connect browser control reports: Local browser use is disabled in Work settings.",
+  "betaNotes": "docs/release-notes/0.1.0-12.md",
+  "notesSaved": false,
+  "sourceFrozenAt": "/tmp/margaret-testflight-12-source",
+  "marketingSmoke": {
+    "passed": true,
+    "evidence": [
+      "artifacts/releases/build12-marketing-desktop.png",
+      "artifacts/releases/build12-marketing-mobile.png"
+    ],
+    "checks": [
+      "TLS",
+      "render",
+      "calculator",
+      "pilot status",
+      "private API denial"
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 # Native calling
 
-## Unreleased direct-call flow — 2 November 2026
+## Direct-call flow — build 12, uploaded 2 November 2026
 
 The home **Call Margaret** button opens the call immediately and starts local ringback, with no customer-picker or **Start call** page. A job has its own **Call about this job** action; the call captures that job's customer ID and context version, and displays the pinned customer/job label. Home calls use business context without customer records.
 
@@ -8,7 +8,7 @@ After authentication, a native introduction requests microphone access, then cam
 
 Ringback stops on cancellation, failure or the handoff to WebRTC. WebRTC owns its media audio-session activation and teardown; the application owns only the ringback playback lease. Customer memory policy and the server's fixed call context remain authoritative.
 
-The first-run microphone/camera approval journey and the job-call/context/settings-sheet journey pass on the simulator. The native ringback-to-audio handshake test currently stalls inside the iOS 27 simulator's Core Audio driver; this failure remains in the test suite. This working-tree change is not release-verified or uploaded to TestFlight. See the [verification receipt and screenshots](../.taste-skill/calling/verification.json).
+The first-run microphone/camera approval journey and the job-call/context/settings-sheet journey pass on the simulator. The native ringback-to-audio handshake test currently stalls inside the iOS 27 simulator's Core Audio driver; this failure remains in the test suite. Build 12 has been accepted for upload by Apple; TestFlight processing and group assignment remain unverified. All source-commit GitHub CI jobs passed; the local iOS 27 simulator failure and physical-device limitation remain recorded. See the [verification receipt and screenshots](../.taste-skill/calling/verification.json).
 
 ## Released state
 

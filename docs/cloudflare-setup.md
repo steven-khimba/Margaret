@@ -4,6 +4,12 @@ Status: **Cloudflare-only backend deployed; Apple provider configured; successfu
 
 The application origin is <https://margaret-api.stevenkearney.workers.dev>. The marketing Worker at <https://margaret.khimba.ai> remains separate and has no business database binding.
 
+## Build 12 matching API — 2 November 2026
+
+Worker **990414a1-5a2e-49e1-a6fe-8c03ec7f11e6** deploys the checked customer-isolation and upgrade fixes from commit **9a099bd**, matching the build 12 client. Private workspace migrations advance lazily through the tested forward migration path. No live customer workspace or provider mutation was performed to smoke-test the deployment. Automatic learning and text generation remain disabled; existing voice configuration is retained.
+
+The frozen-source asset SHA-256 matches the live HTTPS JavaScript. Health returns 200; anonymous jobs, customers and learning-settings routes return 401/no-store. The separate marketing page rendered, its calculator returned the expected total, and its pilot/private-API checks passed. Authenticated live account and physical-iPhone acceptance remain separate. [Receipt](../artifacts/releases/cloudflare-build-12-live.json).
+
 ## Native Apple sign-in backend deployed — 1 November 2026
 
 Worker version `200de03f-4020-4560-a9ec-43b5aca9bfec` now accepts Apple's native iOS bundle audience `ie.margaret.app` alongside the existing web Services ID. Better Auth continues to verify Apple's signature, issuer, time claims and nonce. Existing web Apple redirects remain valid; no database migration, credential change or business-storage change was required.
