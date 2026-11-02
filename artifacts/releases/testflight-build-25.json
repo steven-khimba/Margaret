@@ -1,0 +1,102 @@
+{
+  "sourceCommit": "1914a60d928bb19134c4c981deabb8a7dcd6c18c",
+  "version": "0.1.0",
+  "build": "25",
+  "bundleId": "ie.margaret.app",
+  "binarySha256": "b0f3df7452944be36c6a18768310fac352b022b9b5c57c6be356b4b60f005c9f",
+  "signatureVerified": true,
+  "appleEntitlement": true,
+  "privacyManifest": true,
+  "debugAuthOverrideExcluded": true,
+  "serviceUrl": "https://margaret-api.stevenkearney.workers.dev",
+  "sourceFilesVerified": 596,
+  "sourceManifest": "artifacts/releases/testflight-build-25-source.json",
+  "archivePath": "apps/ios/.build/releases/Margaret-0.1.0-25.xcarchive",
+  "mergedPullRequest": "https://github.com/steven-khimba/Margaret/pull/1",
+  "iosBuildPolicy": "All native builds, tests, archive and signing ran locally only. No GitHub Actions or Xcode Cloud iOS builds.",
+  "nativeTests": {
+    "passed": true,
+    "uniqueTests": 218,
+    "initialPassed": 217,
+    "initialFailures": 1,
+    "failure": "Notebook visual test crashed with signal kill.",
+    "recoveryPassed": 1,
+    "recoverySourceUnchanged": true,
+    "initialResult": "/tmp/margaret-release25-native.xcresult",
+    "recoveryResult": "/tmp/margaret-release25-recovery.xcresult",
+    "diagnostics": "After all tests finished, the separate stalled simctl diagnose child was stopped; Xcode retained the failed test and finalized the original result bundle.",
+    "summaries": "artifacts/reviews/build-25-2026-11-02"
+  },
+  "nativeInteractions": {
+    "uniqueJourneysPassed": 2,
+    "businessDetailsSaveReopen": true,
+    "forgetMemoriesConfirmationCancelSuccess": true,
+    "darkMaximumTextRepeatPassed": true,
+    "result": "/tmp/margaret-release25-dark.xcresult"
+  },
+  "visualReview": {
+    "lightDarkAccessibility": true,
+    "directory": "artifacts/reviews/build-25-2026-11-02",
+    "featureReviews": [
+      "docs/reviews/2026-11-02-business-profile.md",
+      "docs/reviews/2026-11-02-forget-memories.md",
+      "docs/reviews/2026-11-02-call-notes.md",
+      "docs/reviews/2026-11-02-voice-goodbye-drafts.md"
+    ]
+  },
+  "checks": {
+    "passed": true,
+    "repositoryTests": 231,
+    "files": 54,
+    "guards": 65,
+    "browserJourneys": 15,
+    "auditVulnerabilities": 0,
+    "workerDryRunPassed": true,
+    "nativeLintPassed": true,
+    "logs": {
+      "repository": "/tmp/margaret-release25-check.log",
+      "browser": "/tmp/margaret-release25-e2e.log",
+      "audit": "/tmp/margaret-release25-audit.log",
+      "workerDryRun": "/tmp/margaret-release25-worker-dryrun.log",
+      "nativeLint": "/tmp/margaret-release25-swiftlint.log"
+    },
+    "githubRuns": [
+      "https://github.com/steven-khimba/Margaret/actions/runs/41540387244",
+      "https://github.com/steven-khimba/Margaret/actions/runs/41540357640",
+      "https://github.com/steven-khimba/Margaret/actions/runs/41541570405"
+    ],
+    "githubWebApiBrowserPassed": true,
+    "mergedMainWebApiBrowserPassed": true
+  },
+  "backendDeploymentRequired": true,
+  "backendReceipt": "artifacts/releases/cloudflare-build-25-live.json",
+  "workerVersion": "38e6aeef-33a9-468c-ac0c-2994922a8939",
+  "uploaded": true,
+  "uploadAcceptedAtUTC": "2026-11-02T23:01:37.779Z",
+  "exportSucceeded": true,
+  "doNotUploadBuildAgain": true,
+  "uploadLog": "/tmp/margaret-release25-upload.log",
+  "uploadWarning": "Existing WebRTC framework dSYM is missing; framework crash symbolication is limited.",
+  "physicalDeviceVerified": false,
+  "liveGoodbyePlaybackVerified": false,
+  "targetInternalGroup": "Margaret Internal",
+  "distributionVerified": true,
+  "betaNotes": "docs/release-notes/0.1.0-25.md",
+  "processingVerified": true,
+  "testingNotesSaved": true,
+  "testflightStatus": "Testing \u2014 Margaret Internal",
+  "portalVerifiedAtUTC": "2026-11-02T23:05:50Z",
+  "buildId": "04bcd5ed-74bd-47a7-af76-524200fa3325",
+  "distributionBrowser": "Chrome via Codex browser tools",
+  "internalGroup": {
+    "id": "d9a82dd1-e6c1-42bb-8ac0-819f9fad1347",
+    "name": "Margaret Internal",
+    "testers": 1,
+    "newTestersAdded": false,
+    "permissionsChanged": false
+  },
+  "distributionEvidence": [
+    "artifacts/releases/testflight-build-25-distributed.png",
+    "artifacts/releases/testflight-build-25-group-and-notes.png"
+  ]
+}
