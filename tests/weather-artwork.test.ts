@@ -49,12 +49,44 @@ describe("Shared weather artwork", () => {
       channels: 4,
     });
     expect(decoded.data).toEqual(Buffer.from(renderWeatherPixels(request)));
-    // Across the time boundary there is no rectangular sky-colour jump.
-    const row = 152;
+    // Compare the local average against the same photographed sky under each
+    // condition. Cloud texture can have sharp edges; the forecast blend cannot.
+    const clear = renderWeatherPixels({
+      ...request,
+      periods: request.periods.map((period) => ({
+        ...period,
+        precipitationChance: 0,
+      })),
+    });
+    const rainy = renderWeatherPixels({
+      ...request,
+      periods: request.periods.map((period) => ({
+        ...period,
+        precipitationChance: 1,
+      })),
+    });
+    const average = (pixels: Uint8Array, x: number) => {
+      let sum = 0;
+      for (let y = 140; y < 165; y++) {
+        for (let column = x - 3; column <= x + 3; column++) {
+          sum += pixels[(y * 480 + column) * 4] ?? 0;
+        }
+      }
+      return sum / 175;
+    };
+    const ratios: number[] = [];
     for (let x = 210; x < 270; x++) {
-      const current = decoded.data[(row * 480 + x) * 4] ?? 0;
-      const previous = decoded.data[(row * 480 + x - 1) * 4] ?? 0;
-      expect(Math.abs(current - previous)).toBeLessThanOrEqual(1);
+      ratios.push(
+        (average(decoded.data, x) - average(clear, x)) /
+          (average(rainy, x) - average(clear, x)),
+      );
+    }
+    expect(ratios[0]).toBeLessThan(0.1);
+    expect(ratios.at(-1)).toBeGreaterThan(0.8);
+    for (let index = 1; index < ratios.length; index++) {
+      expect(
+        Math.abs((ratios[index] ?? 0) - (ratios[index - 1] ?? 0)),
+      ).toBeLessThan(0.05);
     }
     expect((await weatherArtwork(request)).data).toBe(result.data);
     expect(
