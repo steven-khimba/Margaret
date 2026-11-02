@@ -1,0 +1,100 @@
+{
+  "sourceCommit": "4404c2ccfe1b0a0cea643e0f96703d09e1881029",
+  "workerVersion": "a1b81b2c-c0ec-4e3c-b550-aa5ebab40863",
+  "origin": "https://margaret-api.stevenkearney.workers.dev",
+  "verifiedAtUTC": "2026-11-02T17:23:07.588392+00:00",
+  "tlsVerified": true,
+  "routes": [
+    {
+      "path": "/",
+      "method": "GET",
+      "status": 200,
+      "expected": 200,
+      "noStore": false
+    },
+    {
+      "path": "/health",
+      "method": "GET",
+      "status": 200,
+      "expected": 200,
+      "noStore": false
+    },
+    {
+      "path": "/api/jobs",
+      "method": "GET",
+      "status": 401,
+      "expected": 401,
+      "noStore": true
+    },
+    {
+      "path": "/api/customers",
+      "method": "GET",
+      "status": 401,
+      "expected": 401,
+      "noStore": true
+    },
+    {
+      "path": "/api/learning/settings",
+      "method": "GET",
+      "status": 401,
+      "expected": 401,
+      "noStore": true
+    },
+    {
+      "path": "/api/documents",
+      "method": "GET",
+      "status": 401,
+      "expected": 401,
+      "noStore": true
+    },
+    {
+      "path": "/api/weather/background",
+      "method": "POST",
+      "status": 401,
+      "expected": 401,
+      "noStore": true
+    }
+  ],
+  "assets": [
+    {
+      "path": "/assets/index-DJ1u9QhG.js",
+      "sha256": "26721fc6a2de8037af7a8b1e98b46bcaf04845390f1c672f0e8bce159c72be63",
+      "matchesLocal": true
+    },
+    {
+      "path": "/assets/index-BNd1ppW0.css",
+      "sha256": "8006ea37c70639abda22973c4d1fe244202d939ba6b1e899df76df67a67d8a5b",
+      "matchesLocal": true
+    }
+  ],
+  "databaseReset": false,
+  "credentialsChanged": false,
+  "liveVoiceEnabled": true,
+  "automaticLearningEnabled": false,
+  "assistantTextEnabled": false,
+  "authenticatedLiveProviderAcceptanceVerified": false,
+  "publicSite": {
+    "origin": "https://margaret.khimba.ai",
+    "tlsVerified": true,
+    "privateApiStatus": 503,
+    "developmentAccountExposed": false,
+    "rendered": true,
+    "calculator": {
+      "days": 2,
+      "dailyPriceEuros": 250,
+      "result": "\u20ac500.00",
+      "updateConfirmed": true
+    },
+    "pilotPageVerified": true,
+    "evidence": "artifacts/releases/cloudflare-build-18-calculator.jpg"
+  },
+  "renderedSignIn": true,
+  "renderEvidence": "artifacts/releases/cloudflare-build-18-rendered.jpg",
+  "publicProviderCheck": {
+    "latitude": 53.37,
+    "longitude": -6.1809,
+    "coordinatesMatched": true,
+    "periods": 89,
+    "privateCustomerDataUsed": false
+  }
+}

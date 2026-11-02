@@ -2,9 +2,19 @@
 
 Build policy: **iOS builds, simulator tests, archives and signing run locally only.** Do not build iOS on GitHub Actions or Xcode Cloud. GitHub runs the web/API and browser checks; release receipts retain local native verification and signing evidence.
 
-Current candidate: **0.1.0 (17)**, bundle **ie.margaret.app**, Apple team **Q7B779J9VA**.
+Current candidate: **0.1.0 (18)**, bundle **ie.margaret.app**, Apple team **Q7B779J9VA**.
 
 On 1 November 2026, builds **2, 3, 4 and 5** were expired at the user’s request. Build 6 was the only verified active TestFlight build before this upload; it has not been expired by the build 7 release. Apple retains expired build records. Evidence: `artifacts/releases/testflight-older-builds-expired.jpg`; receipt: `artifacts/releases/testflight-older-builds-expired.json`.
+
+## Build 18 — distributed to Margaret Internal
+
+Build **0.1.0 (18)** shares forecasts across approximately **10 km-wide cells** in both directions. Latitude-adjusted longitude spacing keeps the cells comparable in size. The 30-minute device cache and full-job weather windows stay unchanged. Older builds retain their existing grid during the update. [Review](reviews/2026-11-02-build-18.md); [What to Test](release-notes/0.1.0-18.md).
+
+Source **4404c2c** is committed and pushed. The frozen source passed **179 repository tests, 65 guard assertions, 11 browser journeys and all 176 local native tests**, native lint, zero audit vulnerabilities and a Worker dry run. All 144 weather screenshots match build 17's reviewed matrix. Both [GitHub web/API and browser checks](https://github.com/steven-khimba/Margaret/actions/runs/41490165425) passed. Every iOS test, archive and signing step ran locally.
+
+The matching API is live as Worker **a1b81b2c-c0ec-4e3c-b550-aa5ebab40863**. HTTPS, rendered sign-in, exact assets, private-route denial and marketing calculator/pilot checks passed. A public-area MET Norway request returned the expected new grid coordinates. No schema, credentials or feature flags changed. [Live receipt](../artifacts/releases/cloudflare-build-18-live.json).
+
+The locally signed archive embeds the live service origin; version, signature, Apple entitlement, privacy metadata and debug-override exclusion are verified. Apple accepted the upload at **17:28:04 UTC on 2 November 2026**, with `EXPORT SUCCEEDED`. **Do not upload build 18 again.** Processing is complete, testing notes show **Saved**, and App Store Connect shows **Build 18 — Testing — Margaret Internal**, with the existing **one tester**, verified at **17:32 UTC**. No testers or permissions were added. The existing WebRTC dSYM warning limits framework crash symbolication. Physical-device weather/cache acceptance remains unverified. [Release receipt](../artifacts/releases/testflight-build-18.json).
 
 ## Build 17 — distributed to Margaret Internal
 

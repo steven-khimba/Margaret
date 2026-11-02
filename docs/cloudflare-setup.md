@@ -4,6 +4,12 @@ Status: **Cloudflare-only backend deployed; Apple provider configured; successfu
 
 The application origin is <https://margaret-api.stevenkearney.workers.dev>. The marketing Worker at <https://margaret.khimba.ai> remains separate and has no business database binding.
 
+## Build 18 weather areas — 2 November 2026
+
+Worker **a1b81b2c-c0ec-4e3c-b550-aa5ebab40863** serves commit **4404c2c**, matching TestFlight **0.1.0 (18)**. New clients request approximately 10 km-wide forecast cells with latitude-adjusted longitude spacing. Older clients retain their original grid, preserving installed coordinate validation. The device's 30-minute cache, job time windows and hourly provider reservations stay unchanged. No schema, credentials or feature flags changed.
+
+The frozen source passed 179 repository tests, 65 guard assertions, 11 browser journeys, audit and Worker dry run. Live TLS, rendered sign-in, exact asset hashes and anonymous API denial passed. The separate marketing calculator confirmed **2 × €250 = €500.00**, its pilot page rendered and the public business API remained unavailable (503). A direct MET Norway request for a public grid point returned matching coordinates and 89 periods; authenticated customer-workspace and physical-device acceptance remain unverified. [Receipt](../artifacts/releases/cloudflare-build-18-live.json).
+
 ## Build 17 weather visibility — 2 November 2026
 
 Worker **652cfcf7-b83c-412c-866a-353a587936b8** serves commit **774a535**, matching TestFlight **0.1.0 (17)**. Shared weather PNGs have clearer sky colours, cloud silhouettes and rain strokes while retaining feathered time transitions. The native client caches forecasts and artwork for 30 minutes on the device. No schema, credentials or feature flags changed.
