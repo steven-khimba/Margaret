@@ -48,7 +48,7 @@ import XCTest
     XCTAssertTrue(feedback.isHittable)
     capture(app, name: "Visible document validation \(large ? "large" : "regular")")
     let type = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Estimate")).firstMatch
-    reveal(type, in: app)
+    revealDocumentField(type, app: app)
     type.tap()
     app.buttons["Invoice"].tap()
     fillDocumentField("Description", value: "Garden work", app: app)
@@ -102,11 +102,33 @@ import XCTest
         format: "elementType == %d OR elementType == %d",
         XCUIElement.ElementType.textField.rawValue, XCUIElement.ElementType.textView.rawValue)
     ).firstMatch
-    reveal(field, in: app)
+    revealDocumentField(field, app: app)
     XCTAssertTrue(field.isHittable)
     field.tap()
     field.typeText(value)
     XCTAssertFalse(app.staticTexts["Fill in each line’s description, quantity and price."].exists)
     XCTAssertTrue(field.isHittable, "The active field must stay visible above the keyboard")
+  }
+
+  private func revealDocumentField(_ field: XCUIElement, app: XCUIApplication) {
+    if app.keyboards.firstMatch.exists && app.buttons["keyboard-dismiss"].isHittable {
+      app.buttons["keyboard-dismiss"].tap()
+    }
+    let scroll = app.scrollViews.firstMatch
+    for _ in 0..<32 {
+      let frame = scroll.frame
+      let top = frame.minY + 12
+      let bottom = frame.maxY - 20
+      if field.exists && field.isHittable
+        && field.frame.minY >= top && field.frame.maxY <= bottom { return }
+      let origin = app.coordinate(withNormalizedOffset: .zero)
+      let downward = field.exists && field.frame.minY < top
+      let start = downward ? top + 12 : bottom - 12
+      let end = downward ? bottom - 12 : top + 12
+      origin.withOffset(CGVector(dx: frame.minX + 12, dy: start)).press(
+        forDuration: 0.05,
+        thenDragTo: origin.withOffset(CGVector(dx: frame.minX + 12, dy: end)))
+    }
+    XCTFail("Document field must be fully visible before editing")
   }
 }
