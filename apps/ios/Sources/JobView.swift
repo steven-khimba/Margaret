@@ -11,6 +11,7 @@ struct JobView: View {
   @State private var showCustomerLink = false
   @State private var showAddress = false
   @State private var showSchedule = false
+  @State private var archiving: JobArchiveModel
   @State var customerExpanded = false
   private struct JobCall: Identifiable {
     let id = UUID()
@@ -20,11 +21,19 @@ struct JobView: View {
   private struct NoteEditor: Identifiable { let id = UUID() }
   @State private var activeCall: JobCall?
   @State private var activeEditor: NoteEditor?
-  @ScaledMetric(relativeTo: .body) private var detailIconWidth: CGFloat = 22
   @Environment(\.dismiss) private var dismiss
-  @Environment(\.dynamicTypeSize) private var typeSize
 
-  private var currentJob: Job { store.jobs.first { $0.id == job.id } ?? job }
+  init(store: MargaretStore, job: Job, customerExpanded: Bool = false) {
+    self.store = store
+    self.job = job
+    _customerExpanded = State(initialValue: customerExpanded)
+    _archiving = State(initialValue: JobArchiveModel(api: store.session.documentAPI()))
+  }
+  private var currentJob: Job { (store.jobs + store.archivedJobs).first { $0.id == job.id } ?? job }
+  private var office: Bool {
+    ["owner", "admin"].contains(
+      store.session.businesses.first { $0.id == store.session.businessID }?.role ?? "")
+  }
   private var context: NoteDraftContext? {
     guard let customerId = currentJob.customerID, let version = currentJob.contextVersion else {
       return nil
@@ -61,31 +70,23 @@ struct JobView: View {
   var body: some View {
     VStack(spacing: 0) {
       MargaretHeader(
-        title: "Job", back: { dismiss() }, busy: loading,
+        title: currentJob.isArchived ? "Archived job" : "Job", back: { dismiss() },
+        disabled: archiving.busy, busy: loading,
         activityLabel: "Getting your notes")
       MargaretPage {
-        jobSummary(expanded: customerExpanded)
-        .background {
-          GeometryReader { visible in
-            // Lay out the sky at the expanded size; the visible panel only crops it.
-            jobSummary(expanded: true)
-              .hidden().accessibilityHidden(true)
-              .fixedSize(horizontal: false, vertical: true)
-              .background {
-                JobWeatherView(
-                  job: currentJob, store: store.weather, visibleHeight: visible.size.height)
-              }
+        JobSummaryView(
+          job: currentJob, weather: store.weather, expanded: $customerExpanded,
+          customer: { showCustomerLink = true }, address: { showAddress = true },
+          schedule: { showSchedule = true })
+        if !currentJob.isArchived {
+          Button("Call Margaret", systemImage: "phone") {
+            var api = store.session.voiceAPI()
+            api.context = .job(currentJob)
+            activeCall = JobCall(api: api, label: "\(currentJob.customer) · \(currentJob.title)")
           }
+          .accessibilityIdentifier("call-about-job")
+          .buttonStyle(MargaretButtonStyle(primary: false, outlined: true))
         }
-        .clipShape(RoundedRectangle(cornerRadius: MargaretTheme.fieldRadius))
-        .accessibilityElement(children: .contain)
-        Button("Call Margaret", systemImage: "phone") {
-          var api = store.session.voiceAPI()
-          api.context = .job(currentJob)
-          activeCall = JobCall(api: api, label: "\(currentJob.customer) · \(currentJob.title)")
-        }
-        .accessibilityIdentifier("call-about-job")
-        .buttonStyle(MargaretButtonStyle(primary: false, outlined: true))
         if store.session.businesses.first(where: { $0.id == store.session.businessID })?.role
           != "crew" {
           NavigationLink("Documents") { DocumentsView(store: store, job: currentJob) }
@@ -118,17 +119,27 @@ struct JobView: View {
           }
         }
         if let warning = store.memory.storageWarning { MargaretFeedback(text: warning) }
+        if office, !currentJob.isArchived {
+          JobArchiveControl(model: archiving, job: currentJob, changed: archiveChanged)
+        }
       }
+      .disabled(archiving.busy)
       MargaretBottomAction {
-        VStack(alignment: .leading, spacing: 12) {
-          if hasDraft {
-            Text("You have an unfinished note.")
-              .font(.callout).foregroundStyle(MargaretTheme.muted)
+        if currentJob.isArchived {
+          if office {
+            JobArchiveControl(model: archiving, job: currentJob, changed: archiveChanged)
           }
-          Button(hasDraft ? "Continue note" : "Add note", systemImage: "square.and.pencil") {
-            activeEditor = NoteEditor()
+        } else {
+          VStack(alignment: .leading, spacing: 12) {
+            if hasDraft {
+              Text("You have an unfinished note.")
+                .font(.callout).foregroundStyle(MargaretTheme.muted)
+            }
+            Button(hasDraft ? "Continue note" : "Add note", systemImage: "square.and.pencil") {
+              activeEditor = NoteEditor()
+            }
+            .accessibilityIdentifier("open-note-editor")
           }
-          .accessibilityIdentifier("open-note-editor")
         }
       }
     }
@@ -138,7 +149,8 @@ struct JobView: View {
       item: $activeCall, onDismiss: { Task { await load() } },
       content: { snapshot in
         CallView(api: snapshot.api, contextLabel: snapshot.label)
-      })
+      }
+    )
     .toolbar(.hidden, for: .navigationBar)
     .sheet(isPresented: $showSchedule) {
       JobScheduleView(store: store, job: currentJob).presentationDetents([.large])
@@ -172,71 +184,9 @@ struct JobView: View {
     }
   }
 
-  private func jobSummary(expanded: Bool) -> some View {
-    VStack(alignment: .leading, spacing: 18) {
-      Text(currentJob.title).font(.title.weight(.semibold))
-        .accessibilityAddTraits(.isHeader)
-        .accessibilityValue(store.weather.accessibilitySummary(for: currentJob))
-        .padding(.horizontal, 16).padding(.top, 20).padding(.trailing, 36)
-      jobDetails(expanded: expanded)
-    }
+  private func archiveChanged(_ saved: Job) {
+    store.applyArchiveChange(saved)
+    dismiss()
   }
 
-  private func jobDetails(expanded: Bool) -> some View {
-    VStack(alignment: .leading, spacing: 0) {
-      detailRow(
-        "Customer and address", icon: "person", identifier: "job-customer-disclosure",
-        label: "Customer and address", chevron: expanded ? "chevron.up" : "chevron.down"
-      ) { customerExpanded.toggle() }
-      .accessibilityValue(expanded ? "Expanded" : "Collapsed")
-      .accessibilityHint(
-        expanded ? "Hide customer and job address" : "Show customer and job address")
-      if expanded {
-        detailRow(
-          currentJob.customer, icon: "person", identifier: "job-customer",
-          label: "Customer: \(currentJob.customer)"
-        ) { showCustomerLink = true }
-        detailRow(
-          currentJob.site.isEmpty ? "Add an address or Eircode" : currentJob.site,
-          icon: "mappin.and.ellipse", identifier: "job-address",
-          label:
-            "Job address: \(currentJob.site.isEmpty ? "Add an address or Eircode" : currentJob.site)"
-        ) { showAddress = true }
-      }
-      let plannedTime =
-        currentJob.plannedLabel
-        ?? "Add a date and time"
-      detailRow(
-        plannedTime, icon: "calendar", identifier: "job-schedule",
-        label: "Planned time: \(plannedTime)"
-      ) { showSchedule = true }
-    }
-
-    .accessibilityElement(children: .contain)
-  }
-
-  private func detailRow(
-    _ value: String, icon: String, identifier: String, label: String,
-    chevron: String = "chevron.right",
-    action: @escaping () -> Void
-  ) -> some View {
-    Button(action: action) {
-      HStack(alignment: .firstTextBaseline, spacing: 14) {
-        if !typeSize.isAccessibilitySize {
-          Image(systemName: icon).foregroundStyle(MargaretTheme.muted)
-            .frame(width: detailIconWidth).accessibilityHidden(true)
-        }
-        Text(value).frame(maxWidth: .infinity, alignment: .leading)
-          .fixedSize(horizontal: false, vertical: true)
-        Image(systemName: chevron).font(.callout)
-          .foregroundStyle(MargaretTheme.muted).accessibilityHidden(true)
-      }
-      .padding(16)
-      .frame(minHeight: MargaretTheme.controlHeight)
-      .contentShape(Rectangle())
-    }
-    .buttonStyle(.plain)
-    .accessibilityIdentifier(identifier)
-    .accessibilityLabel(label)
-  }
 }

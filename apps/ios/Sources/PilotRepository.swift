@@ -12,6 +12,8 @@ struct Job: Codable, Identifiable, Sendable, Hashable {
   var scheduledAt: String?
   var timeZone: String?
   var durationMinutes: Int?
+  var archivedAt: String?
+  var isArchived: Bool { archivedAt != nil }
   var plannedEnd: Date? {
     guard let date = plannedDate, let durationMinutes, (1...1440).contains(durationMinutes) else {
       return nil
@@ -38,6 +40,7 @@ struct Job: Codable, Identifiable, Sendable, Hashable {
     case durationMinutes = "duration_minutes"
     case customerID = "customer_id"
     case contextVersion = "context_version"
+    case archivedAt = "archived_at"
   }
 }
 struct SiteNote: Codable, Identifiable, Sendable {

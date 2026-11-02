@@ -11,6 +11,7 @@ export const jobRecord = z.object({
   time_zone: z.string().optional(),
   duration_minutes: z.number().int().min(1).max(1440).nullable().optional(),
   status: z.string(),
+  archived_at: z.iso.datetime().nullable().optional(),
   version: z.number().int(),
   email: z.string().optional(),
   published_quote_id: z.string().nullable().optional(),

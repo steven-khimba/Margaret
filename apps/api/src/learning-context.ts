@@ -141,7 +141,7 @@ export async function selectedContext(
     ? (
         await tx.query(
           "SELECT id,title,customer,status,site FROM jobs WHERE business_id=$1 AND customer_id=$2" +
-            (scope.job_id ? " AND id=$3" : "") +
+            (scope.job_id ? " AND id=$3" : " AND archived_at IS NULL") +
             " ORDER BY created_at DESC LIMIT 10",
           scope.job_id
             ? [p.businessId, scope.customer_id, scope.job_id]

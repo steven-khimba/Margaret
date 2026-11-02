@@ -441,3 +441,17 @@ h1,
 .shell main:has(> .learning-panel) > header h1 {
   font-size: 24px;
 }
+
+.job-archive-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.job-archive-actions button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--ground);
+}
+.job-archive-panel {
+  margin-top: 24px;
+}

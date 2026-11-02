@@ -52,6 +52,8 @@ struct HomeView: View {
           }
           if store.session.businesses.first(where: { $0.id == store.session.businessID })?.role
             != "crew" {
+            NavigationLink("Archived jobs") { ArchivedJobsView(store: store) }
+              .buttonStyle(MargaretButtonStyle(primary: false, outlined: true))
             NavigationLink("Documents") { DocumentsView(store: store) }
               .buttonStyle(MargaretButtonStyle(primary: false, outlined: true))
           }

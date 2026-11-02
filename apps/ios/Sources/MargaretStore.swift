@@ -14,6 +14,8 @@ private struct JobDetail: Decodable {
 
 @MainActor @Observable final class MargaretStore {
   var jobs: [Job] = []
+  var archivedJobs: [Job] = []
+  var archiveRevision = 0
   var error: String?
   var loading = false
   private(set) var savingNoteIDs: Set<String> = []
@@ -42,11 +44,13 @@ private struct JobDetail: Decodable {
   var modeDescription: String { "Gmail access is read-only. Accounting is not connected." }
   private struct Workspace: Decodable { let jobs: [Job] }
   func refresh() async {
+    let revision = archiveRevision
     loading = true
     error = nil
     defer { loading = false }
     do {
       let workspace: Workspace = try await session.request("api/bootstrap")
+      guard archiveRevision == revision else { return }
       jobs = workspace.jobs
     } catch { self.error = error.localizedDescription }
   }
