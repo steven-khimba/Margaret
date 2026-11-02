@@ -35,11 +35,13 @@ export type VoiceAnswer = {
 };
 export class VoiceCalls {
   private queue: Promise<void> = Promise.resolve();
+  private readonly monthlyStartCap: number;
   constructor(
     private readonly storage: VoiceStorage,
     private readonly config: {
       key?: string | undefined;
       enabled?: string | undefined;
+      monthlyStartCap?: string | undefined;
       reasoningModel?: string | undefined;
       now?: () => number;
       fetch?: typeof fetch;
@@ -49,7 +51,15 @@ export class VoiceCalls {
         operation: string,
       ) => Promise<void>;
     },
-  ) {}
+  ) {
+    this.monthlyStartCap = z.coerce
+      .number()
+      .int()
+      .min(1)
+      .max(1000)
+      .catch(10)
+      .parse(config.monthlyStartCap);
+  }
   get available() {
     return this.config.enabled === "true" && !!this.config.key;
   }
@@ -151,7 +161,7 @@ export class VoiceCalls {
       if (state.calls.some((call) => call.stage !== "ended")) {
         fail(409, "A call is already open. End it before calling again.");
       }
-      if (state.starts >= 10) {
+      if (state.starts >= this.monthlyStartCap) {
         fail(403, "The pilot calling allowance has been reached.");
       }
       const created = this.now();
@@ -177,12 +187,14 @@ export class VoiceCalls {
     let result: { session: { id: string }; transport: { sdp: string } };
     let rejected = false;
     let knownProvider: string | undefined;
+    const deadline = new AbortController();
+    const timeout = setTimeout(() => deadline.abort(), 25_000);
     try {
       const response = await (this.config.fetch ?? fetch)(
         "https://api.openai.com/v1/live/sessions",
         {
           method: "POST",
-          signal: AbortSignal.timeout(25_000),
+          signal: deadline.signal,
           headers: {
             Authorization: `Bearer ${this.config.key}`,
             "Content-Type": "application/json",
@@ -267,6 +279,9 @@ export class VoiceCalls {
         503,
         "The call could not be connected. No automatic retry was made.",
       );
+    } finally {
+      // Completed requests must not keep their old object alive until the deadline.
+      clearTimeout(timeout);
     }
     // Attach before the SDP answer reaches the client. Failure leaves the saved
     // transcript incomplete, so this call cannot activate learned preferences.
@@ -338,14 +353,21 @@ export class VoiceCalls {
       // Creation is still pending, or its outcome is unknown. Its result/alarm will reconcile it.
       return { ended: false };
     }
-    const response = await (this.config.fetch ?? fetch)(
-      `https://api.openai.com/v1/live/sessions/${encodeURIComponent(call.provider)}/hangup`,
-      {
-        method: "POST",
-        signal: AbortSignal.timeout(15_000),
-        headers: { Authorization: `Bearer ${this.config.key}` },
-      },
-    ).catch(() => undefined);
+    const deadline = new AbortController();
+    const timeout = setTimeout(() => deadline.abort(), 15_000);
+    let response: Response | undefined;
+    try {
+      response = await (this.config.fetch ?? fetch)(
+        `https://api.openai.com/v1/live/sessions/${encodeURIComponent(call.provider)}/hangup`,
+        {
+          method: "POST",
+          signal: deadline.signal,
+          headers: { Authorization: `Bearer ${this.config.key}` },
+        },
+      ).catch(() => undefined);
+    } finally {
+      clearTimeout(timeout);
+    }
     if (!response || (!response.ok && response.status !== 404)) {
       await this.storage.schedule(this.now() + 30_000);
       fail(

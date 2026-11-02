@@ -2,9 +2,15 @@
 
 Build policy: **iOS builds, simulator tests, archives and signing run locally only.** Do not build iOS on GitHub Actions or Xcode Cloud. GitHub runs the web/API and browser checks; release receipts retain local native verification and signing evidence.
 
-Current candidate: **0.1.0 (21)**, bundle **ie.margaret.app**, Apple team **Q7B779J9VA**.
+Current candidate: **0.1.0 (22)**, bundle **ie.margaret.app**, Apple team **Q7B779J9VA**.
 
 On 1 November 2026, builds **2, 3, 4 and 5** were expired at the user’s request. Build 6 was the only verified active TestFlight build before this upload; it has not been expired by the build 7 release. Apple retains expired build records. Evidence: `artifacts/releases/testflight-older-builds-expired.jpg`; receipt: `artifacts/releases/testflight-older-builds-expired.json`.
+
+## Build 22 — release in progress
+
+Build **0.1.0 (22)** keeps the job weather image at a stable size when Customer and address expands or collapses. Its warning badge follows the visible panel edge. [What to Test](release-notes/0.1.0-22.md).
+
+The pilot calling allowance is already **100 starts per business per UTC calendar month** on Worker **86daa021-fa3d-4376-8aa7-22afa1cfa76d**, with existing usage retained. Provider deadlines are released when requests finish, while timeout and unknown-outcome protections remain in place. [Live service receipt](../artifacts/releases/cloudflare-voice-allowance-live.json).
 
 ## Build 21 — distributed to Margaret Internal
 

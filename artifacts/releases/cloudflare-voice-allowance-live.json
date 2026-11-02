@@ -1,0 +1,133 @@
+{
+  "change": "Configurable monthly pilot call-start allowance and completed provider-request timer cleanup",
+  "sourceBaseCommit": "cae12aeb5a805a0190aa2d2db6e18daf9b9df271",
+  "sourceIncludesUncommittedChanges": true,
+  "sourceFiles": [
+    {
+      "path": "apps/api/src/voice-calls.ts",
+      "sha256": "7dd62b35d0df00809c14739d45db0dd353158dae19966900729167cecbb7d561"
+    },
+    {
+      "path": "apps/api/src/worker-env.ts",
+      "sha256": "da4eb21f629e24777335c7eeab27aab8d9a3ff0181d7e6eea23913c9f4dab0b2"
+    },
+    {
+      "path": "apps/api/src/workspace-object.ts",
+      "sha256": "b8031ffecf0320a01bf476023493da462a27ee3e154a29fc96e6bf00fcb8fdc2"
+    },
+    {
+      "path": "apps/api/wrangler.jsonc",
+      "sha256": "755d2ca7ce4167e074cee721b3a98212096559993bc623f9639648a48c67e7bc"
+    }
+  ],
+  "apiPatchSha256": "33c41b33ef473120677933b7a8285cc3df656e2d837ac3bc70b873ce19f44c13",
+  "workerVersion": "86daa021-fa3d-4376-8aa7-22afa1cfa76d",
+  "deploymentId": "c7ce4e8d-c034-4a62-9cdf-a44dad4c884b",
+  "deployedAtUTC": "2026-11-02T20:36:57.28289Z",
+  "trafficPercentage": 100,
+  "monthlyStartCap": 100,
+  "previousMonthlyStartCap": 10,
+  "usageReset": false,
+  "databaseSchemaChanged": false,
+  "credentialsChanged": false,
+  "liveVoiceEnabled": true,
+  "automaticLearningEnabled": false,
+  "assistantTextEnabled": false,
+  "nativeBuildUploaded": false,
+  "providerRequestDeadlines": {
+    "startMilliseconds": 25000,
+    "hangupMilliseconds": 15000,
+    "clearedAfterCompletion": true
+  },
+  "checks": {
+    "repository": {
+      "passed": true,
+      "tests": 213,
+      "files": 47,
+      "guards": 65,
+      "log": "/tmp/margaret-voice-allowance-check.log"
+    },
+    "browser": {
+      "passed": true,
+      "journeys": 14,
+      "log": "/tmp/margaret-voice-allowance-e2e.log"
+    },
+    "focusedVoice": {
+      "passed": true,
+      "tests": 21,
+      "provider": "mocked",
+      "includesWorkerd": true,
+      "log": "/tmp/margaret-voice-allowance-verified-focused.log"
+    },
+    "audit": {
+      "passed": true,
+      "vulnerabilities": 0
+    },
+    "workerDryRun": {
+      "passed": true,
+      "log": "/tmp/margaret-voice-allowance-dry-run.log"
+    }
+  },
+  "live": {
+    "origin": "https://margaret-api.stevenkearney.workers.dev",
+    "verifiedAtUTC": "2026-11-02T20:37:09.871Z",
+    "tlsVerified": true,
+    "routes": [
+      {
+        "path": "/",
+        "method": "GET",
+        "status": 200,
+        "noStore": false
+      },
+      {
+        "path": "/health",
+        "method": "GET",
+        "status": 200,
+        "noStore": false
+      },
+      {
+        "path": "/api/jobs",
+        "method": "GET",
+        "status": 401,
+        "noStore": true
+      },
+      {
+        "path": "/api/voice",
+        "method": "GET",
+        "status": 401,
+        "noStore": true
+      },
+      {
+        "path": "/api/voice/sessions",
+        "method": "POST",
+        "status": 401,
+        "noStore": true
+      }
+    ],
+    "assets": [
+      {
+        "path": "/assets/index-N6WYtgTi.js",
+        "sha256": "25cc7b0979034702c851b69d0e2fa49b8b68563e4477f0c8df685042a2587018",
+        "matchesLocal": true
+      },
+      {
+        "path": "/assets/index-BNd1ppW0.css",
+        "sha256": "8006ea37c70639abda22973c4d1fe244202d939ba6b1e899df76df67a67d8a5b",
+        "matchesLocal": true
+      }
+    ],
+    "renderedSignInVerified": true,
+    "authenticatedLiveCallVerified": false
+  },
+  "publicSite": {
+    "origin": "https://margaret.khimba.ai",
+    "https": true,
+    "render": true,
+    "calculator": true,
+    "pilotStatus": true,
+    "privateApiDenied": true,
+    "pageErrors": 0
+  },
+  "renderedSignInScreenshot": "artifacts/releases/cloudflare-voice-allowance-sign-in.png",
+  "evidenceBoundary": "Live configuration, HTTPS, rendered sign-in, assets and anonymous API denial verified. Calls used mocked providers in local tests; physical-device and authenticated live-call acceptance remain user testing."
+}

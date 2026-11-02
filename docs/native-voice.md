@@ -1,5 +1,13 @@
 # Native calling
 
+## Pilot calling allowance
+
+`VOICE_MONTHLY_START_CAP` sets the maximum provider-start attempts per business per UTC calendar month. The production pilot uses **100** attempts to support device testing; an omitted or invalid setting falls back to **10**. Accepted values are integers from 1 to 1000.
+
+Every new attempt reserves one start before contacting the provider, including attempts that later fail or have an unknown outcome. Replaying the same operation does not reserve another start. Usage persists across app restarts and Worker deployments, and resets when the UTC month changes. Increasing the configured cap preserves the recorded count and immediately permits attempts up to the new limit. The ten-minute deadline, single open call per business, authentication and unknown-outcome handling are unchanged. This server setting takes effect without a TestFlight update.
+
+Deployed on 2 November 2026 as Worker `86daa021-fa3d-4376-8aa7-22afa1cfa76d`, with the live cap verified at 100. Completed start and hangup requests now clear their timeout timers; stalled requests retain their 25-second/15-second deadlines and unknown-outcome handling. All 213 repository tests, 65 guard checks, 14 browser journeys, audit and Worker dry run passed. Local workerd tests cover business isolation and persistence after eviction with mocked provider success/failure. Live HTTPS, configuration, rendered sign-in, asset matching and anonymous API denial passed; a physical-device call remains user testing. See the [deployment receipt](../artifacts/releases/cloudflare-voice-allowance-live.json).
+
 ## Startup-event correction — build 15, distributed 2 November 2026
 
 Build 14's complete `session.started` message exceeds the native decoder's former 16,384-byte cutoff: an isolated provider call with all current capabilities returned 20,122 bytes before customer context. The decoder silently discarded it, leaving the call connecting, the audio controls disabled and the once-only welcome unsent. Startup alone now allows a bounded 512 KiB configuration envelope; tool and transcript events retain their 16 KiB limit. Binary and malformed events remain rejected. The regression fixture uses the complete server configuration and is checked against the current configuration by the repository suite.

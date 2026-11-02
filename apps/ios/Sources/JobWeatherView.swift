@@ -5,6 +5,7 @@ struct JobWeatherView: View {
   let job: Job
   let store: JobWeatherStore
   var compact = false
+  var visibleHeight: CGFloat?
   @Environment(\.scenePhase) private var phase
   private struct Request: Equatable {
     let key: JobWeatherKey
@@ -42,11 +43,13 @@ struct JobWeatherView: View {
       if job.plannedEnd == nil {
         Image(systemName: "clock.badge.questionmark")
           .font(.caption).foregroundStyle(MargaretTheme.muted)
-          .padding(10).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
+          .padding(10)
+          .frame(width: size.width, height: visibleHeight ?? size.height, alignment: .bottomTrailing)
       } else if !report.complete {
         Image(systemName: "questionmark.circle")
           .font(.title3).foregroundStyle(MargaretTheme.muted)
-          .padding(12).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
+          .padding(12)
+          .frame(width: size.width, height: visibleHeight ?? size.height, alignment: .bottomTrailing)
       }
     }
   }

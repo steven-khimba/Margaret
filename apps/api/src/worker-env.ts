@@ -27,6 +27,7 @@ export interface WorkerEnv {
   PUBLIC_URL: string;
   OPENAI_API_KEY?: string;
   ENABLE_LIVE?: string;
+  VOICE_MONTHLY_START_CAP?: string;
   ENABLE_ASSISTANT?: string;
   ENABLE_LEARNING?: string;
   LEARNING_MODE?: string;

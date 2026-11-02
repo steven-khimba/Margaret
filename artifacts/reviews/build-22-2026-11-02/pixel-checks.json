@@ -1,0 +1,26 @@
+[
+  {
+    "theme": "light",
+    "size": "regular",
+    "region": [24, 150, 416, 232],
+    "maximumChannelDifference": 1
+  },
+  {
+    "theme": "light",
+    "size": "accessibility",
+    "region": [24, 173, 416, 350],
+    "maximumChannelDifference": 1
+  },
+  {
+    "theme": "dark",
+    "size": "regular",
+    "region": [24, 150, 416, 232],
+    "maximumChannelDifference": 1
+  },
+  {
+    "theme": "dark",
+    "size": "accessibility",
+    "region": [24, 173, 416, 350],
+    "maximumChannelDifference": 1
+  }
+]

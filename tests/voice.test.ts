@@ -10,7 +10,10 @@ const providerReply = () =>
     session: { id: "live_test" },
     transport: { type: "webrtc", sdp: offer + "a=answer\r\n" },
   });
-function fixture(provider: typeof fetch = async () => providerReply()) {
+function fixture(
+  provider: typeof fetch = async () => providerReply(),
+  monthlyStartCap?: string,
+) {
   let state: unknown;
   let time = Date.parse("2026-11-01T12:00:00Z");
   const alarms: number[] = [];
@@ -26,12 +29,14 @@ function fixture(provider: typeof fetch = async () => providerReply()) {
   const config = {
     key: "fixture-key",
     enabled: "true",
+    monthlyStartCap,
     fetch: provider,
     now: () => time,
   };
   return {
     calls: new VoiceCalls(storage, config),
-    restart: () => new VoiceCalls(storage, config),
+    restart: (cap = monthlyStartCap) =>
+      new VoiceCalls(storage, { ...config, monthlyStartCap: cap }),
     advance: (ms: number) => {
       time += ms;
     },
@@ -147,6 +152,50 @@ describe("Bounded native voice calls", () => {
     expect(String(provider.mock.calls[1]?.[0])).toMatch(/\/hangup$/);
   });
 
+  it.each(["start", "hangup"] as const)(
+    "still aborts a stalled provider %s and preserves its unknown outcome",
+    async (stage) => {
+      vi.useFakeTimers();
+      try {
+        const provider = vi.fn<typeof fetch>(async (url, init) => {
+          if (stage === "hangup" && !String(url).endsWith("/hangup")) {
+            return providerReply();
+          }
+          return new Promise<Response>((_, reject) => {
+            init?.signal?.addEventListener("abort", () =>
+              reject(new Error("timed out")),
+            );
+          });
+        });
+        const f = fixture(provider);
+        const operation = crypto.randomUUID();
+        if (stage === "hangup") {
+          await f.calls.create("owner", operation, offer, "");
+        }
+        const pending =
+          stage === "start"
+            ? f.calls.create("owner", operation, offer, "")
+            : f.calls.stop("owner", operation);
+        const outcome = expect(pending).rejects.toThrow(
+          stage === "start"
+            ? "No automatic retry"
+            : "disconnect could not be confirmed",
+        );
+        await vi.waitFor(() =>
+          expect(provider).toHaveBeenCalledTimes(stage === "start" ? 1 : 2),
+        );
+        await vi.advanceTimersByTimeAsync(stage === "start" ? 25_000 : 15_000);
+        await outcome;
+        await expect(
+          f.restart().create("owner", crypto.randomUUID(), offer, ""),
+        ).rejects.toThrow("already open");
+        expect(vi.getTimerCount()).toBe(0);
+      } finally {
+        vi.useRealTimers();
+      }
+    },
+  );
+
   it("retries uncertain hangups through the alarm and blocks another call meanwhile", async () => {
     let rejectHangup = true;
     const provider = vi.fn<typeof fetch>(async (url) =>
@@ -205,6 +254,58 @@ describe("Bounded native voice calls", () => {
       /live_malformed\/hangup$/,
     );
   });
+
+  it("raises the monthly cap without resetting usage or counting replayed starts twice", async () => {
+    const provider = vi.fn<typeof fetch>(async (url) =>
+      String(url).endsWith("/hangup")
+        ? new Response(null, { status: 200 })
+        : providerReply(),
+    );
+    const f = fixture(provider);
+    for (let i = 0; i < 10; i += 1) {
+      const operation = crypto.randomUUID();
+      await f.calls.create("owner", operation, offer, "");
+      await f.calls.stop("owner", operation);
+    }
+    const calls = f.restart("12");
+    const operation = crypto.randomUUID();
+    const answer = await calls.create("owner", operation, offer, "");
+    expect(await calls.create("owner", operation, offer, "")).toEqual(answer);
+    await calls.stop("owner", operation);
+    const last = crypto.randomUUID();
+    await calls.create("owner", last, offer, "");
+    await calls.stop("owner", last);
+    await expect(
+      f.restart("12").create("owner", crypto.randomUUID(), offer, ""),
+    ).rejects.toThrow("allowance");
+    await expect(
+      f.restart("10").create("owner", crypto.randomUUID(), offer, ""),
+    ).rejects.toThrow("allowance");
+    expect(provider).toHaveBeenCalledTimes(24);
+    f.advance(30 * 86_400_000);
+    await expect(
+      f.restart("12").create("owner", crypto.randomUUID(), offer, ""),
+    ).resolves.toMatchObject({ operation: expect.any(String) });
+  });
+
+  it.each([undefined, "", "0", "-1", "10.5", "1001", "Infinity", "invalid"])(
+    "keeps the default bound for invalid setting %s and counts rejected attempts",
+    async (cap) => {
+      const provider = vi.fn<typeof fetch>(
+        async () => new Response(null, { status: 503 }),
+      );
+      const f = fixture(provider, cap);
+      for (let i = 0; i < 10; i += 1) {
+        await expect(
+          f.calls.create("owner", crypto.randomUUID(), offer, ""),
+        ).rejects.toThrow("could not be connected");
+      }
+      await expect(
+        f.restart().create("owner", crypto.randomUUID(), offer, ""),
+      ).rejects.toThrow("allowance");
+      expect(provider).toHaveBeenCalledTimes(10);
+    },
+  );
 
   it("reports unavailable without credentials and keeps voice routes authenticated and tenant-scoped", async () => {
     const f = await workspace();

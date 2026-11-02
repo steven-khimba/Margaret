@@ -64,14 +64,19 @@ struct JobView: View {
         title: "Job", back: { dismiss() }, busy: loading,
         activityLabel: "Getting your notes")
       MargaretPage {
-        VStack(alignment: .leading, spacing: 18) {
-          Text(currentJob.title).font(.title.weight(.semibold))
-            .accessibilityAddTraits(.isHeader)
-            .accessibilityValue(store.weather.accessibilitySummary(for: currentJob))
-            .padding(.horizontal, 16).padding(.top, 20).padding(.trailing, 36)
-          jobDetails
+        jobSummary(expanded: customerExpanded)
+        .background {
+          GeometryReader { visible in
+            // Lay out the sky at the expanded size; the visible panel only crops it.
+            jobSummary(expanded: true)
+              .hidden().accessibilityHidden(true)
+              .fixedSize(horizontal: false, vertical: true)
+              .background {
+                JobWeatherView(
+                  job: currentJob, store: store.weather, visibleHeight: visible.size.height)
+              }
+          }
         }
-        .background { JobWeatherView(job: currentJob, store: store.weather) }
         .clipShape(RoundedRectangle(cornerRadius: MargaretTheme.fieldRadius))
         .accessibilityElement(children: .contain)
         Button("Call Margaret", systemImage: "phone") {
@@ -165,16 +170,26 @@ struct JobView: View {
     }
   }
 
-  private var jobDetails: some View {
+  private func jobSummary(expanded: Bool) -> some View {
+    VStack(alignment: .leading, spacing: 18) {
+      Text(currentJob.title).font(.title.weight(.semibold))
+        .accessibilityAddTraits(.isHeader)
+        .accessibilityValue(store.weather.accessibilitySummary(for: currentJob))
+        .padding(.horizontal, 16).padding(.top, 20).padding(.trailing, 36)
+      jobDetails(expanded: expanded)
+    }
+  }
+
+  private func jobDetails(expanded: Bool) -> some View {
     VStack(alignment: .leading, spacing: 0) {
       detailRow(
         "Customer and address", icon: "person", identifier: "job-customer-disclosure",
-        label: "Customer and address", chevron: customerExpanded ? "chevron.up" : "chevron.down"
+        label: "Customer and address", chevron: expanded ? "chevron.up" : "chevron.down"
       ) { customerExpanded.toggle() }
-      .accessibilityValue(customerExpanded ? "Expanded" : "Collapsed")
+      .accessibilityValue(expanded ? "Expanded" : "Collapsed")
       .accessibilityHint(
-        customerExpanded ? "Hide customer and job address" : "Show customer and job address")
-      if customerExpanded {
+        expanded ? "Hide customer and job address" : "Show customer and job address")
+      if expanded {
         detailRow(
           currentJob.customer, icon: "person", identifier: "job-customer",
           label: "Customer: \(currentJob.customer)"

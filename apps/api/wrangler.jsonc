@@ -44,6 +44,7 @@
     "WEB_ORIGIN": "https://margaret-api.stevenkearney.workers.dev",
     "PUBLIC_URL": "https://margaret-api.stevenkearney.workers.dev",
     "ENABLE_LIVE": "true",
+    "VOICE_MONTHLY_START_CAP": "100",
     "ENABLE_ASSISTANT": "false",
     "ENABLE_LEARNING": "false",
     "LEARNING_MODE": "shadow",
