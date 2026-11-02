@@ -1,8 +1,20 @@
 # iOS TestFlight release
 
-Current candidate: **0.1.0 (12)**, bundle **ie.margaret.app**, Apple team **Q7B779J9VA**.
+Current candidate: **0.1.0 (13)**, bundle **ie.margaret.app**, Apple team **Q7B779J9VA**.
 
 On 1 November 2026, builds **2, 3, 4 and 5** were expired at the user’s request. Build 6 was the only verified active TestFlight build before this upload; it has not been expired by the build 7 release. Apple retains expired build records. Evidence: `artifacts/releases/testflight-older-builds-expired.jpg`; receipt: `artifacts/releases/testflight-older-builds-expired.json`.
+
+## Build 13 — distributed to Margaret Internal
+
+Build **0.1.0 (13)** adds the job notebook, call orb, Eircode/address lookup and Maps, planned job times, weather tools and spoken Eircode checking. The review fixed Reduce Motion wiring, expired forecast display, address-field synchronization, an unavailable symbol, concurrent forecast flooding and Worker-incompatible fetch settings. [Review](reviews/2026-11-02-build-13.md); [What to Test](release-notes/0.1.0-13.md).
+
+The weather provider is called at most once per area per hour for each business, shared across jobs. Area cells are 0.05 degrees (approximately 5 km north/south); forecasts and failed-attempt reservations survive object eviction in private business storage. Unknown precipitation percentages remain unknown. The cache contains no customer names, job identifiers or addresses.
+
+Source **3098fe0** is committed and pushed. Local verification passed **137 repository tests, 65 guard assertions, 10 browser journeys, six native UI journeys**, native lint, zero audit vulnerabilities and a Worker dry run. The complete earlier native pass recorded 82 tests; targeted final regressions cover the added address reload, request queue, hourly area matching, voice weather and actual rendered screens. The stronger permission-aware audio test also passes locally. The first CI run recorded a CoreAudio RPC timeout; verification commit **0b0273c** prepares simulator microphone permission and strengthens the test. Application sources are unchanged from the signed archive. All three CI jobs passed on verification commit **0b0273c**, including **84 native tests with zero failures** and the real-permission native handoff test. See the receipt for final CI results and preserved initial failures.
+
+The matching backend is live as Worker **1ec62217-624e-45f4-9e13-6ee206b7ee08**. Live TLS, matching asset hash, rendered sign-in page, health and anonymous private-API denial passed, as did the separate marketing renderer/calculator/pilot checks. Automatic learning and text generation remain disabled. A live provider smoke used a public Dublin area; route/storage/provider-response fixtures and simulator evidence do not establish authenticated production customer writes or physical iPhone voice acceptance.
+
+Apple accepted the signed archive at **11:18:57 UTC on 2 November 2026**, with `EXPORT SUCCEEDED`. Processing is complete and testing notes show **Saved**. **Do not upload build 13 again.** App Store Connect shows **Build 13 — Testing — Margaret Internal**, with the existing **one tester** and testing notes **Saved**. No testers or group permissions were added. Evidence: `artifacts/releases/testflight-build-13-distributed.png` and `testflight-build-13-notes-saved.png`. The existing third-party WebRTC dSYM warning remains; it limits framework crash symbolication. [Release receipt](../artifacts/releases/testflight-build-13.json); [live backend evidence](../artifacts/releases/cloudflare-build-13-live.json).
 
 ## Build 12 — distributed to Margaret Internal
 

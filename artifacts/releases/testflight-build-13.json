@@ -1,0 +1,91 @@
+{
+  "version": "0.1.0",
+  "build": "13",
+  "bundleId": "ie.margaret.app",
+  "appStoreId": "6829481757",
+  "team": "Q7B779J9VA",
+  "sourceCommit": "3098fe0288e48ad497e3a14fb239a036768df375",
+  "archivePath": "apps/ios/.build/releases/Margaret-0.1.0-13.xcarchive",
+  "archiveVerified": true,
+  "embeddedServiceUrl": "https://margaret-api.stevenkearney.workers.dev",
+  "binarySha256": "9fcf1ed7c177c1b2326923fb9257135d9543823157b592ec2669dc22ab332d04",
+  "sourceArchive": "apps/ios/.build/releases/Margaret-0.1.0-13-source.tar.gz",
+  "sourceArchiveSha256": "2babd7260df586158d987d74063eec5cc9b49da1f652880fb2106b981791abc5",
+  "debugAuthOverrideExcluded": true,
+  "debugPermissionOverrideExcluded": true,
+  "nativeAppleEntitlement": true,
+  "cameraPurposePresent": true,
+  "microphonePurposePresent": true,
+  "nativeWebRTCIncluded": true,
+  "signedProfileName": "iOS Team Provisioning Profile: ie.margaret.app",
+  "sourceFrozenAt": "/tmp/margaret-testflight-13-source",
+  "physicalDeviceVerified": false,
+  "uploadStatus": "Apple processing complete; Testing in Margaret Internal",
+  "checks": {
+    "repositoryTests": 137,
+    "guards": 65,
+    "browserJourneys": 10,
+    "fullNativeTests": 82,
+    "focusedFinalRegressions": "Passed; address reload, forecast expiry and concurrency, hourly area matching, voice weather and rendered screens",
+    "nativeUIJourneys": 6,
+    "nativeLint": "passed",
+    "auditVulnerabilities": 0,
+    "workerDryRun": "passed"
+  },
+  "review": "docs/reviews/2026-11-02-build-13.md",
+  "betaNotes": "docs/release-notes/0.1.0-13.md",
+  "hourlyWeatherCache": {
+    "policy": "One provider attempt per area per hour per business, shared across jobs",
+    "areaDegrees": 0.05,
+    "persistent": true,
+    "realWorkerEvictionTest": "passed"
+  },
+  "workerDeployment": {
+    "version": "1ec62217-624e-45f4-9e13-6ee206b7ee08",
+    "evidence": "artifacts/releases/cloudflare-build-13-live.json",
+    "automaticLearning": false,
+    "textGeneration": false
+  },
+  "marketingSmoke": {
+    "passed": true,
+    "evidence": [
+      "artifacts/releases/build13-marketing-desktop.png",
+      "artifacts/releases/build13-marketing-mobile.png"
+    ]
+  },
+  "backendRender": "artifacts/releases/build13-api-mobile.png",
+  "uploadedAtUTC": "2026-11-02T11:18:57Z",
+  "uploadLog": "/tmp/margaret-testflight13-upload.log",
+  "uploadWarning": "WebRTC framework dSYM missing for UUID 4C4C44C9-5555-3144-A158-0FFC46D0DB1C; Apple accepted the package. Framework crash symbolication is limited.",
+  "appleBuildId": "b6c358af-3857-46bd-a3d9-7c6e22f46d1f",
+  "processingComplete": true,
+  "notesSaved": true,
+  "group": "Margaret Internal",
+  "groupId": "d9a82dd1-e6c1-42bb-8ac0-819f9fad1347",
+  "testers": 1,
+  "distributionStatus": "Testing",
+  "distributionVerified": true,
+  "distributionVerifiedAtUTC": "2026-11-02T11:34:53.378811+00:00",
+  "evidence": [
+    "artifacts/releases/testflight-build-13-notes-saved.png",
+    "artifacts/releases/testflight-build-13-distributed.png"
+  ],
+  "verificationCommit": "0b0273c4cfb9da44adf19681e9544b80213dfb92",
+  "applicationSourcesUnchangedByCIFix": true,
+  "githubCI": {
+    "initial": {
+      "url": "https://github.com/steven-khimba/Margaret/actions/runs/41435122174",
+      "conclusion": "failure",
+      "nativeFailure": "CoreAudio RPC timeout in native ringback handoff; test remains enabled"
+    },
+    "final": {
+      "url": "https://github.com/steven-khimba/Margaret/actions/runs/41436805919",
+      "conclusion": "success",
+      "jobs": ["web-and-api", "browser", "ios"],
+      "verificationCommit": "0b0273c4cfb9da44adf19681e9544b80213dfb92",
+      "nativeUnitTestsPassed": 84,
+      "nativeUnitTestsFailed": 0,
+      "nativeRingbackHandoff": "passed with OS microphone permission granted"
+    }
+  }
+}
