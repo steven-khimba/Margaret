@@ -13,7 +13,6 @@ import {
   type Candidate,
 } from "../packages/domain/src/learning";
 import { cloudflareSchema } from "../packages/db/src/cloudflare-schema";
-import { learningMigration } from "../packages/db/src/workspace-migrations";
 
 const p = {
   businessId: "local-business",
@@ -393,7 +392,7 @@ describe("customer-isolated learning", () => {
     }
   });
 });
-it("upgrades populated SQLite workspaces without merging identical customer names", () => {
+it("initializes SQLite with separate customers for identical names", () => {
   const db = new DatabaseSync(":memory:");
   const bid = crypto.randomUUID();
   try {
@@ -407,16 +406,6 @@ it("upgrades populated SQLite workspaces without merging identical customer name
         "INSERT INTO jobs(id,business_id,customer,title,trade) VALUES(?,?,'Pat','Work','painting')",
       ).run(id, bid);
     }
-    db.prepare(
-      "INSERT INTO memories(id,business_id,kind,body,source,confirmed_by) VALUES('legacy',?,'preference','Old customer private preference','owner_instruction','owner')",
-    ).run(bid);
-    db.exec(learningMigration(bid));
-    expect(
-      db.prepare("SELECT status,source FROM memories WHERE id='legacy'").get(),
-    ).toEqual({ status: "review", source: "legacy_review" });
-    expect(db.prepare("SELECT version FROM schema_version").get()).toEqual({
-      version: 2,
-    });
     expect(db.prepare("SELECT count(*) AS n FROM customers").get()).toEqual({
       n: 2,
     });

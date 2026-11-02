@@ -7,7 +7,11 @@ struct EnquiryDraft: Codable, Equatable {
   var title = ""
   var site = ""
   var scheduledAt: String?
-  var isEmpty: Bool { customer.isEmpty && title.isEmpty && site.isEmpty && scheduledAt == nil }
+  var durationMinutes: Int?
+  var customerId: String?
+  var isEmpty: Bool {
+    customer.isEmpty && title.isEmpty && site.isEmpty && scheduledAt == nil && customerId == nil
+  }
 }
 
 struct NoteDraftContext: Codable, Equatable {
@@ -102,7 +106,8 @@ private struct WorkspaceDraftSnapshot: Codable {
     self.fileURL = fileURL
     var saved = WorkspaceDraftSnapshot()
     do {
-      let decoded = try JSONDecoder().decode(WorkspaceDraftSnapshot.self, from: Data(contentsOf: fileURL))
+      let decoded = try JSONDecoder().decode(
+        WorkspaceDraftSnapshot.self, from: Data(contentsOf: fileURL))
       guard [1, 2].contains(decoded.version) else { throw PilotError.unsupportedVersion }
       saved = decoded
     } catch CocoaError.fileReadNoSuchFile {

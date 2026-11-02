@@ -73,9 +73,9 @@ struct MargaretHeader: View {
       }
       if let account {
         Button(action: account) {
-          Image(systemName: "person.crop.circle").frame(width: 44, height: 44)
+          Image(systemName: "gearshape").frame(width: 44, height: 44)
         }
-        .accessibilityLabel("Account")
+        .accessibilityLabel("Settings")
       }
     }
     .buttonStyle(.plain)
@@ -127,13 +127,42 @@ struct MargaretField<Content: View>: View {
 
 struct MargaretSection<Content: View>: View {
   let title: String
+  var actionTitle: String?
+  var action: (() -> Void)?
+  var actionDisabled = false
   @ViewBuilder var content: Content
+  @Environment(\.dynamicTypeSize) private var typeSize
   var body: some View {
     VStack(alignment: .leading, spacing: 16) {
-      Text(title).font(.headline).accessibilityAddTraits(.isHeader)
+      if let actionTitle, let action {
+        if typeSize.isAccessibilitySize {
+          VStack(alignment: .leading, spacing: 0) {
+            heading
+            sectionAction(actionTitle, action: action)
+          }
+        } else {
+          HStack(spacing: 16) {
+            heading
+            Spacer(minLength: 0)
+            sectionAction(actionTitle, action: action)
+          }
+        }
+      } else {
+        heading
+      }
       content
     }
     .frame(maxWidth: .infinity, alignment: .leading)
+  }
+
+  private var heading: some View {
+    Text(title).font(.headline).accessibilityAddTraits(.isHeader)
+  }
+
+  private func sectionAction(_ title: String, action: @escaping () -> Void) -> some View {
+    Button(title, systemImage: "plus", action: action)
+      .buttonStyle(MargaretButtonStyle(primary: false, compact: true))
+      .disabled(actionDisabled)
   }
 }
 

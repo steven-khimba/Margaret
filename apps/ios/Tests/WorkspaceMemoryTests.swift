@@ -50,6 +50,39 @@ import XCTest
     XCTAssertTrue(restored.enquiry.isEmpty)
   }
 
+  func testExistingCustomerBindingSurvivesDraftRestartAndClearing() throws {
+    let file = directory().appending(path: "draft.json")
+    let memory = WorkspaceMemory(fileURL: file)
+    memory.enquiry = EnquiryDraft(
+      customer: "Same name", title: "Paint hall", site: "North site", customerId: "customer-a")
+    let restored = WorkspaceMemory(fileURL: file)
+    XCTAssertEqual(restored.enquiry.customerId, "customer-a")
+    XCTAssertEqual(restored.enquiry.customer, "Same name")
+    XCTAssertEqual(restored.enquiry.site, "North site")
+    restored.enquiry.customerId = nil
+    XCTAssertNil(WorkspaceMemory(fileURL: file).enquiry.customerId)
+    restored.enquiry = EnquiryDraft(customerId: "customer-b")
+    XCTAssertFalse(restored.enquiry.isEmpty)
+    restored.enquiry = EnquiryDraft()
+    XCTAssertTrue(WorkspaceMemory(fileURL: file).enquiry.isEmpty)
+  }
+
+  func testLegacyEnquiryDraftDoesNotInferCustomerIdentityFromItsName() throws {
+    let file = directory().appending(path: "draft.json")
+    try FileManager.default.createDirectory(
+      at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
+    let legacy = """
+      {"version":2,"enquiry":{"customer":"Same name","title":"Paint hall","site":"North site"},"notes":{}}
+      """
+    try Data(legacy.utf8).write(to: file)
+    let restored = WorkspaceMemory(fileURL: file)
+    XCTAssertNil(restored.storageWarning)
+    XCTAssertEqual(restored.enquiry.customer, "Same name")
+    XCTAssertNil(restored.enquiry.customerId)
+    restored.enquiry.title = "Updated title"
+    XCTAssertEqual(WorkspaceMemory(fileURL: file).enquiry.title, "Updated title")
+  }
+
   func testLateSavePreservesChangedDraftEvenWhenTextReturnsToOriginal() {
     let file = directory().appending(path: "draft.json")
     let memory = WorkspaceMemory(fileURL: file)

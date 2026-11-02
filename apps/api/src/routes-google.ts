@@ -1,5 +1,13 @@
+import {
+  googleAttemptInput,
+  googleConnectInput,
+  googlePending,
+  googleConfigured,
+  googleAuthorization,
+  nativeGoogleResult,
+  finishGoogle,
+} from "./google-oauth";
 import { z } from "zod";
-import { required } from "../../../packages/domain/src/required";
 import { getCookie, setCookie, deleteCookie } from "hono/cookie";
 import {
   mailboxToken,
@@ -7,12 +15,37 @@ import {
   googleJson,
   messageMetadata,
 } from "./gmail";
-import { encrypt } from "./providers";
 import { type Principal } from "../../../packages/domain/src/index";
 import { digest, ProviderUnavailable } from "./providers";
 import { type Services, id, fail } from "./context";
 export function registerGoogle(services: Services) {
   const { app, config, db, env, scoped, audit, office } = services;
+  app.use("/oauth/google/*", async (c, next) => {
+    c.header("Cache-Control", "no-store");
+    c.header("Referrer-Policy", "no-referrer");
+    await next();
+  });
+  app.get("/api/connections/google", async (c) => {
+    const p = c.get("principal");
+    if (p.role !== "owner") {
+      fail(403, "Only the owner can manage a mailbox");
+    }
+    const rows = await scoped(
+      p,
+      async (tx) =>
+        (
+          await tx.query(
+            "SELECT external_id FROM connections WHERE business_id=$1 AND provider='google'",
+            [p.businessId],
+          )
+        ).rows,
+    );
+    return c.json({
+      available: googleConfigured(env),
+      connected: rows.length > 0,
+      email: rows[0] ? z.string().nullable().parse(rows[0].external_id) : null,
+    });
+  });
   app.post("/api/connections/:provider/connect", async (c) => {
     const p = c.get("principal");
     if (p.role !== "owner") {
@@ -21,17 +54,24 @@ export function registerGoogle(services: Services) {
     if (c.req.param("provider") !== "google") {
       throw new ProviderUnavailable(c.req.param("provider") + " OAuth");
     }
-    if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET || !env.TOKEN_KEY) {
-      fail(
-        503,
-        "Set GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET in the local .env file. See docs/google-setup.md.",
-      );
+    const body = await c.req.text();
+    let payload: unknown = {};
+    try {
+      if (body) {
+        payload = JSON.parse(body);
+      }
+    } catch {
+      fail(400, "Check the submitted connection options");
+    }
+    const input = googleConnectInput.parse(payload);
+    if (!googleConfigured(env)) {
+      fail(503, "Gmail connections are not available on this server yet.");
     }
     const state =
-        (config.publicTokenScope ? config.publicTokenScope + "." : "") +
-        id() +
-        id(),
-      verifier = id() + id(),
+      (config.publicTokenScope ? config.publicTokenScope + "." : "") +
+      id() +
+      id();
+    const verifier = id() + id(),
       stateHash = await digest(state);
     await db.query("DELETE FROM oauth_pending WHERE expires_at<now()");
     await scoped(p, async (tx) => {
@@ -39,9 +79,79 @@ export function registerGoogle(services: Services) {
         p.businessId,
       ]);
       await tx.query(
-        "INSERT INTO oauth_pending(state_hash,business_id,user_id,verifier,expires_at) VALUES($1,$2,$3,$4,now()+interval '10 minutes')",
-        [stateHash, p.businessId, p.userId, verifier],
+        "INSERT INTO oauth_pending(state_hash,business_id,user_id,verifier,expires_at,client,browser_started) VALUES($1,$2,$3,$4,now()+interval '10 minutes',$5,$6)",
+        [
+          stateHash,
+          p.businessId,
+          p.userId,
+          verifier,
+          input.client,
+          input.client === "ios" ? 0 : 1,
+        ],
       );
+    });
+    if (input.client === "ios") {
+      const url = new URL(config.publicUrl + "/oauth/google/start");
+      url.searchParams.set("state", state);
+      return c.json({ url: url.toString(), state });
+    }
+    setCookie(c, "margaret_oauth_" + stateHash, state, {
+      httpOnly: true,
+      sameSite: "Lax",
+      secure: !config.local,
+      path: "/oauth/google",
+      maxAge: 600,
+    });
+    return c.json({ url: await googleAuthorization(config, state, verifier) });
+  });
+  // The system browser has its own cookie jar. Consume a one-use launch link there
+  // before setting its state cookie; no app session or Google token travels in a URL.
+  app.get("/oauth/google/start", async (c) => {
+    const { state } = googleAttemptInput.parse({ state: c.req.query("state") });
+    const stateHash = await digest(state);
+    const found = (
+      await db.query(
+        "SELECT * FROM oauth_pending WHERE state_hash=$1 AND expires_at>now() AND client='ios' AND browser_started=0",
+        [stateHash],
+      )
+    ).rows[0];
+    if (!found) {
+      fail(
+        400,
+        "This connection link expired or was already opened. Start again from Settings.",
+      );
+    }
+    const pending = googlePending.parse(found);
+    const p: Principal = {
+      businessId: pending.business_id,
+      userId: pending.user_id,
+      role: "owner",
+    };
+    await scoped(p, async (tx) => {
+      await tx.query("SELECT id FROM businesses WHERE id=$1 FOR UPDATE", [
+        p.businessId,
+      ]);
+      const owner = (
+        await tx.query(
+          "SELECT 1 FROM memberships WHERE business_id=$1 AND user_id=$2 AND role='owner'",
+          [p.businessId, p.userId],
+        )
+      ).rows.length;
+      if (!owner) {
+        fail(403, "Business owner access has changed");
+      }
+      const changed = (
+        await tx.query(
+          "UPDATE oauth_pending SET browser_started=1 WHERE state_hash=$1 AND expires_at>now() AND client='ios' AND browser_started=0 RETURNING state_hash",
+          [stateHash],
+        )
+      ).rows.length;
+      if (!changed) {
+        fail(
+          400,
+          "This connection link expired or was already opened. Start again from Settings.",
+        );
+      }
     });
     setCookie(c, "margaret_oauth_" + stateHash, state, {
       httpOnly: true,
@@ -50,40 +160,31 @@ export function registerGoogle(services: Services) {
       path: "/oauth/google",
       maxAge: 600,
     });
-    const challenge = btoa(
-      String.fromCharCode(
-        ...new Uint8Array(
-          await crypto.subtle.digest(
-            "SHA-256",
-            new TextEncoder().encode(verifier),
-          ),
-        ),
-      ),
-    )
-      .replaceAll("+", "-")
-      .replaceAll("/", "_")
-      .replaceAll("=", "");
-    const url = new URL("https://accounts.google.com/o/oauth2/v2/auth");
-    url.search = new URLSearchParams({
-      client_id: required(env.GOOGLE_CLIENT_ID),
-      redirect_uri: config.publicUrl + "/oauth/google/callback",
-      response_type: "code",
-      scope: "https://www.googleapis.com/auth/gmail.readonly",
-      access_type: "offline",
-      prompt: "consent",
-      state,
-      code_challenge: challenge,
-      code_challenge_method: "S256",
-      ...(env.GOOGLE_TEST_MAILBOX
-        ? { login_hint: env.GOOGLE_TEST_MAILBOX }
-        : {}),
-    }).toString();
-    return c.json({ url: url.toString() });
+    return c.redirect(
+      await googleAuthorization(config, state, pending.verifier),
+    );
+  });
+  app.delete("/api/connections/google/attempt", async (c) => {
+    const p = c.get("principal");
+    if (p.role !== "owner") {
+      fail(403, "Only the owner can manage a mailbox");
+    }
+    const { state } = googleAttemptInput.parse(await c.req.json());
+    await scoped(p, async (tx) => {
+      await tx.query("SELECT id FROM businesses WHERE id=$1 FOR UPDATE", [
+        p.businessId,
+      ]);
+      await tx.query(
+        "DELETE FROM oauth_pending WHERE state_hash=$1 AND business_id=$2 AND user_id=$3 AND client='ios'",
+        [await digest(state), p.businessId, p.userId],
+      );
+    });
+    return c.json({ ok: true });
   });
   app.get("/oauth/google/callback", async (c) => {
     const state = c.req.query("state"),
       code = c.req.query("code");
-    if (!state) {
+    if (!state || state.length > 160) {
       fail(
         400,
         "Google connection state did not match. Start again from Settings.",
@@ -98,139 +199,45 @@ export function registerGoogle(services: Services) {
       );
     }
     deleteCookie(c, cookieName, { path: "/oauth/google" });
-    const pending = (
+    const found = (
       await db.query(
-        "SELECT * FROM oauth_pending WHERE state_hash=$1 AND expires_at>now()",
+        "SELECT * FROM oauth_pending WHERE state_hash=$1 AND expires_at>now() AND browser_started=1",
         [stateHash],
       )
     ).rows[0];
-    if (!pending || !code) {
+    if (!found) {
       fail(
         400,
         "Google connection expired or was declined. Start again from Settings.",
       );
     }
-    if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET || !env.TOKEN_KEY) {
-      fail(503, "Google OAuth is not configured");
-    }
-    const member = (
-      await db.query(
-        "SELECT 1 FROM memberships WHERE business_id=$1 AND user_id=$2 AND role='owner'",
-        [pending.business_id, pending.user_id],
-      )
-    ).rows.length;
-    if (!member) {
-      fail(403, "Business owner access has changed");
-    }
-    const r = await fetch("https://oauth2.googleapis.com/token", {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      signal: AbortSignal.timeout(15000),
-      body: new URLSearchParams({
-        code: required(code),
-        client_id: required(env.GOOGLE_CLIENT_ID),
-        client_secret: required(env.GOOGLE_CLIENT_SECRET),
-        redirect_uri: config.publicUrl + "/oauth/google/callback",
-        grant_type: "authorization_code",
-        code_verifier: z.string().parse(pending.verifier),
-      }),
-    });
-    if (!r.ok) {
-      fail(
-        503,
-        "Google could not finish the connection. Start again from Settings.",
-      );
-    }
-    const invalidProviderResponse = () =>
-      fail(
-        503,
-        "Google returned an invalid connection response. Start again from Settings.",
-      );
-    const tokenBody: unknown = await r.json().catch(invalidProviderResponse);
-    const grant = z
-      .object({
-        access_token: z.string().optional(),
-        refresh_token: z.string().optional(),
-        scope: z.string().optional(),
-        expires_in: z.number().positive().optional(),
-      })
-      .safeParse(tokenBody);
-    const tokens = grant.success ? grant.data : invalidProviderResponse();
-    if (
-      !tokens.access_token ||
-      !tokens.refresh_token ||
-      !String(tokens.scope || "")
-        .split(" ")
-        .includes("https://www.googleapis.com/auth/gmail.readonly")
-    ) {
-      fail(
-        400,
-        "Gmail read access was not granted. Reconnect and approve the requested access.",
-      );
-    }
-    const profile = z
-      .object({ emailAddress: z.string() })
-      .parse(
-        await googleJson(
-          "https://gmail.googleapis.com/gmail/v1/users/me/profile",
-          tokens.access_token,
-        ),
-      );
-    if (
-      env.GOOGLE_TEST_MAILBOX &&
-      profile.emailAddress.toLowerCase() !==
-        env.GOOGLE_TEST_MAILBOX.toLowerCase()
-    ) {
-      fail(403, "Choose the configured test mailbox.");
-    }
-    const p: Principal = {
-      businessId: z.string().parse(pending.business_id),
-      userId: z.string().parse(pending.user_id),
-      role: "owner",
-    };
-    await scoped(p, async (tx) => {
-      await tx.query("SELECT id FROM businesses WHERE id=$1 FOR UPDATE", [
-        p.businessId,
-      ]);
-      const currentOwner = (
-        await tx.query(
-          "SELECT 1 FROM memberships WHERE business_id=$1 AND user_id=$2 AND role='owner'",
-          [p.businessId, p.userId],
-        )
-      ).rows.length;
-      if (!currentOwner) {
-        fail(403, "Business owner access has changed");
-      }
-      const valid = (
-        await tx.query(
-          "DELETE FROM oauth_pending WHERE state_hash=$1 AND business_id=$2 AND user_id=$3 AND expires_at>now() RETURNING state_hash",
-          [stateHash, p.businessId, p.userId],
-        )
-      ).rows.length;
-      if (!valid) {
+    const pending = googlePending.parse(found);
+    try {
+      if (!code) {
         fail(
           400,
-          "Google connection expired or was cancelled. Start again from Settings.",
+          "Google connection expired or was declined. Start again from Settings.",
         );
       }
-      await tx.query(
-        "INSERT INTO connections(business_id,provider,encrypted_tokens,external_id) VALUES($1,'google',$2,$3) ON CONFLICT(business_id,provider) DO UPDATE SET encrypted_tokens=excluded.encrypted_tokens,external_id=excluded.external_id,generation=excluded.generation,updated_at=now()",
-        [
-          p.businessId,
-          await encrypt(
-            {
-              ...tokens,
-              expires_at: Date.now() + Number(tokens.expires_in || 3600) * 1000,
-            },
-            required(env.TOKEN_KEY),
-          ),
-          profile.emailAddress,
-        ],
+      await finishGoogle(services, pending, stateHash, code);
+    } catch (error) {
+      if (pending.client !== "ios") {
+        throw error;
+      }
+      await db.query("DELETE FROM oauth_pending WHERE state_hash=$1", [
+        stateHash,
+      ]);
+      return c.redirect(
+        nativeGoogleResult(
+          state,
+          c.req.query("error") === "access_denied" ? "cancelled" : "failed",
+        ),
       );
-      await audit(tx, p, "google.connected", "google");
-    });
+    }
     return c.redirect(
-      (env.WEB_ORIGIN || "http://127.0.0.1:5188") + "/?google=connected",
+      pending.client === "ios"
+        ? nativeGoogleResult(state, "connected")
+        : (env.WEB_ORIGIN || "http://127.0.0.1:5188") + "/?google=connected",
     );
   });
   app.get("/api/gmail/messages", async (c) => {

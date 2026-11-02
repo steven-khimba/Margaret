@@ -66,6 +66,30 @@ import WebRTC
     let welcome: String
   }
 
+  func testMuteSelectedBeforePermissionAppliesToTheFirstMicrophoneTrack() async throws {
+    var permission: CheckedContinuation<Bool, Never>?
+    let transport = NativeVoiceTransport(permission: {
+      await withCheckedContinuation { permission = $0 }
+    })
+    let starting = Task { try await transport.offer() }
+    await Task.yield()
+    transport.mute(true)
+    try transport.speaker(true)
+    XCTAssertTrue(RTCAudioSessionConfiguration.webRTC().categoryOptions.contains(.defaultToSpeaker))
+    permission?.resume(returning: true)
+    _ = try await starting.value
+    XCTAssertEqual(transport.microphone?.isEnabled, false)
+    transport.mute(false)
+    XCTAssertEqual(transport.microphone?.isEnabled, true)
+    let clock = ContinuousClock()
+    let began = clock.now
+    transport.close()
+    XCTAssertLessThan(began.duration(to: clock.now), .milliseconds(500))
+    XCTAssertNil(transport.microphone)
+    await transport.finishClosing()
+    try transport.speaker(false)
+  }
+
   func testNativeOfferUsesAudioOnlyAndCompletesAcrossTheSDKCallback() async throws {
     let transport = NativeVoiceTransport(permission: { true })
     defer { transport.close() }

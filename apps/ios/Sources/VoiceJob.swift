@@ -74,6 +74,7 @@ struct VoiceWireEvent: Decodable, Sendable {
     guard !isBinary, data.count <= 524_288,
       let event = try? JSONDecoder().decode(Self.self, from: data),
       event.type == "session.started" || data.count <= 16_384
+        || (data.count <= 32_768 && event.commercialCall != nil)
     else { return nil }
     return event
   }

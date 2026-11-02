@@ -1,11 +1,11 @@
 import { Pool } from "pg";
 import { readFile } from "node:fs/promises";
-if (!process.env.MIGRATION_DATABASE_URL) {
+if (!process.env.DATABASE_ADMIN_URL) {
   throw new Error(
-    "Set MIGRATION_DATABASE_URL to the database/schema/role administrator connection",
+    "Set DATABASE_ADMIN_URL to the database/schema/role administrator connection",
   );
 }
-const pool = new Pool({ connectionString: process.env.MIGRATION_DATABASE_URL });
+const pool = new Pool({ connectionString: process.env.DATABASE_ADMIN_URL });
 const client = await pool.connect();
 try {
   await client.query("BEGIN");

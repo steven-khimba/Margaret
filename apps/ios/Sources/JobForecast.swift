@@ -42,6 +42,7 @@ struct JobForecast: Codable, Sendable {
   let source: String
   let sourceURL: String
   let licenceURL: String
+  var hasPrecipitationChance: Bool?
   var valid: Bool {
     guard let requested = JobDate.parse(requestedAt), let start = JobDate.parse(periodStart),
       let end = JobDate.parse(periodEnd), JobDate.parse(updatedAt) != nil,
@@ -61,7 +62,9 @@ struct JobForecast: Codable, Sendable {
   var icon: String { WeatherCondition(symbol: symbol).icon }
   var summary: String {
     condition + " · " + String(Int(temperatureC.rounded())) + "°"
-      + (precipitationChance.map { " · \($0)% chance of precipitation" } ?? "")
+      + (precipitationChance.map {
+        " · " + ($0 == 0 && hasPrecipitationChance == true ? "<1" : String($0)) + "% chance of precipitation"
+      } ?? "")
   }
 }
 struct WeatherCondition {
@@ -107,6 +110,9 @@ struct ForecastQuery: Encodable {
 struct WeatherReport: Encodable, Sendable {
   let location: String
   let forecast: JobForecast
+  var following: [JobForecast] = []
+  var complete = true
+  var periods: [JobForecast] { [forecast] + following }
 }
 enum ForecastError: LocalizedError {
   case missing, past, tooFar, unavailable, location
@@ -138,6 +144,10 @@ enum ForecastError: LocalizedError {
       place.longitude.isFinite, abs(place.longitude) <= 180,
       !place.address.isEmpty, place.address.count <= 500
     else { throw ForecastError.location }
+    return WeatherReport(
+      location: place.address, forecast: try await forecast(at: date, zone: zone, place: place))
+  }
+  func forecast(at date: Date, zone: String, place: WeatherPlace) async throws -> JobForecast {
     let forecast = try await fetch(
       ForecastQuery(
         latitude: place.latitude, longitude: place.longitude,
@@ -149,6 +159,6 @@ enum ForecastError: LocalizedError {
       abs(forecast.latitude - ForecastArea.coordinate(place.latitude)) < 0.001,
       abs(forecast.longitude - ForecastArea.coordinate(place.longitude)) < 0.001
     else { throw ForecastError.unavailable }
-    return WeatherReport(location: place.address, forecast: forecast)
+    return forecast
   }
 }

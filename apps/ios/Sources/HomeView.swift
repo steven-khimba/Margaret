@@ -12,7 +12,12 @@ struct HomeView: View {
   private var addTitle: String {
     store.memory.enquiry.isEmpty ? "Add a job" : "Continue your draft"
   }
-  private var otherJobs: [Job] { store.jobs.filter { $0.id != store.recentJob?.id } }
+  private var orderedJobs: [Job] {
+    guard let recent = store.recentJob else { return store.jobs }
+    return [recent] + store.jobs.filter { $0.id != recent.id }
+  }
+
+  private func openEnquiry() { showEnquiry = true }
 
   var body: some View {
     NavigationStack {
@@ -21,44 +26,34 @@ struct HomeView: View {
           title: "Margaret.", wordmark: true, account: { showAccount = true },
           busy: store.loading, activityLabel: "Getting your jobs")
         MargaretPage {
-          if store.jobs.isEmpty {
-            MargaretSection(title: "Your jobs") {
+          MargaretSection(
+            title: "Jobs", actionTitle: addTitle, action: openEnquiry,
+            actionDisabled: store.jobs.isEmpty && store.loading
+          ) {
+            if store.jobs.isEmpty {
               Text("Your jobs and notes stay together here.")
                 .foregroundStyle(MargaretTheme.muted)
                 .opacity(store.loading ? 0 : 1)
                 .accessibilityHidden(store.loading)
-              Button(addTitle, systemImage: "plus") { showEnquiry = true }
-                .buttonStyle(MargaretButtonStyle(primary: false))
-                .disabled(store.loading)
-                .opacity(store.loading ? 0 : 1)
-                .accessibilityHidden(store.loading)
-            }
-          } else {
-            if let recent = store.recentJob {
-              MargaretSection(title: "Pick up where you left off") {
-                Button {
-                  selectedJob = recent
-                } label: {
-                  JobRow(job: recent, weather: store.weather)
-                }
-                .buttonStyle(.plain)
-                .accessibilityIdentifier("resume-job")
-              }
-            }
-            if !otherJobs.isEmpty {
-              MargaretSection(title: store.recentJob == nil ? "Your jobs" : "Other jobs") {
-                LazyVStack(spacing: 0) {
-                  ForEach(otherJobs) { job in
-                    Button {
-                      selectedJob = job
-                    } label: {
-                      JobRow(job: job, weather: store.weather)
-                    }
-                    .buttonStyle(.plain)
+            } else {
+              LazyVStack(spacing: 12) {
+                ForEach(orderedJobs) { job in
+                  Button {
+                    selectedJob = job
+                  } label: {
+                    JobRow(job: job, weather: store.weather)
                   }
+                  .buttonStyle(.plain)
+                  .accessibilityIdentifier(
+                    job.id == store.recentJob?.id ? "resume-job" : "job-" + job.id)
                 }
               }
             }
+          }
+          if store.session.businesses.first(where: { $0.id == store.session.businessID })?.role
+            != "crew" {
+            NavigationLink("Documents") { DocumentsView(store: store) }
+              .buttonStyle(MargaretButtonStyle(primary: false, outlined: true))
           }
           if !store.weather.reports.isEmpty { ForecastAttribution() }
           if let error = store.error ?? store.session.error {
@@ -75,15 +70,9 @@ struct HomeView: View {
       .toolbar(.hidden, for: .navigationBar)
       .safeAreaInset(edge: .bottom) {
         MargaretBottomAction {
-          VStack(spacing: 12) {
-            Button("Call Margaret", systemImage: "phone") { showCall = true }
-              .accessibilityIdentifier("call-margaret")
-              .buttonStyle(MargaretButtonStyle())
-            if !store.jobs.isEmpty {
-              Button(addTitle, systemImage: "plus") { showEnquiry = true }
-                .buttonStyle(MargaretButtonStyle(primary: false))
-            }
-          }
+          Button("Call Margaret", systemImage: "phone") { showCall = true }
+            .accessibilityIdentifier("call-margaret")
+            .buttonStyle(MargaretButtonStyle())
         }
       }
       .task { await store.refresh() }
@@ -106,54 +95,12 @@ struct HomeView: View {
         if shown { createdJob = nil }
       }
       .sheet(isPresented: $showAccount) {
-        NavigationStack { AccountView(store: store) }.presentationDragIndicator(.visible)
+        NavigationStack { SettingsView(store: store) }.presentationDragIndicator(.visible)
       }
       .fullScreenCover(
         isPresented: $showCall, onDismiss: { Task { await store.refresh() } },
         content: { CallView(api: store.session.voiceAPI()) }
       )
     }
-  }
-}
-
-private struct AccountView: View {
-  let store: MargaretStore
-  @Environment(\.dismiss) private var dismiss
-  @Environment(\.dynamicTypeSize) private var typeSize
-  @State private var showPermissions = false
-
-  var body: some View {
-    VStack(spacing: 0) {
-      MargaretHeader(title: "Your account", close: { dismiss() })
-      MargaretPage {
-        if let email = store.session.user?.email {
-          MargaretSection(title: "Signed in as") {
-            Text(email).textSelection(.enabled)
-          }
-        }
-        if let business = store.session.businesses.first(where: {
-          $0.id == store.session.businessID
-        }) {
-          MargaretSection(title: "Business") { Text(business.name) }
-        }
-        if store.session.businesses.first(where: { $0.id == store.session.businessID })?.role
-          == "owner" {
-          NavigationLink("What Margaret remembers") { LearningView(workspace: store) }
-            .foregroundStyle(MargaretTheme.ink).frame(minHeight: 44)
-        }
-        Button("Camera and microphone") { showPermissions = true }
-          .buttonStyle(MargaretButtonStyle(primary: false))
-        MargaretSection(title: "This pilot") {
-          Text(store.modeDescription).foregroundStyle(MargaretTheme.muted)
-        }
-        Button("Sign out", role: .destructive) { Task { await store.session.signOut() } }
-          .buttonStyle(.plain)
-          .frame(minHeight: 44)
-          .foregroundStyle(MargaretTheme.danger)
-      }
-    }
-    .background(MargaretTheme.ground)
-    .presentationDetents(typeSize.isAccessibilitySize ? [.large] : [.medium, .large])
-    .sheet(isPresented: $showPermissions) { CallingPermissionSheet() }
   }
 }

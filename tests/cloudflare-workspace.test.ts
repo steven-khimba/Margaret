@@ -1,8 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { z } from "zod";
 import { cloudflareWorkspace } from "./helpers/cloudflare";
-import { readFile } from "node:fs/promises";
-import { cloudflareSchema } from "../packages/db/src/cloudflare-schema";
 
 describe("Cloudflare business storage", () => {
   let runtime: Awaited<ReturnType<typeof cloudflareWorkspace>>;
@@ -82,12 +80,14 @@ describe("Cloudflare business storage", () => {
       customer: "Venue",
       title: "Gate",
       scheduledAt: "2026-11-05T09:00:00+00:00",
+      durationMinutes: 480,
       timeZone: "Europe/Dublin",
     });
     const job = jobRecord
-      .extend({ scheduled_at: z.string() })
+      .extend({ scheduled_at: z.string(), duration_minutes: z.number() })
       .parse(await created.json());
     expect(job.scheduled_at).toBe("2026-11-05T09:00:00.000Z");
+    expect(job.duration_minutes).toBe(480);
     const input = {
       customerId: job.customer_id,
       contextVersion: job.context_version,
@@ -114,69 +114,6 @@ describe("Cloudflare business storage", () => {
         })
       ).status,
     ).toBe(409);
-  });
-  it("forward upgrades an already-populated original v2 object before serving notes", async () => {
-    const account = await owner();
-    const storage = await runtime.mf.unsafeGetDurableObjectStorage(
-      "margaret-test",
-      "BusinessWorkspace",
-      { name: account.business },
-    );
-    await storage.exec(cloudflareSchema(account.business));
-    await storage.exec(
-      "CREATE TABLE IF NOT EXISTS workspace_identity(id integer PRIMARY KEY CHECK(id=1),business_id text NOT NULL)",
-    );
-    await storage.exec(
-      "INSERT INTO workspace_identity VALUES(1,?)",
-      account.business,
-    );
-    await storage.exec(
-      "INSERT INTO businesses(id,name,country,currency) VALUES(?,'Upgrade fixture','IE','EUR')",
-      account.business,
-    );
-    await storage.exec(
-      "INSERT INTO jobs(id,business_id,customer,title,trade) VALUES('legacy-job',?,'Original','Existing job','painting')",
-      account.business,
-    );
-    await storage.exec(
-      "INSERT INTO notes(id,business_id,job_id,author_id,body) VALUES('legacy-note',?,'legacy-job',?,'Preserved original note')",
-      account.business,
-      account.user.id,
-    );
-    const legacy = await readFile(
-      new URL("./fixtures/learning-v2-sqlite.sql", import.meta.url),
-      "utf8",
-    );
-    await storage.exec(
-      legacy.replaceAll("'upgrade'", "'" + account.business + "'"),
-    );
-    expect(await storage.exec("SELECT version FROM schema_version")).toEqual([
-      { version: 2 },
-    ]);
-    const response = await account.scoped("/api/jobs/legacy-job");
-    expect(response.status).toBe(200);
-    expect(
-      z
-        .object({
-          notes: z.array(
-            z.object({
-              body: z.string(),
-              customer_id: z.string(),
-              context_version: z.number(),
-            }),
-          ),
-        })
-        .parse(await response.json()).notes,
-    ).toEqual([
-      expect.objectContaining({
-        body: "Preserved original note",
-        customer_id: "legacy-job",
-        context_version: 1,
-      }),
-    ]);
-    expect(await storage.exec("SELECT version FROM schema_version")).toEqual([
-      { version: 4 },
-    ]);
   });
   it("authenticates in D1 and isolates private business storage, including spoofed internal headers", async () => {
     const a = await owner(),

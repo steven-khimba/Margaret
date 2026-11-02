@@ -43,7 +43,8 @@ struct CallView: View {
             Spacer(minLength: 0)
             VoiceOrb(
               phase: call.phase, muted: call.muted,
-              visible: call.pendingJob == nil && !showPermissions, reduceMotion: reduceMotion
+              visible: call.pendingJob == nil && call.commercial.pending == nil && !showPermissions,
+              reduceMotion: reduceMotion
             )
             .frame(width: orbSize(in: space.size), height: orbSize(in: space.size))
             if call.codes.capture != nil || call.codes.notice != nil {
@@ -69,7 +70,8 @@ struct CallView: View {
       }
       MargaretBottomAction {
         Button {
-          Task { if finished { dismiss() } else { await call.end() } }
+          call.hangUp()
+          closeScreen()
         } label: {
           MargaretActionLabel(
             title: finished ? "Done" : "End call", busy: call.phase == .ending,
@@ -87,16 +89,31 @@ struct CallView: View {
         VoiceJobReview(proposal: proposal, call: call).environment(\.dynamicTypeSize, typeSize)
       }
     }
+    .sheet(isPresented: Binding(get: { call.commercial.pending != nil }, set: { _ in })) {
+      if let proposal = call.commercial.pending {
+        VoiceCommercialView(coordinator: call.commercial, call: proposal)
+      }
+    }
     .sheet(isPresented: $showPermissions) { CallingPermissionSheet() }
     .task { await call.start() }
-    .onDisappear { Task { await call.end() } }
+    .onDisappear { call.hangUp() }
+    .onChange(of: call.phase) { _, phase in
+      if phase == .ended { closeScreen() }
+    }
     .onChange(of: scenePhase) { _, phase in
-      if phase == .background { Task { await call.end() } }
+      if phase == .background { call.hangUp(); closeScreen() }
     }
     .onReceive(NotificationCenter.default.publisher(for: AVAudioSession.interruptionNotification)) { _ in
-      Task { await call.end() }
+      call.hangUp()
+      closeScreen()
     }
   }
+  private func closeScreen() {
+    var transaction = Transaction()
+    transaction.disablesAnimations = true
+    withTransaction(transaction) { dismiss() }
+  }
+
   private func orbSize(in space: CGSize) -> CGFloat {
     typeSize.isAccessibilitySize
       ? 120 : min(hasReadback ? 180 : 280, max(180, space.width * 0.66))
@@ -139,7 +156,7 @@ struct CallView: View {
       .accessibilityLabel("Speaker")
       .accessibilityValue(call.speaker ? "On" : "Off")
     }
-    .disabled(!active)
+    .disabled(!call.canChangeAudio)
   }
 
 }

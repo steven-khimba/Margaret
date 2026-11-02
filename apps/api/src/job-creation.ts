@@ -12,18 +12,23 @@ export async function insertJob(
   input: z.infer<typeof JobInput>,
   audit: Services["audit"],
 ) {
+  await tx.query("SELECT id FROM businesses WHERE id=$1 FOR UPDATE", [
+    p.businessId,
+  ]);
   const jobId = id();
   const customerId = input.customerId ?? id();
   let customerName = input.customer;
+  let customerEmail = input.email || "";
   if (input.customerId) {
     const row =
       (
         await tx.query(
-          "SELECT name FROM customers WHERE business_id=$1 AND id=$2",
+          "SELECT name,email FROM customers WHERE business_id=$1 AND id=$2",
           [p.businessId, customerId],
         )
       ).rows[0] ?? fail(404, "Customer not found");
     customerName = z.string().parse(row.name);
+    customerEmail = z.string().parse(row.email);
   } else {
     await tx.query(
       "INSERT INTO customers(id,business_id,name,email,site) VALUES($1,$2,$3,$4,$5)",
@@ -31,18 +36,19 @@ export async function insertJob(
     );
   }
   const { rows } = await tx.query(
-    "INSERT INTO jobs(id,business_id,customer,email,title,site,trade,customer_id,scheduled_at,time_zone) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) RETURNING *",
+    "INSERT INTO jobs(id,business_id,customer,email,title,site,trade,customer_id,scheduled_at,time_zone,duration_minutes) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) RETURNING *",
     [
       jobId,
       p.businessId,
       customerName,
-      input.email || "",
+      customerEmail,
       input.title,
       input.site,
       input.trade,
       customerId,
       input.scheduledAt ? new Date(input.scheduledAt).toISOString() : null,
       input.timeZone ?? "Europe/Dublin",
+      input.scheduledAt ? (input.durationMinutes ?? null) : null,
     ],
   );
   const job = jobRecord.passthrough().parse(rows[0]);

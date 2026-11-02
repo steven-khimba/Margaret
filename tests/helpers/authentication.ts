@@ -9,10 +9,7 @@ export async function authentication(
   const database = new DatabaseSync(":memory:");
   database.exec(
     await readFile(
-      new URL(
-        "../../packages/db/auth-migrations/0001_auth.sql",
-        import.meta.url,
-      ),
+      new URL("../../packages/db/schema/auth.sql", import.meta.url),
       "utf8",
     ),
   );

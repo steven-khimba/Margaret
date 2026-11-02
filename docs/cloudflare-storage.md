@@ -8,7 +8,7 @@ Decision: 1 November 2026, following the owner's instruction to use Cloudflare e
 
 The Worker verifies the session and reads membership from the directory on every business request. It removes client-supplied internal identity headers, selects the business's private `BusinessWorkspace` Durable Object, and forwards the verified principal through the private binding. Durable Object names use business UUIDs within the EU jurisdiction. A UUID is a routing key, not an access credential.
 
-Each business has its own SQLite database. Physical separation and fixed-business CHECK constraints replace PostgreSQL RLS in production; business predicates and the transaction scope check remain. The old PostgreSQL migrations and RLS regression tests remain for the local development adapter. They are not a production hosting dependency. This is an explicit storage architecture change, not a claim that SQLite supports PostgreSQL RLS.
+Each business has its own SQLite database. Physical separation and fixed-business CHECK constraints replace PostgreSQL RLS in production; business predicates and the transaction scope check remain. The current PostgreSQL schema and RLS regression tests remain for the local development adapter. They are not a production hosting dependency. This is an explicit storage architecture change, not a claim that SQLite supports PostgreSQL RLS.
 
 Commercial writes use SQLite storage transactions inside an object concurrency lock. Rejected operations roll back before typed HTTP errors leave the lock. An audit failure must roll back its business mutation. Exact-content approval hashes, optimistic versions and idempotency keys are unchanged. Owner checks used by deferred Gmail operations consult current directory membership.
 
@@ -16,7 +16,7 @@ Public quote tokens and Gmail OAuth state include a business UUID prefix for rou
 
 ## Schema lifecycle
 
-`packages/db/directory-migrations` contains forward D1 migrations. `packages/db/src/cloudflare-schema.ts` initializes private workspace schema version 1 atomically on the first authenticated request. Existing identity rows are checked against the selected business. The learning migrations advance the workspace to version 3, including a forward step for both previously shipped version-2 schemas. The job schedule migration then advances it to version 4, adding nullable `scheduled_at` and a `time_zone` default of `Europe/Dublin` without changing existing jobs or customer bindings. Future workspace schema changes must introduce an explicit versioned migration before serving requests; do not silently edit the v1 schema and assume existing objects were upgraded.
+`packages/db/schema/auth.sql` and `directory.sql` initialize empty D1 stores. `packages/db/src/cloudflare-schema.ts` creates the complete current private workspace schema atomically on the first authenticated request, including learning, note identity, scheduling and commercial documents. Existing identity rows are checked against the selected business. There is no schema-version table, historical backfill or upgrade chain. Greenfield schema changes require recreation of disposable stores; deployment alone does not reset them. The Wrangler Durable Object class-registration `migrations` setting remains required platform configuration. See [initialization commands](operations.md).
 
 No production business data existed in the previously unconfigured PostgreSQL connection. There is no customer-data transfer from Neon. Local pilot data is not silently uploaded.
 

@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "legalName": "Birch Garden Works",
+  "address": "1 Sample Road\nDublin, Ireland",
+  "contact": "office@example.test",
+  "vatStatus": "registered",
+  "vatNumber": "IE-EXAMPLE",
+  "defaultTaxBps": 1350,
+  "paymentDetails": "Bank transfer\nIBAN: SAMPLE ACCOUNT\nUse the document number as reference."
+}

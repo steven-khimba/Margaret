@@ -1,4 +1,10 @@
 import { z } from "zod";
+import {
+  CustomerInput,
+  CustomerUpdate,
+  customerRecord,
+  customerPhone,
+} from "../../../packages/domain/src/customers";
 import { type Services, fail, id } from "./context";
 import { resolveScope } from "./learning-context";
 export function registerCustomers({ app, scoped, audit, office }: Services) {
@@ -11,7 +17,7 @@ export function registerCustomers({ app, scoped, audit, office }: Services) {
         async (tx) =>
           (
             await tx.query(
-              "SELECT id,name,email,site,version FROM customers WHERE business_id=$1 ORDER BY name,id LIMIT 500",
+              "SELECT id,name,email,phone,site,version FROM customers WHERE business_id=$1 ORDER BY name,id LIMIT 500",
               [p.businessId],
             )
           ).rows,
@@ -21,25 +27,120 @@ export function registerCustomers({ app, scoped, audit, office }: Services) {
   app.post("/api/customers", async (c) => {
     const p = c.get("principal");
     office(p);
-    const input = z
-      .object({
-        name: z.string().trim().min(1).max(160),
-        email: z.email().or(z.literal("")).default(""),
-        site: z.string().max(500).default(""),
-      })
-      .strict()
-      .parse(await c.req.json());
+    const input = CustomerInput.parse(await c.req.json());
     return c.json(
       await scoped(p, async (tx) => {
+        const business = z
+          .object({ country: z.enum(["IE", "GB"]) })
+          .parse(
+            (
+              await tx.query("SELECT country FROM businesses WHERE id=$1", [
+                p.businessId,
+              ])
+            ).rows[0],
+          );
+        const phone =
+          customerPhone(input.phone, business.country) ??
+          fail(
+            400,
+            "Enter a full phone number, including its area or country code.",
+          );
         const customerId = id();
         await tx.query(
-          "INSERT INTO customers(id,business_id,name,email,site) VALUES($1,$2,$3,$4,$5)",
-          [customerId, p.businessId, input.name, input.email, input.site],
+          "INSERT INTO customers(id,business_id,name,email,site,phone) VALUES($1,$2,$3,$4,$5,$6)",
+          [
+            customerId,
+            p.businessId,
+            input.name,
+            input.email,
+            input.site,
+            phone,
+          ],
         );
         await audit(tx, p, "customer.created", customerId);
-        return { id: customerId, ...input, version: 1 };
+        return { id: customerId, ...input, phone, version: 1 };
       }),
       201,
+    );
+  });
+  app.get("/api/customers/:id", async (c) => {
+    const p = c.get("principal");
+    office(p);
+    return c.json(
+      await scoped(p, async (tx) =>
+        customerRecord.parse(
+          (
+            await tx.query(
+              "SELECT id,name,email,phone,site,version FROM customers WHERE business_id=$1 AND id=$2",
+              [p.businessId, c.req.param("id")],
+            )
+          ).rows[0] ?? fail(404, "Customer not found"),
+        ),
+      ),
+    );
+  });
+  app.patch("/api/customers/:id", async (c) => {
+    const p = c.get("principal");
+    office(p);
+    const input = CustomerUpdate.parse(await c.req.json());
+    return c.json(
+      await scoped(p, async (tx) => {
+        // Customer edits, new jobs and relinks share this lock so copied names stay current.
+        const business = z
+          .object({ country: z.enum(["IE", "GB"]) })
+          .parse(
+            (
+              await tx.query(
+                "SELECT country FROM businesses WHERE id=$1 FOR UPDATE",
+                [p.businessId],
+              )
+            ).rows[0],
+          );
+        const customerId = c.req.param("id");
+        const previous = customerRecord.parse(
+          (
+            await tx.query(
+              "SELECT id,name,email,phone,site,version FROM customers WHERE business_id=$1 AND id=$2",
+              [p.businessId, customerId],
+            )
+          ).rows[0] ?? fail(404, "Customer not found"),
+        );
+        if (previous.version !== input.version) {
+          fail(409, "The customer changed. Reload before editing.");
+        }
+        const phone =
+          customerPhone(input.phone, business.country) ??
+          fail(
+            400,
+            "Enter a full phone number, including its area or country code.",
+          );
+        const saved = customerRecord.parse(
+          (
+            await tx.query(
+              "UPDATE customers SET name=$1,email=$2,phone=$3,site=$4,version=version+1 WHERE business_id=$5 AND id=$6 AND version=$7 RETURNING id,name,email,phone,site,version",
+              [
+                input.name,
+                input.email,
+                phone,
+                input.site,
+                p.businessId,
+                customerId,
+                input.version,
+              ],
+            )
+          ).rows[0] ??
+            fail(409, "The customer changed. Reload before editing."),
+        );
+        // Contact corrections keep the same identity, job addresses, notes and memory scopes.
+        await tx.query(
+          "UPDATE jobs SET customer=$1,email=$2,version=version+1 WHERE business_id=$3 AND customer_id=$4",
+          [saved.name, saved.email, p.businessId, customerId],
+        );
+        await audit(tx, p, "customer.updated", customerId, {
+          version: saved.version,
+        });
+        return saved;
+      }),
     );
   });
   app.post("/api/jobs/:id/customer", async (c) => {
@@ -56,6 +157,9 @@ export function registerCustomers({ app, scoped, audit, office }: Services) {
       .parse(await c.req.json());
     return c.json(
       await scoped(p, async (tx) => {
+        await tx.query("SELECT id FROM businesses WHERE id=$1 FOR UPDATE", [
+          p.businessId,
+        ]);
         const jobId = c.req.param("id");
         await tx.query(
           "SELECT id FROM jobs WHERE business_id=$1 AND id=$2 FOR UPDATE",
@@ -65,7 +169,7 @@ export function registerCustomers({ app, scoped, audit, office }: Services) {
         const customer =
           (
             await tx.query(
-              "SELECT name FROM customers WHERE business_id=$1 AND id=$2",
+              "SELECT name,email FROM customers WHERE business_id=$1 AND id=$2",
               [p.businessId, input.customerId],
             )
           ).rows[0] ?? fail(404, "Customer not found");
@@ -89,10 +193,11 @@ export function registerCustomers({ app, scoped, audit, office }: Services) {
           customerId: z.string().parse(previous.customer_id),
         });
         const updated = await tx.query(
-          "UPDATE jobs SET customer_id=$1,customer=$2,version=version+1,context_version=context_version+1 WHERE business_id=$3 AND id=$4 AND version=$5 RETURNING id",
+          "UPDATE jobs SET customer_id=$1,customer=$2,email=$3,version=version+1,context_version=context_version+1 WHERE business_id=$4 AND id=$5 AND version=$6 RETURNING id",
           [
             input.customerId,
             z.string().parse(customer.name),
+            z.string().parse(customer.email),
             p.businessId,
             jobId,
             input.version,

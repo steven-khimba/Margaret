@@ -1,0 +1,58 @@
+import PDFKit
+import SwiftUI
+import UniformTypeIdentifiers
+
+struct DocumentPDFView: View {
+  let data: Data
+  var filename = "Margaret-document"
+  @State private var exporting = false
+  @State private var error: String?
+  @Environment(\.dismiss) private var dismiss
+  var body: some View {
+    VStack(spacing: 0) {
+      MargaretHeader(title: "PDF preview", close: { dismiss() })
+      NativeDocumentPDF(data: data)
+      if let error { MargaretFeedback(text: error).padding(MargaretTheme.margin) }
+      MargaretBottomAction {
+        Button("Export PDF", systemImage: "square.and.arrow.up") { exporting = true }
+      }
+    }
+    .background(MargaretTheme.ground)
+    .fileExporter(
+      isPresented: $exporting, document: FixedPDF(data: data), contentType: .pdf,
+      defaultFilename: filename
+    ) { result in
+      if case .failure(let failure) = result { error = failure.localizedDescription }
+    }
+  }
+}
+private struct NativeDocumentPDF: UIViewRepresentable {
+  let data: Data
+  func makeUIView(context: Context) -> PDFView {
+    let view = PDFView()
+    view.autoScales = true
+    view.displayMode = .singlePageContinuous
+    view.document = PDFDocument(data: data)
+    return view
+  }
+  func updateUIView(_ view: PDFView, context: Context) {}
+}
+private struct FixedPDF: FileDocument {
+  static var readableContentTypes: [UTType] { [.pdf] }
+  let data: Data
+  init(data: Data) { self.data = data }
+  init(configuration: ReadConfiguration) throws {
+    guard let bytes = configuration.file.regularFileContents else {
+      throw DocumentFailure.invalidPDF
+    }
+    data = bytes
+  }
+  func fileWrapper(configuration: WriteConfiguration) throws -> FileWrapper {
+    FileWrapper(regularFileWithContents: data)
+  }
+}
+struct DocumentPDFItem: Identifiable {
+  let id = UUID()
+  let data: Data
+  var filename = "Margaret-preview"
+}

@@ -25,6 +25,25 @@ const app = createApp({
 app.get("/test/code", (c) =>
   c.json({ code: login.codes.get(c.req.query("email") || "") || null }),
 );
+// Stored-access fixture for native disconnect UI; no provider is contacted.
+app.post("/test/gmail-connection", async (c) => {
+  const input = z.object({ business: z.string() }).parse(await c.req.json());
+  const business = z
+    .object({ id: z.string() })
+    .parse(
+      (
+        await fixture.db.query(
+          "SELECT id FROM businesses WHERE name=$1 ORDER BY created_at DESC LIMIT 1",
+          [input.business],
+        )
+      ).rows[0],
+    );
+  await fixture.db.query(
+    "INSERT INTO connections(business_id,provider,encrypted_tokens,external_id) VALUES($1,'google','unusable-test-fixture','garden@example.test') ON CONFLICT(business_id,provider) DO UPDATE SET external_id=excluded.external_id",
+    [business.id],
+  );
+  return c.json({ ok: true });
+});
 // Simulate a relink on a second device and retain a real historical conversation.
 // This loopback fixture server is never imported by the application graph.
 app.post("/test/relink-job", async (c) => {

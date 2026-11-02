@@ -18,8 +18,9 @@ import XCTest
     app.launchEnvironment["MARGARET_AUTH_URL"] = testBase
     app.launch()
     XCTAssertTrue(app.staticTexts["Margaret."].waitForExistence(timeout: 10))
-    if app.buttons["Account"].waitForExistence(timeout: 2) {
-      app.buttons["Account"].tap()
+    if app.buttons["Settings"].waitForExistence(timeout: 2) {
+      app.buttons["Settings"].tap()
+      reveal(app.buttons["Sign out"], in: app)
       app.buttons["Sign out"].tap()
     }
     if resetCallingSetup {
@@ -78,7 +79,7 @@ import XCTest
       capture(app, name: "Choose a business")
       app.buttons["Kearney Painting"].tap()
     }
-    XCTAssertTrue(app.buttons["Account"].waitForExistence(timeout: 10))
+    XCTAssertTrue(app.buttons["Settings"].waitForExistence(timeout: 10))
   }
 
   func testDraftRecoverySaveFeedbackAndSignOut() async throws {
@@ -87,7 +88,7 @@ import XCTest
     verifyUnavailableCall(app)
     verifyEnquiryRecovery(app)
     try await verifyNoteRecovery(app)
-    verifyOtherJobs(app)
+    verifyJobsList(app)
     verifySignOut(app)
   }
 
@@ -133,7 +134,7 @@ import XCTest
     app.buttons["Close"].tap()
   }
 
-  private func verifyOtherJobs(_ app: XCUIApplication) {
+  private func verifyJobsList(_ app: XCUIApplication) {
     app.buttons["Back"].tap()
     app.buttons["Add a job"].tap()
     app.textFields["Who’s it for?"].tap()
@@ -146,16 +147,19 @@ import XCTest
     app.buttons["Save job"].tap()
     XCTAssertTrue(app.staticTexts["Job"].waitForExistence(timeout: 10))
     app.buttons["Back"].tap()
-    XCTAssertTrue(app.staticTexts["Other jobs"].waitForExistence(timeout: 5))
+    XCTAssertTrue(app.staticTexts["Jobs"].waitForExistence(timeout: 5))
+    XCTAssertFalse(app.staticTexts["Other jobs"].exists)
+    XCTAssertFalse(app.staticTexts["Pick up where you left off"].exists)
+    XCTAssertEqual(app.buttons.matching(NSPredicate(format: "label == %@", "Add a job")).count, 1)
     XCTAssertEqual(app.staticTexts.matching(identifier: "Hall and stairs").count, 1)
     XCTAssertEqual(app.staticTexts.matching(identifier: "Kitchen touch-ups").count, 1)
-    capture(app, name: "Recent and other jobs")
+    capture(app, name: "Jobs with heading action")
     app.buttons["resume-job"].tap()
   }
 
   func verifySignOut(_ app: XCUIApplication) {
     app.buttons["Back"].tap()
-    app.buttons["Account"].tap()
+    app.buttons["Settings"].tap()
     capture(app, name: "Your account")
     app.buttons["Sign out"].tap()
     XCTAssertTrue(app.buttons["Continue with email"].waitForExistence(timeout: 5))
@@ -198,7 +202,7 @@ import XCTest
     let app = XCUIApplication()
     try await signIn(app, existingEmail: email)
     capture(app, name: "Selected business home")
-    app.buttons["Account"].tap()
+    app.buttons["Settings"].tap()
     XCTAssertTrue(app.staticTexts["Kearney Painting"].exists)
     capture(app, name: "Selected business account")
     app.buttons["Sign out"].tap()
@@ -269,7 +273,7 @@ import XCTest
   }
 
   func fixtureRequest<T: Decodable>(
-    _ path: String, token: String? = nil, body: [String: String]? = nil
+    _ path: String, token: String? = nil, businessID: String? = nil, body: [String: String]? = nil
   ) async throws -> T {
     var request = URLRequest(url: try XCTUnwrap(URL(string: testBase + "/" + path)))
     request.httpShouldHandleCookies = false
@@ -279,6 +283,7 @@ import XCTest
       request.setValue("application/json", forHTTPHeaderField: "Content-Type")
     }
     if let token { request.setValue("Bearer " + token, forHTTPHeaderField: "Authorization") }
+    if let businessID { request.setValue(businessID, forHTTPHeaderField: "X-Business-Id") }
     let (data, response) = try await URLSession.shared.data(for: request)
     let status = try XCTUnwrap((response as? HTTPURLResponse)?.statusCode)
     XCTAssertTrue(

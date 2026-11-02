@@ -2,6 +2,7 @@ import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { z } from "zod";
 import { extractPreferences } from "../apps/api/src/learning-provider";
 import { automaticPreference } from "../packages/domain/src/learning";
+import { scorePreferences, evaluationMetrics } from "./learning-evaluation";
 const fixtureSchema = z.object({
   version: z.number(),
   cases: z.array(
@@ -34,24 +35,24 @@ let expectedMatches = 0,
   failures = 0;
 const failedIds: string[] = [];
 for (const example of suite.cases) {
-  expectedCount += example.expected.length;
+  expectedCount += scorePreferences(example.expected, []).expectedCount;
   try {
     const candidates = (
       await extractPreferences(process.env, example.text, example.scope)
     ).filter(
       (c) => automaticPreference(c) && example.text.includes(c.evidence),
     );
-    predictions += candidates.length;
-    const matches = candidates.filter((c) =>
-      example.expected.some(
-        (e) => e.category === c.category && e.value === c.value,
-      ),
-    ).length;
+    const {
+      matches,
+      predictions: count,
+      expectedCount: expected,
+    } = scorePreferences(example.expected, candidates);
+    predictions += count;
     expectedMatches += matches;
-    if (matches !== candidates.length || matches !== example.expected.length) {
+    if (matches !== count || matches !== expected) {
       failedIds.push(example.id);
     }
-    if (example.critical && candidates.length !== matches) {
+    if (example.critical && count !== matches) {
       criticalFailures++;
     }
   } catch {
@@ -59,14 +60,14 @@ for (const example of suite.cases) {
     failedIds.push(example.id);
   }
 }
-const precision = predictions ? expectedMatches / predictions : 0;
-const recall = expectedCount ? expectedMatches / expectedCount : 0;
 // Recall prevents an extractor that always returns nothing from passing.
-const passed =
-  failures === 0 &&
-  criticalFailures === 0 &&
-  precision >= 0.95 &&
-  recall >= 0.8;
+const { precision, recall, passed } = evaluationMetrics({
+  expectedMatches,
+  predictions,
+  expectedCount,
+  criticalFailures,
+  providerFailures: failures,
+});
 const report = {
   suiteVersion: suite.version,
   model: process.env.REASONING_MODEL || "gpt-6.1-sol",

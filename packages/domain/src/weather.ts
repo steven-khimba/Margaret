@@ -23,6 +23,7 @@ export const weatherForecast = z.object({
   windKmh: z.number().finite().nonnegative(),
   precipitationMm: z.number().finite().nonnegative().nullable(),
   precipitationChance: z.number().int().min(0).max(100).nullable(),
+  hasPrecipitationChance: z.boolean().nullable().optional(),
   source: z.literal("MET Norway"),
   sourceURL: z.literal("https://www.met.no/"),
   licenceURL: z.literal("https://creativecommons.org/licenses/by/4.0/"),

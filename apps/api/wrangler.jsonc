@@ -22,13 +22,11 @@
       "binding": "AUTH_DB",
       "database_name": "margaret-auth",
       "database_id": "a8bc5244-f804-430f-bf83-1d790470e076",
-      "migrations_dir": "../../packages/db/auth-migrations",
     },
     {
       "binding": "DIRECTORY_DB",
       "database_name": "margaret-directory",
       "database_id": "7f3b073a-3b62-4ebe-bbcc-f28d2b125ae5",
-      "migrations_dir": "../../packages/db/directory-migrations",
     },
   ],
   "durable_objects": {

@@ -13,7 +13,7 @@ const auth = createAuth({
 });
 const migration = await getMigrations(auth.options);
 await writeFile(
-  new URL("../packages/db/auth-migrations/0001_auth.sql", import.meta.url),
+  new URL("../packages/db/schema/auth.sql", import.meta.url),
   (await migration.compileMigrations()) + "\n" + nativeSchema + ";\n",
 );
 database.close();

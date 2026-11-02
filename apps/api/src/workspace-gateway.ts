@@ -1,6 +1,6 @@
+import { applicationBodyLimit } from "./http-limits";
 import { Hono } from "hono";
 import { HTTPException } from "hono/http-exception";
-import { bodyLimit } from "hono/body-limit";
 import { secureHeaders } from "hono/secure-headers";
 import { z, ZodError } from "zod";
 import type { WorkerEnv } from "./worker-env";
@@ -19,7 +19,7 @@ export function workspaceGateway(
 ) {
   const app = new Hono();
   app.use("*", secureHeaders());
-  app.use("*", bodyLimit({ maxSize: 128 * 1024 }));
+  app.use("*", applicationBodyLimit);
   app.onError((error, c) => {
     if (error instanceof HTTPException) {
       return c.json({ error: error.message }, error.status);
@@ -33,7 +33,9 @@ export function workspaceGateway(
   app.all("*", async (c) => {
     const url = new URL(c.req.url);
     if (
-      url.pathname === "/oauth/google/callback" &&
+      ["/oauth/google/callback", "/oauth/google/start"].includes(
+        url.pathname,
+      ) &&
       !z.uuid().safeParse(url.searchParams.get("state")?.split(".")[0]).success
     ) {
       fail(
@@ -94,7 +96,9 @@ export function workspaceGateway(
     } else {
       const token = url.pathname.startsWith("/q/")
         ? url.pathname.slice(3)
-        : url.pathname === "/oauth/google/callback"
+        : ["/oauth/google/callback", "/oauth/google/start"].includes(
+              url.pathname,
+            )
           ? url.searchParams.get("state")
           : null;
       const scope = z.uuid().safeParse(token?.split(".")[0]);

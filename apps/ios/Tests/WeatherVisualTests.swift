@@ -4,48 +4,124 @@ import XCTest
 @testable import Margaret
 
 @MainActor final class WeatherVisualTests: XCTestCase {
-  func testWeatherAndPlannedTimeInLightDarkAndAccessibilityText() async throws {
-    for dark in [false, true] {
-      for large in [false, true] {
-        let variant = "\(dark ? "dark" : "light") \(large ? "accessibility" : "regular")"
-        for state in [
-          "sun", "rain", "unknown probability", "unavailable", "outside range", "past", "loading",
-          "not planned"
-        ] {
-          var job = WeatherFixtures.job(
-            date: state == "outside range"
-              ? WeatherFixtures.now.addingTimeInterval(12 * 86400)
-              : state == "past" ? WeatherFixtures.now.addingTimeInterval(-86400) : nil)
-          if state == "not planned" { job.scheduledAt = nil }
-          let store = store(job: job, state: state)
-          try await capture(
-            JobView(store: store, job: job), name: "Weather \(state) \(variant)", dark: dark,
-            large: large)
-          store.weather.cancel()
-        }
-        let job = WeatherFixtures.job()
-        let store = store(job: job, state: "rain")
-        try await capture(
-          HomeView(store: store), name: "Job list weather icon \(variant)", dark: dark, large: large
-        )
-        store.weather.cancel()
-        await store.weather.load(job)
-        try await capture(
-          WeatherDetailPreview(job: job, store: store.weather),
-          name: "Expanded forecast \(variant)", dark: dark, large: large)
-        try await capture(
-          JobScheduleView(store: store, job: job), name: "Planned time sheet \(variant)",
-          dark: dark, large: large)
-        store.memory.enquiry = EnquiryDraft(
-          customer: "Public venue", title: "Repair the patio", site: WeatherFixtures.address,
-          scheduledAt: job.scheduledAt)
-        try await capture(
-          EnquiryView(store: store, onCreated: { _ in }), name: "New job planned time \(variant)",
-          dark: dark, large: large)
-        store.memory.enquiry = EnquiryDraft()
-        try await extraScheduleStates(job: job, variant: variant, dark: dark, large: large)
+  private var previewWindow: UIWindow?
+  private var originalWindow: UIWindow?
+  override func tearDown() {
+    previewWindow?.isHidden = true
+    previewWindow?.rootViewController = nil
+    previewWindow = nil
+    originalWindow?.makeKey()
+    originalWindow = nil
+    super.tearDown()
+  }
+  func testLightWeather() async throws {
+    try await variants(
+      dark: false, large: false, states: ["sun", "rain", "night", "unknown probability"],
+      forms: false)
+  }
+  func testLightChangingWeather() async throws {
+    try await variants(
+      dark: false, large: false, states: ["changing", "brief rain", "partial"], forms: false)
+  }
+  func testLightUnknownWeather() async throws {
+    try await variants(
+      dark: false, large: false,
+      states: ["unavailable", "outside range", "past", "loading", "not planned"], forms: false)
+  }
+  func testLightForms() async throws {
+    try await variants(dark: false, large: false, states: [], forms: true)
+  }
+  func testDarkWeather() async throws {
+    try await variants(
+      dark: true, large: false, states: ["sun", "rain", "night", "unknown probability"],
+      forms: false)
+  }
+  func testDarkChangingWeather() async throws {
+    try await variants(
+      dark: true, large: false, states: ["changing", "brief rain", "partial"], forms: false)
+  }
+  func testDarkUnknownWeather() async throws {
+    try await variants(
+      dark: true, large: false,
+      states: ["unavailable", "outside range", "past", "loading", "not planned"], forms: false)
+  }
+  func testDarkForms() async throws {
+    try await variants(dark: true, large: false, states: [], forms: true)
+  }
+  func testLightAccessibilityWeather() async throws {
+    try await variants(
+      dark: false, large: true, states: ["sun", "rain", "night", "unknown probability"],
+      forms: false)
+  }
+  func testLightAccessibilityChangingWeather() async throws {
+    try await variants(
+      dark: false, large: true, states: ["changing", "brief rain", "partial"], forms: false)
+  }
+  func testLightAccessibilityUnknownWeather() async throws {
+    try await variants(
+      dark: false, large: true,
+      states: ["unavailable", "outside range", "past", "loading", "not planned"], forms: false)
+  }
+  func testLightAccessibilityForms() async throws {
+    try await variants(dark: false, large: true, states: [], forms: true)
+  }
+  func testDarkAccessibilityWeather() async throws {
+    try await variants(
+      dark: true, large: true, states: ["sun", "rain", "night", "unknown probability"], forms: false
+    )
+  }
+  func testDarkAccessibilityChangingWeather() async throws {
+    try await variants(
+      dark: true, large: true, states: ["changing", "brief rain", "partial"], forms: false)
+  }
+  func testDarkAccessibilityUnknownWeather() async throws {
+    try await variants(
+      dark: true, large: true,
+      states: ["unavailable", "outside range", "past", "loading", "not planned"], forms: false)
+  }
+  func testDarkAccessibilityForms() async throws {
+    try await variants(dark: true, large: true, states: [], forms: true)
+  }
+  private func variants(dark: Bool, large: Bool, states: [String], forms: Bool) async throws {
+    let variant = "\(dark ? "dark" : "light") \(large ? "accessibility" : "regular")"
+    for state in states {
+      var job = WeatherFixtures.job(
+        date: state == "outside range"
+          ? WeatherFixtures.now.addingTimeInterval(12 * 86400)
+          : state == "past" ? WeatherFixtures.now.addingTimeInterval(-86400) : nil)
+      if ["sun", "rain", "changing", "brief rain", "partial", "night"].contains(state) {
+        job.durationMinutes = 480
       }
+      if state == "not planned" { job.scheduledAt = nil }
+      let store = store(job: job, state: state)
+      try await capture(
+        JobView(store: store, job: job), name: "Weather \(state) \(variant)", dark: dark,
+        large: large)
+      store.weather.cancel()
     }
+    guard forms else { return }
+    var job = WeatherFixtures.job()
+    job.durationMinutes = 480
+    let store = store(job: job, state: "rain")
+    try await capture(
+      HomeView(store: store), name: "Job list weather icon \(variant)", dark: dark, large: large
+    )
+    store.weather.cancel()
+    await store.weather.load(job)
+    try await capture(
+      WeatherDetailPreview(job: job, store: store.weather),
+      name: "Expanded forecast \(variant)", dark: dark, large: large)
+    try await capture(
+      JobScheduleView(store: store, job: job), name: "Planned time sheet \(variant)",
+      dark: dark, large: large)
+    store.memory.enquiry = EnquiryDraft(
+      customer: "Public venue", title: "Repair the patio", site: WeatherFixtures.address,
+      scheduledAt: job.scheduledAt)
+    try await capture(
+      EnquiryView(store: store, onCreated: { _ in }), name: "New job planned time \(variant)",
+      dark: dark, large: large)
+    store.memory.enquiry = EnquiryDraft()
+    try await extraScheduleStates(job: job, variant: variant, dark: dark, large: large)
   }
   private func extraScheduleStates(job: Job, variant: String, dark: Bool, large: Bool) async throws {
     for state in ["schedule error", "read only"] {
@@ -82,21 +158,36 @@ import XCTest
       fetch: { query in
         if state == "unavailable" { throw ForecastError.unavailable }
         if state == "loading" { try await Task.sleep(for: .seconds(5)) }
+        let hour =
+          (JobDate.parse(query.dateTime) ?? WeatherFixtures.now).timeIntervalSince(
+            job.plannedDate ?? WeatherFixtures.now) / 3600
+        if state == "partial" && hour > 3 { throw ForecastError.unavailable }
+        let rain =
+          state == "rain" || (state == "changing" && hour >= 3 && hour < 6)
+          || (state == "brief rain" && hour >= 4 && hour < 5) || (state == "partial" && hour >= 2)
         return WeatherFixtures.forecast(
           query,
-          symbol: state == "sun" ? "clearsky_day" : state == "rain" ? "rain" : "partlycloudy_day",
-          chance: state == "rain" ? 70 : nil)
+          symbol: rain ? "rain" : state == "night" ? "clearsky_night" : "clearsky_day",
+          chance: rain ? (state == "brief rain" ? 1 : 70) : nil)
       }, now: { WeatherFixtures.now })
-    let store = MargaretStore(session: session, weatherLookup: lookup)
+    let store = MargaretStore(
+      session: session, weatherLookup: lookup, weatherArtwork: WeatherFixtures.artwork)
     store.jobs = [job]
     store.memory.lastJobID = job.id
     return store
   }
   private func capture<Content: View>(_ content: Content, name: String, dark: Bool, large: Bool)
     async throws {
+    // XCTest may begin before the application scene has connected on a fresh launch.
+    for _ in 0..<40 where UIApplication.shared.connectedScenes.isEmpty {
+      try await Task.sleep(for: .milliseconds(50))
+    }
     let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.first as? UIWindowScene)
-    let original = scene.windows.first(where: \.isKeyWindow)
-    let window = UIWindow(windowScene: scene)
+    if previewWindow == nil {
+      originalWindow = scene.windows.first(where: \.isKeyWindow)
+      previewWindow = UIWindow(windowScene: scene)
+    }
+    let window = try XCTUnwrap(previewWindow)
     window.frame = scene.coordinateSpace.bounds
     window.overrideUserInterfaceStyle = dark ? .dark : .light
     window.rootViewController = UIHostingController(
@@ -104,14 +195,13 @@ import XCTest
         .environment(\.scenePhase, .active))
     window.makeKeyAndVisible()
     defer {
-      window.isHidden = true
-      original?.makeKey()
+      window.rootViewController = nil
     }
     try await Task.sleep(for: .milliseconds(600))
-    record(window, name: name)
+    try record(window, name: name)
     bottom(window)
     try await Task.sleep(for: .milliseconds(100))
-    record(window, name: name + " lower")
+    try record(window, name: name + " lower")
   }
   private func bottom(_ view: UIView) {
     if let scroll = view as? UIScrollView {
@@ -125,15 +215,20 @@ import XCTest
     }
     for child in view.subviews { bottom(child) }
   }
-  private func record(_ window: UIWindow, name: String) {
+  private func record(_ window: UIWindow, name: String) throws {
     window.layoutIfNeeded()
-    let image = UIGraphicsImageRenderer(bounds: window.bounds).image { _ in
-      window.drawHierarchy(in: window.bounds, afterScreenUpdates: true)
+    try autoreleasepool {
+      let format = UIGraphicsImageRendererFormat()
+      format.scale = 1
+      let image = UIGraphicsImageRenderer(bounds: window.bounds, format: format).image { _ in
+        window.drawHierarchy(in: window.bounds, afterScreenUpdates: true)
+      }
+      let data = try XCTUnwrap(image.pngData())
+      let attachment = XCTAttachment(data: data, uniformTypeIdentifier: "public.png")
+      attachment.name = name
+      attachment.lifetime = .keepAlways
+      add(attachment)
     }
-    let attachment = XCTAttachment(image: image)
-    attachment.name = name
-    attachment.lifetime = .keepAlways
-    add(attachment)
   }
 }
 
@@ -146,7 +241,7 @@ private struct WeatherDetailPreview: View {
       MargaretPage {
         Text(job.title).font(.title.weight(.semibold))
         Text(job.plannedDate.map { JobDate.label($0, zone: job.zone) } ?? "")
-        JobWeatherView(job: job, store: store, expanded: true)
+        JobWeatherView(job: job, store: store).frame(height: 200)
       }
     }.background(MargaretTheme.ground).foregroundStyle(MargaretTheme.ink)
   }

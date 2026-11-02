@@ -1,0 +1,24 @@
+{
+  "preference": {
+    "version": 0,
+    "confirmed": false,
+    "template": {
+      "id": "margaret-standard-v1",
+      "version": 0,
+      "baseId": "margaret-standard-v1",
+      "customized": false,
+      "hash": "d371d7e4882b4864750100da7b8a12e01df66a3ed4eb466e8bd6d2fed2d914ea",
+      "spec": {
+        "layout": "classic",
+        "accent": "ink",
+        "logoAssetId": null,
+        "logoPosition": "left",
+        "logoWidth": 96,
+        "bankPosition": "after_totals",
+        "photoLayout": "grid",
+        "footer": ""
+      }
+    }
+  },
+  "versions": []
+}

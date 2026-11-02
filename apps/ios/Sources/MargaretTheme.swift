@@ -29,6 +29,7 @@ enum MargaretTheme {
 struct MargaretButtonStyle: ButtonStyle {
   var primary = true
   var outlined = false
+  var compact = false
   @Environment(\.isEnabled) private var isEnabled
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -37,9 +38,11 @@ struct MargaretButtonStyle: ButtonStyle {
       .font(.body.weight(.semibold))
       .multilineTextAlignment(.center)
       .fixedSize(horizontal: false, vertical: true)
-      .padding(.horizontal, 20)
-      .padding(.vertical, 16)
-      .frame(maxWidth: .infinity, minHeight: MargaretTheme.controlHeight)
+      .padding(.horizontal, compact ? 0 : 20)
+      .padding(.vertical, compact ? 10 : 16)
+      .frame(
+        maxWidth: compact ? nil : .infinity, minHeight: compact ? 44 : MargaretTheme.controlHeight
+      )
       .foregroundStyle(
         primary && isEnabled
           ? MargaretTheme.ground
@@ -80,17 +83,22 @@ struct JobRow: View {
       VStack(alignment: .leading, spacing: 6) {
         Text(job.title).font(.headline).foregroundStyle(MargaretTheme.ink)
         Text(job.customer).font(.subheadline).foregroundStyle(MargaretTheme.muted)
-        JobStatus(status: job.status)
-        if let planned = job.plannedDate {
-          Text(JobDate.label(planned, zone: job.zone)).font(.footnote).foregroundStyle(MargaretTheme.muted)
+        if job.status != "enquiry" { JobStatus(status: job.status) }
+        if let planned = job.plannedLabel {
+          Text(planned).font(.footnote).foregroundStyle(MargaretTheme.muted)
         }
-        if let weather { JobWeatherView(job: job, store: weather, compact: true) }
       }
       .frame(maxWidth: .infinity, alignment: .leading)
       Image(systemName: "chevron.right")
         .font(.footnote.weight(.medium)).foregroundStyle(MargaretTheme.muted)
     }
-    .padding(.vertical, 16)
+    .padding(16)
+    .background {
+      if let weather { JobWeatherView(job: job, store: weather, compact: true) }
+    }
+    .clipShape(RoundedRectangle(cornerRadius: MargaretTheme.fieldRadius))
+    .accessibilityElement(children: .combine)
+    .accessibilityValue(weather?.accessibilitySummary(for: job) ?? "")
     .contentShape(Rectangle())
   }
 }

@@ -17,6 +17,7 @@ struct VoiceOffer: Encodable {
   let weatherLookup = true
   let spokenEircode = true
   let codeCapture = true
+  var commercialDocuments = false
 }
 struct VoiceServiceFailure: Decodable, LocalizedError {
   let error: String
@@ -27,6 +28,8 @@ struct VoiceServiceFailure: Decodable, LocalizedError {
 @MainActor struct VoiceAPI {
   var context = LearningSelection()
   var excludeLearning = false
+  var documents: DocumentAPI?
+  var documentOwner = false
   let send: (String, String, (any Encodable)?) async throws -> Data
   func available() async throws -> Bool {
     try await JSONDecoder().decode(VoiceAvailability.self, from: send("api/voice", "GET", nil))
@@ -38,7 +41,8 @@ struct VoiceServiceFailure: Decodable, LocalizedError {
       from: send(
         "api/voice/sessions", "POST",
         VoiceOffer(
-          operation: operation, sdp: sdp, context: context, excludeLearning: excludeLearning)))
+          operation: operation, sdp: sdp, context: context, excludeLearning: excludeLearning,
+          commercialDocuments: documents != nil)))
     if let welcome = answer.welcome, welcome.isEmpty || welcome.count > 1024 || welcome.utf8.count > 4096 {
       throw VoiceError.connection
     }
@@ -53,6 +57,10 @@ struct VoiceServiceFailure: Decodable, LocalizedError {
   }
   func weather(_ query: ForecastQuery) async throws -> JobForecast {
     try await JSONDecoder().decode(JobForecast.self, from: send("api/weather", "POST", query))
+  }
+  func weatherArtwork(_ query: WeatherArtworkQuery) async throws -> WeatherArtwork {
+    try await JSONDecoder().decode(
+      WeatherArtwork.self, from: send("api/weather/background", "POST", query))
   }
   func end(operation: String) async throws -> Bool {
     try await JSONDecoder().decode(

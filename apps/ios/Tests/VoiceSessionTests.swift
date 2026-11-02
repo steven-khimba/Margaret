@@ -44,8 +44,9 @@ import XCTest
 @MainActor final class VoiceFixtureTone: CallTone {
   var starts = 0
   var stops = 0
+  var stopping: (() async -> Void)?
   func start() async { starts += 1 }
-  func stop() async { stops += 1 }
+  func stop() async { stops += 1; await stopping?() }
 }
 
 @MainActor final class VoiceSessionTests: XCTestCase {
@@ -68,6 +69,103 @@ import XCTest
     let sdp: String
     let expiresAt: Double
     var welcome: String?
+  }
+
+  nonisolated private static func fixtureAnswer(_ body: (any Encodable)?) throws -> Data {
+    let offer = try XCTUnwrap(body as? VoiceOffer)
+    return try JSONEncoder().encode(AnswerFixture(
+      operation: offer.operation, sdp: "v=0 fixture answer",
+      expiresAt: (Date().timeIntervalSince1970 + 600) * 1000))
+  }
+
+  func testControlsCanBeSelectedBeforeAvailabilityAndSurviveConnection() async {
+    var available: CheckedContinuation<Data, Error>?
+    let api = VoiceAPI { path, _, body in
+      if path == "api/voice" {
+        return try await withCheckedThrowingContinuation { available = $0 }
+      }
+      if path.hasSuffix("/end") { return Data("{\"ended\":true}".utf8) }
+      return try Self.fixtureAnswer(body)
+    }
+    let transport = VoiceFixtureTransport()
+    let call = VoiceSession(api: api, transport: transport, tone: VoiceFixtureTone())
+    let starting = Task { await call.start() }
+    await Task.yield()
+    XCTAssertEqual(transport.offers, 0)
+    XCTAssertTrue(call.canChangeAudio)
+    call.toggleMute()
+    call.toggleSpeaker()
+    XCTAssertTrue(call.muted)
+    XCTAssertTrue(call.speaker)
+    available?.resume(returning: Data("{\"available\":true}".utf8))
+    await starting.value
+    XCTAssertEqual(call.phase, .connecting)
+    transport.onEvent?(.connected)
+    for _ in 0..<10 { await Task.yield() }
+    XCTAssertTrue(transport.muted)
+    XCTAssertTrue(transport.loudspeaker)
+    XCTAssertEqual(call.phase, .connected)
+    await call.end()
+    call.toggleMute()
+    call.toggleSpeaker()
+    XCTAssertTrue(call.muted)
+    XCTAssertTrue(call.speaker)
+    XCTAssertFalse(call.canChangeAudio)
+  }
+
+  func testHangupDoesNotWaitForAudioOrServerAndRetainsOneCleanup() async {
+    var serverEnd: CheckedContinuation<Data, Error>?
+    var stoppedTone: CheckedContinuation<Void, Never>?
+    var ends = 0
+    let api = VoiceAPI { path, _, body in
+      if path.hasSuffix("/end") {
+        ends += 1
+        return try await withCheckedThrowingContinuation { serverEnd = $0 }
+      }
+      if path == "api/voice" { return Data("{\"available\":true}".utf8) }
+      return try Self.fixtureAnswer(body)
+    }
+    let tone = VoiceFixtureTone()
+    tone.stopping = { await withCheckedContinuation { stoppedTone = $0 } }
+    let transport = VoiceFixtureTransport()
+    let call = VoiceSession(api: api, transport: transport, tone: tone)
+    // Keep availability pending so ringback teardown is still required at hangup.
+    var availability: CheckedContinuation<Data, Error>?
+    let waitingAPI = VoiceAPI { path, _, _ in
+      if path == "api/voice" {
+        return try await withCheckedThrowingContinuation { availability = $0 }
+      }
+      throw VoiceError.connection
+    }
+    let ringing = VoiceSession(api: waitingAPI, transport: VoiceFixtureTransport(), tone: tone)
+    let starting = Task { await ringing.start() }
+    await Task.yield()
+    let clock = ContinuousClock()
+    let began = clock.now
+    ringing.hangUp()
+    XCTAssertLessThan(began.duration(to: clock.now), .milliseconds(500))
+    XCTAssertEqual(ringing.phase, .ended)
+    for _ in 0..<10 { await Task.yield() }
+    XCTAssertEqual(tone.stops, 1)
+    XCTAssertNotNil(stoppedTone)
+    stoppedTone?.resume()
+    availability?.resume(returning: Data("{\"available\":true}".utf8))
+    await starting.value
+    tone.stopping = nil
+    await call.start()
+    call.hangUp()
+    call.hangUp()
+    XCTAssertTrue(transport.closed)
+    XCTAssertNil(transport.onEvent)
+    XCTAssertEqual(call.phase, .ended)
+    for _ in 0..<20 { await Task.yield() }
+    XCTAssertEqual(ends, 1)
+    XCTAssertNotNil(serverEnd)
+    // A late failed acknowledgement remains recorded without reopening the call.
+    serverEnd?.resume(throwing: VoiceError.connection)
+    await call.end()
+    XCTAssertEqual(call.error, VoiceError.unconfirmed.localizedDescription)
+    XCTAssertEqual(ends, 1)
   }
 
   func testWelcomeIsSentOnceOnlyAfterProviderStartedAndDoesNotReplayWhenControlsChange() async {

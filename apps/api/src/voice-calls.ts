@@ -103,27 +103,42 @@ export class VoiceCalls {
     weatherLookup = false,
     spokenEircode = false,
     codeCapture = false,
+    commercialDocuments = false,
   ) {
     if (!this.available) {
       fail(503, "Calling Margaret is not set up yet.");
     }
     await this.expire(false);
     const hash = await digest(
-      codeCapture
+      commercialDocuments
         ? JSON.stringify({
             sdp,
             addressLookup,
             weatherLookup,
             spokenEircode,
             codeCapture,
+            commercialDocuments,
           })
-        : spokenEircode
-          ? JSON.stringify({ sdp, addressLookup, weatherLookup, spokenEircode })
-          : weatherLookup
-            ? JSON.stringify({ sdp, addressLookup, weatherLookup })
-            : addressLookup
-              ? JSON.stringify({ sdp, addressLookup })
-              : sdp,
+        : codeCapture
+          ? JSON.stringify({
+              sdp,
+              addressLookup,
+              weatherLookup,
+              spokenEircode,
+              codeCapture,
+            })
+          : spokenEircode
+            ? JSON.stringify({
+                sdp,
+                addressLookup,
+                weatherLookup,
+                spokenEircode,
+              })
+            : weatherLookup
+              ? JSON.stringify({ sdp, addressLookup, weatherLookup })
+              : addressLookup
+                ? JSON.stringify({ sdp, addressLookup })
+                : sdp,
     );
     const reservation = await this.locked(async (state) => {
       const existing = state.calls.find((call) => call.operation === operation);
@@ -182,6 +197,7 @@ export class VoiceCalls {
                 spokenEircode,
                 codeCapture,
                 voiceWelcome(reservation.created),
+                commercialDocuments,
               ),
               client: {
                 data_channel: {

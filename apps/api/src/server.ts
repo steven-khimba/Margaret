@@ -1,3 +1,7 @@
+import { registerDocuments } from "./routes-documents";
+import { registerDocumentSettings } from "./routes-document-settings";
+import { registerDocumentAssets } from "./routes-document-assets";
+import { applicationBodyLimit } from "./http-limits";
 import { registerWeather } from "./routes-weather";
 import { registerSchedule } from "./routes-schedule";
 import { registerAddresses } from "./routes-addresses";
@@ -9,7 +13,6 @@ import { required } from "../../../packages/domain/src/required";
 import { Hono } from "hono";
 import { cors } from "hono/cors";
 import { secureHeaders } from "hono/secure-headers";
-import { bodyLimit } from "hono/body-limit";
 import { HTTPException } from "hono/http-exception";
 import { z, ZodError } from "zod";
 import { type Principal } from "../../../packages/domain/src/index";
@@ -25,7 +28,7 @@ export function createApp(config: Config) {
   const app = new Hono<{ Variables: { principal: Principal } }>();
   const { db, env } = config;
   app.use("*", secureHeaders());
-  app.use("*", bodyLimit({ maxSize: 128 * 1024 }));
+  app.use("*", applicationBodyLimit);
   app.use("/api/*", async (c, next) => {
     const origin = c.req.header("Origin");
     const allowed = config.local
@@ -181,5 +184,8 @@ export function createApp(config: Config) {
   registerAddresses(services);
   registerSchedule(services);
   registerWeather(services);
+  registerDocuments(services);
+  registerDocumentSettings(services);
+  registerDocumentAssets(services);
   return app;
 }

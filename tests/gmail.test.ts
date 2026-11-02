@@ -1,5 +1,4 @@
 import { z } from "zod";
-import { migrationNames } from "../packages/db/src/migrations";
 import { required } from "../packages/domain/src/required";
 import { beforeAll, afterAll, it, expect, vi } from "vitest";
 import { PGlite, type Transaction } from "@electric-sql/pglite";
@@ -21,14 +20,12 @@ const adapt = (p: PGlite | Transaction): Database => ({
 beforeAll(async () => {
   pg = new PGlite();
   db = adapt(pg);
-  for (const f of migrationNames) {
-    await pg.exec(
-      await readFile(
-        new URL("../packages/db/migrations/" + f, import.meta.url),
-        "utf8",
-      ),
-    );
-  }
+  await pg.exec(
+    await readFile(
+      new URL("../packages/db/schema/postgres.sql", import.meta.url),
+      "utf8",
+    ),
+  );
   await db.query(
     "INSERT INTO businesses(id,name,country,currency) VALUES('local-business','OAuth test','IE','EUR')",
   );

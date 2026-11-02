@@ -4,7 +4,7 @@ import XCTest
   func testLearningReviewKeyboardAndErrors() async throws {
     let app = XCUIApplication()
     try await signIn(app)
-    app.buttons["Account"].tap()
+    app.buttons["Settings"].tap()
     let memoryLink = app.buttons["What Margaret remembers"]
     reveal(memoryLink, in: app)
     XCTAssertTrue(memoryLink.waitForExistence(timeout: 5))

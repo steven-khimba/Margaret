@@ -69,7 +69,7 @@ async function check(path) {
   }
   if (file.startsWith("apps/web/") || file.startsWith("apps/site/")) {
     if (
-      /\b(?:OPENAI_API_KEY|GOOGLE_CLIENT_SECRET|TOKEN_KEY|MIGRATION_DATABASE_URL)\b/.test(
+      /\b(?:OPENAI_API_KEY|GOOGLE_CLIENT_SECRET|TOKEN_KEY|DATABASE_ADMIN_URL)\b/.test(
         source,
       )
     )

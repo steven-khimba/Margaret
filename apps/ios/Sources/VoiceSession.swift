@@ -8,6 +8,7 @@ import Observation
   private(set) var speaker = false
   private(set) var error: String?
   private(set) var needsMicrophone = false
+  let commercial: VoiceCommercialCoordinator
   let jobs: VoiceJobCoordinator
   let eircode: CallEircodeState
   let codes: VoiceCaptureCoordinator
@@ -30,6 +31,8 @@ import Observation
   private var welcome: String?
   private var welcomed = false
   private var deadline: Task<Void, Never>?
+  private var cleanup: Task<Void, Never>?
+  var canChangeAudio: Bool { phase == .connecting || phase == .connected }
 
   init(
     api: VoiceAPI, transport: any VoiceTransport = NativeVoiceTransport(),
@@ -40,6 +43,7 @@ import Observation
     eircode = display
     codes = VoiceCaptureCoordinator(transport: transport, display: display)
     jobs = VoiceJobCoordinator(api: api, transport: transport)
+    commercial = VoiceCommercialCoordinator(api: api, transport: transport)
     eircodes = VoiceEircodeCoordinator(transport: transport, display: display)
     addresses = VoiceAddressCoordinator(
       transport: transport, resolver: addressLookup, display: display)
@@ -52,7 +56,7 @@ import Observation
     transport.onEvent = { [weak self] event in self?.receive(event) }
   }
   func start() async {
-    guard !started else { return }
+    guard !started, !cancelled else { return }
     started = true
     ringing = true
     await tone.start()
@@ -104,7 +108,9 @@ import Observation
     guard !cancelled else { return }
     switch event {
     case .capture, .inputFragment, .captureBoundary: receiveCapture(event)
-    case .job(let proposal): jobs.receive(proposal)
+    case .commercial(let proposal):
+      commercial.receive(proposal, busy: pendingJob != nil || codes.awaitingConfirmation)
+    case .job(let proposal): receiveJob(proposal)
     case .address(let lookup): addresses.receive(lookup)
     case .weather(let call): forecasts.receive(call)
     case .eircodeCheck(let call): eircodes.receive(call)
@@ -114,6 +120,12 @@ import Observation
       error = VoiceError.connection.localizedDescription
       Task { await end(failed: true) }
     }
+  }
+  private func receiveJob(_ proposal: VoiceJobProposal) {
+    guard commercial.pending != nil else { jobs.receive(proposal); return }
+    do {
+      try transport.toolResult(callID: proposal.id, output: VoiceToolOutput(status: "busy_reviewing_details"))
+    } catch { self.error = VoiceError.connection.localizedDescription }
   }
   private func connected() {
     Task {
@@ -130,41 +142,47 @@ import Observation
   }
   private func receiveCapture(_ event: VoiceEvent) {
     switch event {
-    case .capture(let call): codes.receive(call)
+    case .capture(let call):
+      if commercial.pending != nil {
+        do {
+          try transport.toolResult(callID: call.id, output: VoiceToolOutput(status: "busy_reviewing_details"))
+        } catch { self.error = VoiceError.connection.localizedDescription }
+      } else { codes.receive(call) }
     case .inputFragment(let fragment): codes.receive(fragment)
     case .captureBoundary(let boundary): codes.receive(boundary)
     default: break
     }
   }
-  private func remoteClosed() {
-    cancelled = true
-    welcome = nil
-    addresses.close()
-    forecasts.close()
-    eircodes.close()
-    codes.close()
-    transport.close()
-    deadline?.cancel()
-    phase = .ended
-    Task {
-      await stopRinging()
-      await finishRemote()
-    }
-  }
+  private func remoteClosed() { hangUp() }
+
+  /// Invalidate the call immediately. Cleanup owns its lifetime after the view closes.
+  func hangUp() { beginEnding(failed: false) }
+
   func end(failed: Bool = false) async {
-    guard phase != .ending && phase != .ended && phase != .failed else { return }
+    beginEnding(failed: failed)
+    await cleanup?.value
+  }
+  private func beginEnding(failed: Bool) {
+    guard !cancelled else { return }
     cancelled = true
-    phase = .ending
     welcome = nil
     addresses.close()
     forecasts.close()
     eircodes.close()
     codes.close()
+    commercial.close()
     deadline?.cancel()
+    transport.onEvent = nil
     transport.close()
-    await stopRinging()
-    await finishRemote()
     phase = failed || error != nil ? .failed : .ended
+    cleanup = Task {
+      // Provider acknowledgement and audio teardown must not delay each other or dismissal.
+      async let audio: Void = stopRinging()
+      async let remote: Void = finishRemote()
+      await transport.finishClosing()
+      _ = await (audio, remote)
+      if error != nil { phase = .failed }
+    }
   }
   private func stopRinging() async {
     guard ringing else { return }
@@ -180,12 +198,12 @@ import Observation
     } catch { self.error = VoiceError.unconfirmed.localizedDescription }
   }
   func toggleMute() {
-    guard phase == .connected else { return }
+    guard canChangeAudio else { return }
     muted.toggle()
     transport.mute(muted)
   }
   func toggleSpeaker() {
-    guard phase == .connected else { return }
+    guard canChangeAudio else { return }
     do {
       try transport.speaker(!speaker)
       speaker.toggle()

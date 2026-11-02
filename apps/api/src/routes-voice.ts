@@ -1,3 +1,4 @@
+import { documentStyleContext } from "./document-records";
 import { boundLearningContext } from "../../../packages/domain/src/learning";
 import { resolveScope, selectedContext } from "./learning-context";
 import { reserveVoiceLearning } from "./voice-learning";
@@ -43,6 +44,7 @@ export function registerVoice(services: Services) {
         weatherLookup: z.boolean().default(false),
         spokenEircode: z.boolean().default(false),
         codeCapture: z.boolean().default(false),
+        commercialDocuments: z.boolean().default(false),
         sdp: z.string().startsWith("v=0").max(100_000),
       })
       .strict()
@@ -60,6 +62,12 @@ export function registerVoice(services: Services) {
         input.excludeLearning,
       );
       const selected = await selectedContext(tx, principal, scope, "");
+      if (input.commercialDocuments) {
+        return JSON.stringify({
+          ...selected,
+          documentTemplate: await documentStyleContext(tx, principal),
+        });
+      }
       return JSON.stringify(selected);
     });
     return c.json(
@@ -72,6 +80,7 @@ export function registerVoice(services: Services) {
         input.weatherLookup,
         input.spokenEircode,
         input.codeCapture,
+        input.commercialDocuments,
       ),
       201,
     );

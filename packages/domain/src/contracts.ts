@@ -9,6 +9,7 @@ export const jobRecord = z.object({
   site: z.string(),
   scheduled_at: z.string().nullable().optional(),
   time_zone: z.string().optional(),
+  duration_minutes: z.number().int().min(1).max(1440).nullable().optional(),
   status: z.string(),
   version: z.number().int(),
   email: z.string().optional(),

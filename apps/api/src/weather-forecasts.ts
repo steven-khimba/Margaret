@@ -196,6 +196,11 @@ export class WeatherForecasts {
           cached.data.properties.meta.units.probability_of_precipitation !== "%"
             ? null
             : Math.round(selected.value.details.probability_of_precipitation),
+        hasPrecipitationChance:
+          selected.value.details.probability_of_precipitation === undefined ||
+          cached.data.properties.meta.units.probability_of_precipitation !== "%"
+            ? null
+            : selected.value.details.probability_of_precipitation > 0,
         source: "MET Norway",
         sourceURL: "https://www.met.no/",
         licenceURL: "https://creativecommons.org/licenses/by/4.0/",

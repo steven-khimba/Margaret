@@ -14,7 +14,7 @@ async function walk(dir) {
           "local-owner",
           "OPENAI_API_KEY",
           "GOOGLE_CLIENT_SECRET",
-          "MIGRATION_DATABASE_URL",
+          "DATABASE_ADMIN_URL",
         ])
           if (text.includes(forbidden))
             problems.push(`${path}: server-only identifier ${forbidden}`);

@@ -1,9 +1,7 @@
-import { processLearning } from "./learning-engine";
+import { processLocalLearning } from "./local-learning";
 import { DatabaseSync } from "node:sqlite";
-import { getMigrations } from "better-auth/db/migration";
 import { createAuth } from "./auth";
-import { authService, nativeSchema } from "./auth-native";
-import { migrationNames } from "../../../packages/db/src/migrations";
+import { authService } from "./auth-native";
 import { serve } from "@hono/node-server";
 import { PGlite, type Transaction } from "@electric-sql/pglite";
 import { readFile, mkdir, writeFile } from "node:fs/promises";
@@ -35,25 +33,21 @@ if (!process.env.TOKEN_KEY) {
     await writeFile(keyPath, process.env.TOKEN_KEY, { mode: 0o600 });
   }
 }
-const pg = new PGlite(data);
+const pg = new PGlite(data + "/postgres");
 await pg.transaction(async (tx) => {
-  await tx.exec(
-    "CREATE TABLE IF NOT EXISTS schema_migrations(name text PRIMARY KEY,applied_at timestamptz DEFAULT now())",
-  );
-  for (const name of migrationNames) {
-    if (
-      (await tx.query("SELECT 1 FROM schema_migrations WHERE name=$1", [name]))
-        .rows.length
-    ) {
-      continue;
-    }
+  if (
+    !(
+      await tx.query<{ name: string | null }>(
+        "SELECT to_regclass('public.businesses') AS name",
+      )
+    ).rows[0]?.name
+  ) {
     await tx.exec(
       await readFile(
-        new URL("../../../packages/db/migrations/" + name, import.meta.url),
+        new URL("../../../packages/db/schema/postgres.sql", import.meta.url),
         "utf8",
       ),
     );
-    await tx.query("INSERT INTO schema_migrations(name) VALUES($1)", [name]);
   }
 });
 const adapt = (p: PGlite | Transaction): Database => ({
@@ -71,6 +65,22 @@ await db.query(
   "INSERT INTO memberships VALUES ('local-business','local-owner','owner') ON CONFLICT DO NOTHING",
 );
 const authenticationDB = new DatabaseSync(data + "/auth.sqlite");
+if (
+  !authenticationDB
+    .prepare(
+      "SELECT name FROM sqlite_master WHERE type='table' AND name='user'",
+    )
+    .get()
+) {
+  authenticationDB.exec(
+    "BEGIN;\n" +
+      (await readFile(
+        new URL("../../../packages/db/schema/auth.sql", import.meta.url),
+        "utf8",
+      )) +
+      "\nCOMMIT;",
+  );
+}
 const origin = process.env.WEB_ORIGIN || "http://127.0.0.1:5188";
 const auth = createAuth({
   database: authenticationDB,
@@ -83,8 +93,6 @@ const auth = createAuth({
     );
   },
 });
-await (await getMigrations(auth.options)).runMigrations();
-authenticationDB.exec(nativeSchema);
 const authentication = authService(
   auth,
   {
@@ -121,7 +129,7 @@ setInterval(() => {
     return;
   }
   processingLearning = true;
-  processLearning(db, "local-business", process.env)
+  processLocalLearning(db, process.env)
     .catch(() => console.error("learning_worker_failed"))
     .finally(() => {
       processingLearning = false;

@@ -5,6 +5,7 @@ import WebRTC
 enum VoiceEvent: Sendable {
   case connected, closed, failed
   case job(VoiceJobProposal)
+  case commercial(VoiceCommercialCall)
   case address(VoiceAddressLookup)
   case weather(VoiceWeatherCall)
   case eircodeCheck(VoiceEircodeCheck)
@@ -21,9 +22,22 @@ enum VoiceEvent: Sendable {
   func mute(_ muted: Bool)
   func speaker(_ enabled: Bool) throws
   func close()
+  func finishClosing() async
   func toolResult(callID: String, output: VoiceToolOutput) throws
   func captureMode(_ kind: CodeKind?, captureID: String) throws -> String
   func confirmedReadback(kind: CodeKind, value: String) throws
+}
+
+extension VoiceTransport {
+  func finishClosing() async {}
+}
+
+/// Sole owner of detached media after delegates and live references have been cleared.
+/// WebRTC supports closing on a worker thread; Core Audio teardown can block for seconds.
+private struct VoiceMediaCleanup: @unchecked Sendable {
+  let peer: RTCPeerConnection?
+  let channel: RTCDataChannel?
+  func close() { channel?.close(); peer?.close() }
 }
 
 @MainActor final class NativeVoiceTransport: NSObject, VoiceTransport {
@@ -31,7 +45,10 @@ enum VoiceEvent: Sendable {
   private let factory = RTCPeerConnectionFactory()
   private var peer: RTCPeerConnection?
   private var channel: RTCDataChannel?
-  private var microphone: RTCAudioTrack?
+  private(set) var microphone: RTCAudioTrack?
+  private var muted = false
+  private var loudspeaker = false
+  private var closing: Task<Void, Never>?
   private var generation = 0
   private let permission: @MainActor () async -> Bool
 
@@ -60,6 +77,7 @@ enum VoiceEvent: Sendable {
     else { throw VoiceError.connection }
     peer = connection
     let track = factory.audioTrack(withTrackId: "margaret-microphone")
+    track.isEnabled = !muted
     microphone = track
     connection.add(track, streamIds: ["margaret-call"])
     channel = connection.dataChannel(
@@ -93,6 +111,7 @@ enum VoiceEvent: Sendable {
   func accept(_ sdp: String) async throws {
     // WebRTC owns call-audio activation when media starts and balances it on
     // peer close. A separate application lease would activate input too early.
+    configureSpeaker()
     try await setDescription(RTCSessionDescription(type: .answer, sdp: sdp), local: false)
   }
 
@@ -110,12 +129,34 @@ enum VoiceEvent: Sendable {
     }
   }
 
-  func mute(_ muted: Bool) { microphone?.isEnabled = !muted }
+  func mute(_ muted: Bool) {
+    self.muted = muted
+    microphone?.isEnabled = !muted
+  }
+  private func configureSpeaker() {
+    let configuration = RTCAudioSessionConfiguration.webRTC()
+    if loudspeaker {
+      configuration.categoryOptions.insert(.defaultToSpeaker)
+    } else {
+      configuration.categoryOptions.remove(.defaultToSpeaker)
+    }
+    RTCAudioSessionConfiguration.setWebRTC(configuration)
+  }
   func speaker(_ enabled: Bool) throws {
+    let previous = loudspeaker
+    loudspeaker = enabled
+    configureSpeaker()
+    // Ringback uses playback, where a call-audio override is invalid. The stored
+    // route is applied by WebRTC before incoming media activates call audio.
     let audio = RTCAudioSession.sharedInstance()
+    guard audio.category == AVAudioSession.Category.playAndRecord.rawValue else { return }
     audio.lockForConfiguration()
     defer { audio.unlockForConfiguration() }
-    try audio.overrideOutputAudioPort(enabled ? .speaker : .none)
+    do { try audio.overrideOutputAudioPort(enabled ? .speaker : .none) } catch {
+      loudspeaker = previous
+      configureSpeaker()
+      throw error
+    }
   }
   func toolResult(callID: String, output: VoiceToolOutput) throws {
     let encoder = JSONEncoder()
@@ -142,13 +183,18 @@ enum VoiceEvent: Sendable {
     generation += 1
     microphone?.isEnabled = false
     channel?.delegate = nil
-    channel?.close()
-    channel = nil
     peer?.delegate = nil
-    peer?.close()
+    let media = VoiceMediaCleanup(peer: peer, channel: channel)
+    channel = nil
     peer = nil
     microphone = nil
+    let previous = closing
+    closing = Task.detached {
+      await previous?.value
+      media.close()
+    }
   }
+  func finishClosing() async { await closing?.value }
 }
 
 extension NativeVoiceTransport: RTCPeerConnectionDelegate, RTCDataChannelDelegate {
@@ -203,7 +249,7 @@ extension NativeVoiceTransport: RTCPeerConnectionDelegate, RTCDataChannelDelegat
       let capture: VoiceEvent? = event.captureCall.map { .capture($0) }
         ?? event.inputFragment.map { .inputFragment($0) }
         ?? event.captureBoundary.map { .captureBoundary($0) }
-      value = business ?? capture
+      value = business ?? capture ?? event.commercialCall.map { .commercial($0) }
     }
     if let value { Task { @MainActor [weak self] in self?.onEvent?(value) } }
   }

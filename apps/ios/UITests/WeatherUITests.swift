@@ -1,6 +1,13 @@
 import XCTest
 
 @MainActor extension MargaretUITests {
+  private func selectWorkDuration(_ app: XCUIApplication) {
+    let duration = app.buttons["job-duration"]
+    reveal(duration, in: app)
+    duration.tap()
+    app.buttons["8 hr"].tap()
+    capture(app, name: "Eight hour job duration")
+  }
   func testPlannedTimePersistsAndCanBeCleared() async throws {
     let app = XCUIApplication()
     try await signIn(app)
@@ -27,6 +34,7 @@ import XCTest
     time.tap()
     capture(app, name: "Planned time picker")
     app.staticTexts["Add a job"].tap()
+    selectWorkDuration(app)
     reveal(app.buttons["Save job"], in: app)
     app.buttons["Save job"].tap()
     XCTAssertTrue(app.buttons["job-schedule"].waitForExistence(timeout: 5))
@@ -35,6 +43,8 @@ import XCTest
     XCTAssertTrue(app.buttons["Save planned time"].waitForExistence(timeout: 5))
     XCTAssertFalse(app.buttons["Save planned time"].isEnabled)
     XCTAssertEqual(toggle.value as? String, "1")
+    reveal(app.buttons["job-duration"], in: app)
+    XCTAssertEqual(app.buttons["job-duration"].value as? String, "8 hr")
     capture(app, name: "Saved planned time sheet")
     toggle.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.5)).tap()
     XCTAssertEqual(toggle.value as? String, "0")

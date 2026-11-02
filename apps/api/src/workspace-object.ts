@@ -1,11 +1,6 @@
 import { extractPreferences } from "./learning-provider";
 import { attachVoiceTranscript } from "./voice-sideband";
 import { VoiceTranscript } from "./voice-learning";
-import {
-  learningMigration,
-  learningContextMigration,
-  scheduleMigration,
-} from "../../../packages/db/src/workspace-migrations";
 import { processLearning } from "./learning-engine";
 import { WorkspaceScheduler } from "./workspace-scheduler";
 import { DurableObject } from "cloudflare:workers";
@@ -15,6 +10,7 @@ import type {
   Response as WorkerResponse,
 } from "@cloudflare/workers-types";
 import { z } from "zod";
+import { documentSchema } from "../../../packages/db/src/document-schema";
 import { cloudflareSchema } from "../../../packages/db/src/cloudflare-schema";
 import { workspaceDatabase } from "./sqlite-database";
 import { workspaceIdentity } from "./workspace-directory";
@@ -128,7 +124,8 @@ export class BusinessWorkspace extends DurableObject<WorkerEnv> {
   private async handleRequest(request: Request): Promise<Response> {
     const path = new URL(request.url).pathname;
     const isPublic =
-      /^\/q\/[^/]+$/.test(path) || path === "/oauth/google/callback";
+      /^\/q\/[^/]+$/.test(path) ||
+      ["/oauth/google/callback", "/oauth/google/start"].includes(path);
     const raw = request.headers.get("X-Margaret-Workspace");
     const identity = raw ? workspaceIdentity.parse(JSON.parse(raw)) : undefined;
     const bid =
@@ -171,29 +168,47 @@ export class BusinessWorkspace extends DurableObject<WorkerEnv> {
           );
         });
       }
-      const version = this.state.storage.sql
-        .exec("SELECT version FROM schema_version")
-        .toArray()[0]?.version;
-      if (version === 1 || version === 2) {
+      // Add the self-contained document feature to an existing pilot workspace
+      // without recreating customer, job or learning records.
+      if (
+        !this.state.storage.sql
+          .exec(
+            "SELECT name FROM sqlite_master WHERE type='table' AND name='document_profiles'",
+          )
+          .toArray().length
+      ) {
         this.state.storage.transactionSync(() => {
-          if (version === 1) {
-            this.state.storage.sql.exec(learningMigration(bid));
-          }
-          const columns = this.state.storage.sql
-            .exec("PRAGMA table_info(notes)")
-            .toArray();
-          this.state.storage.sql.exec(
-            learningContextMigration(
-              columns.some((column) => column.name === "customer_id"),
-            ),
-          );
+          this.state.storage.sql.exec(documentSchema(bid));
         });
-      } else if (version !== 3 && version !== 4) {
-        throw new Error("Unsupported workspace schema");
       }
-      if (version !== 4) {
+      // Existing private workspaces retain all records when contact details gain a phone field.
+      const columns = this.state.storage.sql
+        .exec("PRAGMA table_info(customers)")
+        .toArray();
+      if (!columns.some((column) => column.name === "phone")) {
+        this.state.storage.sql.exec(
+          "ALTER TABLE customers ADD COLUMN phone text NOT NULL DEFAULT ''",
+        );
+      }
+      const jobColumns = this.state.storage.sql
+        .exec("PRAGMA table_info(jobs)")
+        .toArray();
+      if (!jobColumns.some((column) => column.name === "duration_minutes")) {
+        this.state.storage.sql.exec(
+          "ALTER TABLE jobs ADD COLUMN duration_minutes integer CHECK(duration_minutes BETWEEN 1 AND 1440)",
+        );
+      }
+      const oauthColumns = this.state.storage.sql
+        .exec("PRAGMA table_info(oauth_pending)")
+        .toArray();
+      if (!oauthColumns.some((column) => column.name === "client")) {
         this.state.storage.transactionSync(() => {
-          this.state.storage.sql.exec(scheduleMigration());
+          this.state.storage.sql.exec(
+            "ALTER TABLE oauth_pending ADD COLUMN client text NOT NULL DEFAULT 'web' CHECK(client IN ('web','ios'))",
+          );
+          this.state.storage.sql.exec(
+            "ALTER TABLE oauth_pending ADD COLUMN browser_started integer NOT NULL DEFAULT 1 CHECK(browser_started IN (0,1))",
+          );
         });
       }
       return true;

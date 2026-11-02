@@ -62,7 +62,10 @@ private struct EmptyResponse: Decodable {}
     let credential = token
     let business = businessID
     let transport = self.transport
-    return VoiceAPI { path, method, body in
+    return VoiceAPI(
+      documents: documentAPI(),
+      documentOwner: businesses.first { $0.id == businessID }?.role == "owner"
+    ) { path, method, body in
       guard let base, let credential, let business else { throw VoiceError.unavailable }
       var request = URLRequest(url: base.appending(path: path))
       request.httpMethod = method
@@ -246,4 +249,75 @@ private struct EmptyResponse: Decodable {}
     }
   }
   func retry() async { await perform { try await self.refresh() } }
+}
+
+extension AuthSession {
+  func gmailAPI() -> GmailAPI {
+    let expectedGeneration = generation
+    let business = businessID
+    let identity = user?.id
+    func send<T: Decodable>(
+      _ path: String, method: String = "GET", body: (any Encodable)? = nil
+    ) async throws -> T {
+      guard generation == expectedGeneration, businessID == business, user?.id == identity,
+        business != nil, identity != nil
+      else { throw CancellationError() }
+      let result: T = try await request(path, method: method, body: body)
+      guard generation == expectedGeneration, businessID == business, user?.id == identity
+      else { throw CancellationError() }
+      return result
+    }
+    return GmailAPI(
+      baseURL: baseURL,
+      status: { try await send("api/connections/google") },
+      start: {
+        try await send("api/connections/google/connect", method: "POST", body: ["client": "ios"])
+      },
+      cancel: { state in
+        try await send("api/connections/google/attempt", method: "DELETE", body: ["state": state])
+      },
+      disconnect: { try await send("api/connections/google", method: "DELETE") })
+  }
+
+  func documentAPI() -> DocumentAPI {
+    let base = baseURL
+    let credential = token
+    let business = businessID
+    let identity = user?.id
+    let currentGeneration = generation
+    let transport = self.transport
+    return DocumentAPI { [weak self] path, method, body, contentType, query in
+      guard let self, self.generation == currentGeneration,
+        self.businessID == business, self.user?.id == identity,
+        let base, let credential, let business
+      else { throw CancellationError() }
+      var request = URLRequest(url: try self.requestURL(base, path: path, query: query))
+      request.httpMethod = method
+      request.httpShouldHandleCookies = false
+      request.timeoutInterval = 60
+      request.setValue("Bearer \(credential)", forHTTPHeaderField: "Authorization")
+      request.setValue(business, forHTTPHeaderField: "X-Business-Id")
+      request.setValue(contentType, forHTTPHeaderField: "Content-Type")
+      request.httpBody = body
+      let (data, response) = try await transport(request)
+      guard self.generation == currentGeneration, self.businessID == business,
+        self.user?.id == identity
+      else { throw CancellationError() }
+      guard let response = response as? HTTPURLResponse else { throw SessionError.request }
+      if response.statusCode == 401 {
+        try self.clear()
+        self.error = SessionError.expired.localizedDescription
+        throw SessionError.expired
+      }
+      guard (200..<300).contains(response.statusCode) else {
+        if let failure = try? JSONDecoder().decode(VoiceServiceFailure.self, from: data),
+          failure.error.count <= 240 {
+          throw DocumentServiceFailure(status: response.statusCode, message: failure.error)
+        }
+        throw DocumentServiceFailure(
+          status: response.statusCode, message: SessionError.request.localizedDescription)
+      }
+      return data
+    }
+  }
 }

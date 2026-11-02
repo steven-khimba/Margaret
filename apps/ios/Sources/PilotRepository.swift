@@ -11,12 +11,31 @@ struct Job: Codable, Identifiable, Sendable, Hashable {
   var version: Int?
   var scheduledAt: String?
   var timeZone: String?
+  var durationMinutes: Int?
+  var plannedEnd: Date? {
+    guard let date = plannedDate, let durationMinutes, (1...1440).contains(durationMinutes) else {
+      return nil
+    }
+    return date.addingTimeInterval(Double(durationMinutes) * 60)
+  }
+  var plannedLabel: String? {
+    guard let date = plannedDate else { return nil }
+    let start = JobDate.label(date, zone: zone)
+    guard let end = plannedEnd else { return start }
+    let formatter = DateFormatter()
+    formatter.timeZone = TimeZone(identifier: zone)
+    var calendar = Calendar(identifier: .gregorian)
+    calendar.timeZone = TimeZone(identifier: zone) ?? .gmt
+    formatter.dateFormat = calendar.isDate(date, inSameDayAs: end) ? "HH:mm" : "d MMM HH:mm"
+    return start + " – " + formatter.string(from: end)
+  }
   var plannedDate: Date? { JobDate.parse(scheduledAt) }
   var zone: String { timeZone ?? "Europe/Dublin" }
   enum CodingKeys: String, CodingKey {
     case id, title, customer, site, status, version
     case scheduledAt = "scheduled_at"
     case timeZone = "time_zone"
+    case durationMinutes = "duration_minutes"
     case customerID = "customer_id"
     case contextVersion = "context_version"
   }

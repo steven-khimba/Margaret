@@ -1,5 +1,22 @@
+import { createOpenAPIPaths } from "./openapi-builder";
+import {
+  googleAttemptInput,
+  googleConnectInput,
+} from "../apps/api/src/google-oauth";
+import {
+  documentWrite,
+  documentProfile,
+} from "../packages/domain/src/documents";
+import { customizationInput } from "../apps/api/src/document-settings";
+import { approvalInput, creditInput } from "../apps/api/src/document-approval";
+import { documentEdit } from "../apps/api/src/document-drafts";
 import { weatherRequest } from "../packages/domain/src/weather";
+import { weatherArtworkRequest } from "../packages/domain/src/weather-artwork";
 import { ScheduleInput } from "../packages/domain/src/schedule";
+import {
+  CustomerInput,
+  CustomerUpdate,
+} from "../packages/domain/src/customers";
 import { JobAddressInput } from "../packages/domain/src/address";
 import {
   assistantInput,
@@ -12,45 +29,7 @@ import { required } from "../packages/domain/src/required";
 import { writeFile, readFile } from "node:fs/promises";
 import { z } from "zod";
 import { JobInput, QuoteInput, NoteInput } from "../packages/domain/src/index";
-const paths: Record<
-  string,
-  Record<string, { parameters?: unknown[]; [key: string]: unknown }>
-> = {};
-function route(path: string, method: string, summary: string, body?: unknown) {
-  paths[path] ??= {};
-  paths[path][method] = {
-    summary,
-    security: [{ bearerAuth: [] }],
-    ...(path.includes("{id}")
-      ? {
-          parameters: [
-            {
-              name: "id",
-              in: "path",
-              required: true,
-              schema: { type: "string" },
-            },
-          ],
-        }
-      : {}),
-    ...(body
-      ? {
-          requestBody: {
-            required: true,
-            content: { "application/json": { schema: body } },
-          },
-        }
-      : {}),
-    responses: {
-      "200": { description: "Successful operation" },
-      "400": { description: "Validation failed" },
-      "401": { description: "Authentication required" },
-      "403": { description: "Insufficient permission" },
-      "409": { description: "Stale version or conflicting operation" },
-      "503": { description: "Provider or configuration unavailable" },
-    },
-  };
-}
+const { paths, route } = createOpenAPIPaths();
 route("/api/businesses", "get", "List business memberships");
 route(
   "/api/businesses",
@@ -60,6 +39,12 @@ route(
 );
 route("/api/bootstrap", "get", "Load the current business workspace");
 route("/api/jobs", "post", "Create an enquiry", z.toJSONSchema(JobInput));
+route(
+  "/api/weather/background",
+  "post",
+  "Render the shared weather background as a bounded PNG image",
+  z.toJSONSchema(weatherArtworkRequest),
+);
 route(
   "/api/weather",
   "post",
@@ -192,6 +177,7 @@ route(
         weatherLookup: z.boolean().default(false),
         spokenEircode: z.boolean().default(false),
         codeCapture: z.boolean().default(false),
+        commercialDocuments: z.boolean().default(false),
         sdp: z.string().startsWith("v=0").max(100000),
       })
       .strict(),
@@ -208,11 +194,24 @@ route(
   "post",
   "Import a selected Gmail message as an enquiry",
 );
+route(
+  "/api/connections/google",
+  "get",
+  "Read owner-only Gmail connection status and server availability",
+);
+route(
+  "/api/connections/google/attempt",
+  "delete",
+  "Cancel this owner's pending iOS Gmail connection",
+  z.toJSONSchema(googleAttemptInput),
+);
 route("/api/connections/google", "delete", "Remove stored Google credentials");
 route(
   "/api/connections/google/connect",
   "post",
-  "Start read-only Google OAuth",
+  "Start read-only Google OAuth (optional client: ios for system browser handoff)",
+  z.toJSONSchema(googleConnectInput),
+  false,
 );
 route(
   "/api/customers",
@@ -223,15 +222,14 @@ route(
   "/api/customers",
   "post",
   "Create a separate customer",
-  z.toJSONSchema(
-    z
-      .object({
-        name: z.string().min(1).max(160),
-        email: z.email().or(z.literal("")).default(""),
-        site: z.string().max(500).default(""),
-      })
-      .strict(),
-  ),
+  z.toJSONSchema(CustomerInput),
+);
+route("/api/customers/{id}", "get", "Read a customer in this business");
+route(
+  "/api/customers/{id}",
+  "patch",
+  "Update customer contact details with version binding",
+  z.toJSONSchema(CustomerUpdate),
 );
 route(
   "/api/jobs/{id}/customer",
@@ -353,6 +351,92 @@ for (const path of ["/api/learning/memories", "/api/conversations"]) {
       : []),
   ];
 }
+route(
+  "/api/documents",
+  "get",
+  "List private documents; job filter requires customerId and contextVersion; cursor pagination",
+);
+route(
+  "/api/documents",
+  "post",
+  "Create an idempotent document draft",
+  z.toJSONSchema(documentWrite),
+);
+route(
+  "/api/documents/{id}",
+  "get",
+  "Read a document with its fixed snapshot and fingerprints",
+);
+route(
+  "/api/documents/{id}",
+  "patch",
+  "Edit the exact draft version",
+  z.toJSONSchema(documentEdit),
+);
+route(
+  "/api/documents/{id}/approve",
+  "post",
+  "Owner approval of exact version and content hash creates an immutable PDF",
+  z.toJSONSchema(approvalInput),
+);
+route(
+  "/api/documents/{id}/credit",
+  "post",
+  "Prepare a full credit note for an approved invoice",
+  z.toJSONSchema(creditInput),
+);
+route(
+  "/api/documents/{id}/pdf",
+  "get",
+  "Download a draft preview or the stored approved PDF with SHA-256 header",
+);
+route(
+  "/api/documents/{id}/history",
+  "get",
+  "Read immutable draft versions and authors",
+);
+route("/api/document-profile", "get", "Read business document and VAT details");
+route(
+  "/api/document-profile",
+  "put",
+  "Owner updates versioned business document details",
+  z.toJSONSchema(documentProfile),
+);
+route(
+  "/api/document-templates",
+  "get",
+  "Read active template preference and customization history",
+);
+route(
+  "/api/document-templates",
+  "post",
+  "Owner proposes a new template version",
+  z.toJSONSchema(customizationInput),
+);
+route(
+  "/api/document-templates/{id}",
+  "get",
+  "Read an immutable original or customized template",
+);
+route(
+  "/api/document-templates/{id}/preview",
+  "get",
+  "Preview template with optional documentId; never issues a PDF",
+);
+route(
+  "/api/document-templates/{id}/activate",
+  "post",
+  "Owner selects default style explicitly",
+  z.toJSONSchema(
+    z.object({ preferenceVersion: z.number().int().nonnegative() }).strict(),
+  ),
+);
+route(
+  "/api/document-assets",
+  "post",
+  "Upload binary image/jpeg, maximum 1 MB, using operation and purpose query; photos require exact job/customer/context/job version",
+);
+route("/api/document-assets/{id}", "get", "Download a private normalized JPEG");
 const doc = {
   openapi: "3.1.0",
   info: {

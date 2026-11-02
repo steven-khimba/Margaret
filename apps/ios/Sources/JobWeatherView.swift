@@ -1,10 +1,10 @@
 import SwiftUI
 
+/// Forecast data belongs to the job's backdrop, with no separate forecast row or section.
 struct JobWeatherView: View {
   let job: Job
   let store: JobWeatherStore
   var compact = false
-  @State var expanded = false
   @Environment(\.scenePhase) private var phase
   private struct Request: Equatable {
     let key: JobWeatherKey
@@ -12,69 +12,72 @@ struct JobWeatherView: View {
     let revision: Int
   }
   private var key: JobWeatherKey { JobWeatherKey(job) }
+  private var eligible: Bool {
+    job.plannedDate != nil && !job.site.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+  }
   var body: some View {
-    if job.plannedDate != nil && !job.site.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-      VStack(alignment: .leading, spacing: 8) {
+    GeometryReader { geometry in
+      if eligible {
         if let report = store.reports[key] {
-          HStack(alignment: .firstTextBaseline, spacing: 10) {
-            Image(systemName: report.forecast.icon).accessibilityHidden(true)
-            if compact {
-              Text("\(Int(report.forecast.temperatureC.rounded()))°")
-            } else {
-              Text(report.forecast.summary)
-            }
-          }
-          .accessibilityElement(children: .ignore)
-          .accessibilityLabel("Forecast: " + report.forecast.summary)
-          if !compact {
-            DisclosureGroup("Forecast details", isExpanded: $expanded) {
-              VStack(alignment: .leading, spacing: 8) {
-                Text("Wind \(Int(report.forecast.windKmh.rounded())) km/h")
-                if let start = JobDate.parse(report.forecast.periodStart),
-                  let end = JobDate.parse(report.forecast.periodEnd) {
-                  Text(
-                    "Forecast period: " + JobDate.label(start, zone: job.zone) + " – " + time(end))
-                }
-                Text("Near " + report.location.replacingOccurrences(of: "\n", with: ", "))
-                if let updated = JobDate.parse(report.forecast.updatedAt) {
-                  Text("Updated " + JobDate.label(updated, zone: job.zone))
-                }
-                Text("Forecasts can change. Check again before outdoor work.")
-              }.padding(.top, 8)
-            }
-            ForecastAttribution()
-
-          }
-        } else if store.loading.contains(key) {
-          HStack(spacing: 10) {
-            ProgressView()
-            if !compact { Text("Checking the forecast…") }
-          }
-          .accessibilityLabel("Checking the forecast")
-        } else if let error = store.errors[key] {
-          Label(compact ? "Forecast unavailable" : error, systemImage: "questionmark.circle")
+          sky(report, size: geometry.size)
+        } else {
+          MargaretTheme.surface
+          Image(systemName: store.loading.contains(key) ? "ellipsis" : "questionmark.circle")
+            .font(.title2).foregroundStyle(MargaretTheme.muted)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
+            .padding(16)
         }
       }
-      .font(compact ? .footnote : .callout)
-      .foregroundStyle(MargaretTheme.muted)
-      .task(id: Request(key: key, active: phase == .active, revision: store.revision)) {
-        if phase == .active { await store.refresh(job) }
-      }
+    }
+    .clipped()
+    .allowsHitTesting(false)
+    .accessibilityHidden(true)
+    .task(id: Request(key: key, active: phase == .active, revision: store.revision)) {
+      if phase == .active && eligible { await store.refresh(job) }
     }
   }
-  private func time(_ date: Date) -> String {
-    let formatter = DateFormatter()
-    formatter.timeStyle = .short
-    formatter.timeZone = TimeZone(identifier: job.zone)
-    return formatter.string(from: date)
+  private func sky(_ report: WeatherReport, size: CGSize) -> some View {
+    ZStack(alignment: .topTrailing) {
+      JobWeatherArtworkView(job: job, report: report, store: store, size: size)
+      if job.plannedEnd == nil {
+        Image(systemName: "clock.badge.questionmark")
+          .font(.caption).foregroundStyle(MargaretTheme.muted)
+          .padding(10).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
+      } else if !report.complete {
+        Image(systemName: "questionmark.circle")
+          .font(.title3).foregroundStyle(MargaretTheme.muted)
+          .padding(12).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
+      }
+    }
   }
 }
 
 struct ForecastAttribution: View {
+  @Environment(\.dynamicTypeSize) private var typeSize
   var body: some View {
-    if let url = URL(string: "https://creativecommons.org/licenses/by/4.0/") {
-      Link("Weather: MET Norway · CC BY 4.0", destination: url)
-        .font(.footnote).foregroundStyle(MargaretTheme.muted)
+    Group {
+      if typeSize.isAccessibilitySize {
+        VStack(alignment: .leading, spacing: 8) { links }
+      } else {
+        HStack { links }
+      }
+    }.font(.caption).foregroundStyle(MargaretTheme.muted)
+  }
+  private var links: some View {
+    Group {
+      if let url = URL(string: "https://www.met.no/") {
+        Link("MET Norway · CC BY 4.0", destination: url)
+      }
+      if let url = URL(string: "https://meteocons.com") { Link("Meteocons", destination: url) }
     }
+  }
+}
+
+extension JobWeatherStore {
+  func accessibilitySummary(for job: Job) -> String {
+    let key = JobWeatherKey(job)
+    if let report = reports[key] { return report.accessibilitySummary(for: job) }
+    if loading.contains(key) { return "Checking the forecast." }
+    return errors[key] ?? ""
   }
 }

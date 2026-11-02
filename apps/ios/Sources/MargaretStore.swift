@@ -21,18 +21,22 @@ private struct JobDetail: Decodable {
   let weather: JobWeatherStore
   let session: AuthSession
   let memory: WorkspaceMemory
-  init(session: AuthSession, weatherLookup: WeatherLookup? = nil) {
+  init(
+    session: AuthSession, weatherLookup: WeatherLookup? = nil,
+    weatherArtwork: ((WeatherArtworkQuery) async throws -> WeatherArtwork)? = nil
+  ) {
     self.session = session
     let api = session.voiceAPI()
     weather = JobWeatherStore(
-      lookup: weatherLookup ?? WeatherLookup(fetch: { try await api.weather($0) }))
+      lookup: weatherLookup ?? WeatherLookup(fetch: { try await api.weather($0) }),
+      artwork: weatherArtwork ?? { try await api.weatherArtwork($0) })
     memory = WorkspaceMemory(
       fileURL: WorkspaceMemory.location(
         service: session.baseURL?.absoluteString ?? "", user: session.user?.id ?? "",
         business: session.businessID ?? ""))
   }
   var recentJob: Job? { jobs.first { $0.id == memory.lastJobID } }
-  var modeDescription: String { "Email integrations and accounting are not connected." }
+  var modeDescription: String { "Gmail access is read-only. Accounting is not connected." }
   private struct Workspace: Decodable { let jobs: [Job] }
   func refresh() async {
     weather.cancel()
@@ -46,16 +50,24 @@ private struct JobDetail: Decodable {
   }
   func createEnquiry(
     customer: String, title: String, site: String, scheduledAt: String? = nil,
-    customerId: String? = nil
+    customerId: String? = nil, durationMinutes: Int? = nil
   )
     async throws -> Job {
-    var body = ["customer": customer, "title": title, "site": site, "trade": "painting"]
-    if let customerId { body["customerId"] = customerId }
-    if let scheduledAt {
-      body["scheduledAt"] = scheduledAt
-      body["timeZone"] = "Europe/Dublin"
+    struct NewJob: Encodable {
+      let customer: String
+      let title: String
+      let site: String
+      let trade = "painting"
+      let scheduledAt: String?
+      let timeZone = "Europe/Dublin"
+      let customerId: String?
+      let durationMinutes: Int?
     }
-    let job: Job = try await session.request("api/jobs", method: "POST", body: body)
+    let job: Job = try await session.request(
+      "api/jobs", method: "POST",
+      body: NewJob(
+        customer: customer, title: title, site: site, scheduledAt: scheduledAt,
+        customerId: customerId, durationMinutes: scheduledAt == nil ? nil : durationMinutes))
     jobs.insert(job, at: 0)
     memory.lastJobID = job.id
     return job
@@ -71,7 +83,7 @@ private struct JobDetail: Decodable {
     }
     return detail.notes
   }
-  func saveSchedule(job: Job, date: Date?) async throws {
+  func saveSchedule(job: Job, date: Date?, durationMinutes: Int? = nil) async throws {
     guard let customerID = job.customerID, let contextVersion = job.contextVersion,
       let version = job.version
     else { throw PilotError.jobUnavailable }
@@ -79,7 +91,8 @@ private struct JobDetail: Decodable {
       "api/jobs/" + job.id + "/schedule", method: "PATCH",
       body: ScheduleSubmission(
         customerId: customerID, contextVersion: contextVersion, version: version,
-        scheduledAt: date.map(JobDate.string), timeZone: job.zone))
+        scheduledAt: date.map(JobDate.string), timeZone: job.zone,
+        durationMinutes: date == nil ? nil : durationMinutes))
     guard saved.id == job.id, saved.customerID == customerID, saved.contextVersion == contextVersion
     else { throw PilotError.jobUnavailable }
     if let index = jobs.firstIndex(where: { $0.id == job.id }),
@@ -149,7 +162,10 @@ private struct ScheduleSubmission: Encodable {
   let version: Int
   let scheduledAt: String?
   let timeZone: String
-  enum CodingKeys: CodingKey { case customerId, contextVersion, version, scheduledAt, timeZone }
+  let durationMinutes: Int?
+  enum CodingKeys: CodingKey {
+    case customerId, contextVersion, version, scheduledAt, timeZone, durationMinutes
+  }
   func encode(to encoder: Encoder) throws {
     var values = encoder.container(keyedBy: CodingKeys.self)
     try values.encode(customerId, forKey: .customerId)
@@ -157,5 +173,6 @@ private struct ScheduleSubmission: Encodable {
     try values.encode(version, forKey: .version)
     try values.encode(scheduledAt, forKey: .scheduledAt)
     try values.encode(timeZone, forKey: .timeZone)
+    try values.encode(durationMinutes, forKey: .durationMinutes)
   }
 }

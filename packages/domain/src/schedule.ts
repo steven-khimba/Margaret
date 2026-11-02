@@ -12,6 +12,7 @@ export const timeZone = z
     }
   }, "Use a valid time zone");
 export const plannedTime = z.iso.datetime({ offset: true });
+export const jobDuration = z.number().int().min(1).max(1440);
 export const ScheduleInput = z
   .object({
     customerId: z.string().min(1).max(200),
@@ -19,5 +20,6 @@ export const ScheduleInput = z
     version: z.number().int().positive(),
     scheduledAt: plannedTime.nullable(),
     timeZone,
+    durationMinutes: jobDuration.nullable().optional(),
   })
   .strict();

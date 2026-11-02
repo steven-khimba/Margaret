@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import UIKit
 
 struct JobWeatherKey: Hashable {
   let id: String
@@ -8,6 +9,7 @@ struct JobWeatherKey: Hashable {
   let address: String
   let scheduledAt: String?
   let timeZone: String
+  let durationMinutes: Int?
   init(_ job: Job) {
     id = job.id
     customer = job.customerID
@@ -15,6 +17,7 @@ struct JobWeatherKey: Hashable {
     address = job.site
     scheduledAt = job.scheduledAt
     timeZone = job.zone
+    durationMinutes = job.durationMinutes
   }
 }
 @MainActor @Observable final class JobWeatherStore {
@@ -24,20 +27,35 @@ struct JobWeatherKey: Hashable {
   private(set) var loading: Set<JobWeatherKey> = []
   private var tokens: [JobWeatherKey: UUID] = [:]
   private let lookup: WeatherLookup
+  private let renderArtwork: (WeatherArtworkQuery) async throws -> WeatherArtwork
+  private var artworkImages: [WeatherArtworkQuery: UIImage] = [:]
   private let gate = ForecastGate()
   private var tasks: [JobWeatherKey: Task<Void, Never>] = [:]
-  init(lookup: WeatherLookup) { self.lookup = lookup }
+  init(
+    lookup: WeatherLookup,
+    artwork: @escaping (WeatherArtworkQuery) async throws -> WeatherArtwork = { _ in
+      throw ForecastError.unavailable
+    }
+  ) {
+    self.lookup = lookup
+    renderArtwork = artwork
+  }
+  func artwork(_ query: WeatherArtworkQuery) async throws -> UIImage {
+    if let image = artworkImages[query] { return image }
+    let response = try await renderArtwork(query)
+    try Task.checkCancellation()
+    let image = try response.image(for: query)
+    if artworkImages.count >= 24 { artworkImages.removeAll() }
+    artworkImages[query] = image
+    return image
+  }
   func load(_ job: Job) async {
     let key = JobWeatherKey(job)
     guard let date = job.plannedDate,
       !job.site.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     else { return }
-    if let report = reports[key], let expiry = JobDate.parse(report.forecast.expiresAt),
-      let updated = JobDate.parse(report.forecast.updatedAt),
-      expiry > lookup.now(), lookup.now().timeIntervalSince(updated) <= 18 * 3600,
-      date >= lookup.now().addingTimeInterval(-900) {
-      return
-    }
+    if let report = reports[key], isFresh(report),
+      (job.plannedEnd ?? date.addingTimeInterval(900)) > lookup.now() { return }
     if let task = tasks[key] {
       await task.value
       return
@@ -63,7 +81,7 @@ struct JobWeatherKey: Hashable {
       do {
         let permit = try await gate.acquire()
         defer { gate.release(permit) }
-        let report = try await lookup.get(address: job.site, at: date, zone: job.zone)
+        let report = try await lookup.window(for: job)
         guard !Task.isCancelled, tokens[key] == token else { return }
         reports[key] = report
       } catch is CancellationError {} catch {
@@ -76,19 +94,25 @@ struct JobWeatherKey: Hashable {
     tasks[key] = task
     await task.value
   }
+  private func isFresh(_ report: WeatherReport) -> Bool {
+    report.complete && report.periods.allSatisfy { forecast in
+      guard let expiry = JobDate.parse(forecast.expiresAt),
+        let updated = JobDate.parse(forecast.updatedAt) else { return false }
+      return expiry > lookup.now() && lookup.now().timeIntervalSince(updated) <= 18 * 3600
+    }
+  }
   /// Revalidate while the screen remains open, including when the job time passes.
   func refresh(_ job: Job) async {
     while !Task.isCancelled {
       await load(job)
       let now = lookup.now()
-      if let date = job.plannedDate, date < now.addingTimeInterval(-900) { return }
+      if let end = job.plannedEnd ?? job.plannedDate?.addingTimeInterval(900), end <= now { return }
       let report = reports[JobWeatherKey(job)]
-      let deadlines = [
-        report.flatMap { JobDate.parse($0.forecast.expiresAt) },
-        report.flatMap { JobDate.parse($0.forecast.updatedAt)?.addingTimeInterval(18 * 3600) },
-        job.plannedDate?.addingTimeInterval(900)
-      ].compactMap { $0 }
-      let delay = min(1800, max(30, deadlines.min()?.timeIntervalSince(now) ?? 300))
+      let deadlines = (report?.periods.flatMap {
+        [JobDate.parse($0.expiresAt), JobDate.parse($0.updatedAt)?.addingTimeInterval(18 * 3600)]
+      } ?? []) + [job.plannedEnd ?? job.plannedDate?.addingTimeInterval(900)]
+      let nextDeadline = deadlines.compactMap { $0 }.min()
+      let delay = min(1800, max(30, nextDeadline?.timeIntervalSince(now) ?? 300))
       do { try await Task.sleep(for: .seconds(delay)) } catch { return }
     }
   }
@@ -104,6 +128,7 @@ struct JobWeatherKey: Hashable {
     errors = errors.filter { $0.key.id != jobID }
   }
   func cancel() {
+    artworkImages.removeAll()
     revision += 1
     for task in tasks.values { task.cancel() }
     tasks.removeAll()

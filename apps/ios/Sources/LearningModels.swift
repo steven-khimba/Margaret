@@ -23,6 +23,8 @@ struct CustomerRecord: Codable, Identifiable {
   let name: String
   let email: String
   let site: String
+  var phone: String?
+  var version: Int?
   private var location: String {
     site.isEmpty ? (email.isEmpty ? String(id.prefix(8)) : email) : site
   }

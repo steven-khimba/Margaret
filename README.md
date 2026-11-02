@@ -48,7 +48,7 @@ Android currently uses development-only networking. Existing iOS archives contai
 
 ## Project layout
 
-`apps/api` is the Hono API with Node/PGlite and Cloudflare Worker/SQLite Durable Object entrypoints. `apps/web` is React. `apps/site` is Astro. `apps/ios` and `apps/android` contain native clients. `packages/domain` contains validation, integer money calculations and job transitions. `packages/db` contains SQL migrations and the database interface.
+`apps/api` is the Hono API with Node/PGlite and Cloudflare Worker/SQLite Durable Object entrypoints. `apps/web` is React. `apps/site` is Astro. `apps/ios` and `apps/android` contain native clients. `packages/domain` contains validation, integer money calculations and job transitions. `packages/db` contains current SQL schemas and the database interface.
 
 Read [operations](docs/operations.md), [API contracts](docs/openapi.json), and [remaining implementation work](docs/implementation-status.md) before provisioning or deploying.
 

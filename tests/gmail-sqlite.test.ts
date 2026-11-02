@@ -1,4 +1,3 @@
-import { learningMigration } from "../packages/db/src/workspace-migrations";
 import { DatabaseSync } from "node:sqlite";
 import { expect, it, vi } from "vitest";
 import { z } from "zod";
@@ -12,7 +11,6 @@ it("uses SQLite consent generations for Gmail reads, imports, refresh and reconn
   const sqlite = new DatabaseSync(":memory:");
   const bid = crypto.randomUUID();
   sqlite.exec(cloudflareSchema(bid));
-  sqlite.exec(learningMigration(bid));
   sqlite
     .prepare(
       "INSERT INTO businesses(id,name,country,currency) VALUES(?,?,'IE','EUR')",

@@ -25,7 +25,7 @@ struct CustomerLinkView: View {
   @State private var busy = false
   var body: some View {
     VStack(spacing: 0) {
-      MargaretHeader(title: "Customer record", close: { dismiss() })
+      MargaretHeader(title: "Change linked customer", close: { dismiss() })
       MargaretPage {
         Text(job.title).font(.headline)
         MargaretField(title: "Link this job to") {

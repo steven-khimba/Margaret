@@ -1,4 +1,4 @@
--- Run after migrations as the database/schema/role administrator.
+-- Run after schema initialization as the database/schema/role administrator.
 -- These are NOLOGIN groups. Grant margaret_runtime to a dedicated API login.
 DO $$ BEGIN
  IF NOT EXISTS(SELECT 1 FROM pg_roles WHERE rolname='margaret_runtime') THEN
@@ -17,6 +17,7 @@ GRANT SELECT,INSERT ON businesses,memberships TO margaret_runtime;
 GRANT UPDATE(id) ON businesses TO margaret_runtime;
 GRANT SELECT,INSERT,UPDATE,DELETE ON jobs,notes,quotes,actions,outbox,audit,memories,connections,usage_ledger,subscriptions,assistant_tasks TO margaret_runtime;
 GRANT SELECT,INSERT,DELETE ON oauth_pending TO margaret_runtime;
+GRANT UPDATE(browser_started) ON oauth_pending TO margaret_runtime;
 GRANT INSERT ON quote_access_tokens TO margaret_runtime;
 GRANT SELECT ON quote_access_tokens,quotes,jobs TO margaret_quote_owner;
 GRANT UPDATE ON quotes,jobs TO margaret_quote_owner;

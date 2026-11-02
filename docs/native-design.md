@@ -22,20 +22,25 @@ The iOS app is a working notebook for jobs and notes. Every screen should make i
 
 ## Screen questions
 
-| Screen             | Question                                | Main action                                         |
-| ------------------ | --------------------------------------- | --------------------------------------------------- |
-| Welcome            | How do I sign in?                       | Choose a sign-in method                             |
-| Sign in            | How do I get into my jobs?              | Email me a code                                     |
-| Email code         | How do I finish signing in?             | Sign in                                             |
-| Business setup     | Which business owns these jobs?         | Set up my business                                  |
-| Business selection | Which business am I working on?         | Choose a business                                   |
-| Jobs, empty        | How do I speak to Margaret?             | Call Margaret; written entry is secondary           |
-| Jobs, populated    | How do I speak or return to work?       | Call Margaret; recent jobs and written entry remain |
-| Call               | Is Margaret connected and listening?    | End call; mute and speaker are secondary            |
-| Add a job          | What work needs remembering?            | Save job                                            |
-| Job notebook       | What do I need to know about this job?  | Add note or Continue note                           |
-| Note editor        | What should I record for this customer? | Save note                                           |
-| Account            | Which account/business am I in?         | Sign out, kept separate from account details        |
+| Screen             | Question                                  | Main action                                         |
+| ------------------ | ----------------------------------------- | --------------------------------------------------- |
+| Welcome            | How do I sign in?                         | Choose a sign-in method                             |
+| Sign in            | How do I get into my jobs?                | Email me a code                                     |
+| Email code         | How do I finish signing in?               | Sign in                                             |
+| Business setup     | Which business owns these jobs?           | Set up my business                                  |
+| Business selection | Which business am I working on?           | Choose a business                                   |
+| Jobs, empty        | How do I speak to Margaret?               | Call Margaret; written entry is secondary           |
+| Jobs, populated    | How do I speak or return to work?         | Call Margaret; recent jobs and written entry remain |
+| Call               | Is Margaret connected and listening?      | End call; mute and speaker are secondary            |
+| Add a job          | What work needs remembering?              | Save job                                            |
+| Job notebook       | What do I need to know about this job?    | Add note or Continue note                           |
+| Note editor        | What should I record for this customer?   | Save note                                           |
+| Settings           | Which account and connections am I using? | Connections; sign out remains separate              |
+| Connections        | Which Gmail mailbox can Margaret read?    | Connect or reconnect Gmail                          |
+
+Home uses one Jobs section with the last-opened job first, followed by the remaining jobs without duplication. Add a job sits beside the Jobs heading and becomes Continue your draft when writing is unfinished. At accessibility text sizes this action stacks beneath the heading. Call Margaret is the sole fixed bottom action. The section action uses the shared compact secondary button style with a minimum 44-point target.
+
+The home gear opens Settings, with account, business, Connections, memory, permissions and sign-out. Connections expands the sheet to full height and shows one Gmail mailbox for the selected business. Its primary bottom action starts Google consent or reconnects; removing stored access is a separate action with an account-specific confirmation. Only owners can manage connections. Configuration, read failure, cancellation and uncertain-disconnect states remain explicit, with controls disabled while busy or until status is verified. No custom keyboard fields are introduced; Google account entry stays in the system authentication browser. Native review evidence is in `.taste-skill/connections/`.
 
 Welcome contains the Margaret wordmark, a shared “Continue with:” label and four full-width buttons labelled “Apple”, “Google”, “Microsoft” and “Email”. Accessible button names retain the full “Continue with…” context. Apple uses the primary inverted fill; the alternatives use neutral outlines with 12-point gaps. There is no tagline or Get started button. Apple requests the native iOS authorization sheet; Google and Microsoft open their system authentication browser. Email opens a separate full-screen email/code flow. Provider configuration and live workspace access remain separate verification tasks.
 
@@ -61,4 +66,22 @@ The orb visualises connection state, rather than measured speech volume. Its Tim
 
 Job addresses ask for an optional Eircode before manual full-address entry. A successful Apple lookup fills the address for review; failed or ambiguous results keep manual entry available. Job address is an explicit notebook row that opens an address sheet, with one primary Save address action and a neutral Open in Maps link for driving directions. Lookup requests cancel when the code, address or customer selection changes, on leaving the form, and after 20 seconds. Saving waits for an in-flight lookup. Existing-customer names remain tied to their explicit selection. Address edits use the job's customer context and current record version, and apply to that job only. While editing the address sheet, Done dismisses the keyboard and reveals Save address, leaving room for the active field at accessibility text sizes.
 
-Planned times are optional internal job metadata. Date and time use persistent MargaretField labels above native compact pickers so accessibility text never squeezes the labels into a narrow column. Job rows and the notebook show a neutral forecast symbol only when time and address are available. Forecast details disclose the actual period, resolved location, wind and update time; provider attribution is accessible in both views. Missing probability is never rendered as zero. Weather requests do not create appointments, send messages, automatically change dates or write customer memories.
+Planned times are optional internal job metadata. Date, time and optional duration use persistent MargaretField labels. A duration describes a continuous working window of up to 24 hours, including overnight work; an omitted duration does not imply an eight-hour day. Clearing the plan clears its duration. The current PostgreSQL and private SQLite schemas include `duration_minutes`; private workspaces add the optional column without resetting records. An existing local PostgreSQL installation needs the corresponding column before using the new API.
+
+Weather is the background of each job in the list and notebook, with no forecast section, temperature row or disclosure. A pale blue sky wash and small Meteocons artwork distinguish clear weather from grey clouds and sparse rain marks. Consecutive weather periods run left to right across the job in proportion to their duration, with feathered, slightly curved cloud boundaries instead of rectangular bands. Every overlapping provider period is checked; no morning/noon/evening sampling or daily averaging hides a short shower. Any non-zero precipitation probability, precipitation amount or wet condition symbol produces a rain/snow cue. A recognisable wet Meteocon remains visible even when its period is too narrow to draw a full icon. Unknown probability remains unknown in VoiceOver; it is never described as zero.
+
+No duration means only the start period is known, marked with a small clock/question glyph. A missing later period leaves a neutral unknown portion while retaining any known rain. During a job, only the remaining hours are fetched. Expired, missing, past or out-of-range forecasts have a neutral background with a question mark; loading uses an ellipsis without changing layout. VoiceOver supplies actual period times, conditions and supplied probabilities. Source and artwork attribution sit in the footer. No weather text occupies the job itself.
+
+The source Meteocons flat static SVG assets are from `https://cdn.meteocons.com/3.0.0-next.10/svg-static/flat/`, by Bas Milius, with the MIT licence included in the app. The authenticated `POST /api/weather/background` endpoint renders a bounded PNG from forecast periods, interval, dimensions and light/dark appearance. This is the single weather composition: iOS displays its pixels without redrawing them, and web/Android can consume the same image contract. Their existing workspace screens are not wired to weather yet. Native controls and page surfaces still use `MargaretTheme`; only the weather artwork blends. No HTML, SVG, customer content or external image URL is accepted by the renderer. It uses trusted Meteocons pixels generated by `scripts/weather-artwork-assets.ts`, with no browser or graphics runtime dependency. The native client validates the PNG dimensions and caches images in memory; a delayed or unavailable image retains a small known-rain cue. Static imagery also works with Reduce Motion. Weather requests do not create appointments, send messages, automatically change dates or write customer memories.
+
+## Customer record
+
+The customer row in a job opens a read-only customer record: name, phone, email and customer address. Call and WhatsApp are outlined actions beside the phone details; Directions opens the saved customer address. Missing or invalid contact details disable the corresponding action. Update customer details opens a separate large sheet with persistent field labels, keyboard Done and an explicit Save customer details action. The owner can access the existing customer-link change separately from that editor.
+
+Customer edits bind to the same record ID and current customer version. They preserve job addresses, customer context, notes and unfinished writing; corrected names and emails update the copies on linked jobs. A failed or lost save reply requires reloading the saved record before another edit. Late reads cannot replace the customer selected by a newer job context.
+
+Phones are stored in international format, using the verified business country for national numbers. Call uses the system telephone handoff. WhatsApp uses its [click-to-chat link](https://faq.whatsapp.com/5913398998672934) without a prewritten message. On iOS 18.4 and later, Directions uses Apple's [default navigation URL handler](https://developer.apple.com/documentation/mapkit/preparing-your-app-to-be-the-default-navigation-app); Apple Maps is the fallback when that handler is unavailable. These actions do not automatically place calls or send messages.
+
+Existing private SQLite workspaces add the phone column without recreating their data. The fresh PostgreSQL schema includes it. An existing local PostgreSQL database needs `ALTER TABLE customers ADD COLUMN IF NOT EXISTS phone text NOT NULL DEFAULT '';` applied through its schema-owner connection before using the customer-contact API.
+
+Weather artwork visual fixtures are server-produced PNG responses under `apps/ios/Tests/Fixtures/WeatherArtwork`. Existing sizes run offline. To record a new visual size, run `npx tsx scripts/preview-weather.ts`, run the native visual tests, and copy the resulting synthetic responses from `.taste-skill/weather-shared/responses` into the fixture directory before regenerating the Xcode project. This preview server binds only to localhost and never reads business data or calls a forecast provider.

@@ -25,7 +25,7 @@ export function registerSchedule({
           );
         }
         const updated = await tx.query(
-          "UPDATE jobs SET scheduled_at=$1,time_zone=$2,version=version+1 WHERE business_id=$3 AND id=$4 AND version=$5 AND customer_id=$6 AND context_version=$7 RETURNING *",
+          "UPDATE jobs SET scheduled_at=$1,time_zone=$2,duration_minutes=$8,version=version+1 WHERE business_id=$3 AND id=$4 AND version=$5 AND customer_id=$6 AND context_version=$7 RETURNING *",
           [
             input.scheduledAt
               ? new Date(input.scheduledAt).toISOString()
@@ -36,6 +36,11 @@ export function registerSchedule({
             input.version,
             input.customerId,
             input.contextVersion,
+            input.scheduledAt
+              ? input.durationMinutes === undefined
+                ? (selected.duration_minutes ?? null)
+                : input.durationMinutes
+              : null,
           ],
         );
         const saved = jobRecord

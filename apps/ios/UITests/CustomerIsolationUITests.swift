@@ -67,7 +67,7 @@ import XCTest
     app.buttons["Back"].tap()
   }
   private func reviewOriginalHistory(_ app: XCUIApplication) async throws {
-    app.buttons["Account"].tap()
+    app.buttons["Settings"].tap()
     reveal(app.buttons["What Margaret remembers"], in: app)
     app.buttons["What Margaret remembers"].tap()
     app.buttons["Working with"].tap()

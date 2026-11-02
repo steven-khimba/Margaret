@@ -55,6 +55,15 @@ const headers = {
   "Last-Modified": new Date(time - 3_600_000).toUTCString(),
 };
 describe("Weather provider truth, period selection and caching", () => {
+  it("retains a fractional rain chance even when the legacy percentage rounds to zero", async () => {
+    const forecasts = new WeatherForecasts(
+      async () => Response.json(raw(0.2), { headers }),
+      () => time,
+    );
+    const report = await forecasts.get(query);
+    expect(report.precipitationChance).toBe(0);
+    expect(report.hasPrecipitationChance).toBe(true);
+  });
   it("shares nearby jobs for at least an hour and restores the area forecast after a restart", async () => {
     let now = time;
     const values = new Map<string, unknown>();
@@ -119,6 +128,7 @@ describe("Weather provider truth, period selection and caching", () => {
     const forecasts = new WeatherForecasts(fetcher, () => time);
     const report = await forecasts.get(query);
     expect(report.precipitationChance).toBeNull();
+    expect(report.hasPrecipitationChance).toBeNull();
     expect(report.precipitationMm).toBe(0);
     expect(report.windKmh).toBe(18);
     expect(report.periodStart).toBe("2026-11-02T11:00:00Z");
@@ -351,17 +361,20 @@ describe("Optional job times and weather capability", () => {
         contextVersion: job.context_version,
         version: job.version,
         scheduledAt: "2027-07-05T09:00:00+01:00",
+        durationMinutes: 480,
         timeZone: "Europe/Dublin",
       };
       const path = `/api/jobs/${job.id}/schedule`;
       const response = await f.request(path, "PATCH", input);
       expect(response.status).toBe(200);
       const schema = z.object({
+        duration_minutes: z.number().nullable(),
         scheduled_at: z.string().nullable(),
         time_zone: z.string(),
         version: z.number(),
       });
       expect(schema.parse(await response.json())).toEqual({
+        duration_minutes: 480,
         scheduled_at: "2027-07-05T08:00:00.000Z",
         time_zone: "Europe/Dublin",
         version: 2,
@@ -385,21 +398,35 @@ describe("Optional job times and weather capability", () => {
           })
         ).status,
       ).toBe(400);
+      for (const durationMinutes of [0, -1, 1441, 1.5]) {
+        expect(
+          (
+            await f.request(path, "PATCH", {
+              ...input,
+              version: 2,
+              durationMinutes,
+            })
+          ).status,
+        ).toBe(400);
+      }
       const cleared = await f.request(path, "PATCH", {
         ...input,
         version: 2,
         scheduledAt: null,
       });
-      expect(schema.parse(await cleared.json()).scheduled_at).toBeNull();
+      const clearedJob = schema.parse(await cleared.json());
+      expect(clearedJob.scheduled_at).toBeNull();
+      expect(clearedJob.duration_minutes).toBeNull();
       const created = await f.request("/api/jobs", "POST", {
         customer: "Venue",
         title: "Paint",
         scheduledAt: input.scheduledAt,
+        durationMinutes: 600,
         timeZone: input.timeZone,
       });
-      expect(schema.parse(await created.json()).scheduled_at).toBe(
-        "2027-07-05T08:00:00.000Z",
-      );
+      const createdJob = schema.parse(await created.json());
+      expect(createdJob.scheduled_at).toBe("2027-07-05T08:00:00.000Z");
+      expect(createdJob.duration_minutes).toBe(600);
     } finally {
       await f.close();
     }

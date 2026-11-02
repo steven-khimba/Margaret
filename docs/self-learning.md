@@ -4,7 +4,7 @@ Learning is opt-in per business and restricted to authenticated owner input. Aut
 
 ## Identity and context
 
-Customers have stable IDs. Identical names, addresses and shared contact details never merge records. Version 2 migrates each existing job to a separate customer. Existing unscoped memories retain their content but enter scope review; they are excluded from all model requests until the owner confirms their business-wide scope or recreates them for a specific customer. New enquiries can select an existing customer or create a separate record; Gmail imports remain separate until explicitly linked.
+Customers have stable IDs. Identical names, addresses and shared contact details never merge records. New enquiries can select an existing customer or create a separate record; Gmail imports remain separate until explicitly linked.
 
 Every memory, conversation, learning source and draft has a business, customer or job scope. SQL filters identity before relevance ranking. Business-only conversations receive no recent customer jobs, notes or customer memories. Customer tasks receive business preferences and the selected customer's records; job tasks add only that job's details. Context-free mention of a name is not authority to retrieve a customer.
 
@@ -34,7 +34,7 @@ A definitively failed text or draft operation can retry with its existing idempo
 
 Owners and admins can read and delete their own conversation history. Admins cannot access another author’s conversations or remove learned memories. After a job is relinked, historical conversations remain available under the original customer, with continuation disabled. They never appear as the new customer’s history.
 
-Existing private SQLite workspaces advance to schema version 3 before routes run. The forward step handles both original and hardened version-2 schemas. PostgreSQL uses `0009_note_context.sql`. Both preserve notes, add missing identity protections and quarantine unclassified business memories from the original version-2 schema for owner review. Legacy notes for jobs already relinked have no provable customer identity; their text is preserved for export and left out of active context. Reapplying the forward step preserves subsequent confirmations.
+Fresh private SQLite and PostgreSQL stores include customer identity and note context protections directly in their current schemas. Notes remain bound to the customer and context version under which they were saved; relinking a job excludes its previous customer notes from active context. There are no legacy upgrade fixtures or memory backfills; greenfield stores are recreated after schema changes.
 
 ## Voice
 
@@ -55,6 +55,6 @@ Do not enable automatic activation until the versioned evaluation set has zero c
 
 ## Local verification receipt
 
-The review fixes passed `npm run check` with 119 tests and 65 architecture guard assertions, ten Chrome journeys, native lint, all 39 native unit/visual tests and four distinct authenticated simulator UI journeys. The relink journey was exercised in light/dark appearance and with maximum accessibility text. SQLite and PostgreSQL upgrade fixtures cover both original and hardened version-2 schemas, notes for previously relinked jobs, and repeated forward migration. A real workerd test opens an original version-2 object and verifies migration before serving its notes.
+The review fixes passed `npm run check` with 119 tests and 65 architecture guard assertions, ten Chrome journeys, native lint, all 39 native unit/visual tests and four distinct authenticated simulator UI journeys. The relink journey was exercised in light/dark appearance and with maximum accessibility text. Those historical upgrade fixtures have since been replaced by current-schema initialization coverage under the greenfield storage policy.
 
 Worker dry-run bundling passed and the dependency audit reported zero vulnerabilities. Review screenshots and the final browser inspector report are in `.taste-skill/learning/fixes/`. These are local, mocked-provider and iOS simulator results. No deployment, live model precision result or physical-device voice acceptance is claimed. Run `npm run eval:learning -- --live` with the authorised server-side provider configuration before enabling automatic activation; the checked-in suite contains 102 cases and requires zero critical failures, at least 95% precision and at least 80% recall.

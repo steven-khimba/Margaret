@@ -5,7 +5,7 @@ These rules apply to this repository. Keep changes reviewable and make `npm run 
 ## Architecture
 
 - `packages/domain` contains deterministic business rules and validation. No database, network, filesystem, environment access, or app imports.
-- `packages/db` is the database port and SQL migrations. Database drivers belong in API composition roots, migration scripts, and test fixtures.
+- `packages/db` is the database port and current SQL schemas. Database drivers belong in API composition roots, schema initialization scripts, and test fixtures.
 - Browser and marketing code cannot import API or database modules, Node builtins, or server secrets. Browser HTTP goes through `apps/web/src/client.ts`.
 - API route modules register through `server.ts` and share `context.ts`. They cannot import one another or the server factory. The production graph cannot import the local development owner entrypoint.
 - No circular dependencies. Do not evade module boundaries with dynamic imports, copied code, or type-only backdoors.

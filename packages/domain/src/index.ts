@@ -1,4 +1,4 @@
-import { plannedTime, timeZone } from "./schedule";
+import { plannedTime, timeZone, jobDuration } from "./schedule";
 import { z } from "zod";
 export type Role = "owner" | "admin" | "crew";
 export type Principal = { userId: string; businessId: string; role: Role };
@@ -10,6 +10,7 @@ export const JobInput = z.object({
   site: z.string().max(500).default(""),
   scheduledAt: plannedTime.nullable().optional(),
   timeZone: timeZone.optional(),
+  durationMinutes: jobDuration.nullable().optional(),
   trade: z
     .enum(["painting", "plumbing", "tree_garden", "unspecified"])
     .default("painting"),

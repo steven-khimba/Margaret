@@ -7,7 +7,10 @@ import { build } from "esbuild";
 import { readFile } from "node:fs/promises";
 import { z } from "zod";
 
-export async function cloudflareWorkspace(outboundService?: V4FetchHandler) {
+export async function cloudflareWorkspace(
+  outboundService?: V4FetchHandler,
+  bindings: Record<string, string> = {},
+) {
   const bundle = await build({
     entryPoints: ["tests/e2e/cloudflare.ts"],
     bundle: true,
@@ -37,6 +40,7 @@ export async function cloudflareWorkspace(outboundService?: V4FetchHandler) {
         WEB_ORIGIN: origin,
         PUBLIC_URL: origin,
         ENABLE_LIVE: "false",
+        ...bindings,
       },
       d1Databases: ["AUTH_DB", "DIRECTORY_DB"],
       durableObjects: {
@@ -48,8 +52,8 @@ export async function cloudflareWorkspace(outboundService?: V4FetchHandler) {
   const directory = await mf.getD1Database("DIRECTORY_DB");
   // D1 exec is line-oriented; prepare complete statements for multiline DDL.
   for (const [db, path] of [
-    [auth, "packages/db/auth-migrations/0001_auth.sql"],
-    [directory, "packages/db/directory-migrations/0001_directory.sql"],
+    [auth, "packages/db/schema/auth.sql"],
+    [directory, "packages/db/schema/directory.sql"],
   ] as const) {
     const statements = (await readFile(path, "utf8"))
       .split(";")

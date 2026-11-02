@@ -3,6 +3,7 @@ import SwiftUI
 struct ScheduleFields: View {
   @Binding var planned: Bool
   @Binding var date: Date
+  @Binding var durationMinutes: Int?
   var zone = "Europe/Dublin"
   var body: some View {
     VStack(alignment: .leading, spacing: 16) {
@@ -21,6 +22,20 @@ struct ScheduleFields: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .accessibilityIdentifier("job-planned-time")
         }
+        MargaretField(title: "Duration") {
+          MargaretChoice(
+            title: "Duration",
+            value: durationMinutes.map { minutes in
+              minutes.isMultiple(of: 60)
+                ? "\(minutes / 60) hr" : "\(minutes / 60) hr \(minutes % 60) min"
+            } ?? "Not set"
+          ) {
+            Button("Not set") { durationMinutes = nil }
+            ForEach(1...24, id: \.self) { hours in
+              Button("\(hours) hr") { durationMinutes = hours * 60 }
+            }
+          }.accessibilityIdentifier("job-duration")
+        }
         Text("Time zone: " + zone).font(.footnote).foregroundStyle(MargaretTheme.muted)
         Text("An internal plan. This doesn’t book an appointment or notify the customer.")
           .font(.footnote).foregroundStyle(MargaretTheme.muted)
@@ -37,6 +52,7 @@ struct JobScheduleView: View {
   @State private var snapshot: Job?
   @State private var planned = false
   @State private var date = Date()
+  @State private var durationMinutes: Int?
   @State private var error: String?
   @State private var saving = false
   @State private var loading = true
@@ -46,6 +62,7 @@ struct JobScheduleView: View {
   private var changed: Bool {
     guard let snapshot else { return false }
     return planned != (snapshot.plannedDate != nil)
+      || (planned && durationMinutes != snapshot.durationMinutes)
       || (planned && JobDate.string(date) != snapshot.plannedDate.map { JobDate.string($0) })
   }
   var body: some View {
@@ -56,10 +73,12 @@ struct JobScheduleView: View {
         Text(snapshot?.title ?? job.title).foregroundStyle(MargaretTheme.muted)
         if let snapshot {
           if canEdit {
-            ScheduleFields(planned: $planned, date: $date, zone: snapshot.zone).disabled(saving)
+            ScheduleFields(
+              planned: $planned, date: $date, durationMinutes: $durationMinutes, zone: snapshot.zone
+            ).disabled(saving)
           } else {
             Text(
-              snapshot.plannedDate.map { JobDate.label($0, zone: snapshot.zone) }
+              snapshot.plannedLabel
                 ?? "No planned time yet.")
           }
         }
@@ -99,6 +118,7 @@ struct JobScheduleView: View {
       snapshot = saved
       planned = saved.plannedDate != nil
       date = saved.plannedDate ?? Date()
+      durationMinutes = saved.durationMinutes
     } catch is CancellationError {} catch {
       snapshot = nil
       self.error = "The planned time couldn’t be loaded. Reopen this job if its customer changed."
@@ -109,7 +129,8 @@ struct JobScheduleView: View {
     saving = true
     defer { saving = false }
     do {
-      try await store.saveSchedule(job: snapshot, date: planned ? date : nil)
+      try await store.saveSchedule(
+        job: snapshot, date: planned ? date : nil, durationMinutes: durationMinutes)
       dismiss()
     } catch is CancellationError {} catch {
       self.error = "The save couldn’t be confirmed. Reload the planned time before trying again."

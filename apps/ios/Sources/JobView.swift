@@ -63,11 +63,16 @@ struct JobView: View {
         title: "Job", back: { dismiss() }, busy: loading,
         activityLabel: "Getting your notes")
       MargaretPage {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: 18) {
           Text(currentJob.title).font(.title.weight(.semibold))
             .accessibilityAddTraits(.isHeader)
+            .accessibilityValue(store.weather.accessibilitySummary(for: currentJob))
+            .padding(.horizontal, 16).padding(.top, 20).padding(.trailing, 36)
+          jobDetails
         }
-        jobDetails
+        .background { JobWeatherView(job: currentJob, store: store.weather) }
+        .clipShape(RoundedRectangle(cornerRadius: MargaretTheme.fieldRadius))
+        .accessibilityElement(children: .contain)
         Button("Call Margaret", systemImage: "phone") {
           var api = store.session.voiceAPI()
           api.context = .job(currentJob)
@@ -75,6 +80,11 @@ struct JobView: View {
         }
         .accessibilityIdentifier("call-about-job")
         .buttonStyle(MargaretButtonStyle(primary: false, outlined: true))
+        if store.session.businesses.first(where: { $0.id == store.session.businessID })?.role
+          != "crew" {
+          NavigationLink("Documents") { DocumentsView(store: store, job: currentJob) }
+            .buttonStyle(MargaretButtonStyle(primary: false, outlined: true))
+        }
         MargaretSection(title: "Notes") {
           if let error {
             MargaretFeedback(text: error)
@@ -102,6 +112,7 @@ struct JobView: View {
           }
         }
         if let warning = store.memory.storageWarning { MargaretFeedback(text: warning) }
+        if store.weather.reports[JobWeatherKey(currentJob)] != nil { ForecastAttribution() }
       }
       MargaretBottomAction {
         VStack(alignment: .leading, spacing: 12) {
@@ -130,7 +141,7 @@ struct JobView: View {
     }
     .sheet(
       isPresented: $showCustomerLink, onDismiss: { Task { await load() } },
-      content: { CustomerLinkView(store: store, job: currentJob) }
+      content: { CustomerRecordView(store: store, job: currentJob) }
     )
     .sheet(
       item: $activeEditor, onDismiss: { Task { await load() } },
@@ -164,20 +175,18 @@ struct JobView: View {
       detailRow(
         currentJob.site.isEmpty ? "Add an address or Eircode" : currentJob.site,
         icon: "mappin.and.ellipse", identifier: "job-address",
-        label: "Job address: \(currentJob.site.isEmpty ? "Add an address or Eircode" : currentJob.site)"
+        label:
+          "Job address: \(currentJob.site.isEmpty ? "Add an address or Eircode" : currentJob.site)"
       ) { showAddress = true }
-      let plannedTime = currentJob.plannedDate.map { JobDate.label($0, zone: currentJob.zone) }
+      let plannedTime =
+        currentJob.plannedLabel
         ?? "Add a date and time"
       detailRow(
         plannedTime, icon: "calendar", identifier: "job-schedule",
         label: "Planned time: \(plannedTime)"
       ) { showSchedule = true }
-      if currentJob.plannedDate != nil && !currentJob.site.isEmpty {
-        JobWeatherView(job: currentJob, store: store.weather).padding(16)
-      }
     }
-    .background(
-      MargaretTheme.surface, in: RoundedRectangle(cornerRadius: MargaretTheme.fieldRadius))
+
     .accessibilityElement(children: .contain)
   }
 

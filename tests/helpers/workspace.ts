@@ -3,7 +3,6 @@ import { readFile } from "node:fs/promises";
 import { z } from "zod";
 import { createApp } from "../../apps/api/src/server";
 import type { Database } from "../../packages/db/src/index";
-import { migrationNames } from "../../packages/db/src/migrations";
 import { required } from "../../packages/domain/src/required";
 const jobSchema = z.object({
   customer_id: z.string(),
@@ -22,14 +21,12 @@ const actionSchema = z.object({
 });
 export async function workspace(env: Record<string, string | undefined> = {}) {
   const pg = new PGlite();
-  for (const name of migrationNames) {
-    await pg.exec(
-      await readFile(
-        new URL("../../packages/db/migrations/" + name, import.meta.url),
-        "utf8",
-      ),
-    );
-  }
+  await pg.exec(
+    await readFile(
+      new URL("../../packages/db/schema/postgres.sql", import.meta.url),
+      "utf8",
+    ),
+  );
   await pg.exec(
     "INSERT INTO businesses(id,name,country,currency) VALUES('local-business','Test contractor','IE','EUR'),('other-business','Other contractor','GB','GBP');INSERT INTO memberships VALUES('local-business','local-owner','owner');",
   );

@@ -33,7 +33,18 @@ import UIKit
       URLQueryItem(name: "challenge", value: challenge), URLQueryItem(name: "state", value: state)
     ]
     guard let url = components.url else { throw SessionError.unavailable }
-    let callback: URL = try await withCheckedThrowingContinuation { continuation in
+    let callback = try await open(url)
+    let items = URLComponents(url: callback, resolvingAgainstBaseURL: false)?.queryItems ?? []
+    guard callback.scheme == "ie.margaret.app", callback.host == "auth",
+      items.first(where: { $0.name == "state" })?.value == state,
+      let code = items.first(where: { $0.name == "code" })?.value
+    else { throw SessionError.expired }
+    return (code, verifier)
+  }
+  func open(_ url: URL) async throws -> URL {
+    guard session == nil else { throw SessionError.unavailable }
+    defer { session = nil }
+    return try await withCheckedThrowingContinuation { continuation in
       let web = ASWebAuthenticationSession(url: url, callbackURLScheme: "ie.margaret.app") { url, error in
         if let url {
           continuation.resume(returning: url)
@@ -46,12 +57,6 @@ import UIKit
       session = web
       if !web.start() { continuation.resume(throwing: SessionError.unavailable) }
     }
-    session = nil
-    let items = URLComponents(url: callback, resolvingAgainstBaseURL: false)?.queryItems ?? []
-    guard callback.scheme == "ie.margaret.app", callback.host == "auth",
-      items.first(where: { $0.name == "state" })?.value == state,
-      let code = items.first(where: { $0.name == "code" })?.value
-    else { throw SessionError.expired }
-    return (code, verifier)
   }
+
 }

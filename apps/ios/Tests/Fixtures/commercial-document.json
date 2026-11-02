@@ -1,0 +1,89 @@
+{
+  "id": "a905bcf9-1aec-4a6e-9e38-35b364d8ecd7",
+  "version": 1,
+  "status": "draft",
+  "contentHash": "8205a49747825d8cab74e1c22bafaed3b81d37df9eb1549e99ec4eee0ad473c5",
+  "snapshot": {
+    "kind": "estimate",
+    "context": {
+      "jobId": "3434d0d3-4c60-4449-866c-81cbe385d299",
+      "customerId": "eb6356e9-a756-4182-88dc-0680a60cdb37",
+      "contextVersion": 1,
+      "jobVersion": 1
+    },
+    "seller": {
+      "version": 1,
+      "legalName": "Birch Garden Works",
+      "address": "1 Sample Road\nDublin, Ireland",
+      "contact": "office@example.test",
+      "vatStatus": "registered",
+      "vatNumber": "IE-EXAMPLE",
+      "defaultTaxBps": 1350,
+      "paymentDetails": "Bank transfer\nIBAN: SAMPLE ACCOUNT\nUse the document number as reference."
+    },
+    "customer": {
+      "id": "eb6356e9-a756-4182-88dc-0680a60cdb37",
+      "version": 1,
+      "name": "Test customer",
+      "address": "2 Sample Lane\nDublin 6\nIreland",
+      "vatNumber": ""
+    },
+    "jobTitle": "Painting job",
+    "jobSite": "",
+    "currency": "EUR",
+    "country": "IE",
+    "issueDate": "2026-11-02",
+    "supplyDate": null,
+    "dueDate": null,
+    "workDescription": "Prepare the beds, remove the old planting and plant a new mixed border. Leave the paths clean and tidy.",
+    "notes": "Estimate valid for 30 days. Additional work requires a separate agreement.",
+    "lines": [
+      {
+        "description": "Prepare and replant front garden",
+        "quantityMilli": 1000,
+        "unitMinor": 85000,
+        "taxBps": 1350,
+        "net": 85000,
+        "tax": 11475
+      },
+      {
+        "description": "Mulch and compost",
+        "quantityMilli": 2500,
+        "unitMinor": 4500,
+        "taxBps": 1350,
+        "net": 11250,
+        "tax": 1519
+      }
+    ],
+    "photos": [],
+    "template": {
+      "id": "margaret-standard-v1",
+      "version": 0,
+      "baseId": "margaret-standard-v1",
+      "customized": false,
+      "hash": "d371d7e4882b4864750100da7b8a12e01df66a3ed4eb466e8bd6d2fed2d914ea",
+      "spec": {
+        "layout": "classic",
+        "accent": "ink",
+        "logoAssetId": null,
+        "logoPosition": "left",
+        "logoWidth": 96,
+        "bankPosition": "after_totals",
+        "photoLayout": "grid",
+        "footer": ""
+      }
+    },
+    "net": 96250,
+    "tax": 12994,
+    "total": 109244,
+    "sourceDocumentId": null,
+    "sourceNumber": null
+  },
+  "createdAt": "2026-11-02T13:40:47.920Z",
+  "number": null,
+  "approvedAt": null,
+  "approvedBy": null,
+  "pdfHash": null,
+  "templateConfirmed": false,
+  "credited": false
+}
