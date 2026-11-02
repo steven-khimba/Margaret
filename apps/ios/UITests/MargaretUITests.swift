@@ -264,7 +264,8 @@ import XCTest
         app.keyboards.firstMatch.exists
         ? min(frame.maxY, app.keyboards.firstMatch.frame.minY) : frame.maxY
       let top = frame.minY + 20
-      let lower = max(top + 20, bottom - 20)
+      // The scroll frame includes the sheet’s rounded bottom corners.
+      let lower = max(top + 20, bottom - 80)
       let origin = app.coordinate(withNormalizedOffset: .zero)
       // Use the page margin so multiline text fields do not consume the swipe.
       let lane = frame.minX + 12
