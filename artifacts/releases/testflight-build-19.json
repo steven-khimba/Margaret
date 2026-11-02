@@ -1,0 +1,116 @@
+{
+  "version": "0.1.0",
+  "build": "19",
+  "bundleId": "ie.margaret.app",
+  "team": "Q7B779J9VA",
+  "archivePath": "apps/ios/.build/releases/Margaret-0.1.0-19.xcarchive",
+  "archiveVerified": true,
+  "embeddedServiceUrl": "https://margaret-api.stevenkearney.workers.dev",
+  "binarySha256": "d16b4af7ca345dcbb8b175f2fdb8981fcdebcc3347cf22534466378791899c9d",
+  "debugAuthOverrideExcluded": true,
+  "debugPermissionOverrideExcluded": true,
+  "nativeAppleEntitlement": true,
+  "cameraPurposePresent": true,
+  "microphonePurposePresent": true,
+  "privacyManifestPresent": true,
+  "nativeWebRTCIncluded": true,
+  "signedProfileName": "iOS Team Provisioning Profile: ie.margaret.app",
+  "sourceCommit": "5c8ccd7b75627fcdc286b4688a1f069b92ff46cd",
+  "sourceFiles": 604,
+  "sourceCodeMatchesCommit": true,
+  "sourceArchive": "apps/ios/.build/releases/Margaret-0.1.0-19-source.tar.gz",
+  "sourceArchiveSha256": "e427532443017f925ae5389012acfb3a28ef4279fd3d80c2a7ff33e68d337b9e",
+  "appStoreId": "6829481757",
+  "physicalDeviceVerified": false,
+  "uploaded": true,
+  "checks": {
+    "repositoryTests": 179,
+    "repositoryTestFiles": 41,
+    "guards": 65,
+    "browserJourneys": 11,
+    "nativeLint": "passed",
+    "auditVulnerabilities": 0,
+    "workerDryRun": "passed",
+    "baselineNativeTests": 176,
+    "baselineNativeFailures": 0,
+    "baselineNativeSourceCommit": "d95ca712a508844adbee891122b1c5da623305a3",
+    "baselineNativeResultBundle": "/tmp/margaret-build19-native.xcresult",
+    "baselineUIJourneys": 4,
+    "baselineUIResultBundle": "/tmp/margaret-build19-ui.xcresult",
+    "finalNativeVisualTests": 21,
+    "finalNativeVisualFailures": 0,
+    "finalNativeVisualResultBundle": "/tmp/margaret-build19-frozen-visual.xcresult",
+    "finalAccessibilityUIJourneys": 1,
+    "finalAccessibilityUIResultBundle": "/tmp/margaret-build19-final-ui.xcresult",
+    "weatherVisualTests": 16,
+    "weatherScreenshotAttachments": 152
+  },
+  "backendChanged": false,
+  "workerVersion": "a1b81b2c-c0ec-4e3c-b550-aa5ebab40863",
+  "betaNotes": "docs/release-notes/0.1.0-19.md",
+  "review": "docs/reviews/2026-11-02-build-19.md",
+  "uploadLog": "/tmp/margaret-build19-upload.log",
+  "iosBuildPolicy": "local only; no GitHub Actions or Xcode Cloud iOS builds",
+  "evidence": [
+    "artifacts/releases/build-19-customer-collapsed-dark-large.png",
+    "artifacts/releases/build-19-customer-collapsed-light.png",
+    "artifacts/releases/build-19-customer-expanded-light.png",
+    "artifacts/releases/build-19-jobs-no-credits.png",
+    "artifacts/releases/build-19-settings-credits-dark-large.png",
+    "artifacts/releases/build-19-settings-credits.png",
+    "artifacts/releases/testflight-build-19-group-and-notes.jpg",
+    "artifacts/releases/testflight-build-19-distributed.jpg"
+  ],
+  "existingBackendVerification": {
+    "origin": "https://margaret-api.stevenkearney.workers.dev",
+    "checkedAtUTC": "2026-11-02T17:38:23.592159+00:00",
+    "tlsVerified": true,
+    "routes": [
+      {
+        "route": "/health",
+        "status": 200
+      },
+      {
+        "route": "/api/jobs",
+        "status": 401
+      }
+    ],
+    "backendChanged": false
+  },
+  "verificationNotes": [
+    "Final source was frozen separately from concurrent workspace edits. The initial shared-checkout final run was interrupted and is not final-source evidence.",
+    "The frozen checkout needed its own npm ci to resolve nested Astro dependencies; the final repository gate passed with no lint-rule or source changes for that environment issue.",
+    "The initial archive was not uploaded and was superseded by the final accessibility-adjusted archive."
+  ],
+  "uploadedAtUTC": "2026-11-02T17:49:53Z",
+  "uploadStatus": "Apple processing complete; Testing in Margaret Internal",
+  "uploadWarning": "Existing WebRTC framework dSYM missing for UUID 4C4C44C9-5555-3144-A158-0FFC46D0DB1C; framework crash symbolication limited. Apple accepted the package.",
+  "githubCI": {
+    "url": "https://github.com/steven-khimba/Margaret/actions/runs/41494010867",
+    "headSha": "5c8ccd7b75627fcdc286b4688a1f069b92ff46cd",
+    "conclusion": "success",
+    "jobs": [
+      {
+        "name": "web-and-api",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "browser",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "ios": "Local only by user instruction"
+  },
+  "appleBuildId": "67e6dddc-e7ca-41d4-9e55-633e52853a79",
+  "processingComplete": true,
+  "notesSaved": true,
+  "group": "Margaret Internal",
+  "groupId": "d9a82dd1-e6c1-42bb-8ac0-819f9fad1347",
+  "testers": 1,
+  "testersOrPermissionsAdded": false,
+  "distributionVerified": true,
+  "distributionStatus": "Testing",
+  "distributionVerifiedAtUTC": "2026-11-02T17:54:13Z"
+}

@@ -2,9 +2,17 @@
 
 Build policy: **iOS builds, simulator tests, archives and signing run locally only.** Do not build iOS on GitHub Actions or Xcode Cloud. GitHub runs the web/API and browser checks; release receipts retain local native verification and signing evidence.
 
-Current candidate: **0.1.0 (18)**, bundle **ie.margaret.app**, Apple team **Q7B779J9VA**.
+Current candidate: **0.1.0 (19)**, bundle **ie.margaret.app**, Apple team **Q7B779J9VA**.
 
 On 1 November 2026, builds **2, 3, 4 and 5** were expired at the user’s request. Build 6 was the only verified active TestFlight build before this upload; it has not been expired by the build 7 release. Apple retains expired build records. Evidence: `artifacts/releases/testflight-older-builds-expired.jpg`; receipt: `artifacts/releases/testflight-older-builds-expired.json`.
+
+## Build 19 — distributed to Margaret Internal
+
+Build **0.1.0 (19)** removes weather credits from the job list and notebook, retaining them under Weather credits in Settings. Customer and address share one collapsed row; a tap reveals both existing actions. Planned time remains outside the disclosure. At accessibility text sizes, decorative row symbols give way to full-width labels. [Review](reviews/2026-11-02-build-19.md); [What to Test](release-notes/0.1.0-19.md).
+
+Source **5c8ccd7** is committed and pushed. The isolated final source passed **179 repository tests, 65 guard assertions and 11 browser journeys**, native lint, zero audit vulnerabilities and Worker dry run. The initial native suite passed all **176 tests** and four customer/address interaction journeys; the final typography adjustment passed **21 native visual tests** and the maximum-text customer journey. Actual simulator screenshots were reviewed for regular/maximum text, both themes, expanded/collapsed details, Settings, error/disabled states and keyboards.
+
+The 604-file source manifest matches the locally built and signed archive. Both [GitHub web/API and browser checks](https://github.com/steven-khimba/Margaret/actions/runs/41494010867) passed. All iOS checks, builds, archives and signing ran locally. No backend deployment, schema, credentials or feature flags changed. The existing API passed HTTPS health and anonymous private-route denial. Apple accepted the upload at **17:49:53 UTC on 2 November 2026**, with `EXPORT SUCCEEDED`. **Do not upload build 19 again.** Processing is complete, testing notes show **Saved**, and App Store Connect shows **Build 19 — Testing — Margaret Internal**, with the existing **one tester**, verified at **17:54 UTC**. No testers or permissions were added. The existing WebRTC dSYM warning limits framework crash symbolication. Physical-device acceptance remains unverified. [Release receipt](../artifacts/releases/testflight-build-19.json).
 
 ## Build 18 — distributed to Margaret Internal
 
