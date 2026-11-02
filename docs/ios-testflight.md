@@ -4,11 +4,15 @@ Current candidate: **0.1.0 (15)**, bundle **ie.margaret.app**, Apple team **Q7B7
 
 On 1 November 2026, builds **2, 3, 4 and 5** were expired at the user’s request. Build 6 was the only verified active TestFlight build before this upload; it has not been expired by the build 7 release. Apple retains expired build records. Evidence: `artifacts/releases/testflight-older-builds-expired.jpg`; receipt: `artifacts/releases/testflight-older-builds-expired.json`.
 
-## Build 15 — prepared for internal testing
+## Build 15 — distributed to Margaret Internal
 
 Build **0.1.0 (15)** fixes the discarded startup event that blocked the spoken welcome and audio controls. Customer, address and planned time now share one compact job section, with larger-text spacing and full accessible labels. [Review](reviews/2026-11-02-build-15.md); [What to Test](release-notes/0.1.0-15.md).
 
-The release is frozen separately from concurrent checkout work. The existing production backend remains the build-14 deployment; this native fix requires no backend change. Frozen-source preflight passed **142 repository tests, 65 guard assertions, 10 browser journeys**, native lint, zero audit vulnerabilities and a Worker dry run. Exact archive and distribution evidence will be recorded in `artifacts/releases/testflight-build-15.json`. Physical iPhone audio routing remains unverified.
+Source **be20c60** is committed and pushed. The release was frozen separately from concurrent checkout work. Exact-source checks passed **142 repository tests, 65 guard assertions, 10 browser journeys and 105 native tests**, native lint, zero audit vulnerabilities and a Worker dry run. The earlier interaction review covered four native UI journeys, light/dark, maximum text, sheets and keyboards. All three source CI jobs passed; the web/API job initially hit database-fixture timeouts and passed on unchanged-source retry. No tests, timeouts or application sources were changed for that retry.
+
+Apple accepted the signed upload at **13:17:28 UTC on 2 November 2026**, with `EXPORT SUCCEEDED`. **Do not upload build 15 again.** Processing is complete, testing notes show **Saved**, and App Store Connect shows **Build 15 — Testing — Margaret Internal**, with the existing **one tester**. No testers were added or group permissions changed. Evidence: `artifacts/releases/testflight-build-15-distributed.jpg` and `testflight-build-15-group-and-notes.jpg`. The existing WebRTC dSYM warning limits framework crash symbolication. Physical iPhone microphone, earpiece, speaker and Bluetooth acceptance remain unverified. [Release receipt](../artifacts/releases/testflight-build-15.json).
+
+The existing production backend remains Worker **a71db2a9-2cf0-443e-afa7-76236b384666**, with voice enabled and automatic learning/text generation disabled. This native fix required no backend deployment, migrations or credential changes. Live service health, HTTPS and anonymous workspace-API denial were checked before archiving.
 
 ## Build 14 — distributed to Margaret Internal
 

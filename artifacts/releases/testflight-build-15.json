@@ -1,0 +1,87 @@
+{
+  "version": "0.1.0",
+  "build": "15",
+  "bundleId": "ie.margaret.app",
+  "appStoreId": "6829481757",
+  "team": "Q7B779J9VA",
+  "sourceCommit": "be20c60cbc3f2c1d158e15490dd639d6cb0c9af2",
+  "archivePath": "apps/ios/.build/releases/Margaret-0.1.0-15.xcarchive",
+  "archiveVerified": true,
+  "embeddedServiceUrl": "https://margaret-api.stevenkearney.workers.dev",
+  "binarySha256": "f2b01e341eab70d9159683e15140724fa31610a05e35811e3b4f2f81085891d6",
+  "sourceArchive": "apps/ios/.build/releases/Margaret-0.1.0-15-source.tar.gz",
+  "sourceArchiveSha256": "460b701e0617f04b07bce66a9c7b4da0762fbeb5fadaa758f398e8873215ec7b",
+  "sourceFrozenAt": "/tmp/margaret-testflight-15-source",
+  "debugAuthOverrideExcluded": true,
+  "debugPermissionOverrideExcluded": true,
+  "nativeAppleEntitlement": true,
+  "cameraPurposePresent": true,
+  "microphonePurposePresent": true,
+  "privacyManifestPresent": true,
+  "nativeWebRTCIncluded": true,
+  "signedProfileName": "iOS Team Provisioning Profile: ie.margaret.app",
+  "physicalDeviceVerified": false,
+  "uploaded": true,
+  "checks": {
+    "repositoryTests": 142,
+    "guards": 65,
+    "browserJourneys": 10,
+    "nativeLint": "passed",
+    "auditVulnerabilities": 0,
+    "workerDryRun": "passed",
+    "fullNativeTests": 105,
+    "fullNativeFailures": 0,
+    "fullNativeResultBundle": "/tmp/margaret-build15-native.xcresult"
+  },
+  "backendChanged": false,
+  "retainedWorkerVersion": "a71db2a9-2cf0-443e-afa7-76236b384666",
+  "betaNotes": "docs/release-notes/0.1.0-15.md",
+  "review": "docs/reviews/2026-11-02-build-15.md",
+  "sourceCodeMatchesCommit": true,
+  "uploadedAtUTC": "2026-11-02T13:17:28Z",
+  "uploadLog": "/tmp/margaret-build15-upload.log",
+  "uploadStatus": "Apple processing complete; Testing in Margaret Internal",
+  "uploadWarning": "Existing WebRTC framework dSYM missing for UUID 4C4C44C9-5555-3144-A158-0FFC46D0DB1C; framework crash symbolication limited. Apple accepted the package.",
+  "appleBuildId": "5b1d5df6-a1d6-4261-89ee-52904654ce0a",
+  "processingComplete": true,
+  "notesSaved": true,
+  "githubCI": {
+    "url": "https://github.com/steven-khimba/Margaret/actions/runs/41450714657",
+    "conclusion": "success",
+    "successfulAttempt": 2,
+    "jobs": [
+      {
+        "name": "web-and-api",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "browser",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "ios",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "nativeUnitTestsPassed": 105,
+    "nativeUnitTestsFailed": 0,
+    "initialWebFailure": "Attempt 1: eleven database-backed tests exceeded the unchanged 5-second timeout on the hosted runner. The frozen-source local gate passed. The failed job passed on unchanged-source retry; no code, tests or timeouts were altered.",
+    "initialWebLog": "/tmp/margaret-build15-ci-web-api.log",
+    "successfulWebLog": "/tmp/margaret-build15-ci-web-api-retry.log"
+  },
+  "distributionStatus": "Testing",
+  "distributionVerified": true,
+  "distributionVerifiedAtUTC": "2026-11-02T13:27:00.038353+00:00",
+  "group": "Margaret Internal",
+  "groupId": "d9a82dd1-e6c1-42bb-8ac0-819f9fad1347",
+  "testers": 1,
+  "testersOrPermissionsAdded": false,
+  "evidence": [
+    "artifacts/releases/testflight-build-15-notes-saved.jpg",
+    "artifacts/releases/testflight-build-15-group-and-notes.jpg",
+    "artifacts/releases/testflight-build-15-distributed.jpg"
+  ]
+}

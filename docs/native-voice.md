@@ -1,10 +1,10 @@
 # Native calling
 
-## Startup-event correction — local, 2 November 2026
+## Startup-event correction — build 15, distributed 2 November 2026
 
 Build 14's complete `session.started` message exceeds the native decoder's former 16,384-byte cutoff: an isolated provider call with all current capabilities returned 20,122 bytes before customer context. The decoder silently discarded it, leaving the call connecting, the audio controls disabled and the once-only welcome unsent. Startup alone now allows a bounded 512 KiB configuration envelope; tool and transcript events retain their 16 KiB limit. Binary and malformed events remain rejected. The regression fixture uses the complete server configuration and is checked against the current configuration by the repository suite.
 
-A second isolated real-provider WebRTC test, using synthetic silence and no production account or customer data, received the time-appropriate greeting transcript and nonzero decoded audio energy. The native regression takes the full startup message through `NativeVoiceTransport` and confirms the connected state, one welcome, and mute/speaker toggles in both directions. Speaker-on state is now visible as well as accessible. These changes require a new native build; they have not been uploaded to TestFlight. Physical iPhone microphone, earpiece, speaker and Bluetooth acceptance remain separate from simulator and browser-provider evidence.
+A second isolated real-provider WebRTC test, using synthetic silence and no production account or customer data, received the time-appropriate greeting transcript and nonzero decoded audio energy. The native regression takes the full startup message through `NativeVoiceTransport` and confirms the connected state, one welcome, and mute/speaker toggles in both directions. Speaker-on state is now visible as well as accessible. Build **0.1.0 (15)** is **Testing** in the existing **Margaret Internal** group, with testing notes **Saved**. Exact release source **be20c60** passed 105 native tests and all three CI jobs. See the [release receipt](../artifacts/releases/testflight-build-15.json). Physical iPhone microphone, earpiece, speaker and Bluetooth acceptance remain separate from simulator and browser-provider evidence.
 
 ## Direct-call flow — build 12, distributed 2 November 2026
 
