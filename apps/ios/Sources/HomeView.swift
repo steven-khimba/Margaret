@@ -76,8 +76,8 @@ struct HomeView: View {
         }
       }
       .task { await store.refresh() }
-      .onChange(of: scenePhase) { _, phase in if phase != .active { store.weather.cancel() } }
-      .onDisappear { store.weather.cancel() }
+      .onChange(of: scenePhase) { _, phase in if phase != .active { store.weather.suspend() } }
+      .onDisappear { store.weather.suspend() }
       .navigationDestination(item: $selectedJob) { job in
         JobView(store: store, job: job)
       }

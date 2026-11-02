@@ -14,17 +14,17 @@ const icons = z.record(z.string(), z.string()).parse(rawIcons);
 const decodedIcons = new Map<string, Uint8Array>();
 const palette: Record<"light" | "dark", Record<Sky, Colour>> = {
   light: {
-    clear: [239, 247, 252],
-    cloud: [244, 245, 246],
-    wet: [230, 235, 239],
-    night: [238, 240, 247],
+    clear: [210, 233, 249],
+    cloud: [221, 226, 231],
+    wet: [205, 216, 226],
+    night: [209, 218, 238],
     unknown: [246, 246, 248],
   },
   dark: {
-    clear: [25, 32, 37],
-    cloud: [33, 35, 37],
-    wet: [37, 40, 43],
-    night: [27, 30, 39],
+    clear: [25, 48, 67],
+    cloud: [44, 49, 55],
+    wet: [49, 61, 75],
+    night: [29, 37, 61],
     unknown: [28, 28, 30],
   },
 };
@@ -150,7 +150,7 @@ function paintIcon(
   if (!source) {
     return;
   }
-  const size = Math.round(input.width * 0.23);
+  const size = Math.round(input.width * 0.25);
   const left = input.width - size - 4;
   const top = -8;
   for (let y = 0; y < size; y++) {
@@ -165,7 +165,7 @@ function paintIcon(
         pixels,
         (outputY * input.width + left + x) * 4,
         [source[index] ?? 0, source[index + 1] ?? 0, source[index + 2] ?? 0],
-        ((source[index + 3] ?? 0) / 255) * 0.38,
+        ((source[index + 3] ?? 0) / 255) * 0.85,
       );
     }
   }
@@ -217,8 +217,8 @@ export function renderWeatherPixels(input: WeatherArtworkRequest) {
         x < input.width - 4;
         x += 48
       ) {
-        const alpha = (rain[y * input.width + x] ?? 0) * 0.16;
-        for (let step = 0; step < (wet.scene.snow ? 2 : 7); step++) {
+        const alpha = (rain[y * input.width + x] ?? 0) * 0.32;
+        for (let step = 0; step < (wet.scene.snow ? 2 : 9); step++) {
           blendPixel(
             pixels,
             ((y + step) * input.width + x - Math.floor(step / 3)) * 4,

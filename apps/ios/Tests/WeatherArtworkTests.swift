@@ -43,4 +43,46 @@ import XCTest
     _ = try await store.artwork(query)
     XCTAssertEqual(calls, 2)
   }
+  func testConcurrentViewsShareArtworkEvenWhenOneViewDisappears() async throws {
+    let (artwork, query) = try fixture()
+    var calls = 0
+    var release: CheckedContinuation<WeatherArtwork, Error>?
+    let store = JobWeatherStore(lookup: WeatherFixtures.lookup(), artwork: { _ in
+      calls += 1
+      return try await withCheckedThrowingContinuation { release = $0 }
+    })
+    let first = Task { try await store.artwork(query) }
+    let second = Task { try await store.artwork(query) }
+    for _ in 0..<100 where release == nil { await Task.yield() }
+    first.cancel()
+    try XCTUnwrap(release).resume(returning: artwork)
+    do {
+      _ = try await first.value
+      XCTFail("Cancelled view received artwork")
+    } catch is CancellationError {}
+    _ = try await second.value
+    _ = try await store.artwork(query)
+    XCTAssertEqual(calls, 1)
+  }
+  func testLateArtworkCannotRepopulateACancelledWorkspace() async throws {
+    let (artwork, query) = try fixture()
+    var calls = 0
+    var release: CheckedContinuation<WeatherArtwork, Error>?
+    let store = JobWeatherStore(lookup: WeatherFixtures.lookup(), artwork: { _ in
+      calls += 1
+      if calls == 1 { return try await withCheckedThrowingContinuation { release = $0 } }
+      return artwork
+    })
+    let first = Task { try await store.artwork(query) }
+    for _ in 0..<100 where release == nil { await Task.yield() }
+    store.cancel()
+    _ = try await store.artwork(query)
+    try XCTUnwrap(release).resume(returning: artwork)
+    do {
+      _ = try await first.value
+      XCTFail("Old workspace artwork was accepted")
+    } catch is CancellationError {}
+    _ = try await store.artwork(query)
+    XCTAssertEqual(calls, 2)
+  }
 }

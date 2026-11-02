@@ -107,7 +107,7 @@ struct ForecastQuery: Encodable {
   let dateTime: String
   let timeZone: String
 }
-struct WeatherReport: Encodable, Sendable {
+struct WeatherReport: Codable, Sendable {
   let location: String
   let forecast: JobForecast
   var following: [JobForecast] = []

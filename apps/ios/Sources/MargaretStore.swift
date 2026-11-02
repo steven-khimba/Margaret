@@ -29,7 +29,10 @@ private struct JobDetail: Decodable {
     let api = session.voiceAPI()
     weather = JobWeatherStore(
       lookup: weatherLookup ?? WeatherLookup(fetch: { try await api.weather($0) }),
-      artwork: weatherArtwork ?? { try await api.weatherArtwork($0) })
+      artwork: weatherArtwork ?? { try await api.weatherArtwork($0) },
+      cacheDirectory: WeatherDeviceCache.location(
+        service: session.baseURL?.absoluteString ?? "", user: session.user?.id ?? "",
+        business: session.businessID ?? ""))
     memory = WorkspaceMemory(
       fileURL: WorkspaceMemory.location(
         service: session.baseURL?.absoluteString ?? "", user: session.user?.id ?? "",
@@ -39,7 +42,6 @@ private struct JobDetail: Decodable {
   var modeDescription: String { "Gmail access is read-only. Accounting is not connected." }
   private struct Workspace: Decodable { let jobs: [Job] }
   func refresh() async {
-    weather.cancel()
     loading = true
     error = nil
     defer { loading = false }

@@ -27,9 +27,11 @@
 		247115ED9A5F4239DF9D80D3 /* VoiceCaptureCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2608BCD0C4F5484B282363AF /* VoiceCaptureCoordinator.swift */; };
 		2581B0DC1EB84F0C167CC9B3 /* VoiceCaptureVisualTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 962493B8CA280BC823638583 /* VoiceCaptureVisualTests.swift */; };
 		273D904B286A3261EF8C1548 /* ScheduleFields.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62CDD843584974E9B16E3AF2 /* ScheduleFields.swift */; };
+		28416EA8BC51AC26199FD04C /* WeatherArtworkCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4530F52D537DB3CF8670FB67 /* WeatherArtworkCache.swift */; };
 		284A6E87832ABEA6B8664E5B /* CustomerLinkView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12A6E243DA63429E0D6A4DC4 /* CustomerLinkView.swift */; };
 		29759C3F39E539680C23FBB7 /* VoiceCaptureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2D7BF53DE29DD01E19F3A02 /* VoiceCaptureTests.swift */; };
 		2982F648EDD01677A12FC753 /* CustomerDetails.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC1FB2D5569F0AFD42B3B9F1 /* CustomerDetails.swift */; };
+		2A1F762321B19CD40EB64B24 /* WeatherCacheTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A1A836AF570A0A166821F54 /* WeatherCacheTests.swift */; };
 		2BB06C77831049339885C87A /* ConnectionsUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8155B98D1E9BC3A71D3F22D /* ConnectionsUITests.swift */; };
 		2C0EEB15D81FC4C892019FB1 /* DocumentVisualTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBDCDF4908A6601DF61A29A2 /* DocumentVisualTests.swift */; };
 		2C2D80E1577D67827900CFAC /* CallEircodeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8E55DC37D63445B53EE8140 /* CallEircodeTests.swift */; };
@@ -76,6 +78,7 @@
 		5EA302B43EAC8FBDD2D1AF0B /* CommercialModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DCB3860F6F2E52040A77816 /* CommercialModels.swift */; };
 		60AEF6436B3ABCEC2673E5BD /* JobView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB866A2AFFD9007E1FEA2237 /* JobView.swift */; };
 		677E7D9E18BEADF0FEC5F8D9 /* IrishAddressPresets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A6E9A88030191D2A276D4EB /* IrishAddressPresets.swift */; };
+		6820F153A1284746F84DF465 /* WeatherDeviceCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FD8E6D0F6AA59D3D1B3EA64 /* WeatherDeviceCache.swift */; };
 		69275071ED0A9A3C22668F66 /* LearningChatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3728D6209A3A00012562503 /* LearningChatView.swift */; };
 		69BE623A14737B79BE9EDC6B /* DocumentTemplateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 815D4D85D0A75698F59A960D /* DocumentTemplateView.swift */; };
 		6B878C93BC94DFC84840262E /* VoiceCommercialView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1136D868703899550809F2DE /* VoiceCommercialView.swift */; };
@@ -243,10 +246,12 @@
 		3A00EB9588880A18B1A78BB8 /* VoiceTransport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceTransport.swift; sourceTree = "<group>"; };
 		3B7088EDEEBB7FD1611A9368 /* 8b848c774469310cb3fffc4986c7d31b2ae542d56644de97f53122f8c306ff4f.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = 8b848c774469310cb3fffc4986c7d31b2ae542d56644de97f53122f8c306ff4f.json; sourceTree = "<group>"; };
 		3C3C4F09EFE931E993945324 /* AppleSignInUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppleSignInUITests.swift; sourceTree = "<group>"; };
+		3FD8E6D0F6AA59D3D1B3EA64 /* WeatherDeviceCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherDeviceCache.swift; sourceTree = "<group>"; };
 		401F11948DDC1D65397077DA /* f5feca5baeae2ffdf29d9fd856a5332f86a41a6c083499171e7d761673927039.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = f5feca5baeae2ffdf29d9fd856a5332f86a41a6c083499171e7d761673927039.json; sourceTree = "<group>"; };
 		40507C6EC62053C517A09332 /* GmailDisconnectView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GmailDisconnectView.swift; sourceTree = "<group>"; };
 		40F3D1E98A8D5C79A1CE42AE /* SpokenEircode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpokenEircode.swift; sourceTree = "<group>"; };
 		411B635EB7635C2964C6993D /* ScheduleTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduleTests.swift; sourceTree = "<group>"; };
+		4530F52D537DB3CF8670FB67 /* WeatherArtworkCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherArtworkCache.swift; sourceTree = "<group>"; };
 		4A4F2F95CD16280898363745 /* CallTone.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CallTone.swift; sourceTree = "<group>"; };
 		4B1FB16DA76C1F3FEA42CD13 /* c76075f5d6eef5f1c6fbad1390880f5a638ec2ec7dea5418136bdefc132a0264.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = c76075f5d6eef5f1c6fbad1390880f5a638ec2ec7dea5418136bdefc132a0264.json; sourceTree = "<group>"; };
 		4BB9736B968AB0C682B99AD8 /* DocumentsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentsView.swift; sourceTree = "<group>"; };
@@ -284,6 +289,7 @@
 		7647A76A817E634E4B1C6FF1 /* VoiceOrb.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceOrb.swift; sourceTree = "<group>"; };
 		78C26D9CD550A6B337542687 /* MargaretApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MargaretApp.swift; sourceTree = "<group>"; };
 		7A15BA51CCE49D253AE7C51A /* EnquiryDraftUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EnquiryDraftUITests.swift; sourceTree = "<group>"; };
+		7A1A836AF570A0A166821F54 /* WeatherCacheTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherCacheTests.swift; sourceTree = "<group>"; };
 		7ADF723BCC18DD728FCFD71D /* c56686c9aba01f14830d702d66cf85d0cb26f3b8b41408ed152a88a770ca5231.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = c56686c9aba01f14830d702d66cf85d0cb26f3b8b41408ed152a88a770ca5231.json; sourceTree = "<group>"; };
 		7CC8775B190A3B05C9ACA0C1 /* Meteocons-LICENSE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "Meteocons-LICENSE.txt"; sourceTree = "<group>"; };
 		7D6518427E9253A4ACB20417 /* VoiceAddressCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceAddressCoordinator.swift; sourceTree = "<group>"; };
@@ -473,6 +479,8 @@
 				3A00EB9588880A18B1A78BB8 /* VoiceTransport.swift */,
 				54D6D644827B020549474D99 /* VoiceWeatherCoordinator.swift */,
 				FE4F9ECE0E3BDCD2456E85F2 /* VoiceWelcome.swift */,
+				4530F52D537DB3CF8670FB67 /* WeatherArtworkCache.swift */,
+				3FD8E6D0F6AA59D3D1B3EA64 /* WeatherDeviceCache.swift */,
 				570C09C9B81F5F29BC54A30F /* WebSignIn.swift */,
 				08BC5D890CD7803E2F91F38F /* WorkspaceMemory.swift */,
 			);
@@ -614,6 +622,7 @@
 				F2D39151483D848831FF5802 /* VoiceVisualTests.swift */,
 				86FE699EC21FE08FEF998058 /* VoiceWeatherTests.swift */,
 				5545DC431914829C097D3E19 /* WeatherArtworkTests.swift */,
+				7A1A836AF570A0A166821F54 /* WeatherCacheTests.swift */,
 				BCC7E79925761A5AEB47E86F /* WeatherFixtures.swift */,
 				52417C60CC12B8EDFFB2DACB /* WeatherTests.swift */,
 				4EAC7B96DCD4B8669C2C20A8 /* WeatherVisualTests.swift */,
@@ -895,6 +904,8 @@
 				2F72D40184A1399297364DA8 /* VoiceTransport.swift in Sources */,
 				C9E863A3CDA630117E713E5F /* VoiceWeatherCoordinator.swift in Sources */,
 				BBCA0FB633BD9D581679778E /* VoiceWelcome.swift in Sources */,
+				28416EA8BC51AC26199FD04C /* WeatherArtworkCache.swift in Sources */,
+				6820F153A1284746F84DF465 /* WeatherDeviceCache.swift in Sources */,
 				3F647E09184152A5470BB327 /* WebSignIn.swift in Sources */,
 				93F3ADEF846B66B0CEF82B4F /* WorkspaceMemory.swift in Sources */,
 			);
@@ -960,6 +971,7 @@
 				B0CDF12E2BA38564D4F2771D /* VoiceVisualTests.swift in Sources */,
 				02E7ECAE338946E3A408B372 /* VoiceWeatherTests.swift in Sources */,
 				A61677B1E57883CFEC1AEEC0 /* WeatherArtworkTests.swift in Sources */,
+				2A1F762321B19CD40EB64B24 /* WeatherCacheTests.swift in Sources */,
 				53F4B02FCC378042AC6D312C /* WeatherFixtures.swift in Sources */,
 				7DEFACE80359AC479EF18A6C /* WeatherTests.swift in Sources */,
 				4A1C1186046C65CAF99205CD /* WeatherVisualTests.swift in Sources */,
@@ -1019,7 +1031,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 16;
+				CURRENT_PROJECT_VERSION = 17;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = Q7B779J9VA;
 				ENABLE_NS_ASSERTIONS = NO;
@@ -1083,7 +1095,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 16;
+				CURRENT_PROJECT_VERSION = 17;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = Q7B779J9VA;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;

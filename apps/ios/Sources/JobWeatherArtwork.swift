@@ -33,7 +33,7 @@ struct WeatherArtworkQuery: Encodable, Hashable {
     periods = report.periods.map(Period.init)
   }
 }
-struct WeatherArtwork: Decodable {
+struct WeatherArtwork: Codable, Sendable {
   let version: Int
   let contentType: String
   let width: Int
@@ -59,7 +59,13 @@ struct JobWeatherArtworkView: View {
   let store: JobWeatherStore
   let size: CGSize
   @Environment(\.colorScheme) private var colourScheme
+  @Environment(\.scenePhase) private var phase
   @State private var rendered: Rendered?
+  private struct Request: Equatable {
+    let query: WeatherArtworkQuery
+    let active: Bool
+    let revision: Int
+  }
   private struct Rendered {
     let query: WeatherArtworkQuery
     let image: UIImage
@@ -76,10 +82,11 @@ struct JobWeatherArtworkView: View {
         let asset = JobWeatherScene(rainy).asset {
         // Preserve the known rain cue if artwork is delayed or unavailable.
         Image("meteocons-" + asset).resizable().scaledToFit()
-          .frame(width: 64, height: 64).opacity(0.4).padding(4)
+          .frame(width: 64, height: 64).opacity(0.85).padding(4)
       }
     }
-    .task(id: query) {
+    .task(id: Request(query: query, active: phase == .active, revision: store.revision)) {
+      guard phase == .active else { return }
       let request = query
       do {
         let image = try await store.artwork(request)

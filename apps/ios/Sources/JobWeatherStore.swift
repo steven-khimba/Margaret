@@ -2,7 +2,7 @@ import Foundation
 import Observation
 import UIKit
 
-struct JobWeatherKey: Hashable {
+struct JobWeatherKey: Hashable, Codable {
   let id: String
   let customer: String?
   let context: Int?
@@ -27,92 +27,114 @@ struct JobWeatherKey: Hashable {
   private(set) var loading: Set<JobWeatherKey> = []
   private var tokens: [JobWeatherKey: UUID] = [:]
   private let lookup: WeatherLookup
-  private let renderArtwork: (WeatherArtworkQuery) async throws -> WeatherArtwork
-  private var artworkImages: [WeatherArtworkQuery: UIImage] = [:]
+  private let deviceCache: WeatherDeviceCache
+  private let artworkCache: WeatherArtworkCache
+  private var nextFetch: [JobWeatherKey: Date] = [:]
   private let gate = ForecastGate()
   private var tasks: [JobWeatherKey: Task<Void, Never>] = [:]
   init(
     lookup: WeatherLookup,
     artwork: @escaping (WeatherArtworkQuery) async throws -> WeatherArtwork = { _ in
       throw ForecastError.unavailable
-    }
+    },
+    cacheDirectory: URL? = nil
   ) {
     self.lookup = lookup
-    renderArtwork = artwork
+    deviceCache = WeatherDeviceCache(directory: cacheDirectory)
+    artworkCache = WeatherArtworkCache(disk: deviceCache, now: lookup.now, fetch: artwork)
   }
   func artwork(_ query: WeatherArtworkQuery) async throws -> UIImage {
-    if let image = artworkImages[query] { return image }
-    let response = try await renderArtwork(query)
-    try Task.checkCancellation()
-    let image = try response.image(for: query)
-    if artworkImages.count >= 24 { artworkImages.removeAll() }
-    artworkImages[query] = image
-    return image
+    try await artworkCache.image(for: query)
   }
   func load(_ job: Job) async {
+    guard !Task.isCancelled else { return }
     let key = JobWeatherKey(job)
     guard let date = job.plannedDate,
       !job.site.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     else { return }
-    if let report = reports[key], isFresh(report),
-      (job.plannedEnd ?? date.addingTimeInterval(900)) > lookup.now() { return }
+    discardOtherContexts(for: key)
+    let now = lookup.now()
+    guard (job.plannedEnd ?? date.addingTimeInterval(900)) > now else {
+      removeEndedForecast(for: key)
+      return
+    }
+    if let deadline = nextFetch[key], (0...WeatherDeviceCache.lifetime).contains(deadline.timeIntervalSince(now)),
+      deadline > now { return }
+    if let entry = deviceCache.forecast(for: key, now: now) {
+      reports[key] = entry.value
+      errors[key] = nil
+      nextFetch[key] = entry.savedAt.addingTimeInterval(WeatherDeviceCache.lifetime)
+      return
+    }
     if let task = tasks[key] {
       await task.value
       return
     }
+    errors[key] = nil
+    loading.insert(key)
+    let token = UUID()
+    tokens[key] = token
+    let task = Task { await fetch(job, key: key, token: token) }
+    tasks[key] = task
+    await task.value
+  }
+  private func discardOtherContexts(for key: JobWeatherKey) {
     // A changed customer, address or time cannot inherit this job's previous forecast.
     for old in tasks.keys.filter({ $0.id == key.id && $0 != key }) {
       tasks[old]?.cancel()
       tasks[old] = nil
+      tokens[old] = nil
+      loading.remove(old)
     }
-    reports = reports.filter { $0.key.id != key.id }
-    errors = errors.filter { $0.key.id != key.id }
-    loading.insert(key)
-    let token = UUID()
-    tokens[key] = token
-    let task = Task {
-      defer {
-        if tokens[key] == token {
-          loading.remove(key)
-          tasks[key] = nil
-          tokens[key] = nil
-        }
-      }
-      do {
-        let permit = try await gate.acquire()
-        defer { gate.release(permit) }
-        let report = try await lookup.window(for: job)
-        guard !Task.isCancelled, tokens[key] == token else { return }
-        reports[key] = report
-      } catch is CancellationError {} catch {
-        guard !Task.isCancelled, tokens[key] == token else { return }
-        errors[key] =
-          (error as? ForecastError)?.localizedDescription
-          ?? ForecastError.unavailable.localizedDescription
+    reports = reports.filter { $0.key.id != key.id || $0.key == key }
+    errors = errors.filter { $0.key.id != key.id || $0.key == key }
+    nextFetch = nextFetch.filter { $0.key.id != key.id || $0.key == key }
+  }
+  private func removeEndedForecast(for key: JobWeatherKey) {
+    tasks[key]?.cancel()
+    tasks[key] = nil
+    tokens[key] = nil
+    loading.remove(key)
+    reports[key] = nil
+    nextFetch[key] = nil
+    errors[key] = ForecastError.past.localizedDescription
+  }
+  private func fetch(_ job: Job, key: JobWeatherKey, token: UUID) async {
+    defer {
+      if tokens[key] == token {
+        loading.remove(key)
+        tasks[key] = nil
+        tokens[key] = nil
       }
     }
-    tasks[key] = task
-    await task.value
-  }
-  private func isFresh(_ report: WeatherReport) -> Bool {
-    report.complete && report.periods.allSatisfy { forecast in
-      guard let expiry = JobDate.parse(forecast.expiresAt),
-        let updated = JobDate.parse(forecast.updatedAt) else { return false }
-      return expiry > lookup.now() && lookup.now().timeIntervalSince(updated) <= 18 * 3600
+    do {
+      let permit = try await gate.acquire()
+      defer { gate.release(permit) }
+      let report = try await lookup.window(for: job)
+      guard !Task.isCancelled, tokens[key] == token else { return }
+      reports[key] = report
+      let received = lookup.now()
+      nextFetch[key] = received.addingTimeInterval(WeatherDeviceCache.lifetime)
+      deviceCache.save(report, for: key, now: received)
+    } catch is CancellationError {} catch {
+      guard !Task.isCancelled, tokens[key] == token else { return }
+      reports[key] = nil
+      nextFetch[key] = lookup.now().addingTimeInterval(WeatherDeviceCache.lifetime)
+      errors[key] =
+        (error as? ForecastError)?.localizedDescription
+        ?? ForecastError.unavailable.localizedDescription
     }
   }
-  /// Revalidate while the screen remains open, including when the job time passes.
+  /// Refresh once the device's 30-minute cache expires, or remove a finished job's weather.
   func refresh(_ job: Job) async {
     while !Task.isCancelled {
       await load(job)
       let now = lookup.now()
       if let end = job.plannedEnd ?? job.plannedDate?.addingTimeInterval(900), end <= now { return }
-      let report = reports[JobWeatherKey(job)]
-      let deadlines = (report?.periods.flatMap {
-        [JobDate.parse($0.expiresAt), JobDate.parse($0.updatedAt)?.addingTimeInterval(18 * 3600)]
-      } ?? []) + [job.plannedEnd ?? job.plannedDate?.addingTimeInterval(900)]
+      let deadlines = [nextFetch[JobWeatherKey(job)], job.plannedEnd ?? job.plannedDate?.addingTimeInterval(900)]
       let nextDeadline = deadlines.compactMap { $0 }.min()
-      let delay = min(1800, max(30, nextDeadline?.timeIntervalSince(now) ?? 300))
+      let delay = max(1, min(
+        WeatherDeviceCache.lifetime, nextDeadline?.timeIntervalSince(now) ?? WeatherDeviceCache.lifetime))
       do { try await Task.sleep(for: .seconds(delay)) } catch { return }
     }
   }
@@ -126,16 +148,22 @@ struct JobWeatherKey: Hashable {
     }
     reports = reports.filter { $0.key.id != jobID }
     errors = errors.filter { $0.key.id != jobID }
+    nextFetch = nextFetch.filter { $0.key.id != jobID }
   }
-  func cancel() {
-    artworkImages.removeAll()
+  func suspend() {
     revision += 1
+    artworkCache.suspend()
     for task in tasks.values { task.cancel() }
     tasks.removeAll()
     tokens.removeAll()
     loading.removeAll()
+  }
+  func cancel() {
+    suspend()
+    artworkCache.cancel()
     reports.removeAll()
     errors.removeAll()
+    nextFetch.removeAll()
   }
 }
 
