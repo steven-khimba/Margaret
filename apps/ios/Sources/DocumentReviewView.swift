@@ -8,7 +8,6 @@ struct DocumentReviewView: View {
   @State private var history: [DocumentHistory] = []
   @State private var editor: DocumentEditorItem?
   @State private var preview: DocumentPDFItem?
-  @State private var style = false
   @State private var credit = false
   @State private var copying = false
   @State private var nextDocument: DocumentIdentity?
@@ -72,13 +71,6 @@ struct DocumentReviewView: View {
         }
       }
     }
-    .sheet(isPresented: $style) {
-      NavigationStack {
-        DocumentTemplateView(workspace: workspace, documentID: documentID) { preference in
-          Task { await applyStyle(preference) }
-        }
-      }
-    }
   }
   private func actions(_ document: CommercialDocument) -> some View {
     MargaretBottomAction {
@@ -139,12 +131,8 @@ struct DocumentReviewView: View {
   private func draftActions(_ document: CommercialDocument) -> some View {
     VStack(alignment: .leading, spacing: 16) {
       if !document.templateConfirmed {
-        MargaretFeedback(
-          text: "Your first PDF: preview the layout and choose ‘Use this style’ before approval.")
-      }
-      if workspace.owner {
-        Button("Customize PDF style") { style = true }
-          .buttonStyle(MargaretButtonStyle(primary: false, outlined: true))
+        Text("Confirm your PDF style in Settings before approval.")
+          .font(.footnote).foregroundStyle(MargaretTheme.muted)
       }
       if document.snapshot.kind != "credit_note" {
         Button("Edit draft") { edit(document) }.buttonStyle(MargaretButtonStyle(primary: false))
@@ -176,18 +164,6 @@ struct DocumentReviewView: View {
       document = try await workspace.api.request("api/documents/\(documentID)")
       history = try await workspace.api.request("api/documents/\(documentID)/history")
       try await workspace.settings()
-    }
-  }
-  private func applyStyle(_ preference: DocumentPreference) async {
-    await perform {
-      guard let document, document.status == "draft", document.snapshot.kind != "credit_note",
-        let job = jobs.first(where: { $0.id == document.snapshot.context.jobId }),
-        let profile = workspace.profile
-      else { throw DocumentFailure.changed }
-      var input = DocumentWrite(
-        document: document, profile: profile, context: try DocumentContext(job: job))
-      input.templateId = preference.template.id
-      self.document = try await workspace.save(input, editing: document)
     }
   }
   private func approve(_ current: CommercialDocument) async {
