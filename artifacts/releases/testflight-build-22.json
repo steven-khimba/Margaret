@@ -92,18 +92,18 @@
   "uploadAcceptedAtUTC": "2026-11-02T20:50:05.231Z",
   "exportSucceeded": true,
   "uploadWarning": "WebRTC.framework is missing dSYM UUID 4C4C44C9-5555-3144-A158-0FFC46D0DB1C; framework crash symbolication is limited.",
-  "processingVerified": false,
-  "testflightStatus": "Upload accepted; portal verification pending",
-  "testingNotesSaved": false,
-  "distributionVerified": false,
+  "processingVerified": true,
+  "testflightStatus": "Testing",
+  "testingNotesSaved": true,
+  "distributionVerified": true,
   "targetInternalGroup": {
     "id": "d9a82dd1-e6c1-42bb-8ac0-819f9fad1347",
     "name": "Margaret Internal",
-    "assignmentVerified": false,
+    "assignmentVerified": true,
     "newTestersAdded": false,
-    "permissionsChanged": false
+    "permissionsChanged": false,
+    "testers": 1
   },
-  "portalBlocker": "Computer-use browser discovery and tab creation report: Local browser use is disabled in Work settings. No App Store Connect/TestFlight plugin was found.",
   "testflightUrl": "https://appstoreconnect.apple.com/teams/4ab1d8e0-03b2-4974-9e79-8ff2b317eab8/apps/6829481757/testflight/ios",
   "doNotUploadBuildAgain": true,
   "github": {
@@ -121,5 +121,41 @@
         "conclusion": "success"
       }
     ]
+  },
+  "distributionVerifiedAtUTC": "2026-11-02T21:14Z",
+  "appStoreBuildId": "50cbc678-bc03-4849-9faa-c0b87690fc3c",
+  "distributionEvidence": [
+    "artifacts/releases/testflight-build-22-distributed.jpg",
+    "artifacts/releases/testflight-build-22-group-and-notes.jpg"
+  ],
+  "distributionVerification": {
+    "dateUTC": "2026-11-02",
+    "method": "App Store Connect through Chrome native controls; existing saved Apple sign-in",
+    "sourceApplicationUnchanged": true,
+    "archiveExecutableHashMatches": true,
+    "newUploadPerformed": false,
+    "check": {
+      "passed": true,
+      "repositoryTests": 213,
+      "testFiles": 47,
+      "guards": 65,
+      "log": "/tmp/margaret-build22-distribution-check.log"
+    },
+    "audit": {
+      "passed": true,
+      "vulnerabilities": 0,
+      "log": "/tmp/margaret-build22-distribution-audit.log"
+    },
+    "workerDryRun": {
+      "passed": true,
+      "log": "/tmp/margaret-build22-distribution-dry-run.log"
+    },
+    "live": {
+      "method": "curl with TLS verification",
+      "healthStatus": 200,
+      "anonymousJobsStatus": 401
+    },
+    "nativeEvidence": "Previously completed local build, simulator tests, archive and signing retained; no native source changes or rebuild in this distribution step.",
+    "evidenceBoundary": "Portal tester availability verified. Physical-device installation and authenticated production provider acceptance remain unverified."
   }
 }

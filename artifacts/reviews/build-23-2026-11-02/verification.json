@@ -1,0 +1,28 @@
+{
+  "applicationSource": "c02ee0f72836416c6252f2a7a152327a6479ff54",
+  "uiJourneysPassed": [
+    "testDocumentSaveShowsValidationBesideAction",
+    "testInvoiceDraftSaveRetryAndActualPDF",
+    "testInvoiceDraftSaveRetryAndActualPDFWithDarkAccessibilityText"
+  ],
+  "nativeFullRun": {
+    "total": 196,
+    "passed": 194,
+    "failures": [
+      "Simulator microphone permission was not granted",
+      "VoiceJobVisualTests killed with signal kill"
+    ]
+  },
+  "nativeRecovery": {
+    "tests": 18,
+    "failures": 0,
+    "bothFailedTestsPassed": true
+  },
+  "actualPdf": {
+    "fixtureInvoiceEUR": "75.10",
+    "retryOperations": 1,
+    "persistedInvoices": 1,
+    "PDFKitRendered": true,
+    "corruptPdfRejected": true
+  }
+}
