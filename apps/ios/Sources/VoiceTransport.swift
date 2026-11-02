@@ -2,7 +2,10 @@ import AVFAudio
 import Foundation
 import WebRTC
 
-enum VoiceEvent: Sendable { case connected, closed, failed; case job(VoiceJobProposal) }
+enum VoiceEvent: Sendable {
+  case connected, closed, failed
+  case job(VoiceJobProposal)
+}
 
 @MainActor protocol VoiceTransport: AnyObject {
   var onEvent: ((VoiceEvent) -> Void)? { get set }
@@ -23,11 +26,11 @@ enum VoiceEvent: Sendable { case connected, closed, failed; case job(VoiceJobPro
   private var generation = 0
   private let permission: @MainActor () async -> Bool
 
-  init(permission: @escaping @MainActor () async -> Bool = {
-    await withCheckedContinuation { continuation in
-      AVAudioApplication.requestRecordPermission { continuation.resume(returning: $0) }
+  init(
+    permission: @escaping @MainActor () async -> Bool = {
+      AVAudioApplication.shared.recordPermission == .granted
     }
-  }) {
+  ) {
     self.permission = permission
     super.init()
   }
@@ -38,7 +41,6 @@ enum VoiceEvent: Sendable { case connected, closed, failed; case job(VoiceJobPro
     guard allowed else { throw VoiceError.microphone }
     try Task.checkCancellation()
     guard generation == startedGeneration else { throw CancellationError() }
-    try activateAudio()
     let configuration = RTCConfiguration()
     configuration.sdpSemantics = .unifiedPlan
     let constraints = RTCMediaConstraints(mandatoryConstraints: nil, optionalConstraints: nil)
@@ -69,13 +71,6 @@ enum VoiceEvent: Sendable { case connected, closed, failed; case job(VoiceJobPro
     return try await gatheredOffer()
   }
 
-  private func activateAudio() throws {
-    let audio = RTCAudioSession.sharedInstance()
-    audio.lockForConfiguration()
-    defer { audio.unlockForConfiguration() }
-    try audio.setConfiguration(RTCAudioSessionConfiguration.webRTC(), active: true)
-  }
-
   private func gatheredOffer() async throws -> String {
     for _ in 0..<100 {
       try Task.checkCancellation()
@@ -87,6 +82,8 @@ enum VoiceEvent: Sendable { case connected, closed, failed; case job(VoiceJobPro
   }
 
   func accept(_ sdp: String) async throws {
+    // WebRTC owns call-audio activation when media starts and balances it on
+    // peer close. A separate application lease would activate input too early.
     try await setDescription(RTCSessionDescription(type: .answer, sdp: sdp), local: false)
   }
 
@@ -106,7 +103,10 @@ enum VoiceEvent: Sendable { case connected, closed, failed; case job(VoiceJobPro
 
   func mute(_ muted: Bool) { microphone?.isEnabled = !muted }
   func speaker(_ enabled: Bool) throws {
-    try AVAudioSession.sharedInstance().overrideOutputAudioPort(enabled ? .speaker : .none)
+    let audio = RTCAudioSession.sharedInstance()
+    audio.lockForConfiguration()
+    defer { audio.unlockForConfiguration() }
+    try audio.overrideOutputAudioPort(enabled ? .speaker : .none)
   }
   func toolResult(callID: String, output: VoiceToolOutput) throws {
     let encoder = JSONEncoder()
@@ -116,7 +116,8 @@ enum VoiceEvent: Sendable { case connected, closed, failed; case job(VoiceJobPro
     }
     let message = VoiceToolResult(item: .init(callID: callID, output: text))
     guard channel.sendData(RTCDataBuffer(data: try encoder.encode(message), isBinary: false)),
-      channel.sendData(RTCDataBuffer(data: Data("{\"type\":\"response.create\"}".utf8), isBinary: false))
+      channel.sendData(
+        RTCDataBuffer(data: Data("{\"type\":\"response.create\"}".utf8), isBinary: false))
     else { throw VoiceError.connection }
   }
   func close() {
@@ -129,10 +130,6 @@ enum VoiceEvent: Sendable { case connected, closed, failed; case job(VoiceJobPro
     peer?.close()
     peer = nil
     microphone = nil
-    let audio = RTCAudioSession.sharedInstance()
-    audio.lockForConfiguration()
-    defer { audio.unlockForConfiguration() }
-    try? audio.setActive(false)
   }
 }
 

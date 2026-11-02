@@ -16,6 +16,13 @@ import XCTest
   func close() { closed = true }
 }
 
+@MainActor final class VoiceFixtureTone: CallTone {
+  var starts = 0
+  var stops = 0
+  func start() async { starts += 1 }
+  func stop() async { stops += 1 }
+}
+
 @MainActor final class VoiceSessionTests: XCTestCase {
   private func api(available: Bool = true, failEnd: Bool = false) -> VoiceAPI {
     VoiceAPI { path, _, body in
@@ -39,7 +46,7 @@ import XCTest
 
   func testUnavailableCallsDoNotOpenTheMicrophone() async {
     let transport = VoiceFixtureTransport()
-    let call = VoiceSession(api: api(available: false), transport: transport)
+    let call = VoiceSession(api: api(available: false), transport: transport, tone: VoiceFixtureTone())
     await call.start()
     XCTAssertEqual(call.phase, .failed)
     XCTAssertEqual(transport.offers, 0)
@@ -49,11 +56,15 @@ import XCTest
 
   func testConnectedRequiresProviderStartedEventAndControlsAffectAudio() async {
     let transport = VoiceFixtureTransport()
-    let call = VoiceSession(api: api(), transport: transport)
+    let tone = VoiceFixtureTone()
+    let call = VoiceSession(api: api(), transport: transport, tone: tone)
     await call.start()
     XCTAssertEqual(call.phase, .connecting)
     transport.onEvent?(.connected)
+    await Task.yield()
     XCTAssertEqual(call.phase, .connected)
+    XCTAssertEqual(tone.starts, 1)
+    XCTAssertEqual(tone.stops, 1)
     call.toggleMute()
     call.toggleSpeaker()
     XCTAssertTrue(transport.muted)
@@ -67,7 +78,7 @@ import XCTest
 
   func testEndingStopsAudioEvenWhenServerHangupFails() async {
     let transport = VoiceFixtureTransport()
-    let call = VoiceSession(api: api(failEnd: true), transport: transport)
+    let call = VoiceSession(api: api(failEnd: true), transport: transport, tone: VoiceFixtureTone())
     await call.start()
     transport.onEvent?(.connected)
     await call.end()
@@ -82,7 +93,7 @@ import XCTest
       try await withCheckedThrowingContinuation { resume = $0 }
     }
     let transport = VoiceFixtureTransport()
-    let call = VoiceSession(api: api, transport: transport)
+    let call = VoiceSession(api: api, transport: transport, tone: VoiceFixtureTone())
     let starting = Task { await call.start() }
     await Task.yield()
     await call.end()

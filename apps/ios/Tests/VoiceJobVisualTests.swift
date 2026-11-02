@@ -21,7 +21,7 @@ import XCTest
         sdp: "v=0 fixture", expiresAt: (Date().timeIntervalSince1970 + 600) * 1000))
     }
     let transport = VoiceFixtureTransport()
-    let call = VoiceSession(api: api, transport: transport)
+    let call = VoiceSession(api: api, transport: transport, tone: VoiceFixtureTone())
     let proposal = VoiceJobProposal(id: "visual-fixture", details: VoiceJobDetails(
       customer: "Test Customer", title: "Paint the garden gate", site: "Test Cottage", trade: "painting"))
     await call.start()

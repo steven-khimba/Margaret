@@ -15,7 +15,7 @@ settings:
   DEVELOPMENT_TEAM: Q7B779J9VA
   CODE_SIGN_STYLE: Automatic
   MARKETING_VERSION: "0.1.0"
-  CURRENT_PROJECT_VERSION: "11"
+  CURRENT_PROJECT_VERSION: "12"
   MARGARET_SERVICE_URL: ""
 targets:
   Margaret:
@@ -43,7 +43,7 @@ targets:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         ITSAppUsesNonExemptEncryption: false
-        NSCameraUsageDescription: Margaret makes audio-only calls. Camera access is not requested.
+        NSCameraUsageDescription: Margaret uses your camera when you choose to take photos for jobs and quotes.
         NSMicrophoneUsageDescription: Margaret uses your microphone only during calls you start.
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait

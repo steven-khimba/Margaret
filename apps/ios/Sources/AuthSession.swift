@@ -21,6 +21,7 @@ private struct EmptyResponse: Decodable {}
   var businessID: String?
   var loading = true
   var busy = false
+  private(set) var finishingSignIn = false
   var error: String?
   var codeSent = false
   private var token: String?
@@ -122,6 +123,7 @@ private struct EmptyResponse: Decodable {}
     generation += 1
     activity = nil
     busy = false
+    finishingSignIn = false
     user = nil
     businesses = []
     businessID = nil
@@ -165,6 +167,9 @@ private struct EmptyResponse: Decodable {}
     guard !session.token.isEmpty, let baseURL else { throw SessionError.expired }
     try SessionKeychain.save(session.token, account: baseURL.absoluteString)
     generation += 1
+    let acceptedGeneration = generation
+    finishingSignIn = true
+    defer { if generation == acceptedGeneration { finishingSignIn = false } }
     token = session.token
     try await refresh()
   }

@@ -7,6 +7,7 @@ import Observation
   private(set) var muted = false
   private(set) var speaker = false
   private(set) var error: String?
+  private(set) var needsMicrophone = false
   let jobs: VoiceJobCoordinator
   var pendingJob: VoiceJobProposal? { jobs.proposal }
   var savingJob: Bool { jobs.saving }
@@ -15,22 +16,31 @@ import Observation
   func cancelJob() { jobs.cancel() }
   private let api: VoiceAPI
   private let transport: any VoiceTransport
+  private let tone: any CallTone
   private let operation = UUID().uuidString.lowercased()
   private var submitted = false
   private var started = false
   private var cancelled = false
+  private var ringing = false
   private var deadline: Task<Void, Never>?
 
-  init(api: VoiceAPI, transport: any VoiceTransport = NativeVoiceTransport()) {
+  init(
+    api: VoiceAPI, transport: any VoiceTransport = NativeVoiceTransport(),
+    tone: any CallTone = NativeCallTone()
+  ) {
     jobs = VoiceJobCoordinator(api: api, transport: transport)
     self.api = api
     self.transport = transport
+    self.tone = tone
     transport.onEvent = { [weak self] event in self?.receive(event) }
   }
   func start() async {
     guard !started else { return }
     started = true
+    ringing = true
+    await tone.start()
     do {
+      try checkActive()
       guard try await api.available() else { throw VoiceError.unavailable }
       try checkActive()
       let offer = try await transport.offer()
@@ -39,7 +49,10 @@ import Observation
       let answer = try await api.connect(operation: operation, sdp: offer)
       guard answer.operation == operation else { throw VoiceError.connection }
       try checkActive()
+      await stopRinging()
+      try checkActive()
       try await transport.accept(answer.sdp)
+      try checkActive()
       let remaining = min(600, max(0, answer.expiresAt / 1000 - Date().timeIntervalSince1970))
       deadline = Task { [weak self] in
         do {
@@ -59,7 +72,8 @@ import Observation
     } catch is CancellationError {
       await end()
     } catch {
-      if cancelled { transport.close(); return }
+      if cancelled { return }
+      if let failure = error as? VoiceError, case .microphone = failure { needsMicrophone = true }
       self.error = error.localizedDescription
       await end(failed: true)
     }
@@ -72,26 +86,39 @@ import Observation
     guard !cancelled else { return }
     switch event {
     case .job(let proposal): jobs.receive(proposal)
-    case .connected: phase = .connected
+    case .connected:
+      Task {
+        await stopRinging()
+        if !cancelled { phase = .connected }
+      }
     case .closed:
       cancelled = true
       transport.close()
       deadline?.cancel()
       phase = .ended
-      Task { await finishRemote() }
+      Task {
+        await stopRinging()
+        await finishRemote()
+      }
     case .failed:
       error = VoiceError.connection.localizedDescription
       Task { await end(failed: true) }
     }
   }
   func end(failed: Bool = false) async {
-    transport.close()
-    guard phase != .ending && phase != .ended else { return }
+    guard phase != .ending && phase != .ended && phase != .failed else { return }
     cancelled = true
     phase = .ending
     deadline?.cancel()
+    transport.close()
+    await stopRinging()
     await finishRemote()
     phase = failed || error != nil ? .failed : .ended
+  }
+  private func stopRinging() async {
+    guard ringing else { return }
+    ringing = false
+    await tone.stop()
   }
   private func finishRemote() async {
     guard submitted else { return }

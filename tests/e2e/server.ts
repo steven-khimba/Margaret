@@ -121,6 +121,18 @@ app.post("/test/second-membership", async (c) => {
   return c.json({ ready: true });
 });
 let holdNextNote = false;
+let holdNextVoice = false;
+let releaseVoice: (() => void) | undefined;
+app.post("/test/hold-next-voice", (c) => {
+  holdNextVoice = true;
+  return c.json({});
+});
+app.post("/test/release-voice", (c) => {
+  holdNextVoice = false;
+  releaseVoice?.();
+  releaseVoice = undefined;
+  return c.json({});
+});
 let holdNextDetail = false;
 let releaseDetail: (() => void) | undefined;
 app.post("/test/hold-next-detail", (c) => {
@@ -152,6 +164,19 @@ app.post("/test/fail-next-note", (c) => {
 });
 serve({
   fetch: async (request) => {
+    if (
+      holdNextVoice &&
+      request.method === "GET" &&
+      new URL(request.url).pathname === "/api/voice"
+    ) {
+      holdNextVoice = false;
+      const paused = new Promise<void>((resolve) => {
+        releaseVoice = resolve;
+      });
+      const response = await app.fetch(request);
+      await paused;
+      return response;
+    }
     if (
       holdNextDetail &&
       request.method === "GET" &&

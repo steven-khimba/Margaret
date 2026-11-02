@@ -1,8 +1,14 @@
 # iOS TestFlight release
 
-Current candidate: **0.1.0 (11)**, bundle **ie.margaret.app**, Apple team **Q7B779J9VA**.
+Current candidate: **0.1.0 (12)**, bundle **ie.margaret.app**, Apple team **Q7B779J9VA**.
 
 On 1 November 2026, builds **2, 3, 4 and 5** were expired at the user’s request. Build 6 was the only verified active TestFlight build before this upload; it has not been expired by the build 7 release. Apple retains expired build records. Evidence: `artifacts/releases/testflight-older-builds-expired.jpg`; receipt: `artifacts/releases/testflight-older-builds-expired.json`.
+
+## Build 12 — preparing internal beta
+
+The user requested commit, push and TestFlight distribution on 2 November 2026, after disclosure of the simulator audio handoff timeout. Build 12 removes the pre-call setup screen, adds direct ringing, moves microphone/camera permissions into sign-in, and keeps job calls pinned to their customer context. [What to Test](release-notes/0.1.0-12.md).
+
+The local gate passed 119 tests and 65 guard assertions; all 10 browser journeys and both native UI journeys passed. The native suite recorded 46 passing tests and one Core Audio handoff timeout. The failing test remains enabled. Physical-device audio acceptance is outstanding. Distribution is pending; a successful archive or upload is not tester-group acceptance.
 
 ## Build 11 — distributed to Margaret Internal
 

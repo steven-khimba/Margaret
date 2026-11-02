@@ -34,9 +34,7 @@ import XCTest
         label: "Fixture customer · North site"
       ).environment(\.dynamicTypeSize, size))
     try await image(window, name: "Conversation \(dark) \(large)")
-    window.rootViewController = UIHostingController(
-      rootView: CallSetupView(store: store).environment(\.dynamicTypeSize, size))
-    try await image(window, name: "Call context \(dark) \(large)")
+    try await captureCalling(window, dark: dark, large: large, size: size)
     let job = Job(
       id: "fixture-job", title: "Fixture work", customer: "Fixture customer", site: "North site",
       status: "enquiry")
@@ -44,6 +42,64 @@ import XCTest
       rootView: CustomerLinkView(store: store, job: job).environment(\.dynamicTypeSize, size))
     try await image(window, name: "Customer link \(dark) \(large)")
     try await captureDrafts(store, window: window, dark: dark, large: large, size: size)
+  }
+  private func captureCalling(
+    _ window: UIWindow, dark: Bool, large: Bool, size: DynamicTypeSize
+  ) async throws {
+    let initial = CallPermissions(
+      read: { .notDetermined }, readCamera: { .notDetermined }, completed: false, persist: {})
+    let allowed = CallPermissions(
+      read: { .allowed }, readCamera: { .allowed }, completed: false, persist: {})
+    let camera = CallPermissions(
+      read: { .allowed }, readCamera: { .notDetermined }, completed: false, persist: {})
+    let cameraDenied = CallPermissions(
+      read: { .allowed }, readCamera: { .denied }, completed: false, persist: {})
+    let denied = CallPermissions(
+      read: { .denied }, readCamera: { .notDetermined }, completed: false, persist: {})
+    let failure = failedPermissions(microphone: .denied, camera: .notDetermined)
+    let cameraFailure = failedPermissions(microphone: .allowed, camera: .denied)
+    let readyFailure = failedPermissions(microphone: .allowed, camera: .allowed)
+    var pendingCamera: CheckedContinuation<Bool, Never>?
+    let cameraBusy = CallPermissions(
+      read: { .allowed }, readCamera: { .notDetermined },
+      requestCamera: { await withCheckedContinuation { pendingCamera = $0 } }, completed: false,
+      persist: {})
+    let requestingCamera = Task { await cameraBusy.enableCamera() }
+    var pending: CheckedContinuation<Bool, Never>?
+    let busy = CallPermissions(
+      read: { .notDetermined },
+      request: { await withCheckedContinuation { pending = $0 } }, completed: false, persist: {})
+    let requesting = Task { await busy.enableMicrophone() }
+    await Task.yield()
+    for (name, permissions) in [
+      ("Welcome", initial), ("Ready", allowed), ("Denied", denied),
+      ("Save error", failure), ("Requesting", busy), ("Camera", camera),
+      ("Camera denied", cameraDenied), ("Camera requesting", cameraBusy),
+      ("Camera save error", cameraFailure), ("Ready save error", readyFailure)
+    ] {
+      window.rootViewController = UIHostingController(
+        rootView: CallingWelcomeView(permissions: permissions).environment(\.dynamicTypeSize, size))
+      try await image(window, name: "Calling \(name) \(dark) \(large)")
+      if large { try await bottomImage(window, name: "Calling \(name) actions \(dark)") }
+    }
+    pending?.resume(returning: false)
+    pendingCamera?.resume(returning: false)
+    await requesting.value
+    await requestingCamera.value
+    window.rootViewController = UIHostingController(
+      rootView: Text("Margaret.").sheet(isPresented: .constant(true)) {
+        CallingPermissionSheet(permissions: allowed).environment(\.dynamicTypeSize, size)
+      })
+    try await image(window, name: "Permission sheet \(dark) \(large)")
+    if large { try await bottomImage(window, name: "Permission sheet actions \(dark)") }
+  }
+  private func failedPermissions(microphone: CaptureAccess, camera: CaptureAccess)
+    -> CallPermissions {
+    let permissions = CallPermissions(
+      read: { microphone }, readCamera: { camera }, completed: false,
+      persist: { throw CocoaError(.fileWriteNoPermission) })
+    permissions.finish()
+    return permissions
   }
   private func captureDrafts(
     _ store: MargaretStore, window: UIWindow, dark: Bool, large: Bool, size: DynamicTypeSize

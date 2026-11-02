@@ -34,7 +34,7 @@
 	<key>MargaretServiceURL</key>
 	<string>$(MARGARET_SERVICE_URL)</string>
 	<key>NSCameraUsageDescription</key>
-	<string>Margaret makes audio-only calls. Camera access is not requested.</string>
+	<string>Margaret uses your camera when you choose to take photos for jobs and quotes.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Margaret uses your microphone only during calls you start.</string>
 	<key>UILaunchScreen</key>

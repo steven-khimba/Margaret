@@ -106,7 +106,7 @@ struct HomeView: View {
       }
       .fullScreenCover(
         isPresented: $showCall, onDismiss: { Task { await store.refresh() } },
-        content: { CallSetupView(store: store) }
+        content: { CallView(api: store.session.voiceAPI()) }
       )
     }
   }
@@ -116,6 +116,7 @@ private struct AccountView: View {
   let store: MargaretStore
   @Environment(\.dismiss) private var dismiss
   @Environment(\.dynamicTypeSize) private var typeSize
+  @State private var showPermissions = false
 
   var body: some View {
     VStack(spacing: 0) {
@@ -135,6 +136,8 @@ private struct AccountView: View {
           NavigationLink("What Margaret remembers") { LearningView(workspace: store) }
             .foregroundStyle(MargaretTheme.ink).frame(minHeight: 44)
         }
+        Button("Camera and microphone") { showPermissions = true }
+          .buttonStyle(MargaretButtonStyle(primary: false))
         MargaretSection(title: "This pilot") {
           Text(store.modeDescription).foregroundStyle(MargaretTheme.muted)
         }
@@ -146,5 +149,6 @@ private struct AccountView: View {
     }
     .background(MargaretTheme.ground)
     .presentationDetents(typeSize.isAccessibilitySize ? [.large] : [.medium, .large])
+    .sheet(isPresented: $showPermissions) { CallingPermissionSheet() }
   }
 }

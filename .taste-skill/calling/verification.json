@@ -1,0 +1,75 @@
+{
+  "date": "2026-11-02T00:15:02.723443+00:00",
+  "baseCommit": "5730d5d7908174f9da2bea45e3a53291b5e9a05f",
+  "readyForRelease": false,
+  "repositoryGate": {
+    "command": "npm run check",
+    "passed": true,
+    "tests": 119,
+    "guardAssertions": 65,
+    "log": "/tmp/margaret-calling-complete-gate.log"
+  },
+  "browser": {
+    "command": "npm run test:e2e",
+    "passed": 10,
+    "failed": 0,
+    "evidence": "/tmp/margaret-calling-final-browser.log",
+    "provider": "isolated fixture"
+  },
+  "nativeUI": {
+    "passed": 2,
+    "failed": 0,
+    "bundle": "/tmp/margaret-calling-repeatable-ui.xcresult",
+    "provider": "isolated fixture",
+    "permissions": "real simulator microphone and camera prompts",
+    "notePreservation": {
+      "passed": 1,
+      "failed": 0,
+      "bundle": "/tmp/margaret-calling-note-preservation.xcresult",
+      "checks": [
+        "customer-pinned call",
+        "unfinished note survives call",
+        "job keyboard",
+        "account permission sheet"
+      ]
+    }
+  },
+  "nativeUnit": {
+    "passed": 46,
+    "failed": 1,
+    "skipped": 0,
+    "bundle": "/tmp/margaret-calling-final-native.xcresult",
+    "failures": [
+      {
+        "failureText": "Test exceeded execution time allowance of 1 minute",
+        "targetName": "MargaretTests",
+        "testIdentifier": 13,
+        "testIdentifierString": "CallingSetupTests/testNativeRingbackStopsBeforeAudioOnlyCallHandoff()",
+        "testIdentifierURL": "test://com.apple.xcode/Margaret/MargaretTests/CallingSetupTests/testNativeRingbackStopsBeforeAudioOnlyCallHandoff",
+        "testName": "testNativeRingbackStopsBeforeAudioOnlyCallHandoff()"
+      }
+    ]
+  },
+  "visualReview": {
+    "bundle": "/tmp/margaret-camera-visual-final.xcresult",
+    "permissionRenders": 66,
+    "variants": [
+      "light",
+      "dark",
+      "regular text",
+      "maximum accessibility text"
+    ],
+    "states": [
+      "microphone",
+      "camera",
+      "ready",
+      "denied",
+      "request pending",
+      "save failure",
+      "settings sheet"
+    ],
+    "callPermissionFailureBundle": "/tmp/margaret-calling-denied-visuals.xcresult"
+  },
+  "boundary": "No physical iPhone is connected. No live provider call or TestFlight upload was performed in this change. Photo capture and upload are separate from this permission setup.",
+  "remaining": "The native ringback-to-audio SDP handoff test times out in iOS 27 Simulator Core Audio/HAL. The failing test remains enabled."
+}

@@ -1,6 +1,16 @@
 # Native calling
 
-## Current state
+## Unreleased direct-call flow — 2 November 2026
+
+The home **Call Margaret** button opens the call immediately and starts local ringback, with no customer-picker or **Start call** page. A job has its own **Call about this job** action; the call captures that job's customer ID and context version, and displays the pinned customer/job label. Home calls use business context without customer records.
+
+After authentication, a native introduction requests microphone access, then camera access for taking pictures for jobs and quotes. Both permissions can be skipped; denied access has a Settings recovery action. A device-local receipt remembers completion, and **Your account → Camera and microphone** reopens setup. Calls read microphone authorization without prompting. Camera authorization does not add photo capture, attachment storage or upload endpoints in this change.
+
+Ringback stops on cancellation, failure or the handoff to WebRTC. WebRTC owns its media audio-session activation and teardown; the application owns only the ringback playback lease. Customer memory policy and the server's fixed call context remain authoritative.
+
+The first-run microphone/camera approval journey and the job-call/context/settings-sheet journey pass on the simulator. The native ringback-to-audio handshake test currently stalls inside the iOS 27 simulator's Core Audio driver; this failure remains in the test suite. This working-tree change is not release-verified or uploaded to TestFlight. See the [verification receipt and screenshots](../.taste-skill/calling/verification.json).
+
+## Released state
 
 TestFlight build 11 makes **Call Margaret** the primary home action. Calls use native WebRTC media and a SwiftUI call screen, microphone permission, mute, speaker routing and End call. There is no authentication browser in the calling path. The existing Margaret Internal group has access to build 11.
 
@@ -18,7 +28,7 @@ The native client accepts completed `response.output_item.done` function items, 
 
 ## Connection and bounds
 
-The app checks authenticated `GET /api/voice` before requesting microphone access. `POST /api/voice/sessions` resolves membership and starts OpenAI using server-owned settings and bounded business context. Only the operation, SDP answer and expiry reach the app. The model is `gpt-live-1`, voice `willow`, with Responses delegation defaulting to `gpt-6.1-sol` and a 700-token output limit. Recording storage is not requested (`store:false`); this setting is not a general provider-retention guarantee.
+The app checks authenticated `GET /api/voice` before creating the native media offer. Microphone and camera permission requests are part of sign-in/account setup; starting a call only reads existing microphone authorization. `POST /api/voice/sessions` resolves membership and starts OpenAI using server-owned settings and bounded business context. Only the operation, SDP answer and expiry reach the app. The model is `gpt-live-1`, voice `willow`, with Responses delegation defaulting to `gpt-6.1-sol` and a 700-token output limit. Recording storage is not requested (`store:false`); this setting is not a general provider-retention guarantee.
 
 The private EU business Durable Object persists call reservations. One call can be open per business, at most ten starts per UTC month, with a ten-minute deadline. Repeated starts are deduplicated; ambiguous provider creation is never automatically repeated. Late cancelled calls are hung up. Persisted alarms reconcile expiry and uncertain hangup. Native End call closes the microphone before remote cleanup. Credentials are captured at call start so cleanup cannot use a different account after sign-out.
 

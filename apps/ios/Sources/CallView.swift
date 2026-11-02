@@ -3,17 +3,22 @@ import SwiftUI
 
 struct CallView: View {
   @State private var call: VoiceSession
+  @State private var showPermissions = false
   @Environment(\.dismiss) private var dismiss
   @Environment(\.scenePhase) private var scenePhase
   @Environment(\.dynamicTypeSize) private var typeSize
-  init(api: VoiceAPI) { _call = State(initialValue: VoiceSession(api: api)) }
-  init(call: VoiceSession) { _call = State(initialValue: call) }
+  private let contextLabel: String?
+  init(api: VoiceAPI, contextLabel: String? = nil) {
+    _call = State(initialValue: VoiceSession(api: api))
+    self.contextLabel = contextLabel
+  }
+  init(call: VoiceSession) { _call = State(initialValue: call); contextLabel = nil }
 
   private var active: Bool { call.phase == .connected }
   private var finished: Bool { call.phase == .ended || call.phase == .failed }
   private var status: String {
     switch call.phase {
-    case .connecting: "Connecting…"
+    case .connecting: "Calling Margaret…"
     case .connected: call.muted ? "Microphone off" : "Connected"
     case .ending: "Ending call…"
     case .ended: "Call ended"
@@ -31,7 +36,7 @@ struct CallView: View {
         VStack(alignment: .leading, spacing: 20) {
           ZStack(alignment: .topLeading) {
             ForEach(
-              ["Connecting…", "Connected", "Microphone off", "Ending call…", "Call ended", "Couldn’t connect"],
+              ["Calling Margaret…", "Connected", "Microphone off", "Ending call…", "Call ended", "Couldn’t connect"],
               id: \.self
             ) {
               Text($0).hidden().accessibilityHidden(true)
@@ -39,7 +44,7 @@ struct CallView: View {
             Text(status).accessibilityIdentifier("call-status")
           }
           .font(.headline)
-          Text("AI voice assistant")
+          Text(contextLabel ?? "AI voice assistant")
             .foregroundStyle(MargaretTheme.muted)
           audioLayout {
             Button(call.muted ? "Unmute" : "Mute", systemImage: call.muted ? "mic.slash" : "mic") {
@@ -54,6 +59,10 @@ struct CallView: View {
           }
           .disabled(!active)
           if let error = call.error ?? (call.pendingJob == nil ? call.jobError : nil) { MargaretFeedback(text: error) }
+          if call.needsMicrophone {
+            Button("Set up microphone") { showPermissions = true }
+              .buttonStyle(MargaretButtonStyle(primary: false))
+          }
           Text("Ask Margaret to add a job. Review the details before saving.")
           .font(.callout).foregroundStyle(MargaretTheme.muted)
           Text("Calls end when you leave the app.")
@@ -78,6 +87,7 @@ struct CallView: View {
         VoiceJobReview(proposal: proposal, call: call).environment(\.dynamicTypeSize, typeSize)
       }
     }
+    .sheet(isPresented: $showPermissions) { CallingPermissionSheet() }
     .task { await call.start() }
     .onDisappear { Task { await call.end() } }
     .onChange(of: scenePhase) { _, phase in

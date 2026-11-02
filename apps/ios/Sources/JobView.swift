@@ -12,6 +12,12 @@ struct JobView: View {
   @State private var saveCount = 0
   @State private var excludeLearning = false
   @State private var showCustomerLink = false
+  private struct JobCall: Identifiable {
+    let id = UUID()
+    let api: VoiceAPI
+    let label: String
+  }
+  @State private var activeCall: JobCall?
   @FocusState private var editingNote: Bool
   @Environment(\.dismiss) private var dismiss
 
@@ -105,6 +111,11 @@ struct JobView: View {
         }
         Button("Customer record") { showCustomerLink = true }
           .buttonStyle(MargaretButtonStyle(primary: false))
+        Button("Call about this job", systemImage: "phone") {
+          var api = store.session.voiceAPI()
+          api.context = .job(currentJob)
+          activeCall = JobCall(api: api, label: "\(currentJob.customer) · \(currentJob.title)")
+        }.buttonStyle(MargaretButtonStyle(primary: false))
         noteComposer
         if !notes.isEmpty && notesContext == context {
           MargaretSection(title: "Saved notes") {
@@ -119,6 +130,9 @@ struct JobView: View {
       }
     }
     .background(MargaretTheme.ground)
+    .fullScreenCover(item: $activeCall) { snapshot in
+      CallView(api: snapshot.api, contextLabel: snapshot.label)
+    }
     .toolbar(.hidden, for: .navigationBar)
     .sheet(
       isPresented: $showCustomerLink, onDismiss: { Task { await load() } },

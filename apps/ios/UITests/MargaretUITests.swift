@@ -11,13 +11,23 @@ import XCTest
     add(attachment)
   }
 
-  func signIn(_ app: XCUIApplication, existingEmail: String? = nil) async throws {
+  func signIn(
+    _ app: XCUIApplication, existingEmail: String? = nil, prepareCalling: Bool = true,
+    resetCallingSetup: Bool = false
+  ) async throws {
     app.launchEnvironment["MARGARET_AUTH_URL"] = testBase
     app.launch()
     XCTAssertTrue(app.staticTexts["Margaret."].waitForExistence(timeout: 10))
     if app.buttons["Account"].waitForExistence(timeout: 2) {
       app.buttons["Account"].tap()
       app.buttons["Sign out"].tap()
+    }
+    if resetCallingSetup {
+      app.terminate()
+      app.resetAuthorizationStatus(for: .microphone)
+      app.resetAuthorizationStatus(for: .camera)
+      app.launchEnvironment["MARGARET_TEST_CALLING_SETUP"] = "1"
+      app.launch()
     }
     XCTAssertTrue(app.buttons["Continue with email"].waitForExistence(timeout: 5))
     XCTAssertFalse(app.staticTexts["A little less admin."].exists)
@@ -50,10 +60,12 @@ import XCTest
     app.textFields["Sign-in code"].typeText(code)
     reveal(app.buttons["Sign in"], in: app)
     app.buttons["Sign in"].tap()
+    if !prepareCalling { return }
+    finishCallingSetup(app)
     finishBusinessSelection(app)
   }
 
-  private func finishBusinessSelection(_ app: XCUIApplication) {
+  func finishBusinessSelection(_ app: XCUIApplication) {
     if app.textFields["Business name"].waitForExistence(timeout: 5) {
       capture(app, name: "Business setup")
       app.textFields["Business name"].tap()
