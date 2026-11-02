@@ -70,6 +70,9 @@ struct DocumentEditorView: View {
     .tint(MargaretTheme.ink)
     .background(MargaretTheme.ground)
     .interactiveDismissDisabled(busy || uploading)
+    .onChange(of: focused) { _, editing in
+      if editing && !unknown { error = nil }
+    }
     .onChange(of: input.kind) { _, kind in if kind == "invoice" { input.photos = [] } }
   }
   private var fields: some View {

@@ -106,5 +106,7 @@ import XCTest
     XCTAssertTrue(field.isHittable)
     field.tap()
     field.typeText(value)
+    XCTAssertFalse(app.staticTexts["Fill in each line’s description, quantity and price."].exists)
+    XCTAssertTrue(field.isHittable, "The active field must stay visible above the keyboard")
   }
 }
