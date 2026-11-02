@@ -1,0 +1,96 @@
+{
+  "sourceCommit": "29be406a146ed399b2413886d44be559689ff73f",
+  "workerVersion": "00b646de-6da6-44f9-b5f0-e51f48ca4640",
+  "origin": "https://margaret-api.stevenkearney.workers.dev",
+  "verifiedAtUTC": "2026-11-02T19:50:49.459500+00:00",
+  "tlsVerified": true,
+  "routes": [
+    {
+      "path": "/",
+      "method": "GET",
+      "status": 200,
+      "expected": 200,
+      "noStore": false
+    },
+    {
+      "path": "/health",
+      "method": "GET",
+      "status": 200,
+      "expected": 200,
+      "noStore": false
+    },
+    {
+      "path": "/api/jobs",
+      "method": "GET",
+      "status": 401,
+      "expected": 401,
+      "noStore": true
+    },
+    {
+      "path": "/api/customers",
+      "method": "GET",
+      "status": 401,
+      "expected": 401,
+      "noStore": true
+    },
+    {
+      "path": "/api/learning/settings",
+      "method": "GET",
+      "status": 401,
+      "expected": 401,
+      "noStore": true
+    },
+    {
+      "path": "/api/documents",
+      "method": "GET",
+      "status": 401,
+      "expected": 401,
+      "noStore": true
+    },
+    {
+      "path": "/api/weather/background",
+      "method": "POST",
+      "status": 401,
+      "expected": 401,
+      "noStore": true
+    }
+  ],
+  "assets": [
+    {
+      "path": "/assets/index-N6WYtgTi.js",
+      "sha256": "25cc7b0979034702c851b69d0e2fa49b8b68563e4477f0c8df685042a2587018",
+      "matchesLocal": true
+    },
+    {
+      "path": "/assets/index-BNd1ppW0.css",
+      "sha256": "8006ea37c70639abda22973c4d1fe244202d939ba6b1e899df76df67a67d8a5b",
+      "matchesLocal": true
+    }
+  ],
+  "databaseReset": false,
+  "credentialsChanged": false,
+  "liveVoiceEnabled": true,
+  "automaticLearningEnabled": false,
+  "assistantTextEnabled": false,
+  "authenticatedLiveProviderAcceptanceVerified": false,
+  "publicSite": {
+    "origin": "https://margaret.khimba.ai",
+    "tlsVerified": true,
+    "privateApiStatus": 503,
+    "developmentAccountExposed": false
+  },
+  "renderedSignInVerified": true,
+  "renderedSignInScreenshot": "artifacts/releases/cloudflare-build-21-sign-in.png",
+  "siteSmoke": {
+    "https": true,
+    "render": true,
+    "calculator": true,
+    "pilotStatus": true,
+    "privateApiDenied": true,
+    "pageErrors": 0
+  },
+  "databaseSchemaChanged": false,
+  "deploymentId": "b3bfc6fc-e899-4f7b-95d5-076e3b5b0483",
+  "deployedAtUTC": "2026-11-02T19:50:33.318665Z",
+  "trafficPercentage": 100
+}

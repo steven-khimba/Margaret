@@ -1,0 +1,116 @@
+{
+  "version": "0.1.0",
+  "build": "21",
+  "bundleId": "ie.margaret.app",
+  "team": "Q7B779J9VA",
+  "archivePath": "apps/ios/.build/releases/Margaret-0.1.0-21.xcarchive",
+  "archiveVerified": true,
+  "embeddedServiceUrl": "https://margaret-api.stevenkearney.workers.dev",
+  "binarySha256": "e0d927e95b09317299c4ec8ecd14093098f3ad7ac63431d4eeecbc9677e4aecb",
+  "debugAuthOverrideExcluded": true,
+  "debugPermissionOverrideExcluded": true,
+  "nativeAppleEntitlement": true,
+  "cameraPurposePresent": true,
+  "microphonePurposePresent": true,
+  "privacyManifestPresent": true,
+  "nativeWebRTCIncluded": true,
+  "weatherSymbolCount": 83,
+  "signedProfileName": "iOS Team Provisioning Profile: ie.margaret.app",
+  "sourceCommit": "29be406a146ed399b2413886d44be559689ff73f",
+  "sourceFiles": 557,
+  "sourceCodeMatchesCommit": true,
+  "sourceArchive": "apps/ios/.build/releases/Margaret-0.1.0-21-source.tar.gz",
+  "sourceArchiveSha256": "5ce9a39ebe453f235fb6899b6938f55bd962e2771684687c188437f2c59fb8c3",
+  "appStoreId": "6829481757",
+  "physicalDeviceVerified": false,
+  "uploaded": true,
+  "betaNotes": "docs/release-notes/0.1.0-21.md",
+  "uploadLog": "/tmp/margaret-build21-upload.log",
+  "iosBuildPolicy": "Local builds, simulator tests, archive and signing only; no GitHub Actions or Xcode Cloud iOS builds",
+  "checks": {
+    "check": {
+      "passed": true,
+      "repositoryTests": 201,
+      "testFiles": 46,
+      "guards": 65,
+      "log": "/tmp/margaret-build21-check.log"
+    },
+    "browser": {
+      "passed": true,
+      "journeys": 14,
+      "log": "/tmp/margaret-build21-e2e.log"
+    },
+    "native": {
+      "passed": true,
+      "tests": 195,
+      "failures": 0,
+      "local": true,
+      "resultBundle": "/tmp/margaret-build21-native.xcresult"
+    },
+    "nativeUI": {
+      "passed": true,
+      "journeys": 4,
+      "local": true,
+      "resultBundle": "/tmp/margaret-build21-ui.xcresult"
+    },
+    "nativeLint": {
+      "passed": true,
+      "log": "/tmp/margaret-build21-lint.log"
+    },
+    "audit": {
+      "passed": true,
+      "vulnerabilities": 0,
+      "log": "/tmp/margaret-build21-audit.log"
+    },
+    "workerDryRun": {
+      "passed": true,
+      "log": "/tmp/margaret-build21-dry-run.log"
+    }
+  },
+  "github": {
+    "url": "https://github.com/steven-khimba/Margaret/actions/runs/41512371883",
+    "conclusion": "success",
+    "jobs": [
+      {
+        "name": "browser",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "web-and-api",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "nativeReview": {
+    "notebookScreenshotsReviewed": 48,
+    "uiJourneyScreenshotsExported": 40,
+    "representativeUIReview": "artifacts/reviews/build-21-2026-11-02/interaction-review.jpg",
+    "notebookContactSheets": "artifacts/reviews/build-21-2026-11-02/notebook-1.jpg through notebook-6.jpg",
+    "lightDarkAndAccessibility": true,
+    "saveRecoveryAndDelayedSaveReviewed": true
+  },
+  "uploadAcceptedAtUTC": "2026-11-02T19:51:45Z",
+  "exportSucceeded": true,
+  "uploadWarning": "WebRTC.framework is missing dSYM UUID 4C4C44C9-5555-3144-A158-0FFC46D0DB1C; framework crash symbolication is limited.",
+  "backendReceipt": "artifacts/releases/cloudflare-build-21-live.json",
+  "sourceManifest": "artifacts/releases/testflight-build-21-source.json",
+  "review": "docs/reviews/2026-11-02-build-21.md",
+  "appleBuildId": "b8ac279b-2d26-4af0-9ec9-3b7d2cad6bbb",
+  "processingComplete": true,
+  "testflightStatus": "Testing",
+  "testingNotesSaved": true,
+  "internalGroup": {
+    "id": "d9a82dd1-e6c1-42bb-8ac0-819f9fad1347",
+    "name": "Margaret Internal",
+    "testers": 1,
+    "newTestersAdded": false,
+    "permissionsChanged": false
+  },
+  "distributionVerifiedAtUTC": "2026-11-02T19:57:00Z",
+  "distributionScreenshots": [
+    "artifacts/releases/testflight-build-21-distributed.png",
+    "artifacts/releases/testflight-build-21-group-and-notes.png"
+  ]
+}
