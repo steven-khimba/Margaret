@@ -2,9 +2,19 @@
 
 Build policy: **iOS builds, simulator tests, archives and signing run locally only.** Do not build iOS on GitHub Actions or Xcode Cloud. GitHub runs the web/API and browser checks; release receipts retain local native verification and signing evidence.
 
-Current release: **0.1.0 (25)**, bundle **ie.margaret.app**, Apple team **Q7B779J9VA**.
+Current release: **0.1.0 (26)**, bundle **ie.margaret.app**, Apple team **Q7B779J9VA**.
 
 On 1 November 2026, builds **2, 3, 4 and 5** were expired at the user’s request. Build 6 was the only verified active TestFlight build before this upload; it has not been expired by the build 7 release. Apple retains expired build records. Evidence: `artifacts/releases/testflight-older-builds-expired.jpg`; receipt: `artifacts/releases/testflight-older-builds-expired.json`.
+
+## Build 26 — distributed to Margaret Internal
+
+Build **0.1.0 (26)** adds **Archive job**, confirmation/cancel, **Archived jobs** and **Restore job** on iOS and web. Notes, documents and the original work stage are retained. Owners and admins can archive and restore; crew access remains limited to assigned jobs. [What to Test](release-notes/0.1.0-26.md); [review](reviews/2026-11-02-job-archive.md).
+
+Source **c816dbb** was merged to main as **e420b6d** through [PR #2](https://github.com/steven-khimba/Margaret/pull/2); their source trees are identical. Verification passed 235 repository tests, 65 guard assertions, 16 browser journeys, 23 focused local native regression/visual tests and two actual simulator archive/cancel/restore journeys, including dark maximum text. SwiftLint, audit with zero vulnerabilities and the Worker dry run passed. GitHub web/API and browser checks passed on the source, PR and merged main. Every native build, test, archive and signing step ran locally only. The earlier failed combined simulator run and the successful separate final runs are retained honestly in the receipt.
+
+The matching API is live as Worker **2b7cc8d2-9be8-4806-93ed-c5b18121da60**. Live TLS, health, rendered sign-in, exact assets, private-route denial and marketing calculator/pilot checks passed. Existing workspaces receive additive archive metadata without resetting records or changing credentials. No real customer job was archived during verification. [Live backend receipt](../artifacts/releases/cloudflare-build-26-live.json).
+
+The signed archive matched its 613-file source manifest. Apple accepted the upload at **23:52:16 UTC on 2 November 2026**, with **EXPORT SUCCEEDED**. **Do not upload build 26 again.** Processing is complete, testing notes show **Saved**, and App Store Connect shows **Build 26 — Testing — Margaret Internal**, with the existing **one tester**, verified at **23:57 UTC** through the Codex browser. No testers or permissions were added. Evidence: [distribution](../artifacts/releases/testflight-build-26-distributed.png) and [saved notes and group](../artifacts/releases/testflight-build-26-group-and-notes.png). The existing WebRTC dSYM warning limits framework crash symbolication. Physical-device acceptance and an authenticated production archive mutation remain unverified. [Release receipt](../artifacts/releases/testflight-build-26.json).
 
 ## Build 25 — distributed to Margaret Internal
 

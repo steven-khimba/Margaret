@@ -1,0 +1,85 @@
+{
+  "sourceCommit": "e420b6df458c546339ff84b1e3a2e8eef9f0953e",
+  "workerVersion": "2b7cc8d2-9be8-4806-93ed-c5b18121da60",
+  "origin": "https://margaret-api.stevenkearney.workers.dev",
+  "verifiedAtUTC": "2026-11-02T23:50:47.543Z",
+  "tlsVerified": true,
+  "routes": [
+    {
+      "path": "/",
+      "method": "GET",
+      "status": 200,
+      "expected": 200,
+      "noStore": false
+    },
+    {
+      "path": "/health",
+      "method": "GET",
+      "status": 200,
+      "expected": 200,
+      "noStore": false
+    },
+    {
+      "path": "/api/jobs",
+      "method": "GET",
+      "status": 401,
+      "expected": 401,
+      "noStore": true
+    },
+    {
+      "path": "/api/jobs?archived=true",
+      "method": "GET",
+      "status": 401,
+      "expected": 401,
+      "noStore": true
+    },
+    {
+      "path": "/api/jobs/release-probe/archive",
+      "method": "POST",
+      "status": 401,
+      "expected": 401,
+      "noStore": true
+    },
+    {
+      "path": "/api/document-profile",
+      "method": "GET",
+      "status": 401,
+      "expected": 401,
+      "noStore": true
+    }
+  ],
+  "assets": [
+    {
+      "path": "/assets/index-DuJiRkUx.js",
+      "sha256": "b61146a62566186172b63bf68309089c90b361f5f22474aad61413a4bb84f864",
+      "matchesLocal": true
+    },
+    {
+      "path": "/assets/index-5PqitjOL.css",
+      "sha256": "3622807d9bb4fb67f70fa87ee3a73bfb1b5ca00b1c039a1e8214e057f3c9c791",
+      "matchesLocal": true
+    }
+  ],
+  "databaseReset": false,
+  "credentialsChanged": false,
+  "liveVoiceEnabled": true,
+  "automaticLearningEnabled": false,
+  "assistantTextEnabled": false,
+  "authenticatedProductionArchiveMutationVerified": false,
+  "renderedSignIn": true,
+  "renderEvidence": "artifacts/releases/cloudflare-build-26-rendered.png",
+  "publicSite": {
+    "origin": "https://margaret.khimba.ai",
+    "tlsVerified": true,
+    "rendered": true,
+    "calculator": {
+      "days": 3,
+      "dailyPriceEuros": 150,
+      "result": "\u20ac450.00"
+    },
+    "pilotPageVerified": true,
+    "privateApiStatus": 503,
+    "pageErrors": 0,
+    "evidence": "artifacts/releases/cloudflare-build-26-calculator.png"
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "sourceCommit": "c816dbb73027af18337033a18b88f5e9b1c06396",
+  "version": "0.1.0",
+  "build": "26",
+  "bundleId": "ie.margaret.app",
+  "binarySha256": "8fab11a9cbade651b2fa4d6d5c56ad42ad1368c8ab4f12273b6ee9f2a45c3c4b",
+  "signatureVerified": true,
+  "appleEntitlement": true,
+  "privacyManifest": true,
+  "debugAuthOverrideExcluded": true,
+  "serviceUrl": "https://margaret-api.stevenkearney.workers.dev",
+  "sourceFilesVerified": 613,
+  "sourceManifest": "artifacts/releases/testflight-build-26-source.json",
+  "archivePath": "apps/ios/.build/releases/Margaret-0.1.0-26.xcarchive",
+  "pullRequest": "https://github.com/steven-khimba/Margaret/pull/2",
+  "iosBuildPolicy": "All iOS build, simulator test, archive and signing work ran locally only.",
+  "nativeTests": {
+    "passed": true,
+    "regressionTests": 22,
+    "visualTests": 1,
+    "resultBundle": "/tmp/margaret-archive-native-final.xcresult",
+    "summary": "artifacts/reviews/job-archive-2026-11-02/native.json"
+  },
+  "nativeInteractions": {
+    "passed": true,
+    "journeys": 2,
+    "lightResult": "/tmp/margaret-archive-light-journey.xcresult",
+    "darkMaximumTextResult": "/tmp/margaret-archive-dark-final.xcresult",
+    "preservedNotesVerified": true,
+    "cancelVerified": true,
+    "sourceSummary": "artifacts/reviews/job-archive-2026-11-02",
+    "initialCombinedRun": "/tmp/margaret-archive-light-final.xcresult",
+    "initialCombinedRunPassed": false,
+    "initialCombinedRunNote": "Initial list load error and duplicated system-alert accessibility identifier; separate final interaction runs passed. Alert query was scoped to its first matching action."
+  },
+  "visualReview": {
+    "reviewed": true,
+    "nativeStates": 72,
+    "nativeJourneys": 16,
+    "directory": ".taste-skill/job-archive",
+    "review": "docs/reviews/2026-11-02-job-archive.md",
+    "webInspector": {
+      "fail": 0,
+      "warn": 2,
+      "explanations": ".taste-skill/job-archive/review.md"
+    }
+  },
+  "checks": {
+    "passed": true,
+    "repositoryTests": 235,
+    "files": 56,
+    "guards": 65,
+    "browserJourneys": 16,
+    "auditVulnerabilities": 0,
+    "workerDryRunPassed": true,
+    "nativeLintPassed": true,
+    "logs": {
+      "repository": "/tmp/margaret-archive-check-final.log",
+      "browser": "/tmp/margaret-archive-e2e-final.log",
+      "audit": "/tmp/margaret-archive-audit.log",
+      "workerDryRun": "/tmp/margaret-archive-dryrun-final.log",
+      "nativeLint": "/tmp/margaret-archive-swiftlint-final.log"
+    },
+    "githubRuns": [
+      "https://github.com/steven-khimba/Margaret/actions/runs/41547476165",
+      "https://github.com/steven-khimba/Margaret/actions/runs/41547432694",
+      "https://github.com/steven-khimba/Margaret/actions/runs/41548367132"
+    ],
+    "githubWebApiBrowserPassed": true,
+    "mergedMainWebApiBrowserPassed": true
+  },
+  "backendDeploymentRequired": true,
+  "backendReceipt": "artifacts/releases/cloudflare-build-26-live.json",
+  "uploaded": true,
+  "distributionVerified": true,
+  "physicalDeviceVerified": false,
+  "authenticatedProductionArchiveMutationVerified": false,
+  "targetInternalGroup": "Margaret Internal",
+  "betaNotes": "docs/release-notes/0.1.0-26.md",
+  "mergedCommit": "e420b6df458c546339ff84b1e3a2e8eef9f0953e",
+  "workerVersion": "2b7cc8d2-9be8-4806-93ed-c5b18121da60",
+  "uploadAcceptedAtUTC": "2026-11-02T23:52:16.689Z",
+  "exportSucceeded": true,
+  "doNotUploadBuildAgain": true,
+  "uploadLog": "/tmp/margaret-build26-upload.log",
+  "uploadWarning": "Existing WebRTC framework dSYM is missing; framework crash symbolication is limited.",
+  "processingVerified": true,
+  "testingNotesSaved": true,
+  "testflightStatus": "Testing \u2014 Margaret Internal",
+  "buildId": "98272b63-4946-4b60-976f-af19965c3273",
+  "portalVerifiedAtUTC": "2026-11-02T23:57:01Z",
+  "distributionBrowser": "Chrome through Codex browser",
+  "group": {
+    "id": "d9a82dd1-e6c1-42bb-8ac0-819f9fad1347",
+    "name": "Margaret Internal",
+    "type": "Internal",
+    "testers": 1,
+    "newTestersAdded": false,
+    "permissionsChanged": false
+  },
+  "distributionEvidence": [
+    "artifacts/releases/testflight-build-26-distributed.png",
+    "artifacts/releases/testflight-build-26-group-and-notes.png"
+  ],
+  "postDistributionSourceCheck": {
+    "runtimeUnchanged": true,
+    "manifestFilesVerifiedUnchanged": 611,
+    "changedDocumentationOnly": [
+      "docs/ios-testflight.md",
+      "docs/reviews/2026-11-02-job-archive.md"
+    ],
+    "archiveBinaryUnchanged": true
+  }
+}
