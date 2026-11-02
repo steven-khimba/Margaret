@@ -1,0 +1,56 @@
+[
+  {
+    "latitude": 53.341,
+    "longitude": -6.255,
+    "expectedLatitude": 53.37,
+    "expectedLongitude": -6.1809
+  },
+  {
+    "latitude": 53.4,
+    "longitude": -6.25,
+    "expectedLatitude": 53.37,
+    "expectedLongitude": -6.1809
+  },
+  {
+    "latitude": 0,
+    "longitude": 0,
+    "expectedLatitude": 0,
+    "expectedLongitude": 0
+  },
+  {
+    "latitude": 90,
+    "longitude": 180,
+    "expectedLatitude": 90,
+    "expectedLongitude": 0
+  },
+  {
+    "latitude": -90,
+    "longitude": -180,
+    "expectedLatitude": -90,
+    "expectedLongitude": 0
+  },
+  {
+    "latitude": 51.5,
+    "longitude": -0.12,
+    "expectedLatitude": 51.48,
+    "expectedLongitude": -0.1444
+  },
+  {
+    "latitude": -33.87,
+    "longitude": 151.21,
+    "expectedLatitude": -33.84,
+    "expectedLongitude": 151.2541
+  },
+  {
+    "latitude": 53.34,
+    "longitude": 179.9999,
+    "expectedLatitude": 53.37,
+    "expectedLongitude": -180
+  },
+  {
+    "latitude": 53.34,
+    "longitude": -179.9999,
+    "expectedLatitude": 53.37,
+    "expectedLongitude": -180
+  }
+]

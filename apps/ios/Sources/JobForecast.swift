@@ -22,7 +22,14 @@ enum JobDate {
   }
 }
 enum ForecastArea {
-  static func coordinate(_ value: Double) -> Double { floor(value * 20 + 0.5) / 20 }
+  static func point(latitude: Double, longitude: Double) -> (latitude: Double, longitude: Double) {
+    let latitude = floor(latitude * 100 / 9 + 0.5) * 0.09
+    let columns = max(1, floor(40030.2 * cos(latitude * .pi / 180) / 10 + 0.5))
+    let point = floor(longitude * columns / 360 + 0.5) * 360 / columns
+    let longitude = ((point + 180).truncatingRemainder(dividingBy: 360) + 360)
+      .truncatingRemainder(dividingBy: 360) - 180
+    return (floor(latitude * 10000 + 0.5) / 10000, floor(longitude * 10000 + 0.5) / 10000)
+  }
 }
 struct JobForecast: Codable, Sendable {
   let requestedAt: String
@@ -106,6 +113,7 @@ struct ForecastQuery: Encodable {
   let longitude: Double
   let dateTime: String
   let timeZone: String
+  let areaGrid = "10km-v1"
 }
 struct WeatherReport: Codable, Sendable {
   let location: String
@@ -148,6 +156,7 @@ enum ForecastError: LocalizedError {
       location: place.address, forecast: try await forecast(at: date, zone: zone, place: place))
   }
   func forecast(at date: Date, zone: String, place: WeatherPlace) async throws -> JobForecast {
+    let area = ForecastArea.point(latitude: place.latitude, longitude: place.longitude)
     let forecast = try await fetch(
       ForecastQuery(
         latitude: place.latitude, longitude: place.longitude,
@@ -156,8 +165,8 @@ enum ForecastError: LocalizedError {
     guard forecast.valid, let requested = JobDate.parse(forecast.requestedAt),
       abs(requested.timeIntervalSince(date)) < 1,
       forecast.timeZone == zone,
-      abs(forecast.latitude - ForecastArea.coordinate(place.latitude)) < 0.001,
-      abs(forecast.longitude - ForecastArea.coordinate(place.longitude)) < 0.001
+      abs(forecast.latitude - area.latitude) < 0.001,
+      abs(forecast.longitude - area.longitude) < 0.001
     else { throw ForecastError.unavailable }
     return forecast
   }

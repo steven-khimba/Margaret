@@ -55,6 +55,38 @@ const headers = {
   "Last-Modified": new Date(time - 3_600_000).toUTCString(),
 };
 describe("Weather provider truth, period selection and caching", () => {
+  it("reuses one complete forecast across wider-grid jobs and times after a restart", async () => {
+    const values = new Map<string, unknown>();
+    const storage: ForecastStorage = {
+      read: async (key) => values.get(key),
+      reserve: async () => true,
+      write: async (key, value) => {
+        values.set(key, value);
+      },
+    };
+    const fetcher = vi.fn<typeof fetch>(async () => {
+      const data = raw(35);
+      data.geometry.coordinates = [-6.1809, 53.37, 10];
+      return Response.json(data, { headers });
+    });
+    const create = () => new WeatherForecasts(fetcher, () => time, storage);
+    const first = await create().get({ ...query, areaGrid: "10km-v1" });
+    const next = await create().get({
+      ...query,
+      latitude: 53.4,
+      longitude: -6.25,
+      dateTime: "2026-11-02T11:45:00Z",
+      areaGrid: "10km-v1",
+    });
+    expect(fetcher).toHaveBeenCalledTimes(1);
+    expect(String(fetcher.mock.calls[0]?.[0])).toBe(
+      "https://api.met.no/weatherapi/locationforecast/2.0/complete?lat=53.37&lon=-6.1809",
+    );
+    expect(next.requestedAt).toBe("2026-11-02T11:45:00.000Z");
+    expect(next.latitude).toBe(first.latitude);
+    expect(next.longitude).toBe(first.longitude);
+    expect(next.hasPrecipitationChance).toBe(true);
+  });
   it("retains a fractional rain chance even when the legacy percentage rounds to zero", async () => {
     const forecasts = new WeatherForecasts(
       async () => Response.json(raw(0.2), { headers }),

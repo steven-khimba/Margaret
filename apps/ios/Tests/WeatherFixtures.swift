@@ -86,8 +86,9 @@ import UIKit
     let start = Date(timeIntervalSince1970: floor(date.timeIntervalSince1970 / 3600) * 3600)
     return JobForecast(
       requestedAt: query.dateTime, timeZone: query.timeZone,
-      latitude: ForecastArea.coordinate(query.latitude),
-      longitude: ForecastArea.coordinate(query.longitude), periodStart: JobDate.string(start),
+      latitude: ForecastArea.point(latitude: query.latitude, longitude: query.longitude).latitude,
+      longitude: ForecastArea.point(latitude: query.latitude, longitude: query.longitude).longitude,
+      periodStart: JobDate.string(start),
       periodEnd: JobDate.string(start.addingTimeInterval(3600)),
       updatedAt: JobDate.string(now), fetchedAt: JobDate.string(now),
       expiresAt: JobDate.string(now.addingTimeInterval(3600)),

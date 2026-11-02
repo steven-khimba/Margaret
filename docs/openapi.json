@@ -437,6 +437,10 @@
                     "type": "string",
                     "minLength": 1,
                     "maxLength": 80
+                  },
+                  "areaGrid": {
+                    "type": "string",
+                    "const": "10km-v1"
                   }
                 },
                 "required": [
