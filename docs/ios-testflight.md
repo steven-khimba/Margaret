@@ -1,8 +1,18 @@
 # iOS TestFlight release
 
-Current candidate: **0.1.0 (13)**, bundle **ie.margaret.app**, Apple team **Q7B779J9VA**.
+Current candidate: **0.1.0 (14)**, bundle **ie.margaret.app**, Apple team **Q7B779J9VA**.
 
 On 1 November 2026, builds **2, 3, 4 and 5** were expired at the user’s request. Build 6 was the only verified active TestFlight build before this upload; it has not been expired by the build 7 release. Apple retains expired build records. Evidence: `artifacts/releases/testflight-older-builds-expired.jpg`; receipt: `artifacts/releases/testflight-older-builds-expired.json`.
+
+## Build 14 — distributed to Margaret Internal
+
+Build **0.1.0 (14)** adds live code/number/detail read-back beneath the orb, automatic listening-mode selection with a manual override, county and Dublin district presets, and optional frozen on-screen confirmation. The call screen removes its generic assistant/task/exit text. Margaret opens with one warm question appropriate to Irish local time, then listens. [Review](reviews/2026-11-02-build-14.md); [What to Test](release-notes/0.1.0-14.md).
+
+Source **3cf6255** is committed and pushed. Preflight passed **141 repository tests, 65 guard assertions, 10 browser journeys**, native lint, zero audit vulnerabilities and a Worker dry run. Focused native state, parsing, lifecycle and rendered-screen suites passed; the latest call-opening pass recorded **12 tests and 206 simulator attachments**. All three source CI jobs passed: web/API, browser and iOS, including **103 native tests with zero failures**.
+
+The matching backend is live as Worker **a71db2a9-2cf0-443e-afa7-76236b384666**. Live HTTPS health, rendered sign-in page, matching web asset hash, anonymous private-API denial, and the separate marketing calculator/pilot checks passed. Voice stays enabled; automatic learning and text generation stay disabled. There are no database migrations or credential changes.
+
+Apple accepted the signed upload at **12:35:30 UTC on 2 November 2026**, with `EXPORT SUCCEEDED`. **Do not upload build 14 again.** Processing is complete, testing notes show **Saved**, and App Store Connect shows **Build 14 — Testing — Margaret Internal**, with the existing **one tester**, verified at **12:42 UTC**. No testers were added or group permissions changed. The existing third-party WebRTC dSYM warning still limits framework crash symbolication. Physical iPhone installation, live greeting playback and speech recognition quality remain unverified. [Release receipt](../artifacts/releases/testflight-build-14.json); [live backend evidence](../artifacts/releases/cloudflare-build-14-live.json).
 
 ## Build 13 — distributed to Margaret Internal
 

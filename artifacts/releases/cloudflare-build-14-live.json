@@ -1,0 +1,21 @@
+{
+  "verifiedAtUTC": "2026-11-02T12:35:43.292Z",
+  "sourceCommit": "3cf62552f037fa1714fc46603534dea52bdc5ec6",
+  "workerVersion": "a71db2a9-2cf0-443e-afa7-76236b384666",
+  "origin": "https://margaret-api.stevenkearney.workers.dev",
+  "tls": "HTTPS certificate validation passed",
+  "health": 200,
+  "rendered": true,
+  "asset": "/assets/index-CTx18GTB.js",
+  "assetSha256": "f8f2440ec1d6cf5b0ae16766617608112df3e2263fba135baef9f3349e84d427",
+  "assetMatchesFrozenSource": true,
+  "anonymousAPIDenials": {
+    "/api/jobs": 401,
+    "/api/weather": 401,
+    "/api/voice/sessions": 401
+  },
+  "voice": true,
+  "automaticLearning": false,
+  "textGeneration": false,
+  "evidenceBoundary": "Live render, TLS, health and API denial; authenticated customer writes and physical iPhone voice not exercised"
+}

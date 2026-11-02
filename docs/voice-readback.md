@@ -1,6 +1,6 @@
 # Voice read-back beneath the orb
 
-Native callers advertise `codeCapture: true`. Older clients keep their existing tools and data-channel event allowlist. Deploy this API capability before distributing an iOS build that sends it; build 13 does not send it. This change has not been deployed or distributed through TestFlight.
+Native callers advertise `codeCapture: true`. Older clients keep their existing tools and data-channel event allowlist. Deploy this API capability before distributing an iOS build that sends it; build 13 does not send it. The backend capability is deployed and included in TestFlight build 0.1.0 (14); see [release evidence](ios-testflight.md).
 
 Margaret calls `begin_code_capture` before requesting an Eircode, telephone number, county, Dublin postal district or complex free-text detail. The caller can select a mode, start again or stop read-back from **Check a detail**. A manual mode takes precedence over a delayed automatic begin until its detail is checked. County and district menus offer fixed vocabulary, with generated Swift values checked against the domain source by `contracts:check`.
 
@@ -25,7 +25,7 @@ Verification covers real SwiftUI simulator rendering in light/dark and accessibi
 - The live capture visual test produced 112 simulator screenshots across light/dark and regular/accessibility text. Review covered partial and unclear speech, confirmation/retry, phone numbers, county/district selection, unavailable text, disabled controls and call end, including scrolled access to confirmation actions. The separate legacy Eircode/address visual suite also passed.
 - Selected previews: `.taste-skill/call-eircode/capture-confirm-light.png`, `capture-confirm-dark.png`, `capture-partial.png`, `capture-accessibility.png`, `capture-unavailable.png` and `capture-text.png`.
 
-These are local, simulator and mocked-provider results. No backend deployment, commit/push, TestFlight distribution or live speech acceptance was performed for this feature.
+These are local, simulator and mocked-provider results. That initial verification preceded deployment and distribution of build 14. Live speech acceptance remains unverified; see the release receipt for deployment and TestFlight evidence.
 
 ## Warm call opening
 
@@ -37,4 +37,4 @@ The native client treats `welcome` as optional for compatibility with older resp
 
 This follows the official [GPT-Live greeting sequence](https://developers.openai.com/api/docs/guides/live-conversations#greet-before-the-caller-speaks). Sending or accepting the instruction does not prove spoken delivery; wording and interruption behaviour still need a real call after deployment. The local checks exercise the seeded instruction, Irish daylight-saving time, retry behaviour and native once-only lifecycle.
 
-Call-opening verification: `npm run check` passed 141 tests across 29 files and 65 guard assertions; native lint and all 10 browser journeys passed. The 12-test native session/visual run passed in `/tmp/margaret-welcome-native2.xcresult`, producing 206 simulator attachments across calling, connected, muted, permission failure, read-back and review-sheet states in light/dark and accessibility text. Selected current call-screen previews are in `.taste-skill/call-welcome/`. These changes are local and have not been released through TestFlight.
+Call-opening verification: `npm run check` passed 141 tests across 29 files and 65 guard assertions; native lint and all 10 browser journeys passed. The 12-test native session/visual run passed in `/tmp/margaret-welcome-native2.xcresult`, producing 206 simulator attachments across calling, connected, muted, permission failure, read-back and review-sheet states in light/dark and accessibility text. Selected current call-screen previews are in `.taste-skill/call-welcome/`. These changes are now distributed as TestFlight build 0.1.0 (14).

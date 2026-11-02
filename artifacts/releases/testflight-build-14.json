@@ -1,0 +1,92 @@
+{
+  "version": "0.1.0",
+  "build": "14",
+  "bundleId": "ie.margaret.app",
+  "appStoreId": "6829481757",
+  "team": "Q7B779J9VA",
+  "sourceCommit": "3cf62552f037fa1714fc46603534dea52bdc5ec6",
+  "archivePath": "apps/ios/.build/releases/Margaret-0.1.0-14.xcarchive",
+  "archiveVerified": true,
+  "embeddedServiceUrl": "https://margaret-api.stevenkearney.workers.dev",
+  "binarySha256": "3c3c378b7287a0a421635aeaa87e9166c8fe3dd319630a31df45df69e9e9265f",
+  "sourceArchive": "apps/ios/.build/releases/Margaret-0.1.0-14-source.tar.gz",
+  "sourceArchiveSha256": "60486d0e6ae880325a9345d6d9fada6513ee7df529cee0aa474c63bab411c672",
+  "sourceFrozenAt": "/tmp/margaret-testflight-14-source",
+  "debugAuthOverrideExcluded": true,
+  "debugPermissionOverrideExcluded": true,
+  "nativeAppleEntitlement": true,
+  "cameraPurposePresent": true,
+  "microphonePurposePresent": true,
+  "privacyManifestPresent": true,
+  "nativeWebRTCIncluded": true,
+  "signedProfileName": "iOS Team Provisioning Profile: ie.margaret.app",
+  "physicalDeviceVerified": false,
+  "uploadedAtUTC": "2026-11-02T12:35:30Z",
+  "uploadLog": "/tmp/margaret-testflight14-upload.log",
+  "uploadStatus": "Apple processing complete; Testing in Margaret Internal",
+  "uploadWarning": "Existing WebRTC framework dSYM missing for UUID 4C4C44C9-5555-3144-A158-0FFC46D0DB1C; framework crash symbolication limited. Apple accepted the package.",
+  "appleBuildId": "93708104-752f-4fb0-9870-f72ec8b58024",
+  "processingComplete": true,
+  "notesSaved": true,
+  "distributionVerified": true,
+  "group": "Margaret Internal",
+  "groupId": "d9a82dd1-e6c1-42bb-8ac0-819f9fad1347",
+  "testers": 1,
+  "checks": {
+    "repositoryTests": 141,
+    "guards": 65,
+    "browserJourneys": 10,
+    "nativeLint": "passed",
+    "focusedNativeSuite": "38 distinct state/parsing/lifecycle tests; latest 12-test greeting and visual run passed with 206 attachments",
+    "auditVulnerabilities": 0,
+    "workerDryRun": "passed",
+    "fullNativeTests": 103
+  },
+  "workerDeployment": {
+    "version": "a71db2a9-2cf0-443e-afa7-76236b384666",
+    "evidence": "artifacts/releases/cloudflare-build-14-live.json",
+    "voice": true,
+    "automaticLearning": false,
+    "textGeneration": false
+  },
+  "marketingSmoke": {
+    "passed": true,
+    "evidence": [
+      "artifacts/releases/build14-marketing-desktop.png",
+      "artifacts/releases/build14-marketing-mobile.png"
+    ]
+  },
+  "backendRender": "artifacts/releases/build14-api-mobile.png",
+  "betaNotes": "docs/release-notes/0.1.0-14.md",
+  "review": "docs/reviews/2026-11-02-build-14.md",
+  "githubCI": {
+    "url": "https://github.com/steven-khimba/Margaret/actions/runs/41445420393",
+    "conclusion": "success",
+    "jobs": [
+      {
+        "name": "web-and-api",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "ios",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "browser",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "nativeUnitTestsPassed": 103,
+    "nativeUnitTestsFailed": 0
+  },
+  "distributionStatus": "Testing",
+  "distributionVerifiedAtUTC": "2026-11-02T12:42:08.102Z",
+  "evidence": [
+    "artifacts/releases/testflight-build-14-notes-saved.png",
+    "artifacts/releases/testflight-build-14-group-and-notes.png",
+    "artifacts/releases/testflight-build-14-distributed.png"
+  ]
+}
