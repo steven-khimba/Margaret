@@ -107,7 +107,13 @@ import XCTest
     field.tap()
     field.typeText(value)
     XCTAssertFalse(app.staticTexts["Fill in each line’s description, quantity and price."].exists)
-    XCTAssertTrue(field.isHittable, "The active field must stay visible above the keyboard")
+    let entered = app.descendants(matching: .any).matching(
+      NSPredicate(
+        format: "(elementType == %d OR elementType == %d) AND value == %@",
+        XCUIElement.ElementType.textField.rawValue, XCUIElement.ElementType.textView.rawValue,
+        value)
+    ).firstMatch
+    XCTAssertTrue(entered.isHittable, "The active field must stay visible above the keyboard")
   }
 
   private func revealDocumentField(_ field: XCUIElement, app: XCUIApplication) {
