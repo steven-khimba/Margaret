@@ -6,13 +6,15 @@ import XCTest
 @MainActor final class WeatherVisualTests: XCTestCase {
   private var previewWindow: UIWindow?
   private var originalWindow: UIWindow?
-  override func tearDown() {
-    previewWindow?.isHidden = true
-    previewWindow?.rootViewController = nil
-    previewWindow = nil
-    originalWindow?.makeKey()
-    originalWindow = nil
-    super.tearDown()
+  override func tearDown() async throws {
+    await MainActor.run {
+      previewWindow?.isHidden = true
+      previewWindow?.rootViewController = nil
+      previewWindow = nil
+      originalWindow?.makeKey()
+      originalWindow = nil
+    }
+    try await super.tearDown()
   }
   func testLightWeather() async throws {
     try await variants(
