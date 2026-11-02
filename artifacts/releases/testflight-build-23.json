@@ -15,7 +15,7 @@
   "sourceCodeMatchesArchive": true,
   "iosBuildPolicy": "All native builds, tests, archive and signing ran locally. GitHub checks cover web/API and browser only.",
   "uploaded": true,
-  "distributionVerified": false,
+  "distributionVerified": true,
   "physicalDeviceVerified": false,
   "checks": {
     "checkLog": "/tmp/margaret-document-complete-check.log",
@@ -51,7 +51,6 @@
   },
   "testflightUrl": "https://appstoreconnect.apple.com/teams/4ab1d8e0-03b2-4974-9e79-8ff2b317eab8/apps/6829481757/testflight/ios",
   "targetInternalGroup": "Margaret Internal",
-  "portalBlocker": "Apple sign-in is required in the Codex browser. The user has been asked to sign in there.",
   "nativeReview": {
     "lightDarkAndAccessibility": true,
     "keyboardErrorDisabledAndSheets": true,
@@ -61,8 +60,24 @@
   "exportSucceeded": true,
   "uploadLog": "/tmp/margaret-build23-upload.log",
   "doNotUploadBuildAgain": true,
-  "testflightStatus": "Upload accepted; processing and group assignment await App Store Connect sign-in",
+  "testflightStatus": "Testing \u2014 Margaret Internal",
   "uploadWarning": "Existing WebRTC framework dSYM is missing; framework crash symbolication is limited.",
   "review": "docs/reviews/2026-11-02-build-23.md",
-  "uploadAcceptedAtUTC": "2026-11-02T21:45:48.705Z"
+  "uploadAcceptedAtUTC": "2026-11-02T21:45:48.705Z",
+  "processingVerified": true,
+  "testingNotesSaved": true,
+  "portalVerifiedAtUTC": "2026-11-02T21:50:53Z",
+  "buildId": "fca36304-f53d-4339-88cf-bf07bb6628d7",
+  "distributionBrowser": "Codex in-app browser; user completed Apple sign-in",
+  "internalGroup": {
+    "id": "d9a82dd1-e6c1-42bb-8ac0-819f9fad1347",
+    "name": "Margaret Internal",
+    "testers": 1,
+    "newTestersAdded": false,
+    "permissionsChanged": false
+  },
+  "distributionEvidence": [
+    "artifacts/releases/testflight-build-23-distributed.jpg",
+    "artifacts/releases/testflight-build-23-group-and-notes.jpg"
+  ]
 }

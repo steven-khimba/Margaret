@@ -6,13 +6,13 @@ Current candidate: **0.1.0 (23)**, bundle **ie.margaret.app**, Apple team **Q7B7
 
 On 1 November 2026, builds **2, 3, 4 and 5** were expired at the user’s request. Build 6 was the only verified active TestFlight build before this upload; it has not been expired by the build 7 release. Apple retains expired build records. Evidence: `artifacts/releases/testflight-older-builds-expired.jpg`; receipt: `artifacts/releases/testflight-older-builds-expired.json`.
 
-## Build 23 — uploaded; portal assignment pending
+## Build 23 — distributed to Margaret Internal
 
 Build **0.1.0 (23)** fixes draft-save feedback hidden below the long document form. Validation now appears beside Save and clears when editing resumes. **View draft PDF** is visible after saving; approved records expose **View original PDF**. The preview renders the actual verified PDF and includes Export PDF.
 
 The isolated release passed 213 repository tests, 65 guard assertions, 14 browser journeys, native lint, audit with zero vulnerabilities and the Worker dry run. All 196 native tests passed across the full run and focused recovery (the first run had a missing simulator microphone permission and one killed visual test). Three interaction journeys passed, including light and maximum-text dark invoice save/retry/PDF flows. Retry retained one operation and one invoice. [Review](reviews/2026-11-02-build-23.md); [What to Test](release-notes/0.1.0-23.md).
 
-The archive was built and signed locally from application source **c02ee0f**; later verification commits only correct the UI-test gestures and locators. Apple accepted the upload with **EXPORT SUCCEEDED**. **Do not upload build 23 again.** App Store Connect processing, saved testing notes and Margaret Internal assignment await Apple sign-in in the Codex browser. Physical-device acceptance remains unverified. The existing WebRTC dSYM warning remains. [Receipt](../artifacts/releases/testflight-build-23.json).
+The archive was built and signed locally from application source **c02ee0f**; later verification commits only correct the UI-test gestures and locators. Apple accepted the upload with **EXPORT SUCCEEDED**. **Do not upload build 23 again.** Processing is complete, testing notes show **Saved**, and App Store Connect shows **Build 23 — Testing — Margaret Internal**, with the existing **one tester**, verified at **21:50 UTC on 2 November 2026** through the Codex browser after the user completed Apple sign-in. No testers or permissions were added. Evidence: [distribution](../artifacts/releases/testflight-build-23-distributed.jpg) and [saved notes and group](../artifacts/releases/testflight-build-23-group-and-notes.jpg). Physical-device acceptance remains unverified. The existing WebRTC dSYM warning remains. [Receipt](../artifacts/releases/testflight-build-23.json).
 
 ## Build 22 — distributed to Margaret Internal
 
