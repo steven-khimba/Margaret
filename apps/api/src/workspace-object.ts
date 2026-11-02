@@ -194,6 +194,11 @@ export class BusinessWorkspace extends DurableObject<WorkerEnv> {
       const jobColumns = this.state.storage.sql
         .exec("PRAGMA table_info(jobs)")
         .toArray();
+      if (!jobColumns.some((column) => column.name === "archived_at")) {
+        this.state.storage.sql.exec(
+          "ALTER TABLE jobs ADD COLUMN archived_at text",
+        );
+      }
       if (!jobColumns.some((column) => column.name === "duration_minutes")) {
         this.state.storage.sql.exec(
           "ALTER TABLE jobs ADD COLUMN duration_minutes integer CHECK(duration_minutes BETWEEN 1 AND 1440)",

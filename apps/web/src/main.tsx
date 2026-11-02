@@ -1,4 +1,6 @@
 import { CustomerLink } from "./CustomerLink";
+import { JobBrowser } from "./JobBrowser";
+import { JobArchiveAction } from "./JobArchiveAction";
 import { CustomerField } from "./CustomerField";
 import { LearningWorkspace } from "./LearningWorkspace";
 import { z } from "zod";
@@ -13,7 +15,7 @@ import type { QuoteLines } from "../../../packages/domain/src/index";
 import { Sidebar } from "./Sidebar";
 import { JobList, QuoteForm, Empty } from "./components";
 import { required } from "../../../packages/domain/src/required";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import {
   ArrowUpRight,
@@ -30,6 +32,7 @@ import { api, createRetryableRequest } from "./client";
 import { AuthGate } from "./AuthGate";
 const stage = (s: string) => s.replaceAll("_", " ");
 function App() {
+  const refreshGeneration = useRef(0);
   const [retryRequest] = useState(createRetryableRequest);
   const [quoteJob, setQuoteJob] = useState<z.infer<typeof jobDetail> | null>(
     null,
@@ -43,13 +46,17 @@ function App() {
     [modal, setModal] = useState(""),
     [busy, setBusy] = useState(false),
     [notice, setNotice] = useState(""),
-    [filter, setFilter] = useState(""),
+    [archivedJobs, setArchivedJobs] = useState(false),
     [menu, setMenu] = useState(false),
     [messages, setMessages] = useState<z.infer<typeof messageRecord>[]>([]);
   const refresh = async () => {
+    const generation = ++refreshGeneration.current;
     setError("");
     try {
-      setData(workspaceRecord.parse(await api("/bootstrap")));
+      const refreshed = workspaceRecord.parse(await api("/bootstrap"));
+      if (generation === refreshGeneration.current) {
+        setData(refreshed);
+      }
     } catch (e) {
       setError((e as Error).message);
     }
@@ -80,11 +87,7 @@ function App() {
   }
   const pending =
     data?.actions.filter((a) => a.status === "awaiting_approval") || [];
-  const jobs = (data?.jobs || []).filter((j) =>
-    (j.title + " " + j.customer + " " + j.site)
-      .toLowerCase()
-      .includes(filter.toLowerCase()),
-  );
+  const jobs = data?.jobs || [];
   return (
     <div className="shell">
       <Sidebar
@@ -96,6 +99,7 @@ function App() {
         onNavigate={(name) => {
           setView(name);
           setSelected(null);
+          setArchivedJobs(false);
           setMenu(false);
         }}
         onToggle={() => setMenu(!menu)}
@@ -236,20 +240,11 @@ function App() {
         )}
         {data && view === "Jobs" && !selected && (
           <>
-            <label className="search">
-              Find a job
-              <input
-                placeholder="Customer, job or address"
-                value={filter}
-                onChange={(e) => setFilter(e.target.value)}
-              />
-            </label>
-            <JobList
+            <JobBrowser
               jobs={jobs}
-              open={(id) => {
-                openJob(id);
-              }}
-              title="All jobs"
+              archived={archivedJobs}
+              changeView={setArchivedJobs}
+              open={openJob}
             />
           </>
         )}
@@ -265,7 +260,7 @@ function App() {
                 key={selected.id + ":" + selected.customer_id}
               >
                 <h2>Job notebook</h2>
-                {data.principal.role === "owner" && (
+                {data.principal.role === "owner" && !selected.archived_at && (
                   <CustomerLink
                     key={selected.id + ":" + selected.version}
                     job={selected}
@@ -289,47 +284,49 @@ function App() {
                     </small>
                   </article>
                 ))}
-                <form
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    const f = e.currentTarget;
-                    const fields = new FormData(f);
-                    const text = String(fields.get("text"));
-                    run(async () => {
-                      await retryRequest(
-                        "/jobs/" + selected.id + "/notes",
-                        {
-                          text,
-                          customerId: selected.customer_id,
-                          contextVersion: selected.context_version,
-                          excludeLearning:
-                            fields.get("excludeLearning") === "on",
-                        },
-                        (value) => jobDetail.shape.notes.element.parse(value),
-                      );
-                      if (new FormData(f).get("text") === text) {
-                        f.reset();
-                      }
-                      setSelected(
-                        jobDetail.parse(await api("/jobs/" + selected.id)),
-                      );
-                    });
-                  }}
-                >
-                  <label>
-                    Site note
-                    <textarea
-                      name="text"
-                      required
-                      placeholder="Work needed, measurements, materials…"
-                    />
-                  </label>
-                  <label className="checkbox-field">
-                    <input type="checkbox" name="excludeLearning" /> Don’t learn
-                    from this note
-                  </label>
-                  <button disabled={busy}>Save note</button>
-                </form>
+                {!selected.archived_at && (
+                  <form
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      const f = e.currentTarget;
+                      const fields = new FormData(f);
+                      const text = String(fields.get("text"));
+                      run(async () => {
+                        await retryRequest(
+                          "/jobs/" + selected.id + "/notes",
+                          {
+                            text,
+                            customerId: selected.customer_id,
+                            contextVersion: selected.context_version,
+                            excludeLearning:
+                              fields.get("excludeLearning") === "on",
+                          },
+                          (value) => jobDetail.shape.notes.element.parse(value),
+                        );
+                        if (new FormData(f).get("text") === text) {
+                          f.reset();
+                        }
+                        setSelected(
+                          jobDetail.parse(await api("/jobs/" + selected.id)),
+                        );
+                      });
+                    }}
+                  >
+                    <label>
+                      Site note
+                      <textarea
+                        name="text"
+                        required
+                        placeholder="Work needed, measurements, materials…"
+                      />
+                    </label>
+                    <label className="checkbox-field">
+                      <input type="checkbox" name="excludeLearning" /> Don’t
+                      learn from this note
+                    </label>
+                    <button disabled={busy}>Save note</button>
+                  </form>
+                )}
               </section>
               <section className="panel">
                 <h2>Quote and next steps</h2>
@@ -342,16 +339,18 @@ function App() {
                     <strong>{formatMoney(Number(q.total), q.currency)}</strong>
                   </article>
                 ))}
-                <button
-                  onClick={() => {
-                    setQuoteJob(selected);
-                    setModal("quote");
-                  }}
-                >
-                  <FileText size={16} />
-                  Prepare quote
-                </button>
-                {selected.status === "accepted" && (
+                {!selected.archived_at && (
+                  <button
+                    onClick={() => {
+                      setQuoteJob(selected);
+                      setModal("quote");
+                    }}
+                  >
+                    <FileText size={16} />
+                    Prepare quote
+                  </button>
+                )}
+                {!selected.archived_at && selected.status === "accepted" && (
                   <button
                     onClick={() =>
                       run(async () => {
@@ -368,7 +367,7 @@ function App() {
                     Start work
                   </button>
                 )}
-                {selected.status === "in_progress" && (
+                {!selected.archived_at && selected.status === "in_progress" && (
                   <button
                     onClick={() =>
                       run(async () => {
@@ -385,7 +384,7 @@ function App() {
                     Mark work completed
                   </button>
                 )}
-                {selected.status === "completed" && (
+                {!selected.archived_at && selected.status === "completed" && (
                   <button
                     onClick={() =>
                       run(async () => {
@@ -401,6 +400,22 @@ function App() {
                 </p>
               </section>
             </div>
+            {data.principal.role !== "crew" && (
+              <JobArchiveAction
+                key={selected.id + ":" + selected.version}
+                job={selected}
+                changed={async (archived) => {
+                  setSelected(null);
+                  setArchivedJobs(false);
+                  setNotice(
+                    archived
+                      ? "Job archived. Its notes and documents are kept."
+                      : "Job restored to active jobs.",
+                  );
+                  await refresh();
+                }}
+              />
+            )}
           </>
         )}
         {data && view === "Approvals" && (

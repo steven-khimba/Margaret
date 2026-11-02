@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { z } from "zod";
 import { commercialDocument } from "../packages/domain/src/documents";
+import { jobRecord } from "../packages/domain/src/contracts";
 import { cloudflareWorkspace } from "./helpers/cloudflare";
 
 describe("Document PDFs inside private Cloudflare SQLite", () => {
@@ -178,6 +179,25 @@ describe("Document PDFs inside private Cloudflare SQLite", () => {
       await (await request(`/api/documents/${doc.id}/pdf`)).arrayBuffer(),
     );
     expect(afterRestart).toEqual(original);
+    const currentJob = jobRecord.parse(
+      await (await request(`/api/jobs/${job.id}`)).json(),
+    );
+    expect(
+      (
+        await request(`/api/jobs/${job.id}/archive`, "POST", {
+          operation: crypto.randomUUID(),
+          customerId: job.customer_id,
+          contextVersion: job.context_version,
+          version: currentJob.version,
+          archived: true,
+        })
+      ).status,
+    ).toBe(200);
+    expect(
+      new Uint8Array(
+        await (await request(`/api/documents/${doc.id}/pdf`)).arrayBuffer(),
+      ),
+    ).toEqual(original);
 
     const other = await runtime.login();
     expect(

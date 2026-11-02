@@ -21,10 +21,14 @@ export function JobList({
   jobs,
   open,
   title,
+  emptyTitle,
+  emptyText,
 }: {
   jobs: z.infer<typeof jobRecord>[];
   open: (id: string) => void;
   title: string;
+  emptyTitle?: string | undefined;
+  emptyText?: string | undefined;
 }) {
   return (
     <section className="job-list">
@@ -33,8 +37,11 @@ export function JobList({
       </div>
       {!jobs.length ? (
         <Empty
-          title="Every job starts with a conversation."
-          text="Add your first enquiry to keep the customer, site visit and quote in one place."
+          title={emptyTitle ?? "Every job starts with a conversation."}
+          text={
+            emptyText ??
+            "Add your first enquiry to keep the customer, site visit and quote in one place."
+          }
         />
       ) : (
         jobs.map((j) => (

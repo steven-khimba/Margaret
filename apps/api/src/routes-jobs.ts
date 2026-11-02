@@ -6,6 +6,11 @@ import {
   canTransition,
 } from "../../../packages/domain/src/index";
 import { insertJob } from "./job-creation";
+import { archiveJob, listJobs } from "./job-archive";
+import {
+  jobArchiveInput,
+  jobListQuery,
+} from "../../../packages/domain/src/job-archive";
 import { jobRecord } from "../../../packages/domain/src/contracts";
 import { mutationKey, recordedMutation } from "./recorded-mutation";
 import { ProviderUnavailable } from "./providers";
@@ -22,17 +27,7 @@ export function registerJobs(services: Services) {
             [p.businessId],
           )
         ).rows[0];
-        const jobs = (
-          await tx.query(
-            "SELECT * FROM jobs WHERE business_id=$1" +
-              (p.role === "crew" ? " AND assigned_to=$2" : "") +
-              " ORDER BY created_at DESC",
-            p.role === "crew" ? [p.businessId, p.userId] : [p.businessId],
-          )
-        ).rows;
-        if (p.role === "crew") {
-          jobs.forEach((j) => delete j.email);
-        }
+        const jobs = await listJobs(tx, p, false);
         const actions =
           p.role === "crew"
             ? []
@@ -77,6 +72,18 @@ export function registerJobs(services: Services) {
         };
       }),
     );
+  });
+  app.get("/api/jobs", async (c) => {
+    const p = c.get("principal");
+    const input = jobListQuery.parse(c.req.query());
+    return c.json(
+      await scoped(p, (tx) => listJobs(tx, p, input.archived === "true")),
+    );
+  });
+  app.post("/api/jobs/:id/archive", async (c) => {
+    const p = c.get("principal");
+    const input = jobArchiveInput.parse(await c.req.json());
+    return c.json(await archiveJob(services, p, c.req.param("id"), input));
   });
   app.post("/api/jobs", async (c) => {
     const p = c.get("principal");

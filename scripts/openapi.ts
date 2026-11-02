@@ -1,4 +1,5 @@
 import { forgetMemoriesInput } from "../apps/api/src/forget-memories";
+import { addJobArchivePaths } from "./openapi-job-archive";
 import { voiceNoteSubmission } from "../packages/domain/src/notes";
 import { createOpenAPIPaths } from "./openapi-builder";
 import {
@@ -45,6 +46,7 @@ route(
 );
 route("/api/bootstrap", "get", "Load the current business workspace");
 route("/api/jobs", "post", "Create an enquiry", z.toJSONSchema(JobInput));
+addJobArchivePaths({ paths, route });
 route(
   "/api/weather/background",
   "post",
