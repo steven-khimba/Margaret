@@ -1,0 +1,28 @@
+{
+  "testedAt": "2026-11-02T22:35:59.119Z",
+  "origin": "https://margaret-api.stevenkearney.workers.dev",
+  "scope": "Synthetic WebRTC audio through deployed authenticated API, private Cloudflare SQLite and real provider sideband; no physical-device test.",
+  "operation": "603709af-127a-4a47-a842-af73ebaafbf9",
+  "excluded": 0,
+  "complete": 1,
+  "fragments": 8,
+  "ownerFragments": 4,
+  "assistantFragments": 4,
+  "learningEnabledBefore": 0,
+  "learningEnabledAfter": 0,
+  "media": {
+    "connection": "connected",
+    "channel": "open",
+    "audio": [
+      {
+        "bytesReceived": 33312,
+        "totalSamplesReceived": 358080
+      }
+    ],
+    "eventTypes": ["session.started", "session.input_transcript.delta"],
+    "errors": 0
+  },
+  "hangup": {
+    "ended": true
+  }
+}

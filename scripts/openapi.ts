@@ -1,3 +1,5 @@
+import { forgetMemoriesInput } from "../apps/api/src/forget-memories";
+import { voiceNoteSubmission } from "../packages/domain/src/notes";
 import { createOpenAPIPaths } from "./openapi-builder";
 import {
   googleAttemptInput,
@@ -172,6 +174,12 @@ route(
       .strict(),
   ),
 );
+route(
+  "/api/voice/notes",
+  "post",
+  "Add, update or archive an explicitly reviewed note with exact context, version and idempotent retry",
+  z.toJSONSchema(voiceNoteSubmission),
+);
 route("/api/voice", "get", "Check native voice availability for this business");
 route(
   "/api/voice/sessions",
@@ -188,6 +196,9 @@ route(
         spokenEircode: z.boolean().default(false),
         codeCapture: z.boolean().default(false),
         commercialDocuments: z.boolean().default(false),
+        noteManagement: z.boolean().default(false),
+        endCall: z.boolean().default(false),
+        automaticDocumentDrafts: z.boolean().default(false),
         sdp: z.string().startsWith("v=0").max(100000),
       })
       .strict(),
@@ -404,6 +415,12 @@ route(
   "/api/documents/{id}/history",
   "get",
   "Read immutable draft versions and authors",
+);
+route(
+  "/api/learning/forget",
+  "post",
+  "Owner forgets all saved business memories; retries preserve later memories",
+  z.toJSONSchema(forgetMemoriesInput),
 );
 route("/api/document-profile", "get", "Read business document and VAT details");
 route(

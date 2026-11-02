@@ -2,11 +2,27 @@
 
 Build policy: **iOS builds, simulator tests, archives and signing run locally only.** Do not build iOS on GitHub Actions or Xcode Cloud. GitHub runs the web/API and browser checks; release receipts retain local native verification and signing evidence.
 
-Current candidate: **0.1.0 (22)**, bundle **ie.margaret.app**, Apple team **Q7B779J9VA**.
+Current candidate: **0.1.0 (24)**, bundle **ie.margaret.app**, Apple team **Q7B779J9VA**.
 
 On 1 November 2026, builds **2, 3, 4 and 5** were expired at the user’s request. Build 6 was the only verified active TestFlight build before this upload; it has not been expired by the build 7 release. Apple retains expired build records. Evidence: `artifacts/releases/testflight-older-builds-expired.jpg`; receipt: `artifacts/releases/testflight-older-builds-expired.json`.
 
-## Build 22 — uploaded; internal-group assignment pending
+## Build 24 — distributed to Margaret Internal
+
+Build **0.1.0 (24)** removes Customize PDF style and the style editor from Review document. PDF styling stays in Settings. View draft PDF, Export PDF, Edit draft and approval authorization retain their existing behavior. [What to Test](release-notes/0.1.0-24.md); [review](reviews/2026-11-02-build-24.md).
+
+Source **a1332ea** is committed and pushed. Verification passed 213 repository tests, 65 guard assertions, 14 browser journeys and 16 local native tests, plus SwiftLint, audit with zero vulnerabilities and a Worker dry run. Actual simulator screenshots cover the changed review screen in both themes and regular/maximum text, including disabled approval and PDF sheets. All native builds, tests, archive and signing ran locally.
+
+The signed archive matched its source manifest. Apple accepted the upload at **22:08:32 UTC on 2 November 2026** with **EXPORT SUCCEEDED**. **Do not upload build 24 again.** Processing is complete, testing notes show **Saved**, and App Store Connect shows **Build 24 — Testing — Margaret Internal**, with the existing **one tester**, verified at **22:14 UTC on 2 November 2026** through the Codex browser. No testers or permissions were added. Evidence: [distribution](../artifacts/releases/testflight-build-24-distributed.jpg) and [saved notes and group](../artifacts/releases/testflight-build-24-group-and-notes.jpg). The existing WebRTC dSYM warning remains. Physical-device acceptance is unverified. [Receipt](../artifacts/releases/testflight-build-24.json). No API deployment was required; live HTTPS health returned 200 and anonymous private-route access returned 401.
+
+## Build 23 — distributed to Margaret Internal
+
+Build **0.1.0 (23)** fixes draft-save feedback hidden below the long document form. Validation now appears beside Save and clears when editing resumes. **View draft PDF** is visible after saving; approved records expose **View original PDF**. The preview renders the actual verified PDF and includes Export PDF.
+
+The isolated release passed 213 repository tests, 65 guard assertions, 14 browser journeys, native lint, audit with zero vulnerabilities and the Worker dry run. All 196 native tests passed across the full run and focused recovery (the first run had a missing simulator microphone permission and one killed visual test). Three interaction journeys passed, including light and maximum-text dark invoice save/retry/PDF flows. Retry retained one operation and one invoice. [Review](reviews/2026-11-02-build-23.md); [What to Test](release-notes/0.1.0-23.md).
+
+The archive was built and signed locally from application source **c02ee0f**; later verification commits only correct the UI-test gestures and locators. Apple accepted the upload with **EXPORT SUCCEEDED**. **Do not upload build 23 again.** Processing is complete, testing notes show **Saved**, and App Store Connect shows **Build 23 — Testing — Margaret Internal**, with the existing **one tester**, verified at **21:50 UTC on 2 November 2026** through the Codex browser after the user completed Apple sign-in. No testers or permissions were added. Evidence: [distribution](../artifacts/releases/testflight-build-23-distributed.jpg) and [saved notes and group](../artifacts/releases/testflight-build-23-group-and-notes.jpg). Physical-device acceptance remains unverified. The existing WebRTC dSYM warning remains. [Receipt](../artifacts/releases/testflight-build-23.json).
+
+## Build 22 — distributed to Margaret Internal
 
 Build **0.1.0 (22)** keeps the job weather image at a stable size when Customer and address expands or collapses. Its warning badge follows the visible panel edge. [What to Test](release-notes/0.1.0-22.md).
 
@@ -16,7 +32,7 @@ Source **5cc02d0** is committed and pushed. All **213 repository tests, 65 guard
 
 The locally signed archive matched its **561-file source manifest** before upload. Apple accepted build **22** at **20:50:05 UTC on 2 November 2026**, with `EXPORT SUCCEEDED`; the upload log reports that the package is processing. **Do not upload build 22 again.** The known WebRTC dSYM warning remains. [Release receipt](../artifacts/releases/testflight-build-22.json).
 
-App Store Connect processing, saved testing notes and assignment to the existing **Margaret Internal** group remain unverified. Browser discovery and tab creation both report **“Local browser use is disabled in Work settings”**, and no App Store Connect/TestFlight plugin was found. Enable browser access to finish those portal steps. No testers or permissions were changed. Physical-device installation and a new authenticated production call remain unverified.
+Processing is complete, testing notes show **Saved**, and App Store Connect shows **Build 22 — Testing — Margaret Internal**, with the existing **one tester**, verified at **21:14 UTC on 2 November 2026**. Distribution was completed through Chrome using the existing saved Apple sign-in. No testers or permissions were added. The unchanged archive executable hash was rechecked; the fresh `npm run check` passed all 213 repository tests and 65 guard assertions, audit found zero vulnerabilities, and the Worker dry run passed. Live HTTPS health and anonymous private-route denial also passed. Native simulator and signing evidence remains the local evidence recorded above. Physical-device installation and a new authenticated production call remain unverified. Evidence: [distribution](../artifacts/releases/testflight-build-22-distributed.jpg) and [group and saved notes](../artifacts/releases/testflight-build-22-group-and-notes.jpg).
 
 ## Build 21 — distributed to Margaret Internal
 

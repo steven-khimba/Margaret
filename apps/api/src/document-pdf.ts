@@ -2,7 +2,10 @@ import { PDFDocument, rgb, type PDFImage } from "pdf-lib";
 import fontkit from "@pdf-lib/fontkit";
 import type { z } from "zod";
 import fontData from "../assets/document-font.json";
-import type { documentSnapshot } from "../../../packages/domain/src/documents";
+import {
+  documentContact,
+  type documentSnapshot,
+} from "../../../packages/domain/src/documents";
 import {
   DocumentPdfLayout,
   pdfMoney,
@@ -166,6 +169,7 @@ function header(
     l.y -= size.height + 26;
   }
   const nameSize = spec.layout === "letterhead" ? 24 : 19;
+  const contact = documentContact(s.seller);
   const sellerHeight =
     l.wrap(s.seller.legalName || "Your business", 255, nameSize).length *
       nameSize *
@@ -174,7 +178,7 @@ function header(
     l.wrap(s.seller.address || "Business address not configured", 255, 9)
       .length *
       13.5 +
-    (s.seller.contact ? l.wrap(s.seller.contact, 255, 9).length * 13.5 : 0) +
+    (contact ? l.wrap(contact, 255, 9).length * 13.5 : 0) +
     (s.seller.vatStatus === "registered"
       ? l.wrap("VAT: " + s.seller.vatNumber, 255, 9).length * 13.5
       : 0);
@@ -194,8 +198,8 @@ function header(
     width: 255,
     size: 9,
   });
-  if (s.seller.contact) {
-    l.paragraph(s.seller.contact, { width: 255, size: 9 });
+  if (contact) {
+    l.paragraph(contact, { width: 255, size: 9 });
   }
   if (s.seller.vatStatus === "registered") {
     l.paragraph("VAT: " + s.seller.vatNumber, { width: 255, size: 9 });

@@ -1,3 +1,4 @@
+import { registerNotes } from "./routes-notes";
 import { registerDocuments } from "./routes-documents";
 import { registerDocumentSettings } from "./routes-document-settings";
 import { registerDocumentAssets } from "./routes-document-assets";
@@ -172,6 +173,7 @@ export function createApp(config: Config) {
   });
   const services = createServices(app, config);
   registerJobs(services);
+  registerNotes(services);
   registerQuotes(services);
   registerRecords(services);
   registerLearning(services);

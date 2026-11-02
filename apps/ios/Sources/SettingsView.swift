@@ -6,13 +6,16 @@ struct SettingsView: View {
   @Environment(\.dynamicTypeSize) private var typeSize
   @State private var showPermissions = false
   @State private var documents: DocumentWorkspace
+  @State private var forgetting: ForgetMemoriesModel
 
   init(store: MargaretStore) {
     self.store = store
+    _forgetting = State(initialValue: ForgetMemoriesModel(api: store.session.documentAPI()))
     _documents = State(
       initialValue: DocumentWorkspace(
         api: store.session.documentAPI(),
-        owner: store.session.businesses.first { $0.id == store.session.businessID }?.role == "owner"))
+        owner: store.session.businesses.first { $0.id == store.session.businessID }?.role == "owner"
+      ))
   }
 
   var body: some View {
@@ -47,12 +50,27 @@ struct SettingsView: View {
         .foregroundStyle(MargaretTheme.ink)
         if store.session.businesses.first(where: { $0.id == store.session.businessID })?.role
           == "owner" {
-          NavigationLink("Business and bank details") { DocumentSettingsView(workspace: documents) }
-            .foregroundStyle(MargaretTheme.ink).frame(minHeight: 44)
+          NavigationLink {
+            DocumentSettingsView(workspace: documents)
+          } label: {
+            HStack {
+              VStack(alignment: .leading, spacing: 6) {
+                Text("Business details")
+                Text("Contact, VAT, payment details and terms")
+                  .font(.footnote).foregroundStyle(MargaretTheme.muted)
+              }
+              Spacer()
+              Image(systemName: "chevron.right").font(.footnote)
+            }.frame(minHeight: 44).contentShape(Rectangle())
+          }
+          .accessibilityLabel("Business details")
+          .foregroundStyle(MargaretTheme.ink)
           NavigationLink("Your PDF style") { DocumentTemplateView(workspace: documents) }
             .foregroundStyle(MargaretTheme.ink).frame(minHeight: 44)
-          NavigationLink("What Margaret remembers") { LearningView(workspace: store) }
-            .foregroundStyle(MargaretTheme.ink).frame(minHeight: 44)
+          ForgetMemoriesControl(
+            model: forgetting,
+            business: store.session.businesses.first { $0.id == store.session.businessID }?.name
+              ?? "this business")
         }
         Button("Camera and microphone") { showPermissions = true }
           .buttonStyle(MargaretButtonStyle(primary: false))

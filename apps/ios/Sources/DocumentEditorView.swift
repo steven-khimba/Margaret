@@ -52,20 +52,27 @@ struct DocumentEditorView: View {
         }
         if input.kind != "invoice" { photoFields }
         textField("Notes and terms", text: $input.notes, multiline: true)
-        if let error { MargaretFeedback(text: error) }
       }
       .disabled(busy || unknown || uploading)
       MargaretBottomAction {
-        Button {
-          Task { await save() }
-        } label: {
-          MargaretActionLabel(title: unknown ? "Retry save safely" : "Save draft", busy: busy)
-        }.disabled(busy || uploading)
+        VStack(alignment: .leading, spacing: 12) {
+          if let error {
+            MargaretFeedback(text: error).accessibilityIdentifier("document-save-error")
+          }
+          Button {
+            Task { await save() }
+          } label: {
+            MargaretActionLabel(title: unknown ? "Retry save" : "Save draft", busy: busy)
+          }.disabled(busy || uploading)
+        }
       }
     }
     .tint(MargaretTheme.ink)
     .background(MargaretTheme.ground)
     .interactiveDismissDisabled(busy || uploading)
+    .onChange(of: focused) { _, editing in
+      if editing && !unknown { error = nil }
+    }
     .onChange(of: input.kind) { _, kind in if kind == "invoice" { input.photos = [] } }
   }
   private var fields: some View {
@@ -131,14 +138,17 @@ struct DocumentEditorView: View {
     do {
       guard
         input.lines.allSatisfy({
-          !$0.description.isEmpty && !$0.quantity.isEmpty && !$0.unitPrice.isEmpty
+          !$0.description.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+            && !$0.quantity.isEmpty && !$0.unitPrice.isEmpty
         })
       else { throw DocumentFailure.incomplete }
-      let attempt = try JSONEncoder().encode(input)
+      let encoder = JSONEncoder()
+      encoder.outputFormatting = .sortedKeys
+      let attempt = try encoder.encode(input)
       if let lastAttempt, attempt != lastAttempt {
         input.operation = UUID().uuidString.lowercased()
       }
-      lastAttempt = try JSONEncoder().encode(input)
+      lastAttempt = try encoder.encode(input)
       submitted = true
       saved(try await workspace.save(input, editing: editing))
     } catch is CancellationError {} catch {
@@ -148,7 +158,7 @@ struct DocumentEditorView: View {
       }
       self.error =
         unknown
-        ? "The save could not be confirmed. Retry safely, or close and check Documents before starting another draft."
+        ? "The save could not be confirmed."
         : error.localizedDescription
     }
   }

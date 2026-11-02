@@ -75,6 +75,12 @@ private struct DocumentListEnvelope: Decodable {
   let nextCursor: String?
 }
 extension DocumentWrite {
+  init(context: DocumentContext, profile: DocumentProfile, notes: String = "") {
+    self.init(context: context, profileVersion: profile.version)
+    let terms = profile.terms ?? ""
+    self.notes =
+      notes == terms ? notes : [notes, terms].filter { !$0.isEmpty }.joined(separator: "\n\n")
+  }
   init(document: CommercialDocument, profile: DocumentProfile, context: DocumentContext) {
     let snapshot = document.snapshot
     self.context = context

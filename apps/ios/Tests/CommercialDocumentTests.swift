@@ -44,6 +44,13 @@ private func documentListData(_ customer: String) throws -> Data {
     } catch DocumentFailure.invalidPDF {}
     XCTAssertNotNil(PDFDocument(data: original))
   }
+  func testPDFVerificationRejectsUnreadablePDFWithValidHeader() async throws {
+    let api = DocumentAPI { _, _, _, _, _ in Data("%PDF-1.7\ntruncated".utf8) }
+    do {
+      _ = try await api.pdf("fixture")
+      XCTFail("Unreadable PDF accepted")
+    } catch DocumentFailure.invalidPDF {}
+  }
   func testCommercialCallsRequireCompletedItemsAndBoundArguments() throws {
     let arguments =
       #"{"kind":"invoice","workDescription":"Repair gate","notes":"","lines":["#
@@ -227,5 +234,42 @@ private func documentListData(_ customer: String) throws -> Data {
     Job(
       id: "job", title: "Front garden", customer: "Sample customer", site: "Dublin 6",
       status: "enquiry", customerID: "customer", contextVersion: 1, version: 1)
+  }
+}
+
+@MainActor extension CommercialDocumentTests {
+  func testBusinessDetailsValidateAndSeedNewDraftsWithoutChangingExistingTerms() throws {
+    let record = try JSONDecoder().decode(
+      CommercialDocument.self, from: fixture("commercial-document"))
+    var profile = record.snapshot.seller
+    XCTAssertNil(profile.displayEmail)
+    XCTAssertNil(profile.terms)
+    profile.displayEmail = " office@example.test "
+    profile.phone = "+353 1 555 0100"
+    profile.terms = "Payment within 14 days."
+    let prepared = try profile.preparedForSave(rate: "13.50")
+    XCTAssertEqual(prepared.displayEmail, "office@example.test")
+    XCTAssertEqual(prepared.defaultTaxBps, 1350)
+    let decoded = try JSONDecoder().decode(
+      DocumentProfile.self, from: JSONEncoder().encode(prepared))
+    XCTAssertEqual(decoded.phone, prepared.phone)
+    XCTAssertEqual(decoded.terms, prepared.terms)
+    let draft = DocumentWrite(context: record.snapshot.context, profile: prepared)
+    XCTAssertEqual(draft.notes, prepared.terms)
+    let voice = DocumentWrite(
+      context: record.snapshot.context, profile: prepared, notes: "Site visit first.")
+    XCTAssertEqual(voice.notes, "Site visit first.\n\nPayment within 14 days.")
+    let same = DocumentWrite(
+      context: record.snapshot.context, profile: prepared, notes: draft.notes)
+    XCTAssertEqual(same.notes, draft.notes)
+    let edit = DocumentWrite(document: record, profile: prepared, context: record.snapshot.context)
+    XCTAssertEqual(edit.notes, record.snapshot.notes)
+    profile.displayEmail = "invalid email"
+    XCTAssertThrowsError(try profile.preparedForSave(rate: "13.50"))
+    profile.displayEmail = ""
+    profile.vatStatus = "not_registered"
+    XCTAssertEqual(try profile.preparedForSave(rate: "not a rate").defaultTaxBps, 0)
+    profile.legalName = "  "
+    XCTAssertThrowsError(try profile.preparedForSave(rate: "0"))
   }
 }

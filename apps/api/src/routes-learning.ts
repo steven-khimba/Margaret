@@ -8,13 +8,24 @@ import { type Services, fail, id } from "./context";
 import { resolveScope } from "./learning-context";
 import { learningSettings } from "./learning-sources";
 import { digest } from "./providers";
+import { forgetMemories, forgetMemoriesInput } from "./forget-memories";
 
-export function registerLearning({ app, scoped, audit, env }: Services) {
+export function registerLearning(s: Services) {
+  const { app, scoped, audit, env } = s;
   app.use("/api/learning/*", async (c, next) => {
     if (c.get("principal").role !== "owner") {
       fail(403, "Owner access required");
     }
     return next();
+  });
+  app.post("/api/learning/forget", async (c) => {
+    return c.json(
+      await forgetMemories(
+        s,
+        c.get("principal"),
+        forgetMemoriesInput.parse(await c.req.json()),
+      ),
+    );
   });
   app.get("/api/learning/settings", async (c) => {
     const p = c.get("principal");

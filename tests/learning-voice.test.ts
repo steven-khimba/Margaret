@@ -11,6 +11,37 @@ const p = {
   userId: "local-owner",
   role: "owner",
 } as const;
+it("keeps retention independent of learning opt-in without overriding explicit exclusions or non-owner access", async () => {
+  const w = await workspace();
+  try {
+    const scope = await resolveScope(w.db, p, {});
+    for (const [retain, excluded, role, expected] of [
+      [false, false, "owner", 1],
+      [true, false, "owner", 0],
+      [true, true, "owner", 1],
+      [true, false, "admin", 1],
+    ] as const) {
+      const operation = crypto.randomUUID();
+      await reserveVoiceLearning(
+        w.db,
+        { ...p, role },
+        scope,
+        operation,
+        excluded,
+        retain,
+      );
+      expect(
+        (
+          await w.db.query("SELECT excluded FROM conversations WHERE id=$1", [
+            operation,
+          ])
+        ).rows,
+      ).toEqual([{ excluded: expected }]);
+    }
+  } finally {
+    await w.close();
+  }
+});
 it("assembles only verified caller speech, deduplicates fragments and learns after confirmed closure", async () => {
   const w = await workspace();
   try {

@@ -1,0 +1,128 @@
+
+> check
+> npm run lint && npm run format:check && npm run architecture:check && npm run guards:test && npm run typecheck && npm run contracts:check && npm test && npm run build && npm run artifacts:check
+
+
+> lint
+> eslint apps packages scripts tests tooling *.ts *.mjs --max-warnings=0
+
+
+> format:check
+> prettier --check .
+
+Checking formatting...
+All matched files use Prettier code style!
+
+> architecture:check
+> depcruise apps/api/src apps/web/src apps/site packages scripts tests --config .dependency-cruiser.cjs && node tooling/architecture.mjs
+
+
+✔ no dependency violations found (185 modules, 529 dependencies cruised)
+
+Architecture source checks passed (0 individually pinned legacy any annotations; zero new annotations).
+
+> guards:test
+> node tooling/verify-guards.mjs
+
+Guard regression checks passed (65 positive/negative assertions, including Astro types and dependency graph).
+
+> typecheck
+> tsc --noEmit && npm run typecheck -w @margaret/site
+
+
+> typecheck
+> astro check --minimumFailingSeverity warning
+
+22:40:25 [types] Generated 28ms
+22:40:25 [check] Getting diagnostics for Astro files in /private/tmp/margaret-transcripts-release/apps/site...
+Result (5 files): 
+- 0 errors
+- 0 warnings
+- 0 hints
+
+
+> contracts:check
+> tsx scripts/openapi.ts --check && tsx scripts/native-address-presets.ts --check && tsx scripts/native-weather-symbols.ts --check
+
+
+> test
+> vitest run
+
+
+ RUN  v5.0.5 /private/tmp/margaret-transcripts-release
+
+(node:45296) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:45314) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:45335) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:45339) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:45369) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:45372) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ Test Files  49 passed (49)
+      Tests  217 passed (217)
+   Start at  22:40:26
+   Duration  41.48s (tests 91%, import 8%)
+
+
+> build
+> npm run build -w @margaret/web && npm run build -w @margaret/site
+
+
+> build
+> vite build
+
+vite v7.3.7 building client environment for production...
+transforming...
+../../../../../Users/stevenkearney/dev/margaret/node_modules/zod/v4/core/regexes.js (74:0): A comment
+
+"/** Anchors a pattern source. The interpolation lives here rather than at the call site because
+ * esbuild will not drop a `@__PURE__` call whose own argument interpolates a variable, but it
+ * will drop `anchor(dateSource)`. Keeping it inline pinned `date` into every bundle. */"
+
+in "../../../../../Users/stevenkearney/dev/margaret/node_modules/zod/v4/core/regexes.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+../../../../../Users/stevenkearney/dev/margaret/node_modules/zod/v4/core/util.js (400:0): A comment
+
+"// Wrapped in a `@__PURE__` IIFE: esbuild never tree-shakes a top-level initializer that contains a member access on `Number`, so the bare object literal survived into every bundle."
+
+in "../../../../../Users/stevenkearney/dev/margaret/node_modules/zod/v4/core/util.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+✓ 1782 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.45 kB │ gzip:   0.30 kB
+dist/assets/index-BNd1ppW0.css   15.19 kB │ gzip:   4.04 kB
+dist/assets/index-N6WYtgTi.js   355.28 kB │ gzip: 108.43 kB
+✓ built in 813ms
+
+> build
+> astro build
+
+22:41:09 [types] Generated 21ms
+22:41:09 [build] output: "static"
+22:41:09 [build] mode: "static"
+22:41:09 [build] directory: /private/tmp/margaret-transcripts-release/apps/site/dist/
+22:41:09 [build] Collecting build info...
+22:41:09 [build] ✓ Completed in 28ms.
+22:41:09 [build] Building static entrypoints...
+22:41:09 [vite] ✓ built in 65ms
+22:41:09 [vite] ✓ built in 12ms
+22:41:09 [build] Rearranging server assets...
+
+ generating static routes 
+22:41:09   ├─ /workspace/index.html (+4ms) 
+22:41:09   ├─ /index.html (+1ms) 
+22:41:09 ✓ Completed in 12ms.
+
+22:41:09 [build] ✓ Completed in 106ms.
+22:41:09 [build] 2 page(s) built in 135ms
+22:41:09 [build] Complete!
+
+> artifacts:check
+> node tooling/check-public-artifacts.mjs
+
+Public artifacts contain no development owner, server secret identifiers, source maps, SQL, env files, or local-only site destinations.

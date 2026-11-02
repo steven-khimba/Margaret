@@ -44,6 +44,12 @@ export const documentProfile = z
     legalName: text(160),
     address: text(1000),
     contact: text(300),
+    // Optional so parsing an issued legacy snapshot never changes its hash.
+    displayEmail: text(254)
+      .pipe(z.union([z.literal(""), z.email()]))
+      .optional(),
+    phone: text(80).optional(),
+    terms: text(5000).optional(),
     vatStatus: z.enum(["unconfigured", "not_registered", "registered"]),
     vatNumber: text(40),
     defaultTaxBps: z.number().int().min(0).max(10000),
@@ -54,6 +60,11 @@ export const documentProfile = z
     message: "Only VAT-registered businesses can charge VAT",
     path: ["defaultTaxBps"],
   });
+export function documentContact(profile: z.infer<typeof documentProfile>) {
+  return [profile.displayEmail, profile.phone, profile.contact]
+    .filter(Boolean)
+    .join("\n");
+}
 export const documentLineInput = z
   .object({
     description: text(500).min(1),

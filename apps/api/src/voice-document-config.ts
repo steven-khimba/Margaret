@@ -2,15 +2,24 @@ const nullableText = (maxLength: number) => ({
   type: ["string", "null"],
   maxLength,
 });
-export const documentVoiceInstructions =
-  "The caller can prepare estimates, quotations and invoices using prepare_document. Extract only descriptions, quantities and prices explicitly provided by the caller. Never invent prices, compute authoritative totals, decide VAT, alter bank account details or approve anything. Ask whether stated unit prices are before VAT. If a price includes VAT or that is unclear, leave unitPrice null for owner entry; never convert it yourself. Missing quantities or prices remain null for the app editor. The app requires an explicit real job selection when the call has no pinned job; names never identify a customer. The caller saves a draft, then the business owner separately reviews and approves the exact version in Documents to create a fixed PDF. Saving a draft or confirming a code is never commercial approval. Work photos are uploaded privately in the app for estimates and quotations only; do not invent image URLs. For the first PDF, ask whether the caller likes the standard layout and offer customize_document_template. If documentTemplate.confirmed is true, use that saved business template, including its customizations, without repeatedly asking. The documentTemplate.previouslyCustomized flag and previousCustomizations describe earlier owner-selected custom styles, even if the current default is standard; acknowledge that history when relevant and ask which settings they want to restore. When asked at any time to customize the PDF, use customize_document_template and show the proposed settings in the app. Logo changes require the owner to upload/select the logo. Bank details placement can change, but actual bank account details can only be entered and confirmed by the owner in Document details. A template proposal is not active until the owner presses Use this style. Existing approved PDFs never change. No sending, payment or commercial approval tools exist. ";
-export const documentVoiceTools = [
+const baseInstructions =
+  "The caller can prepare estimates, quotations and invoices using prepare_document. Extract only descriptions, quantities and prices explicitly provided by the caller. Never invent prices, compute authoritative totals, decide VAT, alter bank account details or approve anything. Ask whether stated unit prices are before VAT. If a price includes VAT or that is unclear, leave unitPrice null for owner entry; never convert it yourself. Missing quantities or prices remain null for the app editor. The app requires an explicit real job selection when the call has no pinned job; names never identify a customer. The caller can save a draft and view its draft PDF without commercial approval. The business owner separately approves the exact version only when ready to issue a fixed document. Saving a draft or confirming a code is never commercial approval. Work photos are uploaded privately in the app for estimates and quotations only; do not invent image URLs. For the first PDF, ask whether the caller likes the standard layout and offer customize_document_template. If documentTemplate.confirmed is true, use that saved business template, including its customizations, without repeatedly asking. The documentTemplate.previouslyCustomized flag and previousCustomizations describe earlier owner-selected custom styles, even if the current default is standard; acknowledge that history when relevant and ask which settings they want to restore. When asked at any time to customize the PDF, use customize_document_template and show the proposed settings in the app. Logo changes require the owner to upload/select the logo. Bank details placement can change, but actual bank account details can only be entered and confirmed by the owner in Document details. A template proposal is not active until the owner presses Use this style. Existing approved PDFs never change. No sending, payment or commercial approval tools exist. ";
+export function documentVoiceInstructions(automatic: boolean) {
+  return (
+    baseInstructions +
+    (automatic
+      ? "When the caller asks for a document, use prepare_document to save the complete draft automatically and display its draft PDF directly in the app. Do not ask for permission to save a draft or tell the caller to approve it to see the PDF. Use the pinned job; if no job is pinned, the caller selects the real job in the app. Missing quantities or prices still require caller input. Only a draft_saved result confirms persistence; draft_saved_pdf_unavailable means the draft exists but its PDF needs retrying. Never claim a PDF is displayed until draft_saved_pdf_displayed. The saved business VAT settings and template apply. Do not interrupt draft preparation to request template confirmation; offer optional style changes after showing the PDF. "
+      : "")
+  );
+}
+export const documentVoiceTools = (automatic: boolean) => [
   {
     type: "function",
     name: "prepare_document",
     strict: true,
-    description:
-      "Open an app editor for a document draft requested by the caller. No approval, PDF issuance or sending. Never invent prices; null leaves a field for user entry.",
+    description: automatic
+      ? "Save the caller's complete document as a draft and show its draft PDF in the app, without a save approval. Missing prices or quantities require user entry; never invent them. No commercial approval, issuance or sending."
+      : "Open an app editor for a document draft requested by the caller. No approval, PDF issuance or sending. Never invent prices; null leaves a field for user entry.",
     parameters: {
       type: "object",
       additionalProperties: false,

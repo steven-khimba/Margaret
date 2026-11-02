@@ -26,7 +26,7 @@ struct CallView: View {
     case .connecting: "Calling Margaret…"
     case .connected: call.muted ? "Microphone off" : "Connected"
     case .ending: "Ending call…"
-    case .ended: "Call ended"
+    case .ended: call.endedByMargaret ? "Margaret ended the call" : "Call ended"
     case .failed: "Couldn’t connect"
     }
   }
@@ -43,7 +43,8 @@ struct CallView: View {
             Spacer(minLength: 0)
             VoiceOrb(
               phase: call.phase, muted: call.muted,
-              visible: call.pendingJob == nil && call.commercial.pending == nil && !showPermissions,
+              visible: call.pendingJob == nil && call.commercial.pending == nil
+                && call.notes.pending == nil && !showPermissions,
               reduceMotion: reduceMotion
             )
             .frame(width: orbSize(in: space.size), height: orbSize(in: space.size))
@@ -53,14 +54,15 @@ struct CallView: View {
               CallEircodeView(item: item).id(item.callID)
             }
             callStatus
-            if let error = call.error ?? (call.pendingJob == nil ? call.jobError : nil) {
+            if let error = call.error ?? (call.pendingJob == nil ? call.jobError : nil)
+              ?? (call.notes.pending == nil ? call.notes.error : nil) {
               MargaretFeedback(text: error)
             }
             if call.needsMicrophone {
               Button("Set up microphone") { showPermissions = true }
                 .buttonStyle(MargaretButtonStyle(primary: false, outlined: true))
             }
-            audioControls
+            if !finished { audioControls }
             if !finished { CodeCaptureMenu(codes: call.codes).disabled(!active) }
             Spacer(minLength: 0)
           }
@@ -77,8 +79,10 @@ struct CallView: View {
             title: finished ? "Done" : "End call", busy: call.phase == .ending,
             activityLabel: "Ending call")
         }
-        .buttonStyle(MargaretButtonStyle(
-          primary: !call.codes.awaitingConfirmation, outlined: call.codes.awaitingConfirmation))
+        .buttonStyle(
+          MargaretButtonStyle(
+            primary: !call.codes.awaitingConfirmation, outlined: call.codes.awaitingConfirmation)
+        )
         .disabled(call.phase == .ending)
       }
     }
@@ -94,14 +98,20 @@ struct CallView: View {
         VoiceCommercialView(coordinator: call.commercial, call: proposal)
       }
     }
+    .sheet(isPresented: Binding(get: { call.notes.pending != nil }, set: { _ in })) {
+      VoiceNoteReview(coordinator: call.notes)
+    }
     .sheet(isPresented: $showPermissions) { CallingPermissionSheet() }
     .task { await call.start() }
     .onDisappear { call.hangUp() }
     .onChange(of: call.phase) { _, phase in
-      if phase == .ended { closeScreen() }
+      if phase == .ended && !call.endedByMargaret { closeScreen() }
     }
     .onChange(of: scenePhase) { _, phase in
-      if phase == .background { call.hangUp(); closeScreen() }
+      if phase == .background {
+        call.hangUp()
+        closeScreen()
+      }
     }
     .onReceive(NotificationCenter.default.publisher(for: AVAudioSession.interruptionNotification)) { _ in
       call.hangUp()
@@ -125,7 +135,7 @@ struct CallView: View {
         ForEach(
           [
             "Calling Margaret…", "Connected", "Microphone off", "Ending call…", "Call ended",
-            "Couldn’t connect"
+            "Couldn’t connect", "Margaret ended the call"
           ],
           id: \.self
         ) { Text($0).hidden().accessibilityHidden(true) }

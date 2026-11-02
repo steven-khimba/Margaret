@@ -54,6 +54,16 @@ import XCTest
           throw URLError(.notConnectedToInternet)
         }, owner: true)
       try await capture(
+        DocumentSettingsView(workspace: failed), name: "Business details connection error",
+        dark: dark, large: false)
+      try await capture(
+        DocumentSettingsView(workspace: workspace), name: "Business details read only",
+        dark: dark, large: false)
+      let owner = DocumentWorkspace(api: fixtureAPI(fixtures), owner: true)
+      try await capture(
+        DocumentSettingsView(workspace: owner), name: "Business details keyboard",
+        dark: dark, large: true, keyboard: true)
+      try await capture(
         DocumentTemplateView(workspace: failed), name: "Template connection error",
         dark: dark, large: false)
     }
@@ -101,13 +111,15 @@ import XCTest
     DocumentAPI { path, _, _, _, _ in
       if path == "api/documents" {
         return try JSONSerialization.data(withJSONObject: [
-          "documents": empty ? [] : [
-            [
-              "id": "document", "kind": "estimate", "status": "draft", "version": 1,
-              "number": NSNull(), "customer_name": "Sample customer", "job_title": "Front garden",
-              "total": 109244, "currency": "EUR"
-            ]
-          ], "nextCursor": NSNull()
+          "documents": empty
+            ? []
+            : [
+              [
+                "id": "document", "kind": "estimate", "status": "draft", "version": 1,
+                "number": NSNull(), "customer_name": "Sample customer", "job_title": "Front garden",
+                "total": 109244, "currency": "EUR"
+              ]
+            ], "nextCursor": NSNull()
         ])
       }
       if path == "api/document-profile" { return try fixtures.fixture("document-profile") }
@@ -119,6 +131,9 @@ import XCTest
   private func capture<V: View>(
     _ view: V, name: String, dark: Bool, large: Bool, keyboard: Bool = false
   ) async throws {
+    for _ in 0..<40 where UIApplication.shared.connectedScenes.isEmpty {
+      try await Task.sleep(for: .milliseconds(100))
+    }
     let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.first as? UIWindowScene)
     let original = scene.windows.first(where: \.isKeyWindow)
     let window = UIWindow(windowScene: scene)

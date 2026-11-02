@@ -25,6 +25,26 @@ struct DocumentProfile: Codable {
   var vatNumber: String
   var defaultTaxBps: Int
   var paymentDetails: String
+  var displayEmail: String?
+  var phone: String?
+  var terms: String?
+  var displayContact: String {
+    [displayEmail ?? "", phone ?? "", contact].filter { !$0.isEmpty }.joined(separator: "\n")
+  }
+  func preparedForSave(rate: String) throws -> Self {
+    var result = self
+    result.legalName = legalName.trimmingCharacters(in: .whitespacesAndNewlines)
+    guard !result.legalName.isEmpty else { throw PilotError.invalidField("business name") }
+    result.displayEmail = (displayEmail ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+    if let email = result.displayEmail, !email.isEmpty,
+      email.range(of: #"^[^\s@]+@[^\s@]+\.[^\s@]+$"#, options: .regularExpression) == nil {
+      throw PilotError.invalidField("display email")
+    }
+    result.phone = (phone ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+    result.terms = (terms ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+    result.defaultTaxBps = vatStatus == "registered" ? try DocumentDisplay.taxRate(rate) : 0
+    return result
+  }
 }
 struct DocumentLineInput: Codable, Identifiable, Equatable {
   var id: UUID = UUID()

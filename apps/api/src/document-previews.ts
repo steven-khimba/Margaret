@@ -72,6 +72,7 @@ export async function templatePreview(
         workDescription:
           "Prepare the existing gate, repair the timber and apply two finishing coats.",
         notes:
+          seller.terms ||
           "Sample layout for your business. This is a preview, not an issued document.",
         photos: [],
         template,

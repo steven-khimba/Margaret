@@ -18,6 +18,9 @@ struct VoiceOffer: Encodable {
   let spokenEircode = true
   let codeCapture = true
   var commercialDocuments = false
+  let noteManagement = true
+  let endCall = true
+  var automaticDocumentDrafts = false
 }
 struct VoiceServiceFailure: Decodable, LocalizedError {
   let error: String
@@ -42,8 +45,9 @@ struct VoiceServiceFailure: Decodable, LocalizedError {
         "api/voice/sessions", "POST",
         VoiceOffer(
           operation: operation, sdp: sdp, context: context, excludeLearning: excludeLearning,
-          commercialDocuments: documents != nil)))
-    if let welcome = answer.welcome, welcome.isEmpty || welcome.count > 1024 || welcome.utf8.count > 4096 {
+          commercialDocuments: documents != nil, automaticDocumentDrafts: documents != nil)))
+    if let welcome = answer.welcome,
+      welcome.isEmpty || welcome.count > 1024 || welcome.utf8.count > 4096 {
       throw VoiceError.connection
     }
     return answer

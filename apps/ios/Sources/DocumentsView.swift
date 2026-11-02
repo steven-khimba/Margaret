@@ -92,7 +92,7 @@ struct DocumentsView: View {
     do {
       guard let profile = workspace.profile else { throw DocumentFailure.changed }
       var input = DocumentWrite(
-        context: try DocumentContext(job: job), profileVersion: profile.version)
+        context: try DocumentContext(job: job), profile: profile)
       input.billToAddress = job.site
       editor = DocumentEditorItem(job: job, input: input)
     } catch { workspace.error = error.localizedDescription }

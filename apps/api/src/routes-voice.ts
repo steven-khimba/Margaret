@@ -45,6 +45,9 @@ export function registerVoice(services: Services) {
         spokenEircode: z.boolean().default(false),
         codeCapture: z.boolean().default(false),
         commercialDocuments: z.boolean().default(false),
+        noteManagement: z.boolean().default(false),
+        endCall: z.boolean().default(false),
+        automaticDocumentDrafts: z.boolean().default(false),
         sdp: z.string().startsWith("v=0").max(100_000),
       })
       .strict()
@@ -60,6 +63,7 @@ export function registerVoice(services: Services) {
         scope,
         input.operation,
         input.excludeLearning,
+        config.env.RETAIN_VOICE_TRANSCRIPTS === "true",
       );
       const selected = await selectedContext(tx, principal, scope, "");
       if (input.commercialDocuments) {
@@ -81,6 +85,9 @@ export function registerVoice(services: Services) {
         input.spokenEircode,
         input.codeCapture,
         input.commercialDocuments,
+        input.endCall,
+        input.automaticDocumentDrafts,
+        input.noteManagement,
       ),
       201,
     );

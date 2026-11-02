@@ -40,6 +40,10 @@ Fresh private SQLite and PostgreSQL stores include customer identity and note co
 
 ## Voice
 
+The private production Worker enables `RETAIN_VOICE_TRANSCRIPTS=true`. New owner calls retain both caller and assistant text even while business learning is paused. Explicitly excluded calls and non-owner calls remain excluded from capture. This does not recover earlier calls whose transcripts were not captured or change their exclusion. Retained transcripts remain in the business's private SQLite Durable Object until explicitly deleted, and are available through authenticated conversation history and export. Raw audio is not retained.
+
+Retention is separate from extraction and model training. `ENABLE_LEARNING=false` keeps the production learning worker off; paused business learning creates no learning sources or extraction jobs. Resuming learning uses new sources only. This change does not submit a training dataset or enable provider recording. Future dataset preparation must preserve speaker roles, completion status, business/customer scope, exclusions and deletion requests.
+
 The private business Durable Object attaches a server-authenticated provider sideband before returning the SDP answer. Only provider transcript events enter learning. Caller and assistant fragments retain event identity and timing; reflected audio is discarded. The application cannot cryptographically identify who spoke into an owner's microphone; owners must review unexpected memories.
 
 Learning waits for a confirmed `session.closed` event. Missing attachment, broken coverage, oversized transcripts or uncertain finalisation leave the call incomplete and prevent activation. Changing customers requires a separate call. Existing bounded voice job preparation and explicit native confirmation are preserved.
@@ -52,6 +56,7 @@ Call cleanup and learning share an earliest-deadline scheduler. Call expiry and 
 - `ENABLE_LEARNING=true` enables extraction. Default activation is shadow mode: suggestions stay in review.
 - `LEARNING_MODE=automatic` permits eligible automatic activation after evaluation passes. Business opt-in remains required in both modes.
 - `ENABLE_LIVE=true` separately enables voice. None of these flags belongs on the public marketing Worker.
+- `RETAIN_VOICE_TRANSCRIPTS=true` retains new, non-excluded owner voice transcripts independently of business learning opt-in. It does not enable extraction or training.
 
 Do not enable automatic activation until the versioned evaluation set has zero customer leaks, zero consequential-rule auto-activations and at least 95% eligible-preference precision with the configured model. Local fixtures do not establish these model-quality measurements. Live provider access and physical iPhone voice/transcript checks remain separate acceptance evidence.
 

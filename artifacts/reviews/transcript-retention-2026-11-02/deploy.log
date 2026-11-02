@@ -1,0 +1,30 @@
+
+ ⛅️ wrangler 4.156.0 (update available 4.156.2)
+───────────────────────────────────────────────
+🌀 Building list of assets...
+✨ Read 4 files from the assets directory /private/tmp/margaret-transcripts-release/apps/web/dist
+🌀 Starting asset upload...
+No updated asset files to upload. Proceeding with deployment...
+Total Upload: 6089.47 KiB / gzip: 1585.08 KiB
+Worker Startup Time: 502 ms
+Your Worker has access to the following bindings:
+Binding                                                                        Resource                  
+env.WORKSPACES (BusinessWorkspace)                                             Durable Object            
+env.EMAIL (unrestricted)                                                       Send Email                
+env.AUTH_DB (margaret-auth)                                                    D1 Database               
+env.DIRECTORY_DB (margaret-directory)                                          D1 Database               
+env.ASSETS                                                                     Assets                    
+env.AUTH_EMAIL_FROM ("margaret@khimba.ai")                                     Environment Variable      
+env.WEB_ORIGIN ("https://margaret-api.stevenkearney.wo...")                    Environment Variable      
+env.PUBLIC_URL ("https://margaret-api.stevenkearney.wo...")                    Environment Variable      
+env.ENABLE_LIVE ("true")                                                       Environment Variable      
+env.RETAIN_VOICE_TRANSCRIPTS ("true")                                          Environment Variable      
+env.VOICE_MONTHLY_START_CAP ("100")                                            Environment Variable      
+env.ENABLE_ASSISTANT ("false")                                                 Environment Variable      
+env.ENABLE_LEARNING ("false")                                                  Environment Variable      
+env.LEARNING_MODE ("shadow")                                                   Environment Variable      
+
+Uploaded margaret-api (16.70 sec)
+Deployed margaret-api triggers (2.16 sec)
+  https://margaret-api.stevenkearney.workers.dev
+Current Version ID: b2289af7-9054-4a63-aa19-042296f73c3c
