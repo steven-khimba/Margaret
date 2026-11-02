@@ -6,11 +6,17 @@ Current candidate: **0.1.0 (22)**, bundle **ie.margaret.app**, Apple team **Q7B7
 
 On 1 November 2026, builds **2, 3, 4 and 5** were expired at the user’s request. Build 6 was the only verified active TestFlight build before this upload; it has not been expired by the build 7 release. Apple retains expired build records. Evidence: `artifacts/releases/testflight-older-builds-expired.jpg`; receipt: `artifacts/releases/testflight-older-builds-expired.json`.
 
-## Build 22 — release in progress
+## Build 22 — uploaded; internal-group assignment pending
 
 Build **0.1.0 (22)** keeps the job weather image at a stable size when Customer and address expands or collapses. Its warning badge follows the visible panel edge. [What to Test](release-notes/0.1.0-22.md).
 
 The pilot calling allowance is already **100 starts per business per UTC calendar month** on Worker **86daa021-fa3d-4376-8aa7-22afa1cfa76d**, with existing usage retained. Provider deadlines are released when requests finish, while timeout and unknown-outcome protections remain in place. [Live service receipt](../artifacts/releases/cloudflare-voice-allowance-live.json).
+
+Source **5cc02d0** is committed and pushed. All **213 repository tests, 65 guard assertions, 14 browser journeys, 195 local native tests and two local simulator interaction journeys** passed, along with native lint, zero audit vulnerabilities and the Worker dry run. [GitHub web/API and browser checks](https://github.com/steven-khimba/Margaret/actions/runs/41521694064) passed. Native visual fixtures cover both themes and accessibility text; 25 fresh interaction screenshots were reviewed. [Review](reviews/2026-11-02-build-22.md).
+
+The locally signed archive matched its **561-file source manifest** before upload. Apple accepted build **22** at **20:50:05 UTC on 2 November 2026**, with `EXPORT SUCCEEDED`; the upload log reports that the package is processing. **Do not upload build 22 again.** The known WebRTC dSYM warning remains. [Release receipt](../artifacts/releases/testflight-build-22.json).
+
+App Store Connect processing, saved testing notes and assignment to the existing **Margaret Internal** group remain unverified. Browser discovery and tab creation both report **“Local browser use is disabled in Work settings”**, and no App Store Connect/TestFlight plugin was found. Enable browser access to finish those portal steps. No testers or permissions were changed. Physical-device installation and a new authenticated production call remain unverified.
 
 ## Build 21 — distributed to Margaret Internal
 

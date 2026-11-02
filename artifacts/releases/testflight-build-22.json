@@ -1,0 +1,125 @@
+{
+  "version": "0.1.0",
+  "build": "22",
+  "bundleId": "ie.margaret.app",
+  "team": "Q7B779J9VA",
+  "archivePath": "apps/ios/.build/releases/Margaret-0.1.0-22.xcarchive",
+  "archiveVerified": true,
+  "embeddedServiceUrl": "https://margaret-api.stevenkearney.workers.dev",
+  "binarySha256": "55b8d0b73362c2bfb4eb9e9c13ad7e216cd95d16900758e17595d0b832bb073d",
+  "debugAuthOverrideExcluded": true,
+  "debugPermissionOverrideExcluded": true,
+  "nativeAppleEntitlement": true,
+  "cameraPurposePresent": true,
+  "microphonePurposePresent": true,
+  "privacyManifestPresent": true,
+  "nativeWebRTCIncluded": true,
+  "signedProfileName": "iOS Team Provisioning Profile: ie.margaret.app",
+  "sourceCommit": "5cc02d0b5b5759aba819cec7d8c20b7105ef6f21",
+  "sourceFiles": 561,
+  "sourceCodeMatchesCommit": true,
+  "sourceArchive": "apps/ios/.build/releases/Margaret-0.1.0-22-source.tar.gz",
+  "sourceArchiveSha256": "24f7f88bf0c69317e92072fc0cacaa7047e45a0f194560dcf2a50b3953e20a3a",
+  "sourceManifest": "artifacts/releases/testflight-build-22-source.json",
+  "appStoreId": "6829481757",
+  "physicalDeviceVerified": false,
+  "uploaded": true,
+  "betaNotes": "docs/release-notes/0.1.0-22.md",
+  "uploadLog": "/tmp/margaret-build22-upload.log",
+  "iosBuildPolicy": "Local builds, simulator tests, archive and signing only; no GitHub Actions or Xcode Cloud iOS builds",
+  "backendReceipt": "artifacts/releases/cloudflare-voice-allowance-live.json",
+  "review": "docs/reviews/2026-11-02-build-22.md",
+  "weatherSymbolCount": 83,
+  "checks": {
+    "check": {
+      "passed": true,
+      "repositoryTests": 213,
+      "testFiles": 47,
+      "guards": 65,
+      "log": "/tmp/margaret-build22-check.log"
+    },
+    "browser": {
+      "passed": true,
+      "journeys": 14,
+      "log": "/tmp/margaret-build22-e2e.log"
+    },
+    "nativeLint": {
+      "passed": true,
+      "log": "/tmp/margaret-build22-lint.log"
+    },
+    "audit": {
+      "passed": true,
+      "vulnerabilities": 0,
+      "log": "/tmp/margaret-build22-audit.log"
+    },
+    "workerDryRun": {
+      "passed": true,
+      "log": "/tmp/margaret-build22-dry-run.log"
+    },
+    "nativeUI": {
+      "passed": true,
+      "journeys": 2,
+      "local": true,
+      "resultBundle": "/tmp/margaret-build22-ui.xcresult",
+      "summary": "/tmp/margaret-build22-ui-summary.json"
+    },
+    "native": {
+      "passed": true,
+      "tests": 195,
+      "failures": 0,
+      "local": true,
+      "resultBundle": "/tmp/margaret-build22-native.xcresult"
+    }
+  },
+  "nativeReview": {
+    "lightDarkAndAccessibility": true,
+    "sheetsKeyboardDisabledAndErrorStates": true,
+    "reviewDirectory": "artifacts/reviews/build-22-2026-11-02",
+    "pixelMeasurements": "artifacts/reviews/build-22-2026-11-02/pixel-checks.json",
+    "maximumChannelDifferenceBetweenDisclosureStates": 1,
+    "focusedTests": 33,
+    "focusedResultBundle": "/tmp/margaret-panel-visual.xcresult",
+    "interactionResultBundle": "/tmp/margaret-panel-ui.xcresult",
+    "releaseInteractionScreenshotsReviewed": 25,
+    "releaseInteractionContactSheets": [
+      "artifacts/reviews/build-22-2026-11-02/release-interactions-1.jpg",
+      "artifacts/reviews/build-22-2026-11-02/release-interactions-2.jpg",
+      "artifacts/reviews/build-22-2026-11-02/release-interactions-3.jpg",
+      "artifacts/reviews/build-22-2026-11-02/release-interactions-4.jpg"
+    ],
+    "appearanceEvidence": "Both themes are verified by native visual fixtures; interaction captures render in light appearance at regular and maximum text sizes despite the latter test name."
+  },
+  "uploadAcceptedAtUTC": "2026-11-02T20:50:05.231Z",
+  "exportSucceeded": true,
+  "uploadWarning": "WebRTC.framework is missing dSYM UUID 4C4C44C9-5555-3144-A158-0FFC46D0DB1C; framework crash symbolication is limited.",
+  "processingVerified": false,
+  "testflightStatus": "Upload accepted; portal verification pending",
+  "testingNotesSaved": false,
+  "distributionVerified": false,
+  "targetInternalGroup": {
+    "id": "d9a82dd1-e6c1-42bb-8ac0-819f9fad1347",
+    "name": "Margaret Internal",
+    "assignmentVerified": false,
+    "newTestersAdded": false,
+    "permissionsChanged": false
+  },
+  "portalBlocker": "Computer-use browser discovery and tab creation report: Local browser use is disabled in Work settings. No App Store Connect/TestFlight plugin was found.",
+  "testflightUrl": "https://appstoreconnect.apple.com/teams/4ab1d8e0-03b2-4974-9e79-8ff2b317eab8/apps/6829481757/testflight/ios",
+  "doNotUploadBuildAgain": true,
+  "github": {
+    "url": "https://github.com/steven-khimba/Margaret/actions/runs/41521694064",
+    "conclusion": "success",
+    "jobs": [
+      {
+        "name": "web-and-api",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "browser",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  }
+}
