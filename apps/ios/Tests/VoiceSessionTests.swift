@@ -6,9 +6,30 @@ import XCTest
   var results: [VoiceToolOutput] = []
   var resultIDs: [String] = []
   func toolResult(callID: String, output: VoiceToolOutput) throws {
+    if failCapture { throw VoiceError.connection }
     results.append(output)
     resultIDs.append(callID)
   }
+  struct CaptureCommand {
+    let kind: CodeKind?
+    let captureID: String
+    let commandID: String
+  }
+  var captureCommands: [CaptureCommand] = []
+  var confirmations: [(CodeKind, String)] = []
+  var failCapture = false
+  func captureMode(_ kind: CodeKind?, captureID: String) throws -> String {
+    if failCapture { throw VoiceError.connection }
+    let command = UUID().uuidString
+    captureCommands.append(CaptureCommand(kind: kind, captureID: captureID, commandID: command))
+    return command
+  }
+  func confirmedReadback(kind: CodeKind, value: String) throws {
+    if failCapture { throw VoiceError.connection }
+    confirmations.append((kind, value))
+  }
+  var welcomes: [String] = []
+  func welcome(_ instruction: String) throws { welcomes.append(instruction) }
   var offers = 0
   var closed = false
   var muted = false
@@ -28,7 +49,7 @@ import XCTest
 }
 
 @MainActor final class VoiceSessionTests: XCTestCase {
-  private func api(available: Bool = true, failEnd: Bool = false) -> VoiceAPI {
+  private func api(available: Bool = true, failEnd: Bool = false, welcome: String? = nil) -> VoiceAPI {
     VoiceAPI { path, _, body in
       if path == "api/voice" { return try JSONEncoder().encode(VoiceAvailabilityFixture(available: available)) }
       if path.hasSuffix("/end") {
@@ -38,7 +59,7 @@ import XCTest
       let offer = try XCTUnwrap(body as? VoiceOffer)
       return try JSONEncoder().encode(AnswerFixture(
         operation: offer.operation, sdp: "v=0 fixture answer",
-        expiresAt: (Date().timeIntervalSince1970 + 600) * 1000))
+        expiresAt: (Date().timeIntervalSince1970 + 600) * 1000, welcome: welcome))
     }
   }
   private struct VoiceAvailabilityFixture: Encodable { let available: Bool }
@@ -46,8 +67,42 @@ import XCTest
     let operation: String
     let sdp: String
     let expiresAt: Double
+    var welcome: String?
   }
 
+  func testWelcomeIsSentOnceOnlyAfterProviderStartedAndDoesNotReplayWhenControlsChange() async {
+    let transport = VoiceFixtureTransport()
+    let call = VoiceSession(api: api(welcome: "Hey, how’s your morning going?"),
+      transport: transport, tone: VoiceFixtureTone())
+    await call.start()
+    XCTAssertTrue(transport.welcomes.isEmpty)
+    for _ in 0..<3 { transport.onEvent?(.connected) }
+    for _ in 0..<10 { await Task.yield() }
+    XCTAssertEqual(transport.welcomes, ["Hey, how’s your morning going?"])
+    call.toggleMute()
+    call.toggleSpeaker()
+    XCTAssertEqual(transport.welcomes.count, 1)
+    await call.end()
+    transport.onEvent?(.connected)
+    for _ in 0..<10 { await Task.yield() }
+    XCTAssertEqual(transport.welcomes.count, 1)
+  }
+  func testEndBeforeQueuedConnectionSuppressesWelcomeAndOversizedServerTextIsRejected() async {
+    let transport = VoiceFixtureTransport()
+    let call = VoiceSession(api: api(welcome: "Warm welcome"), transport: transport, tone: VoiceFixtureTone())
+    await call.start()
+    transport.onEvent?(.connected)
+    await call.end()
+    for _ in 0..<10 { await Task.yield() }
+    XCTAssertTrue(transport.welcomes.isEmpty)
+    let rejectedTransport = VoiceFixtureTransport()
+    let rejected = VoiceSession(api: api(welcome: String(repeating: "x", count: 1025)),
+      transport: rejectedTransport, tone: VoiceFixtureTone())
+    await rejected.start()
+    XCTAssertEqual(rejected.phase, .failed)
+    XCTAssertTrue(rejectedTransport.welcomes.isEmpty)
+    XCTAssertTrue(rejectedTransport.closed)
+  }
   func testUnavailableCallsDoNotOpenTheMicrophone() async {
     let transport = VoiceFixtureTransport()
     let call = VoiceSession(api: api(available: false), transport: transport, tone: VoiceFixtureTone())

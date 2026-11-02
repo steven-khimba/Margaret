@@ -18,6 +18,7 @@ struct CallView: View {
     contextLabel = nil
   }
 
+  private var hasReadback: Bool { call.codes.capture != nil || call.eircode.item != nil }
   private var active: Bool { call.phase == .connected }
   private var finished: Bool { call.phase == .ended || call.phase == .failed }
   private var status: String {
@@ -38,14 +39,19 @@ struct CallView: View {
       MargaretHeader(title: "Margaret.", wordmark: true)
       GeometryReader { space in
         MargaretPage {
-          VStack(spacing: 28) {
+          VStack(spacing: hasReadback ? 20 : 28) {
             Spacer(minLength: 0)
             VoiceOrb(
               phase: call.phase, muted: call.muted,
               visible: call.pendingJob == nil && !showPermissions, reduceMotion: reduceMotion
             )
             .frame(width: orbSize(in: space.size), height: orbSize(in: space.size))
-            callIdentity
+            if call.codes.capture != nil || call.codes.notice != nil {
+              CodeCaptureView(codes: call.codes)
+            } else if let item = call.eircode.item {
+              CallEircodeView(item: item).id(item.callID)
+            }
+            callStatus
             if let error = call.error ?? (call.pendingJob == nil ? call.jobError : nil) {
               MargaretFeedback(text: error)
             }
@@ -54,10 +60,7 @@ struct CallView: View {
                 .buttonStyle(MargaretButtonStyle(primary: false, outlined: true))
             }
             audioControls
-            if !finished && !typeSize.isAccessibilitySize {
-              Text("Ask Margaret to add a job.")
-                .font(.callout).foregroundStyle(MargaretTheme.muted)
-            }
+            if !finished { CodeCaptureMenu(codes: call.codes).disabled(!active) }
             Spacer(minLength: 0)
           }
           .frame(
@@ -65,21 +68,16 @@ struct CallView: View {
         }
       }
       MargaretBottomAction {
-        VStack(spacing: 16) {
-          if !finished {
-            Text("Calls end when you leave the app.")
-              .font(.footnote).foregroundStyle(MargaretTheme.muted)
-              .multilineTextAlignment(.center)
-          }
-          Button {
-            Task { if finished { dismiss() } else { await call.end() } }
-          } label: {
-            MargaretActionLabel(
-              title: finished ? "Done" : "End call", busy: call.phase == .ending,
-              activityLabel: "Ending call")
-          }
-          .disabled(call.phase == .ending)
+        Button {
+          Task { if finished { dismiss() } else { await call.end() } }
+        } label: {
+          MargaretActionLabel(
+            title: finished ? "Done" : "End call", busy: call.phase == .ending,
+            activityLabel: "Ending call")
         }
+        .buttonStyle(MargaretButtonStyle(
+          primary: !call.codes.awaitingConfirmation, outlined: call.codes.awaitingConfirmation))
+        .disabled(call.phase == .ending)
       }
     }
     .background(MargaretTheme.ground)
@@ -100,10 +98,11 @@ struct CallView: View {
     }
   }
   private func orbSize(in space: CGSize) -> CGFloat {
-    typeSize.isAccessibilitySize ? 120 : min(280, max(180, space.width * 0.66))
+    typeSize.isAccessibilitySize
+      ? 120 : min(hasReadback ? 180 : 280, max(180, space.width * 0.66))
   }
 
-  private var callIdentity: some View {
+  private var callStatus: some View {
     VStack(spacing: 12) {
       ZStack {
         ForEach(
@@ -116,8 +115,9 @@ struct CallView: View {
         Text(status).accessibilityIdentifier("call-status")
       }
       .font(.title2.weight(.semibold))
-      Text(contextLabel ?? "AI voice assistant")
-        .font(.callout).foregroundStyle(MargaretTheme.muted)
+      if let contextLabel {
+        Text(contextLabel).font(.callout).foregroundStyle(MargaretTheme.muted)
+      }
     }
     .multilineTextAlignment(.center)
   }

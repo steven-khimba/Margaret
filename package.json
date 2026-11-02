@@ -15,7 +15,7 @@
     "test:e2e": "playwright test",
     "db:migrate": "tsx scripts/migrate.ts",
     "contracts": "tsx scripts/openapi.ts",
-    "contracts:check": "tsx scripts/openapi.ts --check",
+    "contracts:check": "tsx scripts/openapi.ts --check && tsx scripts/native-address-presets.ts --check",
     "lint": "eslint apps packages scripts tests tooling *.ts *.mjs --max-warnings=0",
     "lint:fix": "npm run lint -- --fix",
     "format": "prettier --write .",

@@ -20,12 +20,17 @@ struct VoiceEircodeCheck: Sendable {
 /// Read-only format checking: no provider lookup, identity matching, memory write or job mutation.
 @MainActor final class VoiceEircodeCoordinator {
   private let transport: any VoiceTransport
+  private let display: CallEircodeState
   private var seen: Set<String> = []
   private var closed = false
-  init(transport: any VoiceTransport) { self.transport = transport }
+  init(transport: any VoiceTransport, display: CallEircodeState = CallEircodeState()) {
+    self.transport = transport
+    self.display = display
+  }
   func receive(_ call: VoiceEircodeCheck) {
     guard !closed, seen.insert(call.id).inserted else { return }
     let checked = seen.count <= 20 ? SpokenEircode.check(call.request.spokenCode) : nil
+    display.checked(call, code: checked, limited: seen.count > 20)
     let status =
       seen.count > 20
       ? "eircode_check_limit_enter_address_manually"
@@ -42,6 +47,7 @@ struct VoiceEircodeCheck: Sendable {
   }
   func close() {
     closed = true
+    display.close()
     seen.removeAll()
   }
 }

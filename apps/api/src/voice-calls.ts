@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { voiceWelcome } from "./voice-welcome";
 import { voiceSessionConfig } from "./voice-session-config";
 import { digest } from "./providers";
 import { fail } from "./http-error";
@@ -26,7 +27,12 @@ export interface VoiceStorage {
   write(value: State): Promise<void>;
   schedule(when: number): Promise<void>;
 }
-export type VoiceAnswer = { operation: string; sdp: string; expiresAt: number };
+export type VoiceAnswer = {
+  operation: string;
+  sdp: string;
+  expiresAt: number;
+  welcome: string;
+};
 export class VoiceCalls {
   private queue: Promise<void> = Promise.resolve();
   constructor(
@@ -85,6 +91,7 @@ export class VoiceCalls {
       operation: call.operation,
       sdp: call.answer,
       expiresAt: call.expires,
+      welcome: voiceWelcome(call.created),
     };
   }
   async create(
@@ -95,19 +102,28 @@ export class VoiceCalls {
     addressLookup = false,
     weatherLookup = false,
     spokenEircode = false,
+    codeCapture = false,
   ) {
     if (!this.available) {
       fail(503, "Calling Margaret is not set up yet.");
     }
     await this.expire(false);
     const hash = await digest(
-      spokenEircode
-        ? JSON.stringify({ sdp, addressLookup, weatherLookup, spokenEircode })
-        : weatherLookup
-          ? JSON.stringify({ sdp, addressLookup, weatherLookup })
-          : addressLookup
-            ? JSON.stringify({ sdp, addressLookup })
-            : sdp,
+      codeCapture
+        ? JSON.stringify({
+            sdp,
+            addressLookup,
+            weatherLookup,
+            spokenEircode,
+            codeCapture,
+          })
+        : spokenEircode
+          ? JSON.stringify({ sdp, addressLookup, weatherLookup, spokenEircode })
+          : weatherLookup
+            ? JSON.stringify({ sdp, addressLookup, weatherLookup })
+            : addressLookup
+              ? JSON.stringify({ sdp, addressLookup })
+              : sdp,
     );
     const reservation = await this.locked(async (state) => {
       const existing = state.calls.find((call) => call.operation === operation);
@@ -115,7 +131,7 @@ export class VoiceCalls {
         if (existing.user !== user || existing.hash !== hash) {
           fail(409, "Call reference already used.");
         }
-        return { cached: this.answer(existing) };
+        return { cached: this.answer(existing), created: existing.created };
       }
       if (state.calls.some((call) => call.stage !== "ended")) {
         fail(409, "A call is already open. End it before calling again.");
@@ -138,7 +154,7 @@ export class VoiceCalls {
       state.starts += 1;
       // Persist the reservation before the provider mutation. Ambiguous starts are never retried.
       await this.storage.schedule(created + duration);
-      return { cached: undefined };
+      return { cached: undefined, created };
     });
     if (reservation.cached) {
       return reservation.cached;
@@ -164,18 +180,28 @@ export class VoiceCalls {
                 addressLookup,
                 weatherLookup,
                 spokenEircode,
+                codeCapture,
+                voiceWelcome(reservation.created),
               ),
               client: {
                 data_channel: {
                   allowed_client_events: [
                     "session.close",
+                    "session.commentary.append",
                     "response.item.create",
                     "response.create",
+                    ...(codeCapture ? ["session.instructions.append"] : []),
                   ],
                   allowed_server_events: [
                     { type: "session.started" },
                     { type: "session.closed" },
                     { type: "error" },
+                    ...(codeCapture
+                      ? [
+                          { type: "session.input_transcript.delta" },
+                          { type: "session.instructions.appended" },
+                        ]
+                      : []),
                     {
                       type: "response.event",
                       response_event: "response.output_item.done",

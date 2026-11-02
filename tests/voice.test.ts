@@ -65,6 +65,7 @@ describe("Bounded native voice calls", () => {
           data_channel: {
             allowed_client_events: [
               "session.close",
+              "session.commentary.append",
               "response.item.create",
               "response.create",
             ],
@@ -295,6 +296,7 @@ describe("Bounded native voice calls", () => {
         addressLookup: true,
         weatherLookup: true,
         spokenEircode: true,
+        codeCapture: true,
         context: {
           jobId: job.id,
           customerId: job.customer_id,
@@ -310,6 +312,9 @@ describe("Bounded native voice calls", () => {
       );
       expect(String(provider.mock.calls[0]?.[1]?.body)).toContain(
         "get_weather",
+      );
+      expect(String(provider.mock.calls[0]?.[1]?.body)).toContain(
+        "show_readback",
       );
       expect(await response.text()).not.toContain("fixture-key");
       expect(

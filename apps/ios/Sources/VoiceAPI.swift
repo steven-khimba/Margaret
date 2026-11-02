@@ -5,6 +5,7 @@ struct VoiceAnswer: Decodable {
   let operation: String
   let sdp: String
   let expiresAt: Double
+  var welcome: String?
 }
 struct VoiceEnded: Decodable { let ended: Bool }
 struct VoiceOffer: Encodable {
@@ -15,6 +16,7 @@ struct VoiceOffer: Encodable {
   let addressLookup = true
   let weatherLookup = true
   let spokenEircode = true
+  let codeCapture = true
 }
 struct VoiceServiceFailure: Decodable, LocalizedError {
   let error: String
@@ -31,12 +33,16 @@ struct VoiceServiceFailure: Decodable, LocalizedError {
       .available
   }
   func connect(operation: String, sdp: String) async throws -> VoiceAnswer {
-    try await JSONDecoder().decode(
+    let answer = try await JSONDecoder().decode(
       VoiceAnswer.self,
       from: send(
         "api/voice/sessions", "POST",
         VoiceOffer(
           operation: operation, sdp: sdp, context: context, excludeLearning: excludeLearning)))
+    if let welcome = answer.welcome, welcome.isEmpty || welcome.count > 1024 || welcome.utf8.count > 4096 {
+      throw VoiceError.connection
+    }
+    return answer
   }
   func saveJob(_ proposal: VoiceJobProposal) async throws -> Job {
     try await JSONDecoder().decode(

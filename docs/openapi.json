@@ -1486,6 +1486,10 @@
                     "default": false,
                     "type": "boolean"
                   },
+                  "codeCapture": {
+                    "default": false,
+                    "type": "boolean"
+                  },
                   "sdp": {
                     "type": "string",
                     "maxLength": 100000,
@@ -1500,6 +1504,7 @@
                   "addressLookup",
                   "weatherLookup",
                   "spokenEircode",
+                  "codeCapture",
                   "sdp"
                 ],
                 "additionalProperties": false

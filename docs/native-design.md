@@ -55,7 +55,7 @@ Add note opens a large editor sheet labelled with the job and customer. Close ke
 
 ## Call orb
 
-The call screen centres an original Canvas sphere of flowing filaments above the real connection status. Confirmed, unmuted calls use the existing confirmation accent; calling, muted and finished states are neutral. Outlined Mute and Speaker controls remain separate from the primary End call/Done action. Job/customer context stays visible below status, and the app-exit call policy sits beside the bottom action.
+The call screen centres an original Canvas sphere of flowing filaments above the real connection status. Confirmed, unmuted calls use the existing confirmation accent; calling, muted and finished states are neutral. Outlined Mute and Speaker controls remain separate from the primary End call/Done action. Job/customer context stays visible below status when selected. Generic assistant and task hints and the app-exit sentence are absent from the call screen; the orb, real connection status and audio controls carry the interaction. Margaret opens with one short, warm, time-appropriate question, then listens.
 
 The orb visualises connection state, rather than measured speech volume. Its TimelineView requests no more than 30 frames per second and pauses for Reduce Motion, muted/finished calls, inactive scenes and covering sheets. It uses existing theme roles with geometric strokes and flat page/control surfaces. Frame-comparison checks verify motion and freeze behaviour; simulator renders include light/dark, accessibility text, denied permission and review sheets.
 

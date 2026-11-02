@@ -17,13 +17,18 @@ struct VoiceAddressLookup: Sendable {
 @MainActor final class VoiceAddressCoordinator {
   private let resolver: EircodeLookup
   private let transport: any VoiceTransport
+  private let display: CallEircodeState
   private var task: Task<Void, Never>?
   private var seen: Set<String> = []
   private var closed = false
   private var attempts = 0
-  init(transport: any VoiceTransport, resolver: EircodeLookup = EircodeLookup()) {
+  init(
+    transport: any VoiceTransport, resolver: EircodeLookup = EircodeLookup(),
+    display: CallEircodeState = CallEircodeState()
+  ) {
     self.transport = transport
     self.resolver = resolver
+    self.display = display
   }
   func receive(_ lookup: VoiceAddressLookup) {
     guard !closed, seen.insert(lookup.id).inserted else { return }
@@ -32,18 +37,22 @@ struct VoiceAddressLookup: Sendable {
       return
     }
     guard attempts < 6 else {
+      display.lookingUp(lookup, limited: true)
       reply(lookup, status: "lookup_limit_enter_address_manually")
       return
     }
     attempts += 1
+    display.lookingUp(lookup)
     task = Task {
       defer { task = nil }
       do {
         let match = try await resolver.resolve(lookup.request.eircode)
         guard !closed, !Task.isCancelled else { return }
+        display.finished(lookup, match: match)
         reply(lookup, status: "address_found_confirm_with_caller", match: match)
       } catch is CancellationError {} catch {
         guard !closed, !Task.isCancelled else { return }
+        display.finished(lookup, match: nil)
         let status =
           (error as? AddressLookupError) == .invalidCode
           ? "invalid_eircode_ask_caller_to_repeat" : "no_address_found_ask_for_full_address"
@@ -53,6 +62,7 @@ struct VoiceAddressLookup: Sendable {
   }
   func close() {
     closed = true
+    display.close()
     task?.cancel()
     task = nil
     seen.removeAll()

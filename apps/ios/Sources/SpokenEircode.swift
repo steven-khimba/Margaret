@@ -4,8 +4,9 @@ struct CheckedEircode: Sendable, Equatable {
   let eircode: String
   var readBack: String {
     let characters = eircode.filter { !$0.isWhitespace }.map { String($0) }
-    return characters.prefix(3).map(Self.spelling).joined(separator: ", ") + "; "
-      + characters.suffix(4).map(Self.spelling).joined(separator: ", ")
+    let start = characters.prefix(3).map(Self.spelling).joined(separator: ", ")
+    let end = characters.dropFirst(3).map(Self.spelling).joined(separator: ", ")
+    return end.isEmpty ? start : start + "; " + end
   }
   private static func spelling(_ character: String) -> String {
     let digits = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"]
@@ -27,12 +28,6 @@ enum SpokenEircode {
     let count: Int
   }
   private enum Explanation { case absent, end(Int), conflicting }
-  private static let digits: [String: String] = [
-    "zero": "0", "nought": "0", "naught": "0", "oh": "0", "o": "0",
-    "one": "1", "won": "1", "two": "2", "to": "2", "too": "2", "three": "3", "tree": "3",
-    "four": "4", "for": "4", "fore": "4", "five": "5", "fife": "5", "six": "6", "seven": "7",
-    "eight": "8", "ate": "8", "nine": "9", "niner": "9"
-  ]
   private static let letterNames: [String: String] = [
     "ay": "A", "bee": "B", "be": "B", "see": "C", "sea": "C", "cee": "C", "dee": "D",
     "ee": "E", "ef": "F", "eff": "F", "gee": "G", "aitch": "H", "haitch": "H", "eye": "I",
@@ -64,6 +59,37 @@ enum SpokenEircode {
       return nil
     }
     return CheckedEircode(eircode: code)
+  }
+
+  static func prefix(_ raw: String) -> String? {
+    guard raw.count <= 160, raw.utf8.count <= 320 else { return nil }
+    let literal = (check(raw)?.eircode ?? raw).uppercased()
+      .filter { !$0.isWhitespace }.replacingOccurrences(of: "O", with: "0")
+    if validPrefix(literal) { return literal }
+    let tokens = raw.lowercased().components(
+      separatedBy:
+        CharacterSet.whitespacesAndNewlines.union(CharacterSet(charactersIn: "-,.;:/–—"))
+    )
+    .filter { !$0.isEmpty }
+    guard tokens.count <= 64, let result = characters(tokens), validPrefix(result) else {
+      return nil
+    }
+    return result
+  }
+  private static func validPrefix(_ value: String) -> Bool {
+    guard !value.isEmpty, value.count <= 7 else { return false }
+    let letters = "ACDEFHKNPRTVWXY"
+    for (index, character) in value.enumerated() {
+      let digit = "0123456789".contains(character)
+      switch index {
+      case 0: if !letters.contains(character) { return false }
+      case 1: if !digit { return false }
+      case 2: if !digit && !(value.hasPrefix("D6W") && character == "W") { return false }
+      default: if !digit && !letters.contains(character) { return false }
+      }
+    }
+    return !value.hasPrefix("D") || value.count < 3
+      || IrishAddressPresets.dublinDistricts.contains(String(value.prefix(3)))
   }
 
   private static func characters(_ tokens: [String]) -> String? {
@@ -101,7 +127,7 @@ enum SpokenEircode {
       tokens[index + 1] == "ray" {
       return Part(value: "X", count: 2)
     }
-    if let value = digits[token] ?? letterNames[token] ?? phonetics[token] {
+    if let value = SpokenDigits.values[token] ?? letterNames[token] ?? phonetics[token] {
       return Part(value: value, count: 1)
     }
     if token.range(of: "^o+h+$", options: .regularExpression) != nil {

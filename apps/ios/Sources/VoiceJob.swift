@@ -42,8 +42,12 @@ struct VoiceToolOutput: Encodable {
   var address: String?
   var weather: WeatherReport?
   var readBack: String?
+  var kind: CodeKind?
+  var value: String?
+  var captureID: String?
   enum CodingKeys: String, CodingKey {
-    case status, customer, eircode, address, weather
+    case status, customer, eircode, address, weather, kind, value
+    case captureID = "capture_id"
     case readBack = "read_back"
     case jobID = "job_id"
   }
@@ -66,6 +70,18 @@ struct VoiceToolResultItem: Encodable {
 struct VoiceWireEvent: Decodable, Sendable {
   let type: String
   let event: VoiceWireNested?
+  var eventID: String?
+  var clientEventID: String?
+  var delta: String?
+  var startMs: Int?
+  var endMs: Int?
+  enum CodingKeys: String, CodingKey {
+    case type, event, delta
+    case eventID = "event_id"
+    case clientEventID = "client_event_id"
+    case startMs = "start_ms"
+    case endMs = "end_ms"
+  }
   var proposal: VoiceJobProposal? {
     guard type == "response.event", event?.type == "response.output_item.done",
       let item = event?.item, item.type == "function_call", item.name == "prepare_job",

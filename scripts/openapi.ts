@@ -191,6 +191,7 @@ route(
         addressLookup: z.boolean().default(false),
         weatherLookup: z.boolean().default(false),
         spokenEircode: z.boolean().default(false),
+        codeCapture: z.boolean().default(false),
         sdp: z.string().startsWith("v=0").max(100000),
       })
       .strict(),

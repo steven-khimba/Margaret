@@ -8,16 +8,22 @@ enum VoiceEvent: Sendable {
   case address(VoiceAddressLookup)
   case weather(VoiceWeatherCall)
   case eircodeCheck(VoiceEircodeCheck)
+  case inputFragment(VoiceInputFragment)
+  case captureBoundary(VoiceCaptureBoundary)
+  case capture(VoiceCaptureCall)
 }
 
 @MainActor protocol VoiceTransport: AnyObject {
   var onEvent: ((VoiceEvent) -> Void)? { get set }
   func offer() async throws -> String
+  func welcome(_ instruction: String) throws
   func accept(_ sdp: String) async throws
   func mute(_ muted: Bool)
   func speaker(_ enabled: Bool) throws
   func close()
   func toolResult(callID: String, output: VoiceToolOutput) throws
+  func captureMode(_ kind: CodeKind?, captureID: String) throws -> String
+  func confirmedReadback(kind: CodeKind, value: String) throws
 }
 
 @MainActor final class NativeVoiceTransport: NSObject, VoiceTransport {
@@ -123,6 +129,15 @@ enum VoiceEvent: Sendable {
         RTCDataBuffer(data: Data("{\"type\":\"response.create\"}".utf8), isBinary: false))
     else { throw VoiceError.connection }
   }
+  func sendCaptureEvent(_ data: Data, resume: Bool = false) throws {
+    guard let channel, channel.sendData(RTCDataBuffer(data: data, isBinary: false)) else {
+      throw VoiceError.connection
+    }
+    if resume && !channel.sendData(
+      RTCDataBuffer(data: Data("{\"type\":\"response.create\"}".utf8), isBinary: false)) {
+      throw VoiceError.connection
+    }
+  }
   func close() {
     generation += 1
     microphone?.isEnabled = false
@@ -183,9 +198,13 @@ extension NativeVoiceTransport: RTCPeerConnectionDelegate, RTCDataChannelDelegat
     case "session.closed": value = .closed
     case "error": value = .failed
     default:
-      value =
+      let business: VoiceEvent? =
         event.proposal.map { .job($0) } ?? event.addressLookup.map { .address($0) }
         ?? event.weatherCall.map { .weather($0) } ?? event.eircodeCheck.map { .eircodeCheck($0) }
+      let capture: VoiceEvent? = event.captureCall.map { .capture($0) }
+        ?? event.inputFragment.map { .inputFragment($0) }
+        ?? event.captureBoundary.map { .captureBoundary($0) }
+      value = business ?? capture
     }
     if let value { Task { @MainActor [weak self] in self?.onEvent?(value) } }
   }

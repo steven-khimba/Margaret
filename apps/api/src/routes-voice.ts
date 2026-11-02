@@ -42,6 +42,7 @@ export function registerVoice(services: Services) {
         addressLookup: z.boolean().default(false),
         weatherLookup: z.boolean().default(false),
         spokenEircode: z.boolean().default(false),
+        codeCapture: z.boolean().default(false),
         sdp: z.string().startsWith("v=0").max(100_000),
       })
       .strict()
@@ -70,6 +71,7 @@ export function registerVoice(services: Services) {
         input.addressLookup,
         input.weatherLookup,
         input.spokenEircode,
+        input.codeCapture,
       ),
       201,
     );

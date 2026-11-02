@@ -9,6 +9,8 @@ import Observation
   private(set) var error: String?
   private(set) var needsMicrophone = false
   let jobs: VoiceJobCoordinator
+  let eircode: CallEircodeState
+  let codes: VoiceCaptureCoordinator
   private let addresses: VoiceAddressCoordinator
   private let forecasts: VoiceWeatherCoordinator
   private let eircodes: VoiceEircodeCoordinator
@@ -25,6 +27,8 @@ import Observation
   private var started = false
   private var cancelled = false
   private var ringing = false
+  private var welcome: String?
+  private var welcomed = false
   private var deadline: Task<Void, Never>?
 
   init(
@@ -32,9 +36,13 @@ import Observation
     tone: any CallTone = NativeCallTone(), addressLookup: EircodeLookup = EircodeLookup(),
     weatherLookup: WeatherLookup? = nil
   ) {
+    let display = CallEircodeState()
+    eircode = display
+    codes = VoiceCaptureCoordinator(transport: transport, display: display)
     jobs = VoiceJobCoordinator(api: api, transport: transport)
-    eircodes = VoiceEircodeCoordinator(transport: transport)
-    addresses = VoiceAddressCoordinator(transport: transport, resolver: addressLookup)
+    eircodes = VoiceEircodeCoordinator(transport: transport, display: display)
+    addresses = VoiceAddressCoordinator(
+      transport: transport, resolver: addressLookup, display: display)
     forecasts = VoiceWeatherCoordinator(
       transport: transport,
       lookup: weatherLookup ?? WeatherLookup(fetch: { try await api.weather($0) }))
@@ -60,6 +68,7 @@ import Observation
       try checkActive()
       await stopRinging()
       try checkActive()
+      welcome = answer.welcome
       try await transport.accept(answer.sdp)
       try checkActive()
       let remaining = min(600, max(0, answer.expiresAt / 1000 - Date().timeIntervalSince1970))
@@ -94,39 +103,63 @@ import Observation
   private func receive(_ event: VoiceEvent) {
     guard !cancelled else { return }
     switch event {
+    case .capture, .inputFragment, .captureBoundary: receiveCapture(event)
     case .job(let proposal): jobs.receive(proposal)
     case .address(let lookup): addresses.receive(lookup)
     case .weather(let call): forecasts.receive(call)
     case .eircodeCheck(let call): eircodes.receive(call)
-    case .connected:
-      Task {
-        await stopRinging()
-        if !cancelled { phase = .connected }
-      }
-    case .closed:
-      cancelled = true
-      addresses.close()
-      forecasts.close()
-      eircodes.close()
-      transport.close()
-      deadline?.cancel()
-      phase = .ended
-      Task {
-        await stopRinging()
-        await finishRemote()
-      }
+    case .connected: connected()
+    case .closed: remoteClosed()
     case .failed:
       error = VoiceError.connection.localizedDescription
       Task { await end(failed: true) }
+    }
+  }
+  private func connected() {
+    Task {
+      await stopRinging()
+      guard !cancelled else { return }
+      phase = .connected
+      guard !welcomed, let welcome else { return }
+      welcomed = true
+      do { try transport.welcome(welcome) } catch {
+        self.error = VoiceError.connection.localizedDescription
+        await end(failed: true)
+      }
+    }
+  }
+  private func receiveCapture(_ event: VoiceEvent) {
+    switch event {
+    case .capture(let call): codes.receive(call)
+    case .inputFragment(let fragment): codes.receive(fragment)
+    case .captureBoundary(let boundary): codes.receive(boundary)
+    default: break
+    }
+  }
+  private func remoteClosed() {
+    cancelled = true
+    welcome = nil
+    addresses.close()
+    forecasts.close()
+    eircodes.close()
+    codes.close()
+    transport.close()
+    deadline?.cancel()
+    phase = .ended
+    Task {
+      await stopRinging()
+      await finishRemote()
     }
   }
   func end(failed: Bool = false) async {
     guard phase != .ending && phase != .ended && phase != .failed else { return }
     cancelled = true
     phase = .ending
+    welcome = nil
     addresses.close()
     forecasts.close()
     eircodes.close()
+    codes.close()
     deadline?.cancel()
     transport.close()
     await stopRinging()
