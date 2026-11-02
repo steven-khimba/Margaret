@@ -5,10 +5,14 @@ struct VoiceJobDetails: Codable, Sendable, Equatable {
   let title: String
   let site: String
   let trade: String
+  var scheduledAt: String?
+  var timeZone: String?
   var valid: Bool {
     !customer.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && customer.count <= 160
       && !title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && title.count <= 200
       && site.count <= 500
+      && (scheduledAt.map { JobDate.parse($0) != nil && timeZone != nil } ?? true)
+      && (timeZone.map { TimeZone(identifier: $0) != nil } ?? true)
       && ["painting", "plumbing", "tree_garden", "unspecified"].contains(trade)
   }
   var tradeLabel: String {
@@ -33,8 +37,14 @@ struct VoiceJobSubmission: Encodable {
 struct VoiceToolOutput: Encodable {
   let status: String
   var jobID: String?
+  var customer: String?
+  var eircode: String?
+  var address: String?
+  var weather: WeatherReport?
+  var readBack: String?
   enum CodingKeys: String, CodingKey {
-    case status
+    case status, customer, eircode, address, weather
+    case readBack = "read_back"
     case jobID = "job_id"
   }
 }

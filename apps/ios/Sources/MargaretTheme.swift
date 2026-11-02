@@ -74,12 +74,17 @@ struct JobStatus: View {
 
 struct JobRow: View {
   let job: Job
+  var weather: JobWeatherStore?
   var body: some View {
     HStack(alignment: .center, spacing: 16) {
       VStack(alignment: .leading, spacing: 6) {
         Text(job.title).font(.headline).foregroundStyle(MargaretTheme.ink)
         Text(job.customer).font(.subheadline).foregroundStyle(MargaretTheme.muted)
         JobStatus(status: job.status)
+        if let planned = job.plannedDate {
+          Text(JobDate.label(planned, zone: job.zone)).font(.footnote).foregroundStyle(MargaretTheme.muted)
+        }
+        if let weather { JobWeatherView(job: job, store: weather, compact: true) }
       }
       .frame(maxWidth: .infinity, alignment: .leading)
       Image(systemName: "chevron.right")

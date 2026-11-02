@@ -16,7 +16,7 @@ Public quote tokens and Gmail OAuth state include a business UUID prefix for rou
 
 ## Schema lifecycle
 
-`packages/db/directory-migrations` contains forward D1 migrations. `packages/db/src/cloudflare-schema.ts` initializes private workspace schema version 1 atomically on the first authenticated request. Existing identity rows are checked against the selected business. The learning migrations then advance the workspace to version 3, including a forward step for both previously shipped version-2 schemas. Future workspace schema changes must introduce an explicit versioned migration before serving requests; do not silently edit the v1 schema and assume existing objects were upgraded.
+`packages/db/directory-migrations` contains forward D1 migrations. `packages/db/src/cloudflare-schema.ts` initializes private workspace schema version 1 atomically on the first authenticated request. Existing identity rows are checked against the selected business. The learning migrations advance the workspace to version 3, including a forward step for both previously shipped version-2 schemas. The job schedule migration then advances it to version 4, adding nullable `scheduled_at` and a `time_zone` default of `Europe/Dublin` without changing existing jobs or customer bindings. Future workspace schema changes must introduce an explicit versioned migration before serving requests; do not silently edit the v1 schema and assume existing objects were upgraded.
 
 No production business data existed in the previously unconfigured PostgreSQL connection. There is no customer-data transfer from Neon. Local pilot data is not silently uploaded.
 
@@ -30,3 +30,7 @@ Cloudflare's production code uses the EU jurisdiction selector. Live deployment 
 
 - [Durable Object data location](https://developers.cloudflare.com/durable-objects/reference/data-location/)
 - [SQLite storage transactions](https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/)
+
+## Weather area cache
+
+Forecasts and provider-attempt reservations use a bounded `weather:` key space inside each existing private business object. Nearby jobs share 0.05-degree area cells (approximately 5 km north/south). Successful forecasts are cached for at least one hour, or the provider's longer expiry, with an 18-hour source-age ceiling. An atomic reservation permits at most one provider attempt per area per hour, including after failures or object eviction. Capacity pressure rejects a new area rather than evicting a recent reservation. These records contain only rounded public coordinates, forecast data and timestamps; no job, customer, address or memory content is included. No separate database or public API is introduced.

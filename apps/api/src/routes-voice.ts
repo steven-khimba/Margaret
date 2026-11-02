@@ -39,6 +39,9 @@ export function registerVoice(services: Services) {
         operation: z.uuid(),
         context: boundLearningContext.default({}),
         excludeLearning: z.boolean().default(false),
+        addressLookup: z.boolean().default(false),
+        weatherLookup: z.boolean().default(false),
+        spokenEircode: z.boolean().default(false),
         sdp: z.string().startsWith("v=0").max(100_000),
       })
       .strict()
@@ -64,6 +67,9 @@ export function registerVoice(services: Services) {
         input.operation,
         input.sdp,
         context,
+        input.addressLookup,
+        input.weatherLookup,
+        input.spokenEircode,
       ),
       201,
     );

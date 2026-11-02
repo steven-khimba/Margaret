@@ -4,7 +4,11 @@ import XCTest
 @MainActor final class VoiceFixtureTransport: VoiceTransport {
   var onEvent: ((VoiceEvent) -> Void)?
   var results: [VoiceToolOutput] = []
-  func toolResult(callID: String, output: VoiceToolOutput) throws { results.append(output) }
+  var resultIDs: [String] = []
+  func toolResult(callID: String, output: VoiceToolOutput) throws {
+    results.append(output)
+    resultIDs.append(callID)
+  }
   var offers = 0
   var closed = false
   var muted = false

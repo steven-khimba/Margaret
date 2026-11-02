@@ -23,7 +23,8 @@ import XCTest
     let transport = VoiceFixtureTransport()
     let call = VoiceSession(api: api, transport: transport, tone: VoiceFixtureTone())
     let proposal = VoiceJobProposal(id: "visual-fixture", details: VoiceJobDetails(
-      customer: "Test Customer", title: "Paint the garden gate", site: "Test Cottage", trade: "painting"))
+      customer: "Test Customer", title: "Paint the garden gate", site: "Test Cottage", trade: "painting",
+      scheduledAt: "2026-11-05T09:00:00Z", timeZone: "Europe/Dublin"))
     await call.start()
     transport.onEvent?(.connected)
     let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.first as? UIWindowScene)

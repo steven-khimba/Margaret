@@ -97,3 +97,9 @@ UPDATE memories SET status='review',source='legacy_review',version=version+1 WHE
 UPDATE schema_version SET version=3;
 `;
 }
+
+export function scheduleMigration(): string {
+  return `ALTER TABLE jobs ADD COLUMN scheduled_at text;
+ALTER TABLE jobs ADD COLUMN time_zone text NOT NULL DEFAULT 'Europe/Dublin';
+UPDATE schema_version SET version=4;`;
+}

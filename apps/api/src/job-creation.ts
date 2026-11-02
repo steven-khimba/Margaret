@@ -31,7 +31,7 @@ export async function insertJob(
     );
   }
   const { rows } = await tx.query(
-    "INSERT INTO jobs(id,business_id,customer,email,title,site,trade,customer_id) VALUES($1,$2,$3,$4,$5,$6,$7,$8) RETURNING *",
+    "INSERT INTO jobs(id,business_id,customer,email,title,site,trade,customer_id,scheduled_at,time_zone) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) RETURNING *",
     [
       jobId,
       p.businessId,
@@ -41,6 +41,8 @@ export async function insertJob(
       input.site,
       input.trade,
       customerId,
+      input.scheduledAt ? new Date(input.scheduledAt).toISOString() : null,
+      input.timeZone ?? "Europe/Dublin",
     ],
   );
   const job = jobRecord.passthrough().parse(rows[0]);

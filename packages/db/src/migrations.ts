@@ -8,4 +8,5 @@ export const migrationNames = [
   "0007_connection_generation.sql",
   "0008_learning.sql",
   "0009_note_context.sql",
+  "0010_job_schedule.sql",
 ] as const;

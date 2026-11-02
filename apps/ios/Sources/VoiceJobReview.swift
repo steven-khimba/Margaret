@@ -10,8 +10,16 @@ struct VoiceJobReview: View {
         Text("Check what Margaret heard before saving.").foregroundStyle(MargaretTheme.muted)
         MargaretField(title: "Customer") { Text(proposal.details.customer) }
         MargaretField(title: "Job") { Text(proposal.details.title) }
-        MargaretField(title: "Site") {
+        MargaretField(title: "Full address") {
           Text(proposal.details.site.isEmpty ? "Not specified" : proposal.details.site)
+        }
+        if let date = JobDate.parse(proposal.details.scheduledAt) {
+          MargaretField(title: "Planned time") {
+            VStack(alignment: .leading, spacing: 8) {
+              Text(JobDate.label(date, zone: proposal.details.timeZone ?? "Europe/Dublin"))
+              Text("Internal plan only").font(.footnote).foregroundStyle(MargaretTheme.muted)
+            }
+          }
         }
         MargaretField(title: "Trade") { Text(proposal.details.tradeLabel) }
         if let error = call.jobError { MargaretFeedback(text: error) }

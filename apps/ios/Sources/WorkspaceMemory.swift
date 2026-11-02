@@ -6,7 +6,8 @@ struct EnquiryDraft: Codable, Equatable {
   var customer = ""
   var title = ""
   var site = ""
-  var isEmpty: Bool { customer.isEmpty && title.isEmpty && site.isEmpty }
+  var scheduledAt: String?
+  var isEmpty: Bool { customer.isEmpty && title.isEmpty && site.isEmpty && scheduledAt == nil }
 }
 
 struct NoteDraftContext: Codable, Equatable {

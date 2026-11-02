@@ -73,13 +73,15 @@ import XCTest
     title.typeText("Garden quote")
     reveal(app.buttons["Save job"], in: app)
     app.buttons["Save job"].tap()
-    let call = app.buttons["Call about this job"]
+    let call = app.buttons["call-about-job"]
     XCTAssertTrue(call.waitForExistence(timeout: 10))
+    openNoteEditor(app)
     let note = app.textViews["Site note"]
     reveal(note, in: app)
     note.tap()
     note.typeText("This customer’s unfinished quote note")
     capture(app, name: "Job note keyboard before direct call")
+    app.buttons["Close"].tap()
     reveal(call, in: app)
     try await callingFixture("hold-next-voice")
     let base = testBase
@@ -97,8 +99,10 @@ import XCTest
     XCTAssertTrue(app.staticTexts["Call ended"].waitForExistence(timeout: 5))
     try await callingFixture("release-voice")
     app.buttons["Done"].tap()
+    openNoteEditor(app)
     XCTAssertEqual(note.value as? String, "This customer’s unfinished quote note")
     capture(app, name: "Job note preserved after direct call")
+    app.buttons["Close"].tap()
     app.buttons["Back"].tap()
     app.buttons["Account"].tap()
     app.buttons["Camera and microphone"].tap()

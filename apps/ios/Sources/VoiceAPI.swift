@@ -12,6 +12,9 @@ struct VoiceOffer: Encodable {
   let sdp: String
   var context = LearningSelection()
   var excludeLearning = false
+  let addressLookup = true
+  let weatherLookup = true
+  let spokenEircode = true
 }
 struct VoiceServiceFailure: Decodable, LocalizedError {
   let error: String
@@ -41,6 +44,9 @@ struct VoiceServiceFailure: Decodable, LocalizedError {
       from: send(
         "api/voice/jobs", "POST",
         VoiceJobSubmission(operation: proposal.operation, job: proposal.details)))
+  }
+  func weather(_ query: ForecastQuery) async throws -> JobForecast {
+    try await JSONDecoder().decode(JobForecast.self, from: send("api/weather", "POST", query))
   }
   func end(operation: String) async throws -> Bool {
     try await JSONDecoder().decode(

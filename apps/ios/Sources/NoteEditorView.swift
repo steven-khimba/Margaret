@@ -1,0 +1,159 @@
+import SwiftUI
+
+struct NoteEditorView: View {
+  let store: MargaretStore
+  let job: Job
+  @Binding var excludeLearning: Bool
+  let onSaved: () -> Void
+  @State private var error: String?
+  @State private var saving = false
+  @State private var clearedDraft: SavedNoteDraft?
+  @State private var saveCount = 0
+  @FocusState private var editingNote: Bool
+  @Environment(\.dismiss) private var dismiss
+
+  private var currentJob: Job { store.jobs.first { $0.id == job.id } ?? job }
+  private var draftWarning: String? {
+    guard !(store.memory.notes[job.id] ?? "").isEmpty else { return nil }
+    guard let context = store.memory.noteContext(jobID: job.id) else {
+      return NoteDraftError.unbound.localizedDescription
+    }
+    if context.customerId != currentJob.customerID
+      || context.contextVersion != currentJob.contextVersion {
+      return NoteDraftError.customerChanged.localizedDescription
+    }
+    return nil
+  }
+  private var draft: Binding<String> {
+    Binding(
+      get: { store.memory.notes[job.id] ?? "" },
+      set: {
+        store.memory.updateNote(job: currentJob, text: $0)
+        clearedDraft = nil
+      })
+  }
+
+  var body: some View {
+    VStack(spacing: 0) {
+      MargaretHeader(title: "Add a note", close: { dismiss() })
+      ScrollViewReader { scroll in
+        MargaretPage(
+          keyboardActive: editingNote, dismissKeyboard: { editingNote = false },
+          content: {
+            VStack(alignment: .leading, spacing: 8) {
+              Text(currentJob.title).font(.headline)
+              Text("For \(currentJob.customer)").foregroundStyle(MargaretTheme.muted)
+            }
+            MargaretSection(title: "Note") {
+              ZStack(alignment: .topLeading) {
+                if draft.wrappedValue.isEmpty {
+                  Text("Anything to remember about this job?")
+                    .foregroundStyle(MargaretTheme.muted)
+                    .padding(.top, 8).padding(.leading, 5)
+                    .allowsHitTesting(false).accessibilityHidden(true)
+                }
+                TextEditor(text: draft)
+                  .scrollContentBackground(.hidden)
+                  .frame(minHeight: 160)
+                  .accessibilityLabel("Site note")
+                  .focused($editingNote)
+                  .disabled(saving)
+              }
+              .padding(12)
+              .background(
+                MargaretTheme.surface,
+                in: RoundedRectangle(cornerRadius: MargaretTheme.fieldRadius))
+            }
+            if let draftWarning { MargaretFeedback(text: draftWarning) }
+            draftActions
+            DisclosureGroup {
+              VStack(alignment: .leading, spacing: 12) {
+                Toggle(
+                  "Use for future suggestions",
+                  isOn: Binding(
+                    get: { !excludeLearning }, set: { excludeLearning = !$0 })
+                )
+                .tint(MargaretTheme.ink)
+                Text("Used only if learning is enabled for this business.")
+                  .font(.callout).foregroundStyle(MargaretTheme.muted)
+              }
+              .padding(.top, 12)
+              .disabled(saving)
+            } label: {
+              Text("Note options").frame(minHeight: 44)
+            }
+            .tint(MargaretTheme.ink)
+            if let error {
+              VStack(alignment: .leading, spacing: 16) {
+                MargaretFeedback(text: error)
+                Button("Check saved notes") { dismiss() }
+                  .buttonStyle(MargaretButtonStyle(primary: false, outlined: true))
+                  .disabled(saving)
+              }
+              .id("note-save-error")
+            }
+            if let warning = store.memory.storageWarning { MargaretFeedback(text: warning) }
+          }
+        )
+        .onChange(of: error) { _, message in
+          if message != nil {
+            editingNote = false
+            scroll.scrollTo("note-save-error", anchor: .bottom)
+          }
+        }
+      }
+      MargaretBottomAction {
+        Button {
+          Task { await save() }
+        } label: {
+          MargaretActionLabel(title: "Save note", busy: store.savingNoteIDs.contains(job.id))
+        }
+        .accessibilityIdentifier("save-note")
+        .disabled(
+          draft.wrappedValue.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+            || store.savingNoteIDs.contains(job.id) || draftWarning != nil)
+      }
+    }
+    .foregroundStyle(MargaretTheme.ink)
+    .background(MargaretTheme.ground)
+    .sensoryFeedback(.success, trigger: saveCount)
+  }
+
+  @ViewBuilder private var draftActions: some View {
+    if let clearedDraft {
+      Button("Undo") {
+        store.memory.restoreNote(jobID: job.id, draft: clearedDraft)
+        self.clearedDraft = nil
+      }
+      .buttonStyle(.plain).frame(minHeight: 44).disabled(saving)
+    } else if !draft.wrappedValue.isEmpty {
+      Button("Clear draft", role: .destructive) {
+        clearedDraft = SavedNoteDraft(
+          text: draft.wrappedValue, context: store.memory.noteContext(jobID: job.id))
+        store.memory.notes[job.id] = nil
+      }
+      .buttonStyle(.plain).frame(minHeight: 44)
+      .foregroundStyle(MargaretTheme.danger).disabled(saving)
+    }
+  }
+
+  private func save() async {
+    saving = true
+    error = nil
+    defer { saving = false }
+    do {
+      _ = try await store.saveNote(
+        jobID: job.id, text: draft.wrappedValue, excludeLearning: excludeLearning)
+      clearedDraft = nil
+      editingNote = false
+      saveCount += 1
+      // Another editor may have added writing while this request was in flight.
+      if store.memory.notes[job.id] == nil { onSaved() }
+    } catch is CancellationError {} catch let draftError as NoteDraftError {
+      self.error = draftError.localizedDescription
+    } catch {
+      self.error =
+        "I couldn’t confirm the save. Your note is still here. Check the saved notes before trying again."
+    }
+  }
+}

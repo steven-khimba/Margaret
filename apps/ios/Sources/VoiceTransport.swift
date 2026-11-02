@@ -5,6 +5,9 @@ import WebRTC
 enum VoiceEvent: Sendable {
   case connected, closed, failed
   case job(VoiceJobProposal)
+  case address(VoiceAddressLookup)
+  case weather(VoiceWeatherCall)
+  case eircodeCheck(VoiceEircodeCheck)
 }
 
 @MainActor protocol VoiceTransport: AnyObject {
@@ -179,7 +182,10 @@ extension NativeVoiceTransport: RTCPeerConnectionDelegate, RTCDataChannelDelegat
     case "session.started": value = .connected
     case "session.closed": value = .closed
     case "error": value = .failed
-    default: value = event.proposal.map { .job($0) }
+    default:
+      value =
+        event.proposal.map { .job($0) } ?? event.addressLookup.map { .address($0) }
+        ?? event.weatherCall.map { .weather($0) } ?? event.eircodeCheck.map { .eircodeCheck($0) }
     }
     if let value { Task { @MainActor [weak self] in self?.onEvent?(value) } }
   }

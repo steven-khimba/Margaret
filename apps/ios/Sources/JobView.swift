@@ -6,19 +6,20 @@ struct JobView: View {
   @State private var notes: [SiteNote] = []
   @State private var notesContext: NoteDraftContext?
   @State private var error: String?
-  @State private var saving = false
   @State private var loading = true
-  @State private var clearedDraft: SavedNoteDraft?
-  @State private var saveCount = 0
-  @State private var excludeLearning = false
+  @State private var loadGeneration = 0
   @State private var showCustomerLink = false
+  @State private var showAddress = false
+  @State private var showSchedule = false
   private struct JobCall: Identifiable {
     let id = UUID()
     let api: VoiceAPI
     let label: String
   }
+  private struct NoteEditor: Identifiable { let id = UUID() }
   @State private var activeCall: JobCall?
-  @FocusState private var editingNote: Bool
+  @State private var activeEditor: NoteEditor?
+  @State private var excludeLearning = false
   @Environment(\.dismiss) private var dismiss
 
   private var currentJob: Job { store.jobs.first { $0.id == job.id } ?? job }
@@ -33,112 +34,149 @@ struct JobView: View {
     let version: Int?
     let save: UUID?
   }
-  private var draftWarning: String? {
-    guard !(store.memory.notes[job.id] ?? "").isEmpty else { return nil }
-    guard let context = store.memory.noteContext(jobID: job.id) else {
-      return NoteDraftError.unbound.localizedDescription
-    }
-    if context.customerId != currentJob.customerID
-      || context.contextVersion != currentJob.contextVersion {
-      return NoteDraftError.customerChanged.localizedDescription
-    }
-    return nil
-  }
-  private var draft: Binding<String> {
-    Binding(
-      get: { store.memory.notes[job.id] ?? "" },
-      set: {
-        store.memory.updateNote(job: currentJob, text: $0)
-        clearedDraft = nil
-      })
-  }
+  private var hasDraft: Bool { !(store.memory.notes[job.id] ?? "").isEmpty }
+  private var visibleNotes: [SiteNote] { notesContext == context ? notes : [] }
 
   private func load() async {
     let selected = currentJob
     let expected = context
+    loadGeneration += 1
+    let generation = loadGeneration
     loading = true
-    defer { if expected == context { loading = false } }
+    defer { if generation == loadGeneration && expected == context { loading = false } }
     do {
       let loaded = try await store.notes(job: selected)
-      guard expected == context else { return }
+      guard generation == loadGeneration && expected == context && !Task.isCancelled else { return }
       notes = loaded
       notesContext = expected
       error = nil
     } catch is CancellationError {} catch {
-      guard expected == context else { return }
+      guard generation == loadGeneration && expected == context && !Task.isCancelled else { return }
       self.error = "I couldn’t load the saved notes. Try again when you’re connected."
     }
   }
 
-  private func save() async {
-    saving = true
-    error = nil
-    defer { saving = false }
-    do {
-      let submittedContext = store.memory.noteContext(jobID: job.id)
-      let note = try await store.saveNote(
-        jobID: job.id, text: draft.wrappedValue, excludeLearning: excludeLearning)
-      if submittedContext == context {
-        notes.append(note)
-        notesContext = submittedContext
-      }
-      clearedDraft = nil
-      editingNote = false
-      saveCount += 1
-    } catch is CancellationError {} catch let draftError as NoteDraftError {
-      self.error = draftError.localizedDescription
-    } catch {
-      self.error =
-        "I couldn’t confirm the save. Your note is still here. Check the saved notes before trying again."
-    }
-  }
-
-  private func dismissKeyboard() { editingNote = false }
-
   var body: some View {
     VStack(spacing: 0) {
       MargaretHeader(
-        title: "Job details", back: { dismiss() }, busy: loading,
+        title: "Job", back: { dismiss() }, busy: loading,
         activityLabel: "Getting your notes")
-      MargaretPage(keyboardActive: editingNote, dismissKeyboard: dismissKeyboard) {
+      MargaretPage {
         VStack(alignment: .leading, spacing: 10) {
-          Text(currentJob.title).font(.title2.weight(.semibold))
-          Text(currentJob.customer).font(.body).foregroundStyle(MargaretTheme.muted)
-          if !currentJob.site.isEmpty {
-            Text(currentJob.site).foregroundStyle(MargaretTheme.muted)
-          }
-          JobStatus(status: currentJob.status)
+          Text(currentJob.title).font(.title.weight(.semibold))
+            .accessibilityAddTraits(.isHeader)
         }
-        Button("Customer record") { showCustomerLink = true }
-          .buttonStyle(MargaretButtonStyle(primary: false))
-        Button("Call about this job", systemImage: "phone") {
-          var api = store.session.voiceAPI()
-          api.context = .job(currentJob)
-          activeCall = JobCall(api: api, label: "\(currentJob.customer) · \(currentJob.title)")
-        }.buttonStyle(MargaretButtonStyle(primary: false))
-        noteComposer
-        if !notes.isEmpty && notesContext == context {
-          MargaretSection(title: "Saved notes") {
-            VStack(alignment: .leading, spacing: 20) {
-              ForEach(notes) { note in
-                Text(note.body).textSelection(.enabled)
+        customerLink
+        Button {
+          showAddress = true
+        } label: {
+          HStack(spacing: 16) {
+            VStack(alignment: .leading, spacing: 8) {
+              Text("Job address").font(.callout).foregroundStyle(MargaretTheme.muted)
+              Text(currentJob.site.isEmpty ? "Add an address or Eircode" : currentJob.site)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            Image(systemName: "chevron.right").foregroundStyle(MargaretTheme.muted)
+          }
+          .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain).accessibilityIdentifier("job-address")
+        VStack(alignment: .leading, spacing: 12) {
+          Button { showSchedule = true } label: {
+            HStack(spacing: 16) {
+              VStack(alignment: .leading, spacing: 8) {
+                Text("Planned time").font(.callout).foregroundStyle(MargaretTheme.muted)
+                Text(currentJob.plannedDate.map { JobDate.label($0, zone: currentJob.zone) } ?? "Add a date and time")
                   .frame(maxWidth: .infinity, alignment: .leading)
               }
-            }
+              Image(systemName: "chevron.right").foregroundStyle(MargaretTheme.muted)
+            }.contentShape(Rectangle())
           }
+          .buttonStyle(.plain).accessibilityIdentifier("job-schedule")
+          JobWeatherView(job: currentJob, store: store.weather)
+        }
+
+        VStack(alignment: .leading, spacing: 10) {
+          Button("Call Margaret", systemImage: "phone") {
+            var api = store.session.voiceAPI()
+            api.context = .job(currentJob)
+            activeCall = JobCall(api: api, label: "\(currentJob.customer) · \(currentJob.title)")
+          }
+          .accessibilityIdentifier("call-about-job")
+          .buttonStyle(MargaretButtonStyle(primary: false, outlined: true))
+          Text("About this job").font(.callout).foregroundStyle(MargaretTheme.muted)
+        }
+        MargaretSection(title: "Notes") {
+          if let error {
+            MargaretFeedback(text: error)
+            Button("Try again") { Task { await load() } }
+              .buttonStyle(MargaretButtonStyle(primary: false, outlined: true))
+              .disabled(loading)
+          }
+          if !visibleNotes.isEmpty {
+            VStack(alignment: .leading, spacing: 20) {
+              ForEach(visibleNotes) { note in
+                VStack(alignment: .leading, spacing: 8) {
+                  if let date = note.savedDate {
+                    Text(date.formatted(date: .abbreviated, time: .shortened))
+                      .font(.callout).foregroundStyle(MargaretTheme.muted)
+                  }
+                  Text(note.body).textSelection(.enabled)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                }
+                Divider()
+              }
+            }
+          } else if !loading && error == nil {
+            Text("No notes yet. Add anything you need to remember about this job.")
+              .foregroundStyle(MargaretTheme.muted)
+          }
+        }
+        if let warning = store.memory.storageWarning { MargaretFeedback(text: warning) }
+      }
+      MargaretBottomAction {
+        VStack(alignment: .leading, spacing: 12) {
+          Text(
+            hasDraft
+              ? "You have an unfinished note." : "Notes stay with this job."
+          )
+          .font(.callout).foregroundStyle(MargaretTheme.muted)
+          Button(hasDraft ? "Continue note" : "Add note", systemImage: "square.and.pencil") {
+            activeEditor = NoteEditor()
+          }
+          .accessibilityIdentifier("open-note-editor")
         }
       }
     }
+    .foregroundStyle(MargaretTheme.ink)
     .background(MargaretTheme.ground)
     .fullScreenCover(item: $activeCall) { snapshot in
       CallView(api: snapshot.api, contextLabel: snapshot.label)
     }
     .toolbar(.hidden, for: .navigationBar)
+    .sheet(isPresented: $showSchedule) {
+      JobScheduleView(store: store, job: currentJob).presentationDetents([.large])
+    }
+    .sheet(isPresented: $showAddress) {
+      JobAddressView(store: store, job: currentJob).presentationDetents([.large])
+    }
     .sheet(
       isPresented: $showCustomerLink, onDismiss: { Task { await load() } },
       content: { CustomerLinkView(store: store, job: currentJob) }
     )
-    .sensoryFeedback(.success, trigger: saveCount)
+    .sheet(
+      item: $activeEditor, onDismiss: { Task { await load() } },
+      content: { editor in
+        NoteEditorView(store: store, job: currentJob, excludeLearning: $excludeLearning) {
+          // A late save must not close an editor opened after the request began.
+          if activeEditor?.id == editor.id {
+            activeEditor = nil
+            excludeLearning = false
+          }
+        }
+        .presentationDetents([.large])
+      }
+    )
     .task(
       id: LoadKey(
         customerId: currentJob.customerID, version: currentJob.contextVersion,
@@ -149,64 +187,27 @@ struct JobView: View {
     }
   }
 
-  private var noteComposer: some View {
-    VStack(alignment: .leading, spacing: 16) {
-      Text("Add a note").font(.headline).accessibilityAddTraits(.isHeader)
-      ZStack(alignment: .topLeading) {
-        if draft.wrappedValue.isEmpty {
-          Text("Anything to remember about this job?")
-            .foregroundStyle(MargaretTheme.muted)
-            .padding(.top, 8).padding(.leading, 5)
-            .allowsHitTesting(false).accessibilityHidden(true)
+  private var customerLink: some View {
+    Button {
+      showCustomerLink = true
+    } label: {
+      HStack(spacing: 16) {
+        VStack(alignment: .leading, spacing: 8) {
+          Text("Customer").font(.callout).foregroundStyle(MargaretTheme.muted)
+          Text(currentJob.customer).font(.headline)
         }
-        TextEditor(text: draft)
-          .scrollContentBackground(.hidden)
-          .frame(minHeight: 120)
-          .accessibilityLabel("Site note")
-          .focused($editingNote)
-          .disabled(saving)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        Image(systemName: "chevron.right").foregroundStyle(MargaretTheme.muted)
       }
-      .padding(12)
+      .padding(16)
       .background(
-        MargaretTheme.surface,
-        in: RoundedRectangle(cornerRadius: MargaretTheme.fieldRadius))
-      Toggle("Don’t learn from this note", isOn: $excludeLearning).tint(MargaretTheme.ink)
-      if let draftWarning { MargaretFeedback(text: draftWarning) }
-      Button {
-        Task { await save() }
-      } label: {
-        MargaretActionLabel(title: "Save note", busy: store.savingNoteIDs.contains(job.id))
-      }
-      .accessibilityIdentifier("save-note")
-      .buttonStyle(MargaretButtonStyle())
-      .disabled(
-        draft.wrappedValue.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-          || store.savingNoteIDs.contains(job.id) || loading || draftWarning != nil)
-      HStack {
-        if let clearedDraft {
-          Button("Undo") {
-            store.memory.restoreNote(jobID: job.id, draft: clearedDraft)
-            self.clearedDraft = nil
-          }
-          .buttonStyle(.plain).frame(minHeight: 44)
-        } else if !draft.wrappedValue.isEmpty {
-          Button("Clear draft", role: .destructive) {
-            clearedDraft = SavedNoteDraft(
-              text: draft.wrappedValue, context: store.memory.noteContext(jobID: job.id))
-            store.memory.notes[job.id] = nil
-          }
-          .buttonStyle(.plain).frame(minHeight: 44).foregroundStyle(MargaretTheme.danger)
-        }
-      }
-      .frame(minHeight: 44)
-      .disabled(saving)
-      if let error {
-        MargaretFeedback(text: error)
-        Button("Check saved notes") { Task { await load() } }
-          .buttonStyle(MargaretButtonStyle(primary: false))
-          .disabled(saving || loading)
-      }
-      if let warning = store.memory.storageWarning { MargaretFeedback(text: warning) }
+        MargaretTheme.surface, in: RoundedRectangle(cornerRadius: MargaretTheme.fieldRadius)
+      )
+      .contentShape(Rectangle())
     }
+    .buttonStyle(.plain)
+    .accessibilityIdentifier("job-customer")
+    .accessibilityLabel("Customer: \(currentJob.customer)")
+    .accessibilityHint("Opens the customer link for this job")
   }
 }

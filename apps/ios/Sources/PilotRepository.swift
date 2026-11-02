@@ -8,8 +8,15 @@ struct Job: Codable, Identifiable, Sendable, Hashable {
   let status: String
   var customerID: String?
   var contextVersion: Int?
+  var version: Int?
+  var scheduledAt: String?
+  var timeZone: String?
+  var plannedDate: Date? { JobDate.parse(scheduledAt) }
+  var zone: String { timeZone ?? "Europe/Dublin" }
   enum CodingKeys: String, CodingKey {
-    case id, title, customer, site, status
+    case id, title, customer, site, status, version
+    case scheduledAt = "scheduled_at"
+    case timeZone = "time_zone"
     case customerID = "customer_id"
     case contextVersion = "context_version"
   }
@@ -17,6 +24,19 @@ struct Job: Codable, Identifiable, Sendable, Hashable {
 struct SiteNote: Codable, Identifiable, Sendable {
   let id: String
   let body: String
+  var createdAt: String?
+  enum CodingKeys: String, CodingKey {
+    case id, body
+    case createdAt = "created_at"
+  }
+  var savedDate: Date? {
+    guard let createdAt else { return nil }
+    let formatter = ISO8601DateFormatter()
+    formatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+    if let date = formatter.date(from: createdAt) { return date }
+    formatter.formatOptions = [.withInternetDateTime]
+    return formatter.date(from: createdAt)
+  }
 }
 struct PilotSnapshot: Codable, Sendable {
   var version = 1

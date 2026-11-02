@@ -54,6 +54,7 @@ describe("Bounded native voice calls", () => {
       await calls.create("owner", operation, offer, "changed data"),
     ).toEqual(answer);
     expect(provider).toHaveBeenCalledTimes(1);
+
     const body: unknown = JSON.parse(String(provider.mock.calls[0]?.[1]?.body));
     expect(body).toMatchObject({
       session: {
@@ -83,6 +84,9 @@ describe("Bounded native voice calls", () => {
       Date.parse("2026-11-01T12:10:00Z"),
       Date.parse("2026-11-01T12:10:00Z"),
     ]);
+    await expect(
+      calls.create("owner", operation, offer, "fixture context", true),
+    ).rejects.toThrow("reference already used");
     await expect(calls.create("other", operation, offer, "")).rejects.toThrow(
       "reference already used",
     );
@@ -288,6 +292,9 @@ describe("Bounded native voice calls", () => {
       const response = await request({
         operation: crypto.randomUUID(),
         sdp: offer,
+        addressLookup: true,
+        weatherLookup: true,
+        spokenEircode: true,
         context: {
           jobId: job.id,
           customerId: job.customer_id,
@@ -297,6 +304,12 @@ describe("Bounded native voice calls", () => {
       expect(response.status).toBe(201);
       expect(String(provider.mock.calls[0]?.[1]?.body)).toContain(
         "Two coats on the stairs",
+      );
+      expect(String(provider.mock.calls[0]?.[1]?.body)).toContain(
+        "lookup_eircode",
+      );
+      expect(String(provider.mock.calls[0]?.[1]?.body)).toContain(
+        "get_weather",
       );
       expect(await response.text()).not.toContain("fixture-key");
       expect(

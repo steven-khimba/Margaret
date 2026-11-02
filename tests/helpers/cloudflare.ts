@@ -1,9 +1,13 @@
-import { Miniflare, convertV4MiniflareOptions } from "miniflare";
+import {
+  Miniflare,
+  convertV4MiniflareOptions,
+  type V4FetchHandler,
+} from "miniflare";
 import { build } from "esbuild";
 import { readFile } from "node:fs/promises";
 import { z } from "zod";
 
-export async function cloudflareWorkspace() {
+export async function cloudflareWorkspace(outboundService?: V4FetchHandler) {
   const bundle = await build({
     entryPoints: ["tests/e2e/cloudflare.ts"],
     bundle: true,
@@ -27,6 +31,7 @@ export async function cloudflareWorkspace() {
       script,
       compatibilityDate: "2026-10-30",
       compatibilityFlags: ["nodejs_compat"],
+      ...(outboundService ? { outboundService } : {}),
       bindings: {
         AUTH_SECRET: "isolated-test-secret-with-over-32-characters",
         WEB_ORIGIN: origin,

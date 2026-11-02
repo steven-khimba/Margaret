@@ -9,6 +9,9 @@ import Observation
   private(set) var error: String?
   private(set) var needsMicrophone = false
   let jobs: VoiceJobCoordinator
+  private let addresses: VoiceAddressCoordinator
+  private let forecasts: VoiceWeatherCoordinator
+  private let eircodes: VoiceEircodeCoordinator
   var pendingJob: VoiceJobProposal? { jobs.proposal }
   var savingJob: Bool { jobs.saving }
   var jobError: String? { jobs.error }
@@ -26,9 +29,15 @@ import Observation
 
   init(
     api: VoiceAPI, transport: any VoiceTransport = NativeVoiceTransport(),
-    tone: any CallTone = NativeCallTone()
+    tone: any CallTone = NativeCallTone(), addressLookup: EircodeLookup = EircodeLookup(),
+    weatherLookup: WeatherLookup? = nil
   ) {
     jobs = VoiceJobCoordinator(api: api, transport: transport)
+    eircodes = VoiceEircodeCoordinator(transport: transport)
+    addresses = VoiceAddressCoordinator(transport: transport, resolver: addressLookup)
+    forecasts = VoiceWeatherCoordinator(
+      transport: transport,
+      lookup: weatherLookup ?? WeatherLookup(fetch: { try await api.weather($0) }))
     self.api = api
     self.transport = transport
     self.tone = tone
@@ -86,6 +95,9 @@ import Observation
     guard !cancelled else { return }
     switch event {
     case .job(let proposal): jobs.receive(proposal)
+    case .address(let lookup): addresses.receive(lookup)
+    case .weather(let call): forecasts.receive(call)
+    case .eircodeCheck(let call): eircodes.receive(call)
     case .connected:
       Task {
         await stopRinging()
@@ -93,6 +105,9 @@ import Observation
       }
     case .closed:
       cancelled = true
+      addresses.close()
+      forecasts.close()
+      eircodes.close()
       transport.close()
       deadline?.cancel()
       phase = .ended
@@ -109,6 +124,9 @@ import Observation
     guard phase != .ending && phase != .ended && phase != .failed else { return }
     cancelled = true
     phase = .ending
+    addresses.close()
+    forecasts.close()
+    eircodes.close()
     deadline?.cancel()
     transport.close()
     await stopRinging()

@@ -7,6 +7,8 @@ export const jobRecord = z.object({
   customer_id: z.string().nullable().optional(),
   context_version: z.number().int().positive().optional(),
   site: z.string(),
+  scheduled_at: z.string().nullable().optional(),
+  time_zone: z.string().optional(),
   status: z.string(),
   version: z.number().int(),
   email: z.string().optional(),

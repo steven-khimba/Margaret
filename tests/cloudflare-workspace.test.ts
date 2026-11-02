@@ -40,6 +40,81 @@ describe("Cloudflare business storage", () => {
     ) => account.request(path, method, body, business, extra);
     return { ...account, business, scoped: request };
   }
+  it("updates an address in private SQLite only with its current tenant, customer and job version", async () => {
+    const a = await owner(),
+      b = await owner();
+    const created = await a.scoped("/api/jobs", "POST", {
+      customer: "Venue",
+      title: "Paint gate",
+      trade: "painting",
+    });
+    const job = jobRecord.parse(await created.json());
+    const body = {
+      customerId: job.customer_id,
+      contextVersion: job.context_version,
+      version: 1,
+      site: "Leinster House, Kildare Street, Dublin 2, D02 XR20",
+    };
+    const path = `/api/jobs/${job.id}/address`;
+    expect((await b.scoped(path, "PATCH", body)).status).toBe(404);
+    const saved = await a.scoped(path, "PATCH", body);
+    expect(saved.status).toBe(200);
+    expect(
+      z
+        .object({ site: z.string(), version: z.number() })
+        .parse(await saved.json()),
+    ).toEqual({ site: body.site, version: 2 });
+    expect((await a.scoped(path, "PATCH", body)).status).toBe(409);
+    expect(
+      (
+        await a.scoped(path, "PATCH", {
+          ...body,
+          version: 2,
+          customerId: "different",
+        })
+      ).status,
+    ).toBe(409);
+  });
+  it("saves and clears planned times in isolated SQLite with customer and version checks", async () => {
+    const a = await owner(),
+      b = await owner();
+    const created = await a.scoped("/api/jobs", "POST", {
+      customer: "Venue",
+      title: "Gate",
+      scheduledAt: "2026-11-05T09:00:00+00:00",
+      timeZone: "Europe/Dublin",
+    });
+    const job = jobRecord
+      .extend({ scheduled_at: z.string() })
+      .parse(await created.json());
+    expect(job.scheduled_at).toBe("2026-11-05T09:00:00.000Z");
+    const input = {
+      customerId: job.customer_id,
+      contextVersion: job.context_version,
+      version: 1,
+      scheduledAt: null,
+      timeZone: "Europe/Dublin",
+    };
+    const path = `/api/jobs/${job.id}/schedule`;
+    expect((await b.scoped(path, "PATCH", input)).status).toBe(404);
+    const saved = await a.scoped(path, "PATCH", input);
+    expect(saved.status).toBe(200);
+    expect(
+      z
+        .object({ scheduled_at: z.string().nullable() })
+        .parse(await saved.json()).scheduled_at,
+    ).toBeNull();
+    expect((await a.scoped(path, "PATCH", input)).status).toBe(409);
+    expect(
+      (
+        await a.scoped(path, "PATCH", {
+          ...input,
+          version: 2,
+          customerId: "other",
+        })
+      ).status,
+    ).toBe(409);
+  });
   it("forward upgrades an already-populated original v2 object before serving notes", async () => {
     const account = await owner();
     const storage = await runtime.mf.unsafeGetDurableObjectStorage(
@@ -100,7 +175,7 @@ describe("Cloudflare business storage", () => {
       }),
     ]);
     expect(await storage.exec("SELECT version FROM schema_version")).toEqual([
-      { version: 3 },
+      { version: 4 },
     ]);
   });
   it("authenticates in D1 and isolates private business storage, including spoofed internal headers", async () => {

@@ -33,7 +33,8 @@ import XCTest
     work.typeText(title)
     reveal(app.buttons["Save job"], in: app)
     app.buttons["Save job"].tap()
-    XCTAssertTrue(app.staticTexts["Job details"].waitForExistence(timeout: 10))
+    XCTAssertTrue(app.staticTexts["Job"].waitForExistence(timeout: 10))
+    openNoteEditor(app)
     let editor = app.textViews["Site note"]
     reveal(editor, in: app)
     editor.tap()
@@ -51,6 +52,7 @@ import XCTest
     app.launch()
     XCTAssertTrue(app.buttons["resume-job"].waitForExistence(timeout: 10))
     app.buttons["resume-job"].tap()
+    openNoteEditor(app)
     let warning = app.staticTexts.matching(
       NSPredicate(
         format: "label BEGINSWITH %@", "This draft belongs to an earlier customer context.")
@@ -61,6 +63,7 @@ import XCTest
     capture(app, name: "Restored draft blocked after remote customer relink")
     reveal(app.buttons["Clear draft"], in: app)
     app.buttons["Clear draft"].tap()
+    app.buttons["Close"].tap()
     app.buttons["Back"].tap()
   }
   private func reviewOriginalHistory(_ app: XCUIApplication) async throws {

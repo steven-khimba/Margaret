@@ -1,0 +1,24 @@
+{
+  "verifiedAtUTC": "2026-11-02T11:13:11.836Z",
+  "evidence": "Real MET Norway provider using public Dublin area; local default adapter, not an authenticated production call",
+  "cachedBytes": 28929,
+  "report": {
+    "requestedAt": "2026-11-02T11:43:11.550Z",
+    "timeZone": "Europe/Dublin",
+    "latitude": 53.35,
+    "longitude": -6.25,
+    "periodStart": "2026-11-02T11:00:00Z",
+    "periodEnd": "2026-11-02T12:00:00.000Z",
+    "updatedAt": "2026-11-02T09:19:01Z",
+    "fetchedAt": "2026-11-02T11:13:11.824Z",
+    "expiresAt": "2026-11-02T12:13:11.824Z",
+    "symbol": "partlycloudy_day",
+    "temperatureC": 11.6,
+    "windKmh": 14.4,
+    "precipitationMm": 0,
+    "precipitationChance": null,
+    "source": "MET Norway",
+    "sourceURL": "https://www.met.no/",
+    "licenceURL": "https://creativecommons.org/licenses/by/4.0/"
+  }
+}

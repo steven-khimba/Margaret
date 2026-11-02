@@ -2,6 +2,7 @@ import SwiftUI
 
 struct HomeView: View {
   @Bindable var store: MargaretStore
+  @Environment(\.scenePhase) private var scenePhase
   @State private var showEnquiry = false
   @State private var selectedJob: Job?
   @State private var createdJob: Job?
@@ -38,7 +39,7 @@ struct HomeView: View {
                 Button {
                   selectedJob = recent
                 } label: {
-                  JobRow(job: recent)
+                  JobRow(job: recent, weather: store.weather)
                 }
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("resume-job")
@@ -51,7 +52,7 @@ struct HomeView: View {
                     Button {
                       selectedJob = job
                     } label: {
-                      JobRow(job: job)
+                      JobRow(job: job, weather: store.weather)
                     }
                     .buttonStyle(.plain)
                   }
@@ -59,6 +60,7 @@ struct HomeView: View {
               }
             }
           }
+          if !store.weather.reports.isEmpty { ForecastAttribution() }
           if let error = store.error ?? store.session.error {
             VStack(alignment: .leading, spacing: 12) {
               MargaretFeedback(text: error)
@@ -85,6 +87,8 @@ struct HomeView: View {
         }
       }
       .task { await store.refresh() }
+      .onChange(of: scenePhase) { _, phase in if phase != .active { store.weather.cancel() } }
+      .onDisappear { store.weather.cancel() }
       .navigationDestination(item: $selectedJob) { job in
         JobView(store: store, job: job)
       }
@@ -132,7 +136,8 @@ private struct AccountView: View {
         }) {
           MargaretSection(title: "Business") { Text(business.name) }
         }
-        if store.session.businesses.first(where: { $0.id == store.session.businessID })?.role == "owner" {
+        if store.session.businesses.first(where: { $0.id == store.session.businessID })?.role
+          == "owner" {
           NavigationLink("What Margaret remembers") { LearningView(workspace: store) }
             .foregroundStyle(MargaretTheme.ink).frame(minHeight: 44)
         }

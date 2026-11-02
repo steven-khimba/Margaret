@@ -1,3 +1,6 @@
+import { registerWeather } from "./routes-weather";
+import { registerSchedule } from "./routes-schedule";
+import { registerAddresses } from "./routes-addresses";
 import { registerLearning } from "./routes-learning";
 import { registerCustomers } from "./routes-customers";
 import { registerHistory } from "./routes-history";
@@ -175,5 +178,8 @@ export function createApp(config: Config) {
   registerAssistant(services);
   registerGoogle(services);
   registerVoice(services);
+  registerAddresses(services);
+  registerSchedule(services);
+  registerWeather(services);
   return app;
 }

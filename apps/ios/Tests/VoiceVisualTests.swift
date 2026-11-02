@@ -71,10 +71,33 @@ import XCTest
   }
 
   private func capture(_ window: UIWindow, name: String) async throws {
+    scrollToTop(window)
     try await Task.sleep(for: .milliseconds(250))
     window.layoutIfNeeded()
-    let renderer = UIGraphicsImageRenderer(bounds: window.bounds)
-    let image = renderer.image { _ in
+    record(window, name: name)
+    if name.contains("accessibility") {
+      scrollToBottom(window)
+      try await Task.sleep(for: .milliseconds(100))
+      record(window, name: name + " lower")
+    }
+  }
+
+  private func scrollToTop(_ view: UIView) {
+    if let scroll = view as? UIScrollView { scroll.setContentOffset(.zero, animated: false) }
+    for child in view.subviews { scrollToTop(child) }
+  }
+
+  private func scrollToBottom(_ view: UIView) {
+    if let scroll = view as? UIScrollView {
+      scroll.setContentOffset(
+        CGPoint(x: 0, y: max(0, scroll.contentSize.height - scroll.bounds.height)), animated: false)
+    }
+    for child in view.subviews { scrollToBottom(child) }
+  }
+
+  private func record(_ window: UIWindow, name: String) {
+    window.layoutIfNeeded()
+    let image = UIGraphicsImageRenderer(bounds: window.bounds).image { _ in
       window.drawHierarchy(in: window.bounds, afterScreenUpdates: true)
     }
     let attachment = XCTAttachment(image: image)

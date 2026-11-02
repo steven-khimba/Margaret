@@ -1,3 +1,4 @@
+import type { WeatherForecasts } from "./weather-forecasts";
 import { jobRecord } from "../../../packages/domain/src/contracts";
 import { required } from "../../../packages/domain/src/required";
 import type { Hono } from "hono";
@@ -15,6 +16,7 @@ export type Config = {
   local?: boolean;
   env: Record<string, string | undefined>;
   voice?: VoiceCalls;
+  weather?: WeatherForecasts;
   publicUrl: string;
   // Supplied only by the private Durable Object gateway after session and membership checks.
   principal?: Principal;

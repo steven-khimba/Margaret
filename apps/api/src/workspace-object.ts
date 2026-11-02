@@ -4,6 +4,7 @@ import { VoiceTranscript } from "./voice-learning";
 import {
   learningMigration,
   learningContextMigration,
+  scheduleMigration,
 } from "../../../packages/db/src/workspace-migrations";
 import { processLearning } from "./learning-engine";
 import { WorkspaceScheduler } from "./workspace-scheduler";
@@ -20,18 +21,26 @@ import { workspaceIdentity } from "./workspace-directory";
 import { createApp } from "./server";
 import type { WorkerEnv } from "./worker-env";
 import { VoiceCalls } from "./voice-calls";
+import { WeatherForecasts } from "./weather-forecasts";
+import { WorkspaceForecastStorage } from "./workspace-forecast-storage";
 
 // There is no public route to this object. Only the Worker binding can call it.
 // A business has its own SQLite database; another business's rows cannot be read.
 export class BusinessWorkspace extends DurableObject<WorkerEnv> {
   private readonly voice: VoiceCalls;
   private readonly scheduler: WorkspaceScheduler;
+  private readonly forecasts: WeatherForecasts;
   constructor(
     private readonly state: DurableObjectState,
     env: WorkerEnv,
   ) {
     super(state, env);
     this.scheduler = new WorkspaceScheduler(state.storage);
+    this.forecasts = new WeatherForecasts(
+      undefined,
+      Date.now,
+      new WorkspaceForecastStorage(state.storage),
+    );
     this.voice = new VoiceCalls(
       {
         read: () => state.storage.get("voice:state"),
@@ -179,8 +188,13 @@ export class BusinessWorkspace extends DurableObject<WorkerEnv> {
             ),
           );
         });
-      } else if (version !== 3) {
+      } else if (version !== 3 && version !== 4) {
         throw new Error("Unsupported workspace schema");
+      }
+      if (version !== 4) {
+        this.state.storage.transactionSync(() => {
+          this.state.storage.sql.exec(scheduleMigration());
+        });
       }
       return true;
     });
@@ -194,6 +208,7 @@ export class BusinessWorkspace extends DurableObject<WorkerEnv> {
       ...(identity ? { principal: identity.principal } : {}),
       publicTokenScope: bid,
       voice: this.voice,
+      weather: this.forecasts,
       env: {
         WEB_ORIGIN: this.env.WEB_ORIGIN,
         ...this.learningEnv(),

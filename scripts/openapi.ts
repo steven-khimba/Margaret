@@ -1,3 +1,6 @@
+import { weatherRequest } from "../packages/domain/src/weather";
+import { ScheduleInput } from "../packages/domain/src/schedule";
+import { JobAddressInput } from "../packages/domain/src/address";
 import {
   assistantInput,
   memoryInput,
@@ -57,7 +60,25 @@ route(
 );
 route("/api/bootstrap", "get", "Load the current business workspace");
 route("/api/jobs", "post", "Create an enquiry", z.toJSONSchema(JobInput));
+route(
+  "/api/weather",
+  "post",
+  "Read a forecast for supplied coordinates and exact time",
+  z.toJSONSchema(weatherRequest),
+);
+route(
+  "/api/jobs/{id}/schedule",
+  "patch",
+  "Save or clear a job's planned time with customer and version binding",
+  z.toJSONSchema(ScheduleInput),
+);
 route("/api/jobs/{id}", "get", "Read an authorised job");
+route(
+  "/api/jobs/{id}/address",
+  "patch",
+  "Update the selected job address with customer binding and optimistic concurrency",
+  z.toJSONSchema(JobAddressInput),
+);
 route(
   "/api/jobs/{id}",
   "patch",
@@ -167,6 +188,9 @@ route(
         operation: z.uuid(),
         context: boundLearningContext.default({}),
         excludeLearning: z.boolean().default(false),
+        addressLookup: z.boolean().default(false),
+        weatherLookup: z.boolean().default(false),
+        spokenEircode: z.boolean().default(false),
         sdp: z.string().startsWith("v=0").max(100000),
       })
       .strict(),

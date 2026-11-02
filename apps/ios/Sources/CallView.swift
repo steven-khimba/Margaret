@@ -7,12 +7,16 @@ struct CallView: View {
   @Environment(\.dismiss) private var dismiss
   @Environment(\.scenePhase) private var scenePhase
   @Environment(\.dynamicTypeSize) private var typeSize
+  @Environment(\.accessibilityReduceMotion) private var reduceMotion
   private let contextLabel: String?
   init(api: VoiceAPI, contextLabel: String? = nil) {
     _call = State(initialValue: VoiceSession(api: api))
     self.contextLabel = contextLabel
   }
-  init(call: VoiceSession) { _call = State(initialValue: call); contextLabel = nil }
+  init(call: VoiceSession) {
+    _call = State(initialValue: call)
+    contextLabel = nil
+  }
 
   private var active: Bool { call.phase == .connected }
   private var finished: Bool { call.phase == .ended || call.phase == .failed }
@@ -32,52 +36,50 @@ struct CallView: View {
   var body: some View {
     VStack(spacing: 0) {
       MargaretHeader(title: "Margaret.", wordmark: true)
-      MargaretPage {
-        VStack(alignment: .leading, spacing: 20) {
-          ZStack(alignment: .topLeading) {
-            ForEach(
-              ["Calling Margaret…", "Connected", "Microphone off", "Ending call…", "Call ended", "Couldn’t connect"],
-              id: \.self
-            ) {
-              Text($0).hidden().accessibilityHidden(true)
+      GeometryReader { space in
+        MargaretPage {
+          VStack(spacing: 28) {
+            Spacer(minLength: 0)
+            VoiceOrb(
+              phase: call.phase, muted: call.muted,
+              visible: call.pendingJob == nil && !showPermissions, reduceMotion: reduceMotion
+            )
+            .frame(width: orbSize(in: space.size), height: orbSize(in: space.size))
+            callIdentity
+            if let error = call.error ?? (call.pendingJob == nil ? call.jobError : nil) {
+              MargaretFeedback(text: error)
             }
-            Text(status).accessibilityIdentifier("call-status")
-          }
-          .font(.headline)
-          Text(contextLabel ?? "AI voice assistant")
-            .foregroundStyle(MargaretTheme.muted)
-          audioLayout {
-            Button(call.muted ? "Unmute" : "Mute", systemImage: call.muted ? "mic.slash" : "mic") {
-              call.toggleMute()
+            if call.needsMicrophone {
+              Button("Set up microphone") { showPermissions = true }
+                .buttonStyle(MargaretButtonStyle(primary: false, outlined: true))
             }
-            .buttonStyle(MargaretButtonStyle(primary: false))
-            Button("Speaker", systemImage: call.speaker ? "speaker.wave.2.fill" : "speaker.wave.2") {
-              call.toggleSpeaker()
+            audioControls
+            if !finished && !typeSize.isAccessibilitySize {
+              Text("Ask Margaret to add a job.")
+                .font(.callout).foregroundStyle(MargaretTheme.muted)
             }
-            .buttonStyle(MargaretButtonStyle(primary: false))
-            .accessibilityValue(call.speaker ? "On" : "Off")
+            Spacer(minLength: 0)
           }
-          .disabled(!active)
-          if let error = call.error ?? (call.pendingJob == nil ? call.jobError : nil) { MargaretFeedback(text: error) }
-          if call.needsMicrophone {
-            Button("Set up microphone") { showPermissions = true }
-              .buttonStyle(MargaretButtonStyle(primary: false))
-          }
-          Text("Ask Margaret to add a job. Review the details before saving.")
-          .font(.callout).foregroundStyle(MargaretTheme.muted)
-          Text("Calls end when you leave the app.")
-            .font(.callout).foregroundStyle(MargaretTheme.muted)
+          .frame(
+            maxWidth: .infinity, minHeight: max(0, space.size.height - MargaretTheme.margin * 2))
         }
       }
       MargaretBottomAction {
-        Button {
-          Task { if finished { dismiss() } else { await call.end() } }
-        } label: {
-          MargaretActionLabel(
-            title: finished ? "Done" : "End call", busy: call.phase == .ending,
-            activityLabel: "Ending call")
+        VStack(spacing: 16) {
+          if !finished {
+            Text("Calls end when you leave the app.")
+              .font(.footnote).foregroundStyle(MargaretTheme.muted)
+              .multilineTextAlignment(.center)
+          }
+          Button {
+            Task { if finished { dismiss() } else { await call.end() } }
+          } label: {
+            MargaretActionLabel(
+              title: finished ? "Done" : "End call", busy: call.phase == .ending,
+              activityLabel: "Ending call")
+          }
+          .disabled(call.phase == .ending)
         }
-        .disabled(call.phase == .ending)
       }
     }
     .background(MargaretTheme.ground)
@@ -97,4 +99,43 @@ struct CallView: View {
       Task { await call.end() }
     }
   }
+  private func orbSize(in space: CGSize) -> CGFloat {
+    typeSize.isAccessibilitySize ? 120 : min(280, max(180, space.width * 0.66))
+  }
+
+  private var callIdentity: some View {
+    VStack(spacing: 12) {
+      ZStack {
+        ForEach(
+          [
+            "Calling Margaret…", "Connected", "Microphone off", "Ending call…", "Call ended",
+            "Couldn’t connect"
+          ],
+          id: \.self
+        ) { Text($0).hidden().accessibilityHidden(true) }
+        Text(status).accessibilityIdentifier("call-status")
+      }
+      .font(.title2.weight(.semibold))
+      Text(contextLabel ?? "AI voice assistant")
+        .font(.callout).foregroundStyle(MargaretTheme.muted)
+    }
+    .multilineTextAlignment(.center)
+  }
+
+  private var audioControls: some View {
+    audioLayout {
+      Button(call.muted ? "Unmute" : "Mute", systemImage: call.muted ? "mic.slash" : "mic") {
+        call.toggleMute()
+      }
+      .buttonStyle(MargaretButtonStyle(primary: false, outlined: true))
+      .accessibilityValue(call.muted ? "Microphone off" : "Microphone on")
+      Button("Speaker", systemImage: call.speaker ? "speaker.wave.2.fill" : "speaker.wave.2") {
+        call.toggleSpeaker()
+      }
+      .buttonStyle(MargaretButtonStyle(primary: false, outlined: true))
+      .accessibilityValue(call.speaker ? "On" : "Off")
+    }
+    .disabled(!active)
+  }
+
 }

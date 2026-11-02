@@ -91,7 +91,7 @@ import XCTest
     verifySignOut(app)
   }
 
-  private func verifyEnquiryRecovery(_ app: XCUIApplication) {
+  func verifyEnquiryRecovery(_ app: XCUIApplication) {
     capture(app, name: "Your jobs")
     let title = "Hall and stairs"
     let add =
@@ -120,57 +120,17 @@ import XCTest
     XCTAssertEqual(work.value as? String, String(title))
     reveal(app.buttons["Save job"], in: app)
     app.buttons["Save job"].tap()
-    XCTAssertTrue(app.staticTexts["Job details"].waitForExistence(timeout: 10))
+    XCTAssertTrue(app.staticTexts["Job"].waitForExistence(timeout: 10))
     XCTAssertFalse(app.staticTexts["Job saved. Add a note whenever you’re ready."].exists)
-    capture(app, name: "New job details")
-  }
-
-  private func verifyNoteRecovery(_ app: XCUIApplication) async throws {
-    let editor = app.textViews["Site note"]
-    XCTAssertTrue(editor.waitForExistence(timeout: 5))
-    reveal(editor, in: app)
-    editor.tap()
-    let note = "Prepare walls and apply two coats."
-    editor.typeText(note)
-    capture(app, name: "Note keyboard")
-    reveal(app.buttons["keyboard-dismiss"], in: app)
-    app.buttons["keyboard-dismiss"].tap()
-    var fail = URLRequest(
-      url: try XCTUnwrap(URL(string: testBase + "/test/fail-next-note")))
-    fail.httpMethod = "POST"
-    let (_, response) = try await URLSession.shared.data(for: fail)
-    XCTAssertEqual((response as? HTTPURLResponse)?.statusCode, 200)
-    reveal(app.buttons["Save note"], in: app)
-    app.buttons["Save note"].tap()
-    XCTAssertTrue(app.buttons["Check saved notes"].waitForExistence(timeout: 5))
-    XCTAssertEqual(editor.value as? String, note)
-    capture(app, name: "Note kept after connection failure")
-    app.terminate()
-    app.launch()
-    XCTAssertTrue(app.buttons["resume-job"].waitForExistence(timeout: 10))
-    capture(app, name: "Pick up where you left off")
-    app.buttons["resume-job"].tap()
-    XCTAssertTrue(editor.waitForExistence(timeout: 5))
-    XCTAssertEqual(editor.value as? String, note)
-    reveal(app.buttons["Clear draft"], in: app)
-    app.buttons["Clear draft"].tap()
-    XCTAssertTrue(app.buttons["Undo"].exists)
-    capture(app, name: "Cleared note with undo")
-    reveal(app.buttons["Undo"], in: app)
-    app.buttons["Undo"].tap()
-    XCTAssertEqual(editor.value as? String, note)
-    reveal(app.buttons["Save note"], in: app)
-    app.buttons["Save note"].tap()
-    XCTAssertTrue(app.staticTexts[note].waitForExistence(timeout: 5))
-    XCTAssertFalse(app.staticTexts["Saved to this job"].exists)
-    capture(app, name: "Saved note")
-    app.terminate()
-    app.launch()
-    XCTAssertTrue(app.buttons["resume-job"].waitForExistence(timeout: 10))
-    app.buttons["resume-job"].tap()
-    XCTAssertTrue(app.staticTexts[note].waitForExistence(timeout: 5))
-    XCTAssertEqual(editor.value as? String, "")
-    capture(app, name: "Restored saved job")
+    XCTAssertFalse(app.staticTexts["Enquiry"].exists)
+    XCTAssertFalse(app.textViews["Site note"].exists)
+    capture(app, name: "New notebook without enquiry tag")
+    let customerLink = app.buttons["job-customer"]
+    reveal(customerLink, in: app)
+    customerLink.tap()
+    XCTAssertTrue(app.staticTexts["Customer record"].waitForExistence(timeout: 5))
+    capture(app, name: "Notebook customer link sheet")
+    app.buttons["Close"].tap()
   }
 
   private func verifyOtherJobs(_ app: XCUIApplication) {
@@ -184,7 +144,7 @@ import XCTest
     work.typeText("Kitchen touch-ups")
     reveal(app.buttons["Save job"], in: app)
     app.buttons["Save job"].tap()
-    XCTAssertTrue(app.staticTexts["Job details"].waitForExistence(timeout: 10))
+    XCTAssertTrue(app.staticTexts["Job"].waitForExistence(timeout: 10))
     app.buttons["Back"].tap()
     XCTAssertTrue(app.staticTexts["Other jobs"].waitForExistence(timeout: 5))
     XCTAssertEqual(app.staticTexts.matching(identifier: "Hall and stairs").count, 1)
@@ -193,7 +153,7 @@ import XCTest
     app.buttons["resume-job"].tap()
   }
 
-  private func verifySignOut(_ app: XCUIApplication) {
+  func verifySignOut(_ app: XCUIApplication) {
     app.buttons["Back"].tap()
     app.buttons["Account"].tap()
     capture(app, name: "Your account")
@@ -265,6 +225,14 @@ import XCTest
     XCTAssertTrue(button.waitForExistence(timeout: 5))
   }
 
+  func openNoteEditor(_ app: XCUIApplication) {
+    let add = app.buttons["open-note-editor"]
+    XCTAssertTrue(add.waitForExistence(timeout: 5))
+    reveal(add, in: app)
+    add.tap()
+    XCTAssertTrue(app.textViews["Site note"].waitForExistence(timeout: 5))
+  }
+
   func reveal(_ element: XCUIElement, in app: XCUIApplication) {
     for _ in 0..<8 {
       let dismiss = app.buttons["keyboard-dismiss"]
@@ -300,7 +268,7 @@ import XCTest
     XCTAssertTrue(element.exists && element.isHittable)
   }
 
-  private func fixtureRequest<T: Decodable>(
+  func fixtureRequest<T: Decodable>(
     _ path: String, token: String? = nil, body: [String: String]? = nil
   ) async throws -> T {
     var request = URLRequest(url: try XCTUnwrap(URL(string: testBase + "/" + path)))
@@ -317,82 +285,6 @@ import XCTest
       (200..<300).contains(status),
       "Fixture request \(path.split(separator: "?")[0]) returned \(status)")
     return try JSONDecoder().decode(T.self, from: data)
-  }
-
-}
-
-@MainActor extension MargaretUITests {
-  func testLateNoteSavePreservesNewDraftAcrossNavigation() async throws {
-    let app = XCUIApplication()
-    try await signIn(app)
-    verifyEnquiryRecovery(app)
-    let editor = app.textViews["Site note"]
-    reveal(editor, in: app)
-    editor.tap()
-    editor.typeText("First saved note")
-    struct Empty: Decodable {}
-    let _: Empty = try await fixtureRequest("test/hold-next-note", body: [:])
-    reveal(app.buttons["Save note"], in: app)
-    let editorBeforeSave = editor.frame
-    let actionBeforeSave = app.buttons["save-note"].frame
-    app.buttons["Save note"].tap()
-    try await waitForPendingNote()
-    XCTAssertEqual(editor.frame, editorBeforeSave)
-    XCTAssertEqual(app.buttons["save-note"].frame, actionBeforeSave)
-    app.buttons["Back"].tap()
-    XCTAssertTrue(app.buttons["resume-job"].waitForExistence(timeout: 5))
-    let _: Empty = try await fixtureRequest("test/hold-next-detail", body: [:])
-    app.buttons["resume-job"].tap()
-    XCTAssertTrue(editor.waitForExistence(timeout: 5))
-    reveal(editor, in: app)
-    editor.tap()
-    editor.typeText(" New writing")
-    let expected = try XCTUnwrap(editor.value as? String)
-    reveal(app.buttons["Saving…"], in: app)
-    XCTAssertFalse(app.buttons["Saving…"].isEnabled)
-    let frames = try await verifyNotesLoadingLayout(app, editor: editor)
-    let _: Empty = try await fixtureRequest("test/release-note", body: [:])
-    XCTAssertTrue(app.buttons["Save note"].waitForExistence(timeout: 5))
-    let loading = app.descendants(matching: .any).matching(identifier: "screen-loading").firstMatch
-    XCTAssertTrue(loading.waitForNonExistence(timeout: 5))
-    XCTAssertEqual(editor.frame, frames.editor)
-    XCTAssertEqual(app.buttons["save-note"].frame, frames.action)
-    XCTAssertEqual(editor.value as? String, expected)
-    XCTAssertTrue(app.staticTexts["First saved note"].waitForExistence(timeout: 5))
-    capture(app, name: "New writing survives delayed save")
-    app.terminate()
-    app.launch()
-    XCTAssertTrue(app.buttons["resume-job"].waitForExistence(timeout: 10))
-    app.buttons["resume-job"].tap()
-    XCTAssertTrue(editor.waitForExistence(timeout: 5))
-    XCTAssertEqual(editor.value as? String, expected)
-    verifySignOut(app)
-  }
-
-  private func verifyNotesLoadingLayout(_ app: XCUIApplication, editor: XCUIElement) async throws
-    -> (editor: CGRect, action: CGRect) {
-    let loading = app.descendants(matching: .any).matching(identifier: "screen-loading").firstMatch
-    XCTAssertTrue(loading.exists)
-    let editorFrame = editor.frame
-    let actionFrame = app.buttons["save-note"].frame
-    capture(app, name: "Pending save after reopening job")
-    struct Empty: Decodable {}
-    let _: Empty = try await fixtureRequest("test/release-detail", body: [:])
-    XCTAssertTrue(loading.waitForNonExistence(timeout: 5))
-    XCTAssertEqual(editor.frame, editorFrame)
-    XCTAssertEqual(app.buttons["save-note"].frame, actionFrame)
-    capture(app, name: "Loaded notes leave editor in place")
-    return (editorFrame, actionFrame)
-  }
-
-  private func waitForPendingNote() async throws {
-    struct Pending: Decodable { let pending: Bool }
-    for _ in 0..<50 {
-      let state: Pending = try await fixtureRequest("test/note-pending")
-      if state.pending { return }
-      try await Task.sleep(for: .milliseconds(100))
-    }
-    XCTFail("Note save did not reach the held response")
   }
 
 }
