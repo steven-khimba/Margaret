@@ -28,7 +28,7 @@ enum AddressFocus { case customer, title, eircode, address }
         guard !Task.isCancelled, generation == request else { return }
         busy = false
         found = true
-        feedback = "Address found. Check the details before saving."
+        feedback = "Address found. Check before saving."
         apply(match)
       } catch is CancellationError {} catch {
         guard !Task.isCancelled, generation == request else { return }
@@ -46,41 +46,30 @@ struct AddressFields: View {
   let identity: String
   var focus: FocusState<AddressFocus?>.Binding
   var resolver = EircodeLookup()
+  @Environment(\.dynamicTypeSize) private var typeSize
   @State private var eircode = ""
   let lookup: AddressLookupState
 
   var body: some View {
     VStack(alignment: .leading, spacing: 16) {
-      MargaretField(title: "Eircode · if known") {
-        TextField(
-          "For example, D02 XR20",
-          text: Binding(
-            get: { eircode },
-            set: {
-              eircode = $0
-              lookup.cancel()
-            })
-        )
-        .textInputAutocapitalization(.characters).autocorrectionDisabled()
-        .textContentType(.postalCode).accessibilityLabel("Eircode")
-        .focused(focus, equals: .eircode)
+      MargaretField(title: "Eircode") {
+        if typeSize.isAccessibilitySize {
+          VStack(alignment: .leading, spacing: 8) {
+            codeField
+            lookupButton
+          }
+        } else {
+          HStack(spacing: 12) {
+            codeField
+            lookupButton
+          }
+        }
       }
       .id("eircode-field")
-      Button {
-        focus.wrappedValue = nil
-        lookup.start(code: eircode, resolver: resolver) { match in site = match.address }
-      } label: {
-        MargaretActionLabel(
-          title: "Look up address", busy: lookup.busy, activityLabel: "Looking up address")
-      }
-      .buttonStyle(MargaretButtonStyle(primary: false, outlined: true))
-      .disabled(lookup.busy || eircode.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-      Text("Finds the address using Apple Maps.").font(.footnote).foregroundStyle(
-        MargaretTheme.muted)
       if let feedback = lookup.feedback { MargaretFeedback(text: feedback, success: lookup.found) }
-      MargaretField(title: "Full address · optional") {
+      MargaretField(title: "Address") {
         TextField(
-          "Address, if known",
+          "Street, town, county",
           text: Binding(
             get: { site },
             set: {
@@ -105,6 +94,35 @@ struct AddressFields: View {
     }
     .onDisappear { lookup.cancel() }
   }
+
+  private var codeField: some View {
+    TextField(
+      "D02 XR20",
+      text: Binding(
+        get: { eircode },
+        set: {
+          eircode = $0
+          lookup.cancel()
+        })
+    )
+    .textInputAutocapitalization(.characters).autocorrectionDisabled()
+    .textContentType(.postalCode).accessibilityLabel("Eircode")
+    .focused(focus, equals: .eircode)
+  }
+
+  private var lookupButton: some View {
+    Button {
+      focus.wrappedValue = nil
+      lookup.start(code: eircode, resolver: resolver) { match in site = match.address }
+    } label: {
+      MargaretActionLabel(title: "Find", busy: lookup.busy, activityLabel: "Looking up address")
+    }
+    .buttonStyle(MargaretButtonStyle(primary: false, compact: true))
+    .fixedSize(horizontal: true, vertical: false)
+    .accessibilityLabel(lookup.busy ? "Looking up address" : "Look up address")
+    .disabled(lookup.busy || eircode.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+  }
+
 }
 
 struct AddressMapsLink: View {
@@ -112,7 +130,7 @@ struct AddressMapsLink: View {
   var body: some View {
     if let url = Eircode.mapsURL(address: address) {
       Link(destination: url) { Label("Open in Maps", systemImage: "map") }
-        .buttonStyle(MargaretButtonStyle(primary: false, outlined: true))
+        .buttonStyle(MargaretButtonStyle(primary: false, compact: true))
         .accessibilityHint("Opens driving directions to this address in Apple Maps")
     }
   }

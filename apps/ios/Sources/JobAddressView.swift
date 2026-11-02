@@ -21,8 +21,6 @@ struct JobAddressView: View {
     VStack(spacing: 0) {
       MargaretHeader(title: "Job address", close: { dismiss() }, disabled: saving, busy: loading)
       AddressPage(focus: focused, address: site, dismissKeyboard: dismissKeyboard) {
-        Text(snapshot?.customer ?? job.customer).font(.title2.weight(.semibold))
-        Text(snapshot?.title ?? job.title).foregroundStyle(MargaretTheme.muted)
         if let snapshot {
           if canEdit {
             AddressFields(
@@ -30,8 +28,6 @@ struct JobAddressView: View {
               focus: $focused, resolver: resolver, lookup: addressLookup
             )
             .disabled(saving || loading)
-            Text("Saved to this job only. Other jobs keep their own address.")
-              .font(.footnote).foregroundStyle(MargaretTheme.muted)
           } else {
             Text(site.isEmpty ? "No address saved yet." : site).textSelection(.enabled)
             AddressMapsLink(address: site)

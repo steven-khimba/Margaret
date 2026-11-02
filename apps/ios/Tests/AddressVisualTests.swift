@@ -152,7 +152,6 @@ private struct AddressPreview: View {
     VStack(spacing: 0) {
       MargaretHeader(title: "Job address", close: {})
       MargaretPage {
-        Text("Public venue").font(.title2.weight(.semibold))
         AddressFields(site: $address, identity: "preview", focus: $focus, lookup: lookup)
       }
       MargaretBottomAction { Button("Save address") {}.disabled(lookup.busy || address.isEmpty) }
