@@ -266,8 +266,10 @@ import XCTest
       let top = frame.minY + 20
       let lower = max(top + 20, bottom - 20)
       let origin = app.coordinate(withNormalizedOffset: .zero)
-      let upperPoint = origin.withOffset(CGVector(dx: frame.midX, dy: top))
-      let lowerPoint = origin.withOffset(CGVector(dx: frame.midX, dy: lower))
+      // Use the page margin so multiline text fields do not consume the swipe.
+      let lane = frame.minX + 12
+      let upperPoint = origin.withOffset(CGVector(dx: lane, dy: top))
+      let lowerPoint = origin.withOffset(CGVector(dx: lane, dy: lower))
       if element.exists && element.frame.maxY < frame.minY {
         upperPoint.press(forDuration: 0.05, thenDragTo: lowerPoint)
       } else {
