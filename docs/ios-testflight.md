@@ -2,9 +2,17 @@
 
 Build policy: **iOS builds, simulator tests, archives and signing run locally only.** Do not build iOS on GitHub Actions or Xcode Cloud. GitHub runs the web/API and browser checks; release receipts retain local native verification and signing evidence.
 
-Current candidate: **0.1.0 (19)**, bundle **ie.margaret.app**, Apple team **Q7B779J9VA**.
+Current candidate: **0.1.0 (20)**, bundle **ie.margaret.app**, Apple team **Q7B779J9VA**.
 
 On 1 November 2026, builds **2, 3, 4 and 5** were expired at the user’s request. Build 6 was the only verified active TestFlight build before this upload; it has not been expired by the build 7 release. Apple retains expired build records. Evidence: `artifacts/releases/testflight-older-builds-expired.jpg`; receipt: `artifacts/releases/testflight-older-builds-expired.json`.
+
+## Build 20 — distributed to Margaret Internal
+
+Build **0.1.0 (20)** simplifies the address sheet to Eircode with an inline Find action, Address, a compact Open in Maps link and Save address. Repeated customer/job headings and routine explanatory copy are removed. Find stacks beneath the Eircode at accessibility text sizes. Shared fields also simplify Add a job. [Review](reviews/2026-11-02-build-20.md); [What to Test](release-notes/0.1.0-20.md).
+
+Signed application source **6a9cd96** is committed and pushed. The final gate passed **179 repository tests, 65 guard assertions and 11 browser journeys**; native lint, zero audit vulnerabilities and the Worker dry run passed. Eight focused native tests and both regular/maximum-text address interaction journeys passed. The latter needed two test-gesture corrections, retained in the review and receipt; all assertions remain enabled and application sources are unchanged by verification commit **5b53562**. Actual simulator images cover light/dark themes, maximum text, empty/error/busy/disabled states and keyboards. Apple Maps received the public fixture address.
+
+The archive was built and signed locally from a 613-file source manifest matching **6a9cd96**. [GitHub web/API and browser checks](https://github.com/steven-khimba/Margaret/actions/runs/41496339547) passed; all native checks and builds ran locally. No backend deployment was needed; existing live HTTPS health and anonymous API denial passed. Apple accepted the upload at **18:11:15 UTC on 2 November 2026** with `EXPORT SUCCEEDED`. **Do not upload build 20 again.** Processing is complete, testing notes show **Saved**, and App Store Connect shows **Build 20 — Testing — Margaret Internal**, with the existing **one tester**, verified at **18:16 UTC**. No testers or permissions were added. The final verification commit’s [web/API and browser checks](https://github.com/steven-khimba/Margaret/actions/runs/41497923018) also passed. The existing WebRTC dSYM warning limits framework crash symbolication. Physical-device acceptance remains unverified. [Release receipt](../artifacts/releases/testflight-build-20.json).
 
 ## Build 19 — distributed to Margaret Internal
 

@@ -1,0 +1,141 @@
+{
+  "version": "0.1.0",
+  "build": "20",
+  "bundleId": "ie.margaret.app",
+  "team": "Q7B779J9VA",
+  "archivePath": "apps/ios/.build/releases/Margaret-0.1.0-20.xcarchive",
+  "archiveVerified": true,
+  "embeddedServiceUrl": "https://margaret-api.stevenkearney.workers.dev",
+  "binarySha256": "5f28484fd7b7f45b725048ac8d124d482d50783b7603eff46e46fe5561805ec8",
+  "debugAuthOverrideExcluded": true,
+  "debugPermissionOverrideExcluded": true,
+  "nativeAppleEntitlement": true,
+  "cameraPurposePresent": true,
+  "microphonePurposePresent": true,
+  "privacyManifestPresent": true,
+  "nativeWebRTCIncluded": true,
+  "signedProfileName": "iOS Team Provisioning Profile: ie.margaret.app",
+  "sourceCommit": "6a9cd9692a6c25625e563e140bdc8b900398a462",
+  "sourceFiles": 613,
+  "sourceCodeMatchesCommit": true,
+  "sourceArchive": "apps/ios/.build/releases/Margaret-0.1.0-20-source.tar.gz",
+  "sourceArchiveSha256": "b7e78908bc188f821677130581d0cf26e7d9170d75972ef6254c7cfc68a6ab9d",
+  "appStoreId": "6829481757",
+  "physicalDeviceVerified": false,
+  "uploaded": true,
+  "checks": {
+    "repositoryTests": 179,
+    "repositoryTestFiles": 41,
+    "guards": 65,
+    "browserJourneys": 11,
+    "nativeLint": "passed",
+    "auditVulnerabilities": 0,
+    "workerDryRun": "passed",
+    "nativeFocusedTests": 8,
+    "nativeFocusedFailures": 0,
+    "nativeVisualResultBundle": "/tmp/margaret-build20-native.xcresult",
+    "nativeInteractionResultBundle": "/tmp/margaret-build20-ui.xcresult",
+    "addressScreenshotAttachments": 56,
+    "initialNativeUIJourneys": 2,
+    "initialNativeUIFailures": 1,
+    "intermediateNativeUIResultBundle": "/tmp/margaret-build20-final-ui.xcresult",
+    "intermediateNativeUIFailures": 1,
+    "regularTextUIJourney": "passed",
+    "regularTextUIResultBundle": "/tmp/margaret-build20-final-ui.xcresult",
+    "finalAccessibilityUIJourney": "passed",
+    "finalAccessibilityUIResultBundle": "/tmp/margaret-build20-large-ui.xcresult",
+    "nativeUIJourneysPassed": 2,
+    "finalRepositoryGate": "passed",
+    "finalRepositoryGateLog": "/tmp/margaret-build20-release-check.log"
+  },
+  "backendChanged": false,
+  "betaNotes": "docs/release-notes/0.1.0-20.md",
+  "review": "docs/reviews/2026-11-02-build-20.md",
+  "uploadLog": "/tmp/margaret-build20-upload.log",
+  "iosBuildPolicy": "local only; no GitHub Actions or Xcode Cloud iOS builds",
+  "evidence": [
+    "artifacts/releases/build-20-address-dark-large-lower.png",
+    "artifacts/releases/build-20-address-dark.png",
+    "artifacts/releases/build-20-address-large-actions.png",
+    "artifacts/releases/build-20-address-large.png",
+    "artifacts/releases/build-20-address-light.png",
+    "artifacts/releases/build-20-keyboard-large.png",
+    "artifacts/releases/build-20-keyboard.png",
+    "artifacts/releases/build-20-lookup-busy.png",
+    "artifacts/releases/build-20-lookup-error.png",
+    "artifacts/releases/testflight-build-20-distributed.jpg",
+    "artifacts/releases/testflight-build-20-group-and-notes.jpg"
+  ],
+  "existingBackendVerification": {
+    "origin": "https://margaret-api.stevenkearney.workers.dev",
+    "checkedAtUTC": "2026-11-02T18:01:15.263445+00:00",
+    "tlsVerified": true,
+    "routes": [
+      {
+        "route": "/health",
+        "status": 200
+      },
+      {
+        "route": "/api/jobs",
+        "status": 401
+      }
+    ],
+    "backendChanged": false
+  },
+  "verificationNotes": [
+    "Final source frozen separately from concurrent work in the shared checkout. All 613 source files matched the source commit before and after the local archive.",
+    "The first Worker dry run preceded the web build and found no assets directory; the dry run passed after npm run check built the assets.",
+    "The first large-text UI journey failed because its centre swipe was consumed by the multiline address field. The test helper now swipes in the page margin and still asserts reachability before tapping. All assertions remain enabled; application code is unchanged by this test-only fix.",
+    "The margin swipe then exposed a second test issue: the reported scroll frame extended into the rounded sheet corner, outside its visible content. Moving the drag start 80 points above the frame bottom fixed it. The final maximum-text journey passed, including manual save, persisted Eircode and the Maps destination. Neither test correction changes the signed application."
+  ],
+  "verificationCommit": "5b535624aea0d91aee3bc5357624cf5531e3066b",
+  "applicationSourcesUnchangedAfterArchive": true,
+  "githubCI": {
+    "url": "https://github.com/steven-khimba/Margaret/actions/runs/41496339547",
+    "headSha": "6a9cd9692a6c25625e563e140bdc8b900398a462",
+    "conclusion": "success",
+    "jobs": [
+      {
+        "name": "web-and-api",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "browser",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "ios": "Local only by user instruction"
+  },
+  "uploadedAtUTC": "2026-11-02T18:11:15Z",
+  "uploadStatus": "Apple processing complete; Testing in Margaret Internal",
+  "uploadWarning": "Existing WebRTC framework dSYM missing for UUID 4C4C44C9-5555-3144-A158-0FFC46D0DB1C; framework crash symbolication limited. Apple accepted the package.",
+  "appleBuildId": "07021bcc-04a9-437b-b31b-5c135294f525",
+  "processingComplete": true,
+  "notesSaved": true,
+  "group": "Margaret Internal",
+  "groupId": "d9a82dd1-e6c1-42bb-8ac0-819f9fad1347",
+  "testers": 1,
+  "testersOrPermissionsAdded": false,
+  "distributionVerified": true,
+  "distributionStatus": "Testing",
+  "distributionVerifiedAtUTC": "2026-11-02T18:16:46Z",
+  "verificationGithubCI": {
+    "url": "https://github.com/steven-khimba/Margaret/actions/runs/41497923018",
+    "headSha": "5b535624aea0d91aee3bc5357624cf5531e3066b",
+    "conclusion": "success",
+    "jobs": [
+      {
+        "name": "web-and-api",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "browser",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  }
+}
