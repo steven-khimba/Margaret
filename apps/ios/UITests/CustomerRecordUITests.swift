@@ -23,6 +23,7 @@ import XCTest
     title.typeText("Three large oak trees")
     reveal(app.buttons["Save job"], in: app)
     app.buttons["Save job"].tap()
+    verifyCustomerDisclosure(app)
     let customer = app.buttons["job-customer"]
     XCTAssertTrue(customer.waitForExistence(timeout: 5))
     customer.tap()
@@ -50,6 +51,37 @@ import XCTest
     app.buttons["Close"].tap()
     XCTAssertTrue(customer.waitForExistence(timeout: 5))
     XCTAssertTrue(app.buttons["job-address"].label.contains("Add an address"))
+    verifyWeatherCreditsInSettings(app)
+  }
+  private func verifyWeatherCreditsInSettings(_ app: XCUIApplication) {
+    app.buttons["Back"].tap()
+    XCTAssertTrue(app.buttons["Settings"].waitForExistence(timeout: 5))
+    XCTAssertFalse(app.links["MET Norway · CC BY 4.0"].exists)
+    app.buttons["Settings"].tap()
+    let credit = app.links["MET Norway · CC BY 4.0"]
+    reveal(credit, in: app)
+    XCTAssertTrue(credit.isHittable)
+    XCTAssertTrue(app.links["Meteocons"].exists)
+    capture(app, name: "Weather credits in Settings")
+  }
+  private func verifyCustomerDisclosure(_ app: XCUIApplication) {
+    let disclosure = app.buttons["job-customer-disclosure"]
+    XCTAssertTrue(disclosure.waitForExistence(timeout: 5))
+    XCTAssertEqual(disclosure.value as? String, "Collapsed")
+    XCTAssertFalse(app.buttons["job-customer"].exists)
+    XCTAssertFalse(app.buttons["job-address"].exists)
+    XCTAssertTrue(app.buttons["job-schedule"].exists)
+    XCTAssertFalse(app.links["MET Norway · CC BY 4.0"].exists)
+    capture(app, name: "Customer and address collapsed")
+    expandCustomerAndAddress(app)
+    XCTAssertTrue(app.buttons["job-customer"].exists)
+    XCTAssertTrue(app.buttons["job-address"].exists)
+    capture(app, name: "Customer and address expanded together")
+    reveal(disclosure, in: app)
+    disclosure.tap()
+    XCTAssertFalse(app.buttons["job-customer"].exists)
+    XCTAssertFalse(app.buttons["job-address"].exists)
+    expandCustomerAndAddress(app)
   }
   private func editCustomerContacts(_ app: XCUIApplication, save: XCUIElement) async throws {
     let phone = app.textFields["customer-phone"]

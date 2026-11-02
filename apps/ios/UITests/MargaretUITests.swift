@@ -11,6 +11,14 @@ import XCTest
     add(attachment)
   }
 
+  func expandCustomerAndAddress(_ app: XCUIApplication) {
+    let disclosure = app.buttons["job-customer-disclosure"]
+    XCTAssertTrue(disclosure.waitForExistence(timeout: 10))
+    reveal(disclosure, in: app)
+    if disclosure.value as? String == "Collapsed" { disclosure.tap() }
+    XCTAssertEqual(disclosure.value as? String, "Expanded")
+  }
+
   func signIn(
     _ app: XCUIApplication, existingEmail: String? = nil, prepareCalling: Bool = true,
     resetCallingSetup: Bool = false
@@ -126,6 +134,7 @@ import XCTest
     XCTAssertFalse(app.staticTexts["Enquiry"].exists)
     XCTAssertFalse(app.textViews["Site note"].exists)
     capture(app, name: "New notebook without enquiry tag")
+    expandCustomerAndAddress(app)
     let customerLink = app.buttons["job-customer"]
     reveal(customerLink, in: app)
     customerLink.tap()

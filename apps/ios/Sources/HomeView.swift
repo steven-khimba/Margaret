@@ -55,7 +55,6 @@ struct HomeView: View {
             NavigationLink("Documents") { DocumentsView(store: store) }
               .buttonStyle(MargaretButtonStyle(primary: false, outlined: true))
           }
-          if !store.weather.reports.isEmpty { ForecastAttribution() }
           if let error = store.error ?? store.session.error {
             VStack(alignment: .leading, spacing: 12) {
               MargaretFeedback(text: error)

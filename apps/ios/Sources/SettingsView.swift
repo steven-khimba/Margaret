@@ -46,6 +46,7 @@ struct SettingsView: View {
         MargaretSection(title: "This pilot") {
           Text(store.modeDescription).foregroundStyle(MargaretTheme.muted)
         }
+        MargaretSection(title: "Weather credits") { ForecastAttribution() }
         Button("Sign out", role: .destructive) { Task { await store.session.signOut() } }
           .buttonStyle(.plain)
           .frame(minHeight: 44)

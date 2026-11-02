@@ -11,6 +11,7 @@ struct JobView: View {
   @State private var showCustomerLink = false
   @State private var showAddress = false
   @State private var showSchedule = false
+  @State var customerExpanded = false
   private struct JobCall: Identifiable {
     let id = UUID()
     let api: VoiceAPI
@@ -112,7 +113,6 @@ struct JobView: View {
           }
         }
         if let warning = store.memory.storageWarning { MargaretFeedback(text: warning) }
-        if store.weather.reports[JobWeatherKey(currentJob)] != nil { ForecastAttribution() }
       }
       MargaretBottomAction {
         VStack(alignment: .leading, spacing: 12) {
@@ -169,15 +169,23 @@ struct JobView: View {
   private var jobDetails: some View {
     VStack(alignment: .leading, spacing: 0) {
       detailRow(
-        currentJob.customer, icon: "person", identifier: "job-customer",
-        label: "Customer: \(currentJob.customer)"
-      ) { showCustomerLink = true }
-      detailRow(
-        currentJob.site.isEmpty ? "Add an address or Eircode" : currentJob.site,
-        icon: "mappin.and.ellipse", identifier: "job-address",
-        label:
-          "Job address: \(currentJob.site.isEmpty ? "Add an address or Eircode" : currentJob.site)"
-      ) { showAddress = true }
+        "Customer and address", icon: "person", identifier: "job-customer-disclosure",
+        label: "Customer and address", chevron: customerExpanded ? "chevron.up" : "chevron.down"
+      ) { customerExpanded.toggle() }
+        .accessibilityValue(customerExpanded ? "Expanded" : "Collapsed")
+        .accessibilityHint(customerExpanded ? "Hide customer and job address" : "Show customer and job address")
+      if customerExpanded {
+        detailRow(
+          currentJob.customer, icon: "person", identifier: "job-customer",
+          label: "Customer: \(currentJob.customer)"
+        ) { showCustomerLink = true }
+        detailRow(
+          currentJob.site.isEmpty ? "Add an address or Eircode" : currentJob.site,
+          icon: "mappin.and.ellipse", identifier: "job-address",
+          label:
+            "Job address: \(currentJob.site.isEmpty ? "Add an address or Eircode" : currentJob.site)"
+        ) { showAddress = true }
+      }
       let plannedTime =
         currentJob.plannedLabel
         ?? "Add a date and time"
@@ -191,7 +199,7 @@ struct JobView: View {
   }
 
   private func detailRow(
-    _ value: String, icon: String, identifier: String, label: String,
+    _ value: String, icon: String, identifier: String, label: String, chevron: String = "chevron.right",
     action: @escaping () -> Void
   ) -> some View {
     Button(action: action) {
@@ -200,7 +208,7 @@ struct JobView: View {
           .frame(width: detailIconWidth).accessibilityHidden(true)
         Text(value).frame(maxWidth: .infinity, alignment: .leading)
           .fixedSize(horizontal: false, vertical: true)
-        Image(systemName: "chevron.right").font(.callout)
+        Image(systemName: chevron).font(.callout)
           .foregroundStyle(MargaretTheme.muted).accessibilityHidden(true)
       }
       .padding(16)

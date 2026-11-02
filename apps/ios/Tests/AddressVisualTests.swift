@@ -40,7 +40,7 @@ import XCTest
           status: "enquiry", customerID: "address-customer", contextVersion: 1, version: 1)
         let store = fixture(job: job)
         try await capture(
-          JobView(store: store, job: job), name: "Job address row \(variant)", dark: dark,
+          JobView(store: store, job: job, customerExpanded: true), name: "Job address row \(variant)", dark: dark,
           large: large)
         try await capture(
           JobAddressView(store: store, job: job), name: "Saved address \(variant)", dark: dark,

@@ -49,6 +49,7 @@ import XCTest
     reveal(app.buttons["Save job"], in: app)
     XCTAssertTrue(app.buttons["Save job"].isEnabled)
     app.buttons["Save job"].tap()
+    expandCustomerAndAddress(app)
     XCTAssertTrue(app.buttons["job-customer"].waitForExistence(timeout: 10))
     let records: EnquiryExport = try await fixtureRequest(
       "api/export", token: fixture.token, businessID: fixture.business)

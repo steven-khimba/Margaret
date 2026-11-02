@@ -45,6 +45,7 @@ import XCTest
 
   private func verifySavedAddress(_ app: XCUIApplication) async throws {
     let code = app.textFields["Eircode"]
+    expandCustomerAndAddress(app)
     XCTAssertTrue(app.buttons["job-address"].waitForExistence(timeout: 5))
     app.buttons["job-address"].tap()
     let save = app.buttons["Save address"]

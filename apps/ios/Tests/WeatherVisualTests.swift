@@ -99,6 +99,11 @@ import XCTest
       try await capture(
         JobView(store: store, job: job), name: "Weather \(state) \(variant)", dark: dark,
         large: large)
+      if state == "rain" {
+        try await capture(
+          JobView(store: store, job: job, customerExpanded: true),
+          name: "Weather expanded customer \(variant)", dark: dark, large: large)
+      }
       store.weather.cancel()
     }
     guard forms else { return }
