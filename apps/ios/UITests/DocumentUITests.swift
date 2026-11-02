@@ -125,13 +125,10 @@ import XCTest
       let frame = scroll.frame
       let top = frame.minY + 12
       let bottom = frame.maxY - 20
-      if field.exists && field.isHittable
-        && field.frame.minY >= top && field.frame.maxY <= bottom { return }
+      if field.exists && field.isHittable { return }
       let origin = app.coordinate(withNormalizedOffset: .zero)
-      let downward = field.exists && field.frame.minY < top
-      let distance = min(100, max(30, abs(field.frame.midY - (top + bottom) / 2)))
-      let start = downward ? top + 30 : bottom - 30
-      let end = start + (downward ? distance : -distance)
+      let start = bottom - 20
+      let end = max(top + 20, start - 120)
       origin.withOffset(CGVector(dx: frame.minX + 12, dy: start)).press(
         forDuration: 0.05,
         thenDragTo: origin.withOffset(CGVector(dx: frame.minX + 12, dy: end)))
