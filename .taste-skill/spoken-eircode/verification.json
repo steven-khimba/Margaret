@@ -1,0 +1,22 @@
+{
+  "scope": "local working tree only; no release",
+  "repository": {
+    "check": "/tmp/margaret-spoken-eircode-delivery-check.log",
+    "tests": 134,
+    "guards": 65,
+    "nativeLint": "/tmp/margaret-spoken-eircode-final-lint.log"
+  },
+  "native": {
+    "initialScopedTests": 25,
+    "initialResult": "/tmp/margaret-spoken-eircode-native.xcresult",
+    "finalFocusedTests": 7,
+    "finalResult": "/tmp/margaret-spoken-eircode-final-native.xcresult",
+    "evidence": "mocked transport / deterministic code fragments; no live voice claim"
+  },
+  "browser": {
+    "tests": 10,
+    "log": "/tmp/margaret-spoken-eircode-e2e.log",
+    "existingScreenshots": "restored byte for byte"
+  },
+  "releaseOrder": "Deploy backward-compatible API before distributing the new native capability."
+}

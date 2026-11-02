@@ -1,0 +1,4 @@
+Query chain:
+ →Find: Target Application 'ie.margaret.app'
+  ↪︎Find: Descendants matching type Button
+    ↪︎Find: Elements matching predicate '"Kearney Painting" IN identifiers'

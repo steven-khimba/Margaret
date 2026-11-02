@@ -1,0 +1,106 @@
+Application, 0x10d6ccdc0, pid: 49413, label: 'Margaret' <App element pid: 49413>
+  Window (Main), 0x10d6cea80, {{0.0, 0.0}, {440.0, 956.0}} <AX element pid: 49413, elementOrHash.elementID: 4385555456.4>
+    Other, 0x10d6cdf40, {{0.0, 0.0}, {440.0, 956.0}} <AX element pid: 49413, elementOrHash.elementID: 4386755584.5>
+      Other, 0x10d6ce080, {{0.0, 0.0}, {440.0, 956.0}} <AX element pid: 49413, elementOrHash.elementID: 4392263168.6>
+        Other, 0x10d6ce1c0, {{-440.0, -956.0}, {1320.0, 2868.0}} <AX element pid: 49413, elementOrHash.elementID: 4652858368.297>
+        Other, 0x10d6ce300, {{0.0, 0.0}, {440.0, 956.0}} <AX element pid: 49413, elementOrHash.elementID: 4385554432.7>
+          Other, 0x10d6ce440, {{0.0, 0.0}, {440.0, 956.0}} <AX element pid: 49413, elementOrHash.elementID: 4394751136.8>
+            Other, 0x10d6ce580, {{0.0, 0.0}, {440.0, 956.0}} <AX element pid: 49413, elementOrHash.elementID: 4392092672.273>
+              Other, 0x10d6ce6c0, {{0.0, 0.0}, {440.0, 956.0}} <AX element pid: 49413, elementOrHash.elementID: 4654597888.274>
+                Other, 0x10d6ce800, {{0.0, 0.0}, {440.0, 956.0}} <AX element pid: 49413, elementOrHash.elementID: 4384860224.276>
+                  Other, 0x10d6ce940, {{0.0, 0.0}, {440.0, 956.0}} <AX element pid: 49413, elementOrHash.elementID: 4676099072.278>
+                    Other, 0x10d8a9900, {{0.0, 0.0}, {440.0, 956.0}} <AX element pid: 49413, elementOrHash.elementID: 4653654464.279>
+                      StaticText, 0x10d8aa300, {{24.0, 83.2}, {125.0, 33.7}}, identifier: 'screen-title', label: 'Margaret.' <AX element pid: 49413, elementOrHash.elementID: 4653656064.280>
+                      Button, 0x10d8aa440, {{385.7, 91.7}, {17.0, 17.0}}, identifier: 'person.crop.circle', label: 'Account' <AX element pid: 49413, elementOrHash.elementID: 4653647584.281>
+                      ScrollView, 0x10d8aa940, {{0.0, 126.0}, {440.0, 830.0}} <AX element pid: 49413, elementOrHash.elementID: 4654081024.282>
+                        Other, 0x10d8aad00, {{0.0, 126.0}, {440.0, 174.7}} <AX element pid: 49413, elementOrHash.elementID: 4392098304.284>
+                          StaticText, 0x10d8aaa80, {{24.0, 150.0}, {74.0, 20.3}}, label: 'Your jobs' <AX element pid: 49413, elementOrHash.elementID: 4653655744.288>
+                          StaticText, 0x10d8aa6c0, {{24.0, 186.3}, {298.7, 20.3}}, label: 'Your jobs and notes stay together here.' <AX element pid: 49413, elementOrHash.elementID: 4653646784.289>
+                          Button, 0x10d8ab200, {{24.0, 222.7}, {392.0, 54.0}}, label: 'Add a job' <AX element pid: 49413, elementOrHash.elementID: 4653657184.290>
+                            StaticText, 0x10d8ab0c0, {{24.0, 222.7}, {392.0, 54.0}}, label: 'Add a job' <AX element pid: 49413, elementOrHash.elementID: 4653656384.292>
+                            Image, 0x10d8aa580, {{171.7, 242.7}, {14.3, 14.3}}, identifier: 'plus', label: 'Add' <AX element pid: 49413, elementOrHash.elementID: 4653646624.293>
+                        Other, 0x10d8ab480, {{407.0, 126.0}, {30.0, 710.0}}, label: 'Vertical scroll bar, 1 page', value: 0% <AX element pid: 49413, elementOrHash.elementID: 4386450944.285>
+                          Other, 0x10d8ab5c0, {{434.0, 664.3}, {3.0, 168.7}} <AX element pid: 49413, elementOrHash.elementID: 4597888576.291>
+                        Other, 0x10d8ab340, {{407.0, 126.0}, {30.0, 710.0}}, label: 'Vertical scroll bar, 1 page', value: 0% <AX element pid: 49413, elementOrHash.elementID: 4386450944.285>
+                          Other, 0x10d8aaf80, {{434.0, 664.3}, {3.0, 168.7}} <AX element pid: 49413, elementOrHash.elementID: 4597888576.291>
+                      Button, 0x10d8aae40, {{24.0, 856.0}, {392.0, 54.0}}, identifier: 'call-margaret', label: 'Call Margaret' <AX element pid: 49413, elementOrHash.elementID: 4653657344.283>
+                        StaticText, 0x10d7a0b40, {{24.0, 856.0}, {392.0, 54.0}}, label: 'Call Margaret' <AX element pid: 49413, elementOrHash.elementID: 4653657664.286>
+                        Image, 0x10d7a0a00, {{154.3, 875.0}, {17.0, 16.7}}, identifier: 'phone', label: 'Call' <AX element pid: 49413, elementOrHash.elementID: 4653656864.287>
+              Toolbar, 0x10d7a08c0, {{0.0, 0.0}, {440.0, 956.0}}, identifier: 'Toolbar', label: 'Toolbar' <AX element pid: 49413, elementOrHash.elementID: 4392104448.275>
+                Other, 0x10d7a0780, {{0.0, 0.0}, {440.0, 956.0}} <AX element pid: 49413, elementOrHash.elementID: 4392096768.277>
+    Other, 0x10d7a3e80, {{0.0, 0.0}, {440.0, 956.0}} <AX element pid: 49413, elementOrHash.elementID: 4392192000.294>
+      Other, 0x10de94000, {{-440.0, -956.0}, {1320.0, 2868.0}} <AX element pid: 49413, elementOrHash.elementID: 4652857088.295>
+      Other, 0x10de94140, {{20.0, 62.0}, {400.0, 812.7}} <AX element pid: 49413, elementOrHash.elementID: 4652855808.296>
+        Other, 0x10de94280, {{20.0, 62.0}, {400.0, 812.7}} <AX element pid: 49413, elementOrHash.elementID: 4597877824.299>
+          Other, 0x10de943c0, {{-380.0, -750.7}, {1200.0, 2438.2}} <AX element pid: 49413, elementOrHash.elementID: 4597945344.406>
+          Other, 0x10de94500, {{20.0, 62.0}, {400.0, 812.7}} <AX element pid: 49413, elementOrHash.elementID: 4652574720.301>
+            Other, 0x10de94640, {{20.0, 62.0}, {400.0, 812.7}} <AX element pid: 49413, elementOrHash.elementID: 4394746176.303>
+              Other, 0x10de94780, {{20.0, 62.0}, {400.0, 812.7}} <AX element pid: 49413, elementOrHash.elementID: 4392191488.305>
+                Other, 0x10de948c0, {{20.0, 62.0}, {400.0, 812.7}} <AX element pid: 49413, elementOrHash.elementID: 4384858432.308>
+                  Other, 0x10de94a00, {{20.0, 62.0}, {400.0, 812.7}} <AX element pid: 49413, elementOrHash.elementID: 4655560256.312>
+                    Other, 0x10de94b40, {{20.0, 62.0}, {400.0, 812.7}} <AX element pid: 49413, elementOrHash.elementID: 4676101760.331>
+                      Other, 0x10de94c80, {{20.0, 62.0}, {400.0, 812.7}} <AX element pid: 49413, elementOrHash.elementID: 4394758816.332>
+                        StaticText, 0x10de94dc0, {{41.8, 84.6}, {75.2, 23.9}}, identifier: 'screen-title', label: 'Memory' <AX element pid: 49413, elementOrHash.elementID: 4655129344.333>
+                        Button, 0x10de94f00, {{372.1, 90.5}, {12.1, 12.1}}, identifier: 'xmark', label: 'Close' <AX element pid: 49413, elementOrHash.elementID: 4655135584.334>
+                        ScrollView, 0x10de95040, {{20.0, 120.2}, {400.0, 754.5}} <AX element pid: 49413, elementOrHash.elementID: 4386841600.335>
+                          Other, 0x10de95180, {{20.0, -172.8}, {400.0, 1016.7}} <AX element pid: 49413, elementOrHash.elementID: 4386450432.336>
+                            StaticText, 0x10de952c0, {{41.8, -151.0}, {83.6, 16.4}}, label: 'Working with' <AX element pid: 49413, elementOrHash.elementID: 4655131264.338>
+                            Button, 0x10de95400, {{56.4, -111.0}, {327.3, 40.0}}, label: 'Working with', value: Business-wide <AX element pid: 49413, elementOrHash.elementID: 4655132224.339>
+                              Button, 0x10de95540, {{56.4, -111.0}, {327.3, 40.0}} <AX element pid: 49413, elementOrHash.elementID: 4676100864.354>
+                                StaticText, 0x10de95680, {{56.4, -100.3}, {101.2, 18.5}}, label: 'Business-wide' <AX element pid: 49413, elementOrHash.elementID: 4655135104.356>
+                                Image, 0x10de957c0, {{375.2, -96.2}, {7.3, 10.3}}, identifier: 'chevron.up.chevron.down', label: 'Up And Down Chevrons' <AX element pid: 49413, elementOrHash.elementID: 4655121504.357>
+                            StaticText, 0x10de95900, {{41.8, -31.0}, {106.4, 18.5}}, label: 'Business-wide' <AX element pid: 49413, elementOrHash.elementID: 4655133984.340>
+                            StaticText, 0x10de95a40, {{41.8, 12.9}, {63.0, 18.5}}, label: 'Learning' <AX element pid: 49413, elementOrHash.elementID: 4655136544.341>
+                            StaticText, 0x10de95b80, {{41.8, 46.0}, {330.9, 58.5}}, label: 'Chats and call transcripts stay until you delete them. Deleting a conversation keeps its learned memories by default.' <AX element pid: 49413, elementOrHash.elementID: 4655132704.342>
+                            StaticText, 0x10de95cc0, {{41.8, 119.0}, {301.2, 18.5}}, label: '0 of 100 learning attempts used this month.' <AX element pid: 49413, elementOrHash.elementID: 4655130144.343>
+                            StaticText, 0x10de95e00, {{41.8, 152.0}, {350.0, 18.5}}, label: 'Automatic learning is not connected on this server.' <AX element pid: 49413, elementOrHash.elementID: 4655125824.344>
+                            Button, 0x10de95f40, {{41.8, 185.0}, {356.4, 49.1}}, label: 'Enable learning' <AX element pid: 49413, elementOrHash.elementID: 4655133824.345>
+                            StaticText, 0x10de96080, {{41.8, 259.6}, {71.8, 18.5}}, label: 'Memories' <AX element pid: 49413, elementOrHash.elementID: 4655120384.346>
+                            StaticText, 0x10de961c0, {{41.8, 292.6}, {246.7, 17.6}}, label: 'Confirmed · 0 supporting interactions' <AX element pid: 49413, elementOrHash.elementID: 4686369792.397>
+                            StaticText, 0x10de96300, {{41.8, 321.1}, {150.3, 18.5}}, label: 'Keep summaries brief' <AX element pid: 49413, elementOrHash.elementID: 4686377312.398>
+                            Button, 0x10de96440, {{41.8, 350.5}, {356.4, 49.1}}, label: 'Edit' <AX element pid: 49413, elementOrHash.elementID: 4686375552.399>
+                            Button, 0x10de96580, {{41.8, 410.5}, {356.4, 49.1}}, label: 'Why remembered?' <AX element pid: 49413, elementOrHash.elementID: 4686377152.400>
+                            Button, 0x10de966c0, {{41.8, 481.3}, {45.2, 18.5}}, label: 'Forget' <AX element pid: 49413, elementOrHash.elementID: 4686376992.401>
+                            StaticText, 0x10de96800, {{41.8, 546.9}, {109.4, 18.5}}, label: 'Remember this' <AX element pid: 49413, elementOrHash.elementID: 4655134144.348>
+                            StaticText, 0x10de96940, {{41.8, 579.9}, {188.5, 16.4}}, label: 'Preference for Business-wide' <AX element pid: 49413, elementOrHash.elementID: 4394757536.349>
+                            TextField, 0x10de96a80, {{56.4, 619.9}, {327.3, 58.5}}, placeholderValue: 'Preference', Keyboard Focused <AX element pid: 49413, elementOrHash.elementID: 4386844672.350>
+                              Other, 0x10de96bc0, {{56.4, 619.9}, {0.0, 0.0}}, identifier: '_UITextSelectionRangeAdjustmentContainerView' <AX element pid: 49413, elementOrHash.elementID: 4653436672.373>
+                                Other, 0x10de96d00, {{56.4, 619.9}, {0.0, 0.0}}, identifier: 'com.apple.text.grabber.leading' <AX element pid: 49413, elementOrHash.elementID: 4392048128.374>
+                                  Other, 0x10de96e40, {{49.8, 607.6}, {15.0, 15.0}} <AX element pid: 49413, elementOrHash.elementID: 4654068864.376>
+                                  Other, 0x10de96f80, {{56.4, 619.9}, {1.8, 0.0}} <AX element pid: 49413, elementOrHash.elementID: 4654067520.377>
+                                Other, 0x10de970c0, {{56.4, 619.9}, {0.0, 0.0}}, identifier: 'com.apple.text.grabber.leading' <AX element pid: 49413, elementOrHash.elementID: 4392047616.375>
+                                  Other, 0x10de97200, {{49.8, 607.6}, {15.0, 15.0}} <AX element pid: 49413, elementOrHash.elementID: 4654067968.378>
+                                  Other, 0x10de97340, {{56.4, 619.9}, {1.8, 0.0}} <AX element pid: 49413, elementOrHash.elementID: 4654068416.379>
+                              Other, 0x10de97480, {{76.4, 648.4}, {287.3, 27.3}}, label: 'Horizontal scroll bar, 1 page', value: 0% <AX element pid: 49413, elementOrHash.elementID: 4392159744.355>
+                                Other, 0x10de975c0, {{59.1, 672.9}, {321.8, 2.7}} <AX element pid: 49413, elementOrHash.elementID: 4654071104.358>
+                            Button, 0x10de97700, {{41.8, 707.5}, {356.4, 49.1}}, label: 'Confirm and remember', Disabled <AX element pid: 49413, elementOrHash.elementID: 4394760096.351>
+                            Button, 0x10de97840, {{41.8, 792.6}, {173.3, 18.5}}, label: 'Conversations and drafts' <AX element pid: 49413, elementOrHash.elementID: 4394760416.352>
+                          Other, 0x10de97980, {{390.0, 120.5}, {27.3, 697.9}}, label: 'Vertical scroll bar, 2 pages', value: 100% <AX element pid: 49413, elementOrHash.elementID: 4392162816.337>
+                            Other, 0x10de97ac0, {{414.5, 316.5}, {2.7, 499.1}} <AX element pid: 49413, elementOrHash.elementID: 4654070656.353>
+                          Other, 0x10de97c00, {{390.0, 120.5}, {27.3, 697.9}}, label: 'Vertical scroll bar, 2 pages', value: 100% <AX element pid: 49413, elementOrHash.elementID: 4392162816.337>
+                            Other, 0x10de97d40, {{414.5, 316.5}, {2.7, 499.1}} <AX element pid: 49413, elementOrHash.elementID: 4654070656.353>
+                Toolbar, 0x10de97e80, {{20.0, 62.0}, {400.0, 812.7}}, identifier: 'Toolbar', label: 'Toolbar' <AX element pid: 49413, elementOrHash.elementID: 4392200704.309>
+                  Other, 0x10de9c000, {{20.0, 62.0}, {400.0, 812.7}} <AX element pid: 49413, elementOrHash.elementID: 4392195584.313>
+    Other, 0x10de9c140, {{0.0, 0.0}, {440.0, 956.0}} <AX element pid: 49413, elementOrHash.elementID: 4391932416.402>
+      Other, 0x10de9c280, {{-440.0, -956.0}, {1320.0, 2868.0}} <AX element pid: 49413, elementOrHash.elementID: 4654127360.403>
+      Other, 0x10de9c3c0, {{0.0, 72.0}, {440.0, 884.0}} <AX element pid: 49413, elementOrHash.elementID: 4597942784.404>
+        Other, 0x10de9c500, {{0.0, 72.0}, {440.0, 884.0}} <AX element pid: 49413, elementOrHash.elementID: 4655288256.405>
+          Other, 0x10de9c640, {{0.0, 72.0}, {440.0, 884.0}} <AX element pid: 49413, elementOrHash.elementID: 4385557504.407>
+            Other, 0x10de9c780, {{0.0, 72.0}, {440.0, 884.0}} <AX element pid: 49413, elementOrHash.elementID: 4686380352.408>
+              StaticText, 0x10de9c8c0, {{24.0, 96.8}, {163.3, 26.3}}, identifier: 'screen-title', label: 'Correct memory' <AX element pid: 49413, elementOrHash.elementID: 4686368192.409>
+              Button, 0x10de9ca00, {{387.3, 103.3}, {13.3, 13.3}}, identifier: 'xmark', label: 'Close' <AX element pid: 49413, elementOrHash.elementID: 4686378112.410>
+              ScrollView, 0x10de9cb40, {{0.0, 136.0}, {440.0, 708.0}} <AX element pid: 49413, elementOrHash.elementID: 4685742080.411>
+                Other, 0x10de9cc80, {{0.0, 136.0}, {440.0, 220.7}} <AX element pid: 49413, elementOrHash.elementID: 4391930880.413>
+                  StaticText, 0x10de9cdc0, {{24.0, 160.0}, {117.0, 20.3}}, label: 'Business-wide' <AX element pid: 49413, elementOrHash.elementID: 4686368032.415>
+                  StaticText, 0x10de9cf00, {{24.0, 208.4}, {57.7, 18.0}}, label: 'Memory' <AX element pid: 49413, elementOrHash.elementID: 4686372032.416>
+                  TextField, 0x10de9d040, {{40.0, 252.3}, {360.0, 64.3}}, value: Keep summaries brief <AX element pid: 49413, elementOrHash.elementID: 4685745152.417>
+                    Other, 0x10de9d180, {{40.0, 283.7}, {360.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0% <AX element pid: 49413, elementOrHash.elementID: 4391927808.419>
+                      Other, 0x10de9d2c0, {{43.0, 310.7}, {354.0, 3.0}} <AX element pid: 49413, elementOrHash.elementID: 4655292288.420>
+                Other, 0x10de9d400, {{407.0, 136.0}, {30.0, 708.0}}, label: 'Vertical scroll bar, 1 page', value: 0% <AX element pid: 49413, elementOrHash.elementID: 4391942144.414>
+                  Other, 0x10de9d540, {{434.0, 834.0}, {3.0, 7.0}} <AX element pid: 49413, elementOrHash.elementID: 4655291840.418>
+                Other, 0x10de9d680, {{407.0, 136.0}, {30.0, 708.0}}, label: 'Vertical scroll bar, 1 page', value: 0% <AX element pid: 49413, elementOrHash.elementID: 4391942144.414>
+                  Other, 0x10de9d7c0, {{434.0, 834.0}, {3.0, 7.0}} <AX element pid: 49413, elementOrHash.elementID: 4655291840.418>
+              Button, 0x10de9d900, {{24.0, 856.0}, {392.0, 54.0}}, label: 'Save correction', Disabled <AX element pid: 49413, elementOrHash.elementID: 4686373152.412>
+  Window, 0x10de9da40, {{0.0, 0.0}, {440.0, 956.0}} <AX element pid: 49413, elementOrHash.elementID: 4385592320.95>
+    Other, 0x10de9db80, {{0.0, 0.0}, {440.0, 956.0}} <AX element pid: 49413, elementOrHash.elementID: 4386759168.97>
+      Other, 0x10de9dcc0, {{0.0, 0.0}, {440.0, 956.0}} <AX element pid: 49413, elementOrHash.elementID: 4597876480.99>

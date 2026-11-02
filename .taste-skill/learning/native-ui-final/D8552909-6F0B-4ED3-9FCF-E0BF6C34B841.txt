@@ -1,0 +1,160 @@
+Attributes: Application, 0x10d6cd040, pid: 49413, label: 'Margaret'
+Element subtree:
+ →Application, 0x10d6cd040, pid: 49413, label: 'Margaret'
+    Window (Main), 0x10d6cf480, {{0.0, 0.0}, {440.0, 956.0}}
+      Other, 0x10d6cebc0, {{0.0, 0.0}, {440.0, 956.0}}
+        Other, 0x10d6ced00, {{0.0, 0.0}, {440.0, 956.0}}
+          Other, 0x10d6cee40, {{-440.0, -956.0}, {1320.0, 2868.0}}
+          Other, 0x10d6cef80, {{0.0, 0.0}, {440.0, 956.0}}
+            Other, 0x10d7a0c80, {{0.0, 0.0}, {440.0, 956.0}}
+              Other, 0x10d7a0dc0, {{0.0, 0.0}, {440.0, 956.0}}
+                Other, 0x10d7a0f00, {{0.0, 0.0}, {440.0, 956.0}}
+                  Other, 0x10d7a1040, {{0.0, 0.0}, {440.0, 956.0}}
+                    Other, 0x10d7a1180, {{0.0, 0.0}, {440.0, 956.0}}
+                      Other, 0x10d7a12c0, {{0.0, 0.0}, {440.0, 956.0}}
+                        StaticText, 0x10d7a1400, {{24.0, 83.2}, {125.0, 33.7}}, identifier: 'screen-title', label: 'Margaret.'
+                        Button, 0x10d7a1540, {{385.7, 91.7}, {17.0, 17.0}}, identifier: 'person.crop.circle', label: 'Account'
+                        ScrollView, 0x10d7a1680, {{0.0, 126.0}, {440.0, 830.0}}
+                          Other, 0x10d7a0000, {{0.0, 126.0}, {440.0, 174.7}}
+                            StaticText, 0x10d7a0140, {{24.0, 150.0}, {74.0, 20.3}}, label: 'Your jobs'
+                            StaticText, 0x10d7a0280, {{24.0, 186.3}, {298.7, 20.3}}, label: 'Your jobs and notes stay together here.'
+                            Button, 0x10d7a03c0, {{24.0, 222.7}, {392.0, 54.0}}, label: 'Add a job'
+                              StaticText, 0x10d7a0500, {{24.0, 222.7}, {392.0, 54.0}}, label: 'Add a job'
+                              Image, 0x10d7a0640, {{171.7, 242.7}, {14.3, 14.3}}, identifier: 'plus', label: 'Add'
+                          Other, 0x10d6957c0, {{407.0, 126.0}, {30.0, 397.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                            Other, 0x10d695900, {{434.0, 351.3}, {3.0, 168.7}}
+                          Other, 0x10d694140, {{407.0, 126.0}, {30.0, 397.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                            Other, 0x10d694280, {{434.0, 351.3}, {3.0, 168.7}}
+                        Button, 0x10d6943c0, {{24.0, 543.0}, {392.0, 54.0}}, identifier: 'call-margaret', label: 'Call Margaret'
+                          StaticText, 0x10d694500, {{24.0, 543.0}, {392.0, 54.0}}, label: 'Call Margaret'
+                          Image, 0x10d694640, {{154.3, 562.0}, {17.0, 16.7}}, identifier: 'phone', label: 'Call'
+                Toolbar, 0x10d694780, {{0.0, 0.0}, {440.0, 956.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                  Other, 0x10d6948c0, {{0.0, 0.0}, {440.0, 956.0}}
+      Other, 0x10d694a00, {{0.0, 0.0}, {440.0, 956.0}}
+        Other, 0x10d694b40, {{-440.0, -956.0}, {1320.0, 2868.0}}
+        Other, 0x10d694c80, {{0.0, 62.0}, {440.0, 894.0}}
+          Button, 0x10d890000, {{170.0, 58.0}, {100.0, 24.0}}, label: 'Sheet Grabber', value: Expanded
+          Other, 0x10d890140, {{0.0, 62.0}, {440.0, 894.0}}
+            Other, 0x10d890280, {{0.0, 62.0}, {440.0, 894.0}}
+              Other, 0x10d8903c0, {{0.0, 62.0}, {440.0, 894.0}}
+                Other, 0x10d890500, {{0.0, 62.0}, {440.0, 894.0}}
+                  Other, 0x10d890640, {{0.0, 62.0}, {440.0, 894.0}}
+                    Other, 0x10d890780, {{0.0, 62.0}, {440.0, 894.0}}
+                      Other, 0x10d8908c0, {{0.0, 62.0}, {440.0, 894.0}}
+                        Other, 0x10d890a00, {{0.0, 62.0}, {440.0, 894.0}}
+                          StaticText, 0x10d890b40, {{24.0, 86.8}, {82.7, 26.3}}, identifier: 'screen-title', label: 'Memory'
+                          Button, 0x10d890c80, {{387.3, 93.3}, {13.3, 13.3}}, identifier: 'xmark', label: 'Close'
+                          ScrollView, 0x10d890dc0, {{0.0, 126.0}, {440.0, 830.0}}
+                            Other, 0x10d890f00, {{0.0, -58.3}, {440.0, 887.0}}
+                              StaticText, 0x10d891040, {{24.0, -34.3}, {92.0, 18.0}}, label: 'Working with'
+                              Button, 0x10d891180, {{40.0, 9.7}, {360.0, 44.0}}, label: 'Working with', value: Business-wide
+                                Button, 0x10d8912c0, {{40.0, 9.7}, {360.0, 44.0}}
+                                  StaticText, 0x10d891400, {{40.0, 21.5}, {111.3, 20.3}}, label: 'Business-wide'
+                                  Image, 0x10d891540, {{390.7, 26.0}, {8.0, 11.3}}, identifier: 'chevron.up.chevron.down', label: 'Up And Down Chevrons'
+                              StaticText, 0x10d891680, {{24.0, 97.7}, {117.0, 20.3}}, label: 'Business-wide'
+                              StaticText, 0x10d8917c0, {{24.0, 146.0}, {69.3, 20.3}}, label: 'Learning'
+                              StaticText, 0x10d891900, {{24.0, 182.4}, {364.0, 64.3}}, label: 'Chats and call transcripts stay until you delete them. Deleting a conversation keeps its learned memories by default.'
+                              StaticText, 0x10d891a40, {{24.0, 262.7}, {331.3, 20.3}}, label: '0 of 100 learning attempts used this month.'
+                              StaticText, 0x10d891b80, {{24.0, 299.0}, {385.0, 20.3}}, label: 'Automatic learning is not connected on this server.'
+                              Button, 0x10d891cc0, {{24.0, 335.3}, {392.0, 54.0}}, label: 'Enable learning'
+                              StaticText, 0x10d891e00, {{24.0, 417.4}, {79.0, 20.3}}, label: 'Memories'
+                              StaticText, 0x10d891f40, {{24.0, 453.7}, {180.3, 20.3}}, label: 'Nothing saved here yet.'
+                              StaticText, 0x10d892080, {{24.0, 502.0}, {120.3, 20.3}}, label: 'Remember this'
+                              StaticText, 0x10d8921c0, {{24.0, 538.4}, {207.3, 18.0}}, label: 'Preference for Business-wide'
+                              TextField, 0x10d892300, {{40.0, 582.3}, {360.0, 26.7}}, value: Keep summaries brief, Keyboard Focused
+                                Other, 0x10d892440, {{40.0, 582.3}, {0.0, 0.0}}, identifier: '_UITextSelectionRangeAdjustmentContainerView'
+                                  Other, 0x10d892580, {{40.0, 582.3}, {0.0, 0.0}}, identifier: 'com.apple.text.grabber.leading'
+                                    Other, 0x10d8926c0, {{32.8, 568.8}, {16.5, 16.5}}
+                                    Other, 0x10d892800, {{40.0, 582.3}, {2.0, 0.0}}
+                                  Other, 0x10d892940, {{40.0, 582.3}, {0.0, 0.0}}, identifier: 'com.apple.text.grabber.leading'
+                                    Other, 0x10d892a80, {{32.8, 568.8}, {16.5, 16.5}}
+                                    Other, 0x10d892bc0, {{40.0, 582.3}, {2.0, 0.0}}
+                                Other, 0x10d892d00, {{40.0, 613.7}, {360.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                  Other, 0x10d892e40, {{43.0, 640.7}, {354.0, 3.0}}
+                              Button, 0x10d892f80, {{24.0, 678.7}, {392.0, 54.0}}, label: 'Confirm and remember'
+                              Button, 0x10d8930c0, {{24.0, 772.3}, {190.7, 20.3}}, label: 'Conversations and drafts'
+                            Other, 0x10d893200, {{407.0, 126.0}, {30.0, 483.0}}, label: 'Vertical scroll bar, 2 pages', value: 46%
+                              Other, 0x10d893340, {{434.0, 200.3}, {3.0, 321.0}}
+                            Other, 0x10d893480, {{407.0, 126.0}, {30.0, 483.0}}, label: 'Vertical scroll bar, 2 pages', value: 46%
+                              Other, 0x10d8935c0, {{434.0, 200.3}, {3.0, 321.0}}
+                  Toolbar, 0x10d893700, {{0.0, 62.0}, {440.0, 894.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                    Other, 0x10d893840, {{0.0, 62.0}, {440.0, 894.0}}
+    Window, 0x10d893980, {{0.0, 0.0}, {440.0, 956.0}}
+      Other, 0x10d893ac0, {{0.0, 0.0}, {440.0, 956.0}}
+        Other, 0x10d893c00, {{0.0, 0.0}, {440.0, 956.0}}
+        Other, 0x10d893d40, {{0.0, 609.0}, {440.0, 347.0}}
+          Other, 0x10d893e80, {{0.0, 609.0}, {440.0, 347.0}}, identifier: 'inputView'
+    Window, 0x10d898000, {{0.0, 0.0}, {440.0, 956.0}}
+      Other, 0x10d898140, {{0.0, 0.0}, {440.0, 956.0}}
+        Other, 0x10d898280, {{0.0, 609.0}, {440.0, 347.0}}
+          Other, 0x10d8983c0, {{0.0, 609.0}, {440.0, 44.0}}, identifier: 'SystemInputAssistantView'
+            Other, 0x10d898500, {{0.0, 609.0}, {440.0, 44.0}}
+              Other, 0x10d898640, {{0.0, 609.0}, {440.0, 44.0}}, identifier: 'CenterPageView'
+                Other, 0x10d898780, {{0.0, 9.0}, {440.0, 1244.0}}
+                  ScrollView, 0x10d8988c0, {{0.0, 609.0}, {440.0, 44.0}}
+                Other, 0x10d898a00, {{0.0, 609.0}, {440.0, 44.0}}
+                  Other, 0x10d898b40, {{0.0, 609.0}, {440.0, 44.0}}
+                    Other, 0x10d898c80, {{0.0, 609.0}, {440.0, 44.0}}, label: 'Typing Predictions'
+                      Other, 0x10d898dc0, {{0.0, 609.0}, {440.0, 44.0}}
+                        Other, 0x10d898f00, {{0.0, 609.0}, {440.0, 44.0}}
+                          Button, 0x10d899040, {{0.0, 609.0}, {146.7, 44.0}}, label: 'I'
+                          Button, 0x10d899180, {{146.7, 609.0}, {146.7, 44.0}}, label: 'The'
+                          Button, 0x10d8992c0, {{293.3, 609.0}, {146.7, 44.0}}, label: 'I’m'
+          Other, 0x10d899400, {{0.0, 609.0}, {440.0, 348.0}}
+            Other, 0x10d899540, {{0.0, 609.0}, {440.0, 348.0}}
+              Other, 0x10d899680, {{0.0, 609.0}, {440.0, 348.0}}
+          Other, 0x10d8997c0, {{0.0, 653.0}, {440.0, 245.0}}
+            Keyboard, 0x10d899900, {{0.0, 653.0}, {440.0, 245.0}}
+              Other, 0x10d899a40, {{0.0, 653.0}, {440.0, 245.0}}
+                Other, 0x10d899b80, {{0.0, 653.0}, {440.0, 245.0}}, identifier: 'UIKeyboardLayoutStar Preview'
+                  Key, 0x10d899cc0, {{0.0, 653.0}, {0.0, 0.0}}, label: 'Padding-Left'
+                  Key, 0x10d899e00, {{0.0, 653.0}, {0.0, 0.0}}, label: 'Padding-Right'
+                  Key, 0x10d899f40, {{0.0, 653.0}, {0.0, 0.0}}, label: 'Padding-Left'
+                  Key, 0x10d89a080, {{0.0, 653.0}, {0.0, 0.0}}, label: 'Padding-Right'
+                  Key, 0x10d89a1c0, {{0.0, 653.0}, {0.0, 0.0}}, label: 'Padding-Left'
+                  Key, 0x10d89a300, {{0.0, 653.0}, {0.0, 0.0}}, label: 'Padding-Right'
+                  Key, 0x10d89a440, {{4.7, 660.0}, {43.0, 56.0}}, label: 'Q'
+                  Key, 0x10d89a580, {{47.7, 660.0}, {43.3, 56.0}}, label: 'W'
+                  Key, 0x10d89a6c0, {{91.0, 660.0}, {43.3, 56.0}}, label: 'E'
+                  Key, 0x10d89a800, {{134.3, 660.0}, {43.3, 56.0}}, label: 'R'
+                  Key, 0x10d89a940, {{177.7, 660.0}, {43.3, 56.0}}, label: 'T'
+                  Key, 0x10d89aa80, {{221.0, 660.0}, {43.3, 56.0}}, label: 'Y'
+                  Key, 0x10d89abc0, {{264.3, 660.0}, {43.3, 56.0}}, label: 'U'
+                  Key, 0x10d89ad00, {{307.7, 660.0}, {43.3, 56.0}}, label: 'I'
+                  Key, 0x10d89ae40, {{351.0, 660.0}, {43.3, 56.0}}, label: 'O'
+                  Key, 0x10d89af80, {{394.3, 660.0}, {43.3, 56.0}}, label: 'P'
+                  Key, 0x10d89b0c0, {{26.0, 716.0}, {43.3, 56.0}}, label: 'A'
+                  Key, 0x10d89b200, {{69.3, 716.0}, {43.3, 56.0}}, label: 'S'
+                  Key, 0x10d89b340, {{112.7, 716.0}, {43.3, 56.0}}, label: 'D'
+                  Key, 0x10d89b480, {{156.0, 716.0}, {43.3, 56.0}}, label: 'F'
+                  Key, 0x10d89b5c0, {{199.3, 716.0}, {43.3, 56.0}}, label: 'G'
+                  Key, 0x10d89b700, {{242.7, 716.0}, {43.3, 56.0}}, label: 'H'
+                  Key, 0x10d89b840, {{286.0, 716.0}, {43.3, 56.0}}, label: 'J'
+                  Key, 0x10d89b980, {{329.3, 716.0}, {43.3, 56.0}}, label: 'K'
+                  Key, 0x10d89bac0, {{372.7, 716.0}, {43.3, 56.0}}, label: 'L'
+                  Button, 0x10d89bc00, {{4.7, 772.0}, {56.0, 56.0}}, identifier: 'shift', label: 'shift', Selected
+                  Key, 0x10d89bd40, {{69.3, 772.0}, {43.3, 56.0}}, label: 'Z'
+                  Key, 0x10d89be80, {{112.7, 772.0}, {43.3, 56.0}}, label: 'X'
+                  Key, 0x10d8a8000, {{156.0, 772.0}, {43.3, 56.0}}, label: 'C'
+                  Key, 0x10d8a8140, {{199.3, 772.0}, {43.3, 56.0}}, label: 'V'
+                  Key, 0x10d8a8280, {{242.7, 772.0}, {43.3, 56.0}}, label: 'B'
+                  Key, 0x10d8a83c0, {{286.0, 772.0}, {43.3, 56.0}}, label: 'N'
+                  Key, 0x10d8a8500, {{329.3, 772.0}, {43.3, 56.0}}, label: 'M'
+                  Key, 0x10d8a8640, {{381.3, 772.0}, {56.3, 56.0}}, identifier: 'delete', label: 'delete'
+                  Key, 0x10d8a8780, {{4.7, 828.0}, {108.0, 56.0}}, identifier: 'more', label: 'numbers'
+                  Key, 0x10d8a88c0, {{112.7, 828.0}, {216.7, 56.0}}, identifier: 'space', label: 'space'
+                  Button, 0x10d8a8a00, {{329.3, 828.0}, {108.3, 56.0}}, identifier: 'Return', label: 'return'
+          Other, 0x10d8a8b40, {{0.0, 653.0}, {440.0, 303.0}}
+            Button, 0x10d8a8c80, {{2.5, 887.7}, {80.1, 68.7}}, label: 'Emoji'
+              StaticText, 0x10d8a8dc0, {{2.5, 887.7}, {0.0, 0.0}}
+            Button, 0x10d8a8f00, {{357.4, 887.4}, {80.1, 68.7}}, identifier: 'dictation', label: 'Dictate'
+              StaticText, 0x10d8a9040, {{357.4, 887.4}, {0.0, 0.0}}
+            Button, 0x10d8a9180, {{357.4, 887.4}, {80.1, 68.7}}, identifier: 'dictation', label: 'Dictate'
+              StaticText, 0x10d8a92c0, {{357.4, 887.4}, {0.0, 0.0}}
+Path to element:
+ →Application, 0x10d6cd040, pid: 49413, label: 'Margaret'
+Query chain:
+ →Find: Target Application 'ie.margaret.app'
+  Output: {
+    Application, 0x10d8a9400, pid: 49413, label: 'Margaret'
+  }

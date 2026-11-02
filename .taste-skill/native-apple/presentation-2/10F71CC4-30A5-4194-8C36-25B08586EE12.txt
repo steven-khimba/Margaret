@@ -1,0 +1,33 @@
+Attributes: Application, 0x10a478c80, pid: 9800, label: 'Margaret'
+Element subtree:
+ →Application, 0x10a478c80, pid: 9800, label: 'Margaret'
+    Window (Main), 0x10a479b80, {{0.0, 0.0}, {440.0, 956.0}}
+      Other, 0x10a478f00, {{0.0, 0.0}, {440.0, 956.0}}
+        Other, 0x10a4792c0, {{0.0, 0.0}, {440.0, 956.0}}
+          Other, 0x10a479040, {{0.0, 0.0}, {440.0, 956.0}}
+            Other, 0x10a479180, {{0.0, 0.0}, {440.0, 956.0}}
+              ScrollView, 0x10a479900, {{0.0, 0.0}, {440.0, 956.0}}
+                Other, 0x10a479400, {{0.0, 0.0}, {440.0, 956.0}}
+                  Other, 0x10a479a40, {{0.0, 0.0}, {440.0, 102.0}}
+                Other, 0x10a479cc0, {{0.0, 0.0}, {440.0, 956.0}}
+                Other, 0x10a479f40, {{0.0, 62.0}, {440.0, 860.0}}
+                  StaticText, 0x10a47a080, {{145.0, 273.3}, {150.0, 40.7}}, label: 'Margaret.'
+                  StaticText, 0x10a479e00, {{170.7, 533.2}, {98.7, 18.0}}, label: 'Continue with:'
+                  Button, 0x10a47a1c0, {{24.0, 567.3}, {392.0, 54.0}}, label: 'Continue with Apple', Disabled
+                  Button, 0x10a47a580, {{24.0, 633.3}, {392.0, 54.0}}, label: 'Continue with Google', Disabled
+                  Button, 0x10a47a300, {{24.0, 699.3}, {392.0, 54.0}}, label: 'Continue with Microsoft', Disabled
+                  Button, 0x10a47a440, {{24.0, 765.3}, {392.0, 54.0}}, label: 'Continue with email', Disabled
+                  ActivityIndicator, 0x10a47a800, {{164.0, 851.3}, {112.0, 46.7}}, label: 'One moment…', value: 1
+                    ActivityIndicator, 0x10a47aa80, {{210.0, 851.3}, {20.0, 20.0}}, value: 1
+                    StaticText, 0x10a47abc0, {{0.0, 0.0}, {0.0, 0.0}}, label: 'One moment…'
+                Other, 0x10a47a940, {{407.0, 62.0}, {30.0, 832.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                  Other, 0x10a47ad00, {{434.0, 65.0}, {3.0, 826.0}}
+                Other, 0x10a47af80, {{407.0, 62.0}, {30.0, 832.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                  Other, 0x10a47b0c0, {{434.0, 65.0}, {3.0, 826.0}}
+Path to element:
+ →Application, 0x10a478c80, pid: 9800, label: 'Margaret'
+Query chain:
+ →Find: Target Application 'ie.margaret.app'
+  Output: {
+    Application, 0x10a47ae40, pid: 9800, label: 'Margaret'
+  }

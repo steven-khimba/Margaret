@@ -1,0 +1,82 @@
+{
+  "status": "implemented and locally verified",
+  "scope": "Shared API weather PNG renderer used by native job list and job detail. No deployment or TestFlight upload.",
+  "style": "Atmospheric sky: original photographic cloud texture, forecast-scoped rain curtains and snow, daylight and moonlight, neutral unknown intervals.",
+  "artwork": {
+    "tool": "built-in image_gen",
+    "source": "apps/api/assets/weather/atmospheric-clouds.png",
+    "prompt": "apps/api/assets/weather/generation.json",
+    "preparedPixels": "apps/api/assets/weather-atmosphere.json",
+    "generationCommand": "npx tsx scripts/weather-atmosphere-assets.ts"
+  },
+  "native": {
+    "device": "Margaret Weather QA / iPhone 18 Pro Max / iOS 27.0",
+    "build": "/tmp/margaret-atmospheric-final-build.log",
+    "logicAndInitialVisualTests": {
+      "passed": 33,
+      "resultBundle": "/tmp/margaret-atmospheric-native.xcresult"
+    },
+    "finalVisualGroups": {
+      "passed": 16,
+      "resultBundle": "/tmp/margaret-atmospheric-reviewed.xcresult"
+    },
+    "offlineReplay": {
+      "passed": 4,
+      "serverStopped": true,
+      "resultBundle": "/tmp/margaret-atmospheric-offline-and-ui.xcresult"
+    },
+    "uiJourneys": {
+      "passed": 2,
+      "names": [
+        "testDraftRecoverySaveFeedbackAndSignOut",
+        "testPlannedTimePersistsAndCanBeCleared"
+      ],
+      "resultBundle": "/tmp/margaret-atmospheric-offline-and-ui.xcresult"
+    },
+    "swiftlint": "Passed: 0 violations in 135 files",
+    "screenshots": "native/",
+    "keyboardAndRecoveryScreenshots": "offline-ui/",
+    "reviewed": [
+      "Job list and detail",
+      "Expanded customer",
+      "Light and dark",
+      "Accessibility 5 text, including scrolled content",
+      "Changing weather, brief rain and missing forecast",
+      "Planning sheet, disabled save, read-only and error",
+      "Note editor keyboard and uncertain-save recovery"
+    ],
+    "captureNote": "Two lower-scroll images in the broad visual run omitted text in their raster capture. The offline replay produced complete text; those replacement captures were visually reviewed. Production UI code was not changed for that capture issue."
+  },
+  "checks": {
+    "workingCopy": "/tmp/margaret-atmospheric-verification",
+    "reason": "Other sessions were generating intentionally invalid guard probes in the shared checkout while the gate scanned. A source snapshot excludes only those temporary probes, local visual artifacts and release artifacts.",
+    "sourceHashes": "verification-source-hashes.json",
+    "matchingCurrentWeatherFiles": 86,
+    "check": {
+      "result": "passed",
+      "tests": 193,
+      "testFiles": 44,
+      "guardAssertions": 65,
+      "log": "/tmp/margaret-atmospheric-isolated-check.log"
+    },
+    "e2e": {
+      "passed": 14,
+      "log": "/tmp/margaret-atmospheric-isolated-e2e.log"
+    },
+    "workerDryRun": {
+      "result": "passed",
+      "log": "/tmp/margaret-atmospheric-isolated-worker.log"
+    },
+    "audit": {
+      "vulnerabilities": 0,
+      "log": "/tmp/margaret-atmospheric-audit.log"
+    },
+    "node": "v24.4.1"
+  },
+  "fixtureRegeneration": {
+    "count": 64,
+    "requests": "apps/ios/Tests/Fixtures/weather-artwork-requests.json",
+    "command": "npx tsx scripts/weather-visual-assets.ts"
+  },
+  "boundaries": "Synthetic local forecasts and mocked provider workflows; no authenticated live forecast, physical device or new production release claimed."
+}

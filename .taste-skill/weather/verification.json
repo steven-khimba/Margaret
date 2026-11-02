@@ -1,0 +1,69 @@
+{
+  "scope": "local working tree only; not deployed or uploaded to TestFlight",
+  "repository": {
+    "check": "/tmp/margaret-weather-delivery-check.log",
+    "tests": 132,
+    "guardAssertions": 65,
+    "nativeLint": "/tmp/margaret-weather-delivery-lint.log",
+    "diffCheck": "passed"
+  },
+  "browser": {
+    "tests": 10,
+    "log": "/tmp/margaret-weather-e2e.log",
+    "providers": "local fixtures",
+    "existingScreenshots": "restored byte for byte"
+  },
+  "native": {
+    "device": "iPhone 18 Pro Max",
+    "os": "iOS 27",
+    "scopedTests": 20,
+    "unitResults": "/tmp/margaret-weather-calls-final.xcresult",
+    "visualResults": [
+      "/tmp/margaret-weather-states-final.xcresult",
+      "/tmp/margaret-weather-ui.xcresult"
+    ],
+    "uiResults": "/tmp/margaret-weather-layout-final.xcresult",
+    "uiJourneys": 1,
+    "coverage": [
+      "call result IDs and duplicates",
+      "invalid date/time clarification",
+      "call-end cancellation",
+      "changed customer/time and stale result cancellation",
+      "DST offset and old draft decoding",
+      "save and explicit null clear",
+      "light/dark and regular/accessibility text",
+      "sun, rain, missing probability, unavailable, past, distant, loading, no planned time",
+      "expanded detail and attribution",
+      "read-only and failed-load schedule sheets",
+      "actual calendar and time picker popovers"
+    ]
+  },
+  "liveProvider": {
+    "implementation": "real WeatherForecasts adapter with default HTTPS fetch",
+    "place": "public Dublin coordinates near Leinster House",
+    "receipt": "public-provider-smoke.json",
+    "verified": [
+      "response parsing and units",
+      "provider geometry matches request",
+      "actual requested forecast period",
+      "missing precipitation probability remains null",
+      "HTTP expiry handling"
+    ]
+  },
+  "storage": {
+    "postgresql": "0010_job_schedule.sql",
+    "cloudflareSQLiteVersion": 4,
+    "tests": "forward upgrade plus isolated schedule updates in tests/cloudflare-workspace.test.ts"
+  },
+  "limitations": [
+    "Forecast data are estimates and may be unavailable.",
+    "Provider horizon and period resolution vary; no substitution with today or historical weather.",
+    "A real voice conversation and physical iPhone are not claimed.",
+    "The default native editor uses Europe/Dublin; the stored model and call tool retain an explicit IANA time zone."
+  ],
+  "releaseOrder": [
+    "Apply PostgreSQL migration when using that adapter; private SQLite upgrades on authenticated access.",
+    "Deploy backward-compatible API before new native client.",
+    "Distribute a new native build after release checks."
+  ]
+}

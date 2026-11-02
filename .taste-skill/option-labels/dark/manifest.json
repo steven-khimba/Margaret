@@ -1,0 +1,35 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "98ADD33B-9E35-4569-8026-91C33BB1223B",
+        "deviceName" : "iPhone 18 Pro Max",
+        "exportedFileName" : "0802C00C-C941-4A15-8667-1A26F8B0A4F4.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Sign-in options landscape_0_11221BA5-7A19-4268-BE26-CE1304EED202.png",
+        "timestamp" : 1793560708.195
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "98ADD33B-9E35-4569-8026-91C33BB1223B",
+        "deviceName" : "iPhone 18 Pro Max",
+        "exportedFileName" : "9EC1306C-9BFF-4C42-887F-257CC505BD4F.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Welcome landscape_0_9F9B7C90-2816-4F58-9E88-7CAD982C2C3A.png",
+        "timestamp" : 1793560706.308
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "98ADD33B-9E35-4569-8026-91C33BB1223B",
+        "deviceName" : "iPhone 18 Pro Max",
+        "exportedFileName" : "76F77D14-B7ED-4615-96BE-E61024CEF769.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Welcome portrait_0_08BC917B-9D74-4FED-8D86-A3CAB78DA0D2.png",
+        "timestamp" : 1793560704.743
+      }
+    ],
+    "testIdentifier" : "MargaretUITests/testWelcomePortraitAndLandscape()",
+    "testIdentifierURL" : "test://com.apple.xcode/Margaret/MargaretUITests/MargaretUITests/testWelcomePortraitAndLandscape"
+  }
+]

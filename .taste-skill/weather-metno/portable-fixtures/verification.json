@@ -1,0 +1,23 @@
+{
+  "verifiedOn": "2026-11-02",
+  "problem": "The catalogue covered only the 14 original weather signatures. Six newer MET visual groups required a running recording server on simulator sizes different from the original recording.",
+  "fix": "The artwork generator now rebuilds the portable layout catalogue from all recorded requests. It covers 34 signatures, preserves all 14 prior reference images and leaves all 84 PNG responses unchanged.",
+  "initialRun": {
+    "logicTestsPassed": 8,
+    "visualGroupsPassed": 16,
+    "visualGroupsFailed": 6,
+    "cause": "Missing offline reference catalogue entries",
+    "resultBundle": "/tmp/margaret-commit-all-weather.xcresult"
+  },
+  "correctedOfflineRun": {
+    "visualGroupsPassed": 6,
+    "failures": 0,
+    "recordingServerRunning": false,
+    "screenshots": 40,
+    "resultBundle": "/tmp/margaret-commit-all-weather-offline.xcresult"
+  },
+  "review": "Light and dark scenes, precipitation intensity, snow/sleet with thunder, phase variants and maximum text reviewed on the smaller simulator. Portable fixtures resize server-produced references only in tests.",
+  "applicationCodeChangedByFix": false,
+  "iosBuildLocation": "local only",
+  "testflightUpload": false
+}

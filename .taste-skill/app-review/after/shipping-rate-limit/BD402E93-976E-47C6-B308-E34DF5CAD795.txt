@@ -1,0 +1,19 @@
+Application, 0x108077d40, pid: 89005, label: 'Margaret' <App element pid: 89005>
+  Window (Main), 0x108077480, {{0.0, 0.0}, {390.0, 844.0}} <AX element pid: 89005, elementOrHash.elementID: 4335338496.4>
+    Other, 0x1080775c0, {{0.0, 0.0}, {390.0, 844.0}} <AX element pid: 89005, elementOrHash.elementID: 4336489472.5>
+      Other, 0x108077340, {{0.0, 0.0}, {390.0, 844.0}} <AX element pid: 89005, elementOrHash.elementID: 4379794944.6>
+        Other, 0x108076e40, {{0.0, 0.0}, {390.0, 844.0}} <AX element pid: 89005, elementOrHash.elementID: 4335337472.7>
+          Other, 0x108077c00, {{0.0, 0.0}, {390.0, 844.0}} <AX element pid: 89005, elementOrHash.elementID: 4382202112.8>
+            ScrollView, 0x108074500, {{0.0, 0.0}, {390.0, 844.0}} <AX element pid: 89005, elementOrHash.elementID: 4336585728.9>
+              Other, 0x108076d00, {{0.0, 0.0}, {390.0, 844.0}} <AX element pid: 89005, elementOrHash.elementID: 4336321856.10>
+                Other, 0x1080770c0, {{0.0, 0.0}, {390.0, 87.0}} <AX element pid: 89005, elementOrHash.elementID: 4336322752.14>
+              Other, 0x108076f80, {{0.0, 0.0}, {390.0, 844.0}} <AX element pid: 89005, elementOrHash.elementID: 4336321408.11>
+              Other, 0x108074a00, {{0.0, 47.0}, {390.0, 763.0}} <AX element pid: 89005, elementOrHash.elementID: 4336491520.12>
+                StaticText, 0x108077840, {{120.0, 327.0}, {150.0, 40.7}}, label: 'Margaret.' <AX element pid: 89005, elementOrHash.elementID: 4382201472.15>
+                StaticText, 0x108074c80, {{116.2, 391.7}, {157.7, 24.0}}, label: 'A little less admin.' <AX element pid: 89005, elementOrHash.elementID: 4382200992.16>
+                StaticText, 0x108075b80, {{81.0, 423.7}, {228.0, 20.3}}, label: 'Your jobs and notes, together.' <AX element pid: 89005, elementOrHash.elementID: 4382201632.17>
+                Button, 0x108074f00, {{24.0, 732.0}, {342.0, 54.0}}, label: 'Get started' <AX element pid: 89005, elementOrHash.elementID: 4382201792.18>
+              Other, 0x108075040, {{357.0, 47.3}, {30.0, 749.3}}, label: 'Vertical scroll bar, 1 page', value: 0% <AX element pid: 89005, elementOrHash.elementID: 4336493568.13>
+                Other, 0x1080752c0, {{384.0, 50.3}, {3.0, 743.3}} <AX element pid: 89005, elementOrHash.elementID: 4336322304.19>
+              Other, 0x108075180, {{357.0, 47.3}, {30.0, 749.3}}, label: 'Vertical scroll bar, 1 page', value: 0% <AX element pid: 89005, elementOrHash.elementID: 4336493568.13>
+                Other, 0x108075900, {{384.0, 50.3}, {3.0, 743.3}} <AX element pid: 89005, elementOrHash.elementID: 4336322304.19>

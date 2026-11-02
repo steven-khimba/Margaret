@@ -1,0 +1,29 @@
+Application, 0x10b1b0dc0, pid: 78603, label: 'Margaret' <App element pid: 78603>
+  Window (Main), 0x10b1b0f00, {{0.0, 0.0}, {440.0, 956.0}} <AX element pid: 78603, elementOrHash.elementID: 4406756352.4>
+    Other, 0x10b1b1040, {{0.0, 0.0}, {440.0, 956.0}} <AX element pid: 78603, elementOrHash.elementID: 4407743488.5>
+      Other, 0x10b1b1180, {{0.0, 0.0}, {440.0, 956.0}} <AX element pid: 78603, elementOrHash.elementID: 4455161344.6>
+        Other, 0x10b1b12c0, {{0.0, 0.0}, {440.0, 956.0}} <AX element pid: 78603, elementOrHash.elementID: 4406755328.7>
+          Other, 0x10b1b1400, {{0.0, 0.0}, {440.0, 956.0}} <AX element pid: 78603, elementOrHash.elementID: 4457551648.8>
+            Other, 0x10b1b1540, {{0.0, 0.0}, {440.0, 956.0}} <AX element pid: 78603, elementOrHash.elementID: 4455100928.151>
+              Other, 0x10b1b1680, {{0.0, 0.0}, {440.0, 956.0}} <AX element pid: 78603, elementOrHash.elementID: 4407583040.152>
+                Other, 0x10b1b17c0, {{0.0, 0.0}, {440.0, 956.0}} <AX element pid: 78603, elementOrHash.elementID: 4668620096.154>
+                  Other, 0x10b1b1900, {{0.0, 0.0}, {440.0, 956.0}} <AX element pid: 78603, elementOrHash.elementID: 4672299776.156>
+                    Other, 0x10b1b1a40, {{0.0, 0.0}, {440.0, 956.0}} <AX element pid: 78603, elementOrHash.elementID: 4651305152.157>
+                      StaticText, 0x10b1b1b80, {{24.0, 83.2}, {125.0, 33.7}}, identifier: 'screen-title', label: 'Margaret.' <AX element pid: 78603, elementOrHash.elementID: 4651305312.158>
+                      Button, 0x10b1b1cc0, {{385.7, 91.7}, {17.0, 17.0}}, identifier: 'person.crop.circle', label: 'Account' <AX element pid: 78603, elementOrHash.elementID: 4651306272.159>
+                      ScrollView, 0x10b1b1e00, {{0.0, 126.0}, {440.0, 830.0}} <AX element pid: 78603, elementOrHash.elementID: 4407839744.160>
+                        Other, 0x10b1b1f40, {{0.0, 126.0}, {440.0, 172.7}} <AX element pid: 78603, elementOrHash.elementID: 4407746560.161>
+                          StaticText, 0x10b1b2080, {{24.0, 150.0}, {74.0, 20.3}}, label: 'Your jobs' <AX element pid: 78603, elementOrHash.elementID: 4651305792.163>
+                          StaticText, 0x10b1b21c0, {{24.0, 186.3}, {357.7, 20.3}}, label: 'Start with a job. We’ll keep the details together.' <AX element pid: 78603, elementOrHash.elementID: 4651315872.164>
+                          Button, 0x10b1b2300, {{24.0, 222.7}, {392.0, 52.0}}, label: 'Add a job' <AX element pid: 78603, elementOrHash.elementID: 4651305952.165>
+                            StaticText, 0x10b1b2440, {{24.0, 222.7}, {392.0, 52.0}}, label: 'Add a job' <AX element pid: 78603, elementOrHash.elementID: 4651306432.167>
+                            Image, 0x10b1b2580, {{171.7, 241.7}, {14.3, 14.3}}, identifier: 'plus', label: 'Add' <AX element pid: 78603, elementOrHash.elementID: 4651306112.168>
+                        Other, 0x10b1b26c0, {{407.0, 126.0}, {30.0, 768.0}}, label: 'Vertical scroll bar, 1 page', value: 0% <AX element pid: 78603, elementOrHash.elementID: 4455065088.162>
+                          Other, 0x10b1b2800, {{434.0, 688.0}, {3.0, 97.0}} <AX element pid: 78603, elementOrHash.elementID: 4668604864.166>
+                        Other, 0x10b1b2940, {{407.0, 126.0}, {30.0, 768.0}}, label: 'Vertical scroll bar, 1 page', value: 0% <AX element pid: 78603, elementOrHash.elementID: 4455065088.162>
+                          Other, 0x10b1b2a80, {{434.0, 688.0}, {3.0, 97.0}} <AX element pid: 78603, elementOrHash.elementID: 4668604864.166>
+              Toolbar, 0x10b1b2bc0, {{0.0, 0.0}, {440.0, 956.0}}, identifier: 'Toolbar', label: 'Toolbar' <AX element pid: 78603, elementOrHash.elementID: 4407639040.153>
+                Other, 0x10b1b2d00, {{0.0, 0.0}, {440.0, 956.0}} <AX element pid: 78603, elementOrHash.elementID: 4455003648.155>
+  Window, 0x10b1b2e40, {{0.0, 0.0}, {440.0, 956.0}} <AX element pid: 78603, elementOrHash.elementID: 4406794496.44>
+    Other, 0x10b1b2f80, {{0.0, 0.0}, {440.0, 956.0}} <AX element pid: 78603, elementOrHash.elementID: 4455133696.46>
+      Other, 0x10b1b30c0, {{0.0, 0.0}, {440.0, 956.0}} <AX element pid: 78603, elementOrHash.elementID: 4649192960.48>

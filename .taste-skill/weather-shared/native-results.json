@@ -1,0 +1,32 @@
+[
+  {
+    "bundle": "/tmp/margaret-shared-Light.xcresult",
+    "result": "Passed",
+    "passed": 3,
+    "failed": 0
+  },
+  {
+    "bundle": "/tmp/margaret-shared-final-Dark.xcresult",
+    "result": "Passed",
+    "passed": 3,
+    "failed": 0
+  },
+  {
+    "bundle": "/tmp/margaret-shared-reviewed-LightAccessibility.xcresult",
+    "result": "Passed",
+    "passed": 3,
+    "failed": 0
+  },
+  {
+    "bundle": "/tmp/margaret-shared-reviewed-DarkAccessibility.xcresult",
+    "result": "Passed",
+    "passed": 3,
+    "failed": 0
+  },
+  {
+    "bundle": "/tmp/margaret-shared-reviewed-Logic.xcresult",
+    "result": "Passed",
+    "passed": 20,
+    "failed": 0
+  }
+]

@@ -1,0 +1,164 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "98ADD33B-9E35-4569-8026-91C33BB1223B",
+        "deviceName" : "iPhone 18 Pro Max",
+        "exportedFileName" : "1DCA7E60-BA5B-4D78-9444-875F1F83C70F.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Saved note_0_0106067C-22B0-4623-AE13-53BCD025BAB8.png",
+        "timestamp" : 1793553635.149
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "98ADD33B-9E35-4569-8026-91C33BB1223B",
+        "deviceName" : "iPhone 18 Pro Max",
+        "exportedFileName" : "560D04FC-B924-40EC-8568-3CC93B1528EB.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Pick up where you left off_0_BEF8F63A-14C6-48D2-950E-47EB5E08057C.png",
+        "timestamp" : 1793553630.135
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "98ADD33B-9E35-4569-8026-91C33BB1223B",
+        "deviceName" : "iPhone 18 Pro Max",
+        "exportedFileName" : "7E0584FC-953D-47B7-8D4D-668D2DC8E9E7.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Note kept after connection failure_0_A9C4B224-7C9A-47FA-BEEC-26A51FBA525C.png",
+        "timestamp" : 1793553623.558
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "98ADD33B-9E35-4569-8026-91C33BB1223B",
+        "deviceName" : "iPhone 18 Pro Max",
+        "exportedFileName" : "FA2CAD93-4966-4B5E-98D4-D60CD7F4C597.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Add a job_0_74CBE022-C333-416B-9926-3AD77D4269C9.png",
+        "timestamp" : 1793553607.043
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "98ADD33B-9E35-4569-8026-91C33BB1223B",
+        "deviceName" : "iPhone 18 Pro Max",
+        "exportedFileName" : "224EC5C0-2E97-4517-A1AC-A07667E7C764.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Your jobs_0_F7498990-332C-438B-85BC-E36B620B8C2D.png",
+        "timestamp" : 1793553603.685
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "98ADD33B-9E35-4569-8026-91C33BB1223B",
+        "deviceName" : "iPhone 18 Pro Max",
+        "exportedFileName" : "BB77F6D7-3025-4D0E-A8B4-2EFEC1D86652.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Email code_0_A7E36B1B-5F44-4DC5-B1DB-4DA24009DC4A.png",
+        "timestamp" : 1793553597.549
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "98ADD33B-9E35-4569-8026-91C33BB1223B",
+        "deviceName" : "iPhone 18 Pro Max",
+        "exportedFileName" : "39A521B7-7A5B-4E14-812C-005DA379F7D4.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Sign-in options_0_8B21F2C9-7C4F-484B-9E96-755A79047573.png",
+        "timestamp" : 1793553592.788
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "98ADD33B-9E35-4569-8026-91C33BB1223B",
+        "deviceName" : "iPhone 18 Pro Max",
+        "exportedFileName" : "9FA17989-ED03-465A-8070-FEC5135CAF8A.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Welcome_0_C0932FFE-4A7D-449F-BCAA-AFD76D9D4F93.png",
+        "timestamp" : 1793553590.782
+      }
+    ],
+    "testIdentifier" : "MargaretUITests/testDraftRecoverySaveFeedbackAndSignOut()",
+    "testIdentifierURL" : "test://com.apple.xcode/Margaret/MargaretUITests/MargaretUITests/testDraftRecoverySaveFeedbackAndSignOut"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "98ADD33B-9E35-4569-8026-91C33BB1223B",
+        "deviceName" : "iPhone 18 Pro Max",
+        "exportedFileName" : "77184030-926D-4478-BE01-204197F96F14.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Large text dark job form_0_65776555-45AF-4B04-9449-5AB6D437D8AE.png",
+        "timestamp" : 1793553677.524
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "98ADD33B-9E35-4569-8026-91C33BB1223B",
+        "deviceName" : "iPhone 18 Pro Max",
+        "exportedFileName" : "3AA9C9CA-2488-4945-AAF4-0A78785F2162.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Large text dark home_0_E069CE3A-7992-499E-ABA7-7E1790A9E7E2.png",
+        "timestamp" : 1793553676.563
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "98ADD33B-9E35-4569-8026-91C33BB1223B",
+        "deviceName" : "iPhone 18 Pro Max",
+        "exportedFileName" : "C1F83DE9-8A95-4262-951E-DE47B6F55528.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Email code_0_AE48FB0A-425E-4CD5-B9B2-17085C1D55FF.png",
+        "timestamp" : 1793553668.925
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "98ADD33B-9E35-4569-8026-91C33BB1223B",
+        "deviceName" : "iPhone 18 Pro Max",
+        "exportedFileName" : "D14850EB-6CCF-4C82-9D6C-BDC7F7F7E9F1.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Sign-in options_0_65E31537-BD89-4A20-AEAA-4273379D546E.png",
+        "timestamp" : 1793553663.923
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "98ADD33B-9E35-4569-8026-91C33BB1223B",
+        "deviceName" : "iPhone 18 Pro Max",
+        "exportedFileName" : "4EB8C6FE-C584-4BB1-AC7E-A383BE234934.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Welcome_0_59F37BE5-61A1-4789-8B61-2D13B60D3D5D.png",
+        "timestamp" : 1793553662.41
+      }
+    ],
+    "testIdentifier" : "MargaretUITests/testLargeTextLayout()",
+    "testIdentifierURL" : "test://com.apple.xcode/Margaret/MargaretUITests/MargaretUITests/testLargeTextLayout"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "98ADD33B-9E35-4569-8026-91C33BB1223B",
+        "deviceName" : "iPhone 18 Pro Max",
+        "exportedFileName" : "4DF7F0D7-9C44-4316-968D-443FF4500F58.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Sign-in options landscape_0_D4154A9D-30C0-47AD-8D11-C4D68C3F6176.png",
+        "timestamp" : 1793553691.968
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "98ADD33B-9E35-4569-8026-91C33BB1223B",
+        "deviceName" : "iPhone 18 Pro Max",
+        "exportedFileName" : "669F4A8E-039D-4D8C-B245-C11439E54E8D.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Welcome landscape_0_5C314A60-BAEE-4EB4-8DFC-516CD9363256.png",
+        "timestamp" : 1793553689.804
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "98ADD33B-9E35-4569-8026-91C33BB1223B",
+        "deviceName" : "iPhone 18 Pro Max",
+        "exportedFileName" : "A0D5F666-11E0-4128-A6D2-725CD1626C08.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Welcome portrait_0_EB5B2B44-B387-4330-A625-6A0E10F044E2.png",
+        "timestamp" : 1793553688.133
+      }
+    ],
+    "testIdentifier" : "MargaretUITests/testWelcomePortraitAndLandscape()",
+    "testIdentifierURL" : "test://com.apple.xcode/Margaret/MargaretUITests/MargaretUITests/testWelcomePortraitAndLandscape"
+  }
+]

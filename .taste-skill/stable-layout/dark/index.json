@@ -1,0 +1,237 @@
+[
+  {
+    "test": "testDraftRecoverySaveFeedbackAndSignOut",
+    "name": "Welcome sign-in buttons",
+    "file": "testDraftRecoverySaveFeedbackAndSignOut-welcome-sign-in-buttons.png"
+  },
+  {
+    "test": "testDraftRecoverySaveFeedbackAndSignOut",
+    "name": "Email sign-in screen",
+    "file": "testDraftRecoverySaveFeedbackAndSignOut-email-sign-in-screen.png"
+  },
+  {
+    "test": "testDraftRecoverySaveFeedbackAndSignOut",
+    "name": "Email code",
+    "file": "testDraftRecoverySaveFeedbackAndSignOut-email-code.png"
+  },
+  {
+    "test": "testDraftRecoverySaveFeedbackAndSignOut",
+    "name": "Business setup",
+    "file": "testDraftRecoverySaveFeedbackAndSignOut-business-setup.png"
+  },
+  {
+    "test": "testDraftRecoverySaveFeedbackAndSignOut",
+    "name": "Business setup keyboard",
+    "file": "testDraftRecoverySaveFeedbackAndSignOut-business-setup-keyboard.png"
+  },
+  {
+    "test": "testDraftRecoverySaveFeedbackAndSignOut",
+    "name": "Your jobs",
+    "file": "testDraftRecoverySaveFeedbackAndSignOut-your-jobs.png"
+  },
+  {
+    "test": "testDraftRecoverySaveFeedbackAndSignOut",
+    "name": "Empty job form",
+    "file": "testDraftRecoverySaveFeedbackAndSignOut-empty-job-form.png"
+  },
+  {
+    "test": "testDraftRecoverySaveFeedbackAndSignOut",
+    "name": "Add a job",
+    "file": "testDraftRecoverySaveFeedbackAndSignOut-add-a-job.png"
+  },
+  {
+    "test": "testDraftRecoverySaveFeedbackAndSignOut",
+    "name": "New job details",
+    "file": "testDraftRecoverySaveFeedbackAndSignOut-new-job-details.png"
+  },
+  {
+    "test": "testDraftRecoverySaveFeedbackAndSignOut",
+    "name": "Note keyboard",
+    "file": "testDraftRecoverySaveFeedbackAndSignOut-note-keyboard.png"
+  },
+  {
+    "test": "testDraftRecoverySaveFeedbackAndSignOut",
+    "name": "Note kept after connection failure",
+    "file": "testDraftRecoverySaveFeedbackAndSignOut-note-kept-after-connection-failure.png"
+  },
+  {
+    "test": "testDraftRecoverySaveFeedbackAndSignOut",
+    "name": "Pick up where you left off",
+    "file": "testDraftRecoverySaveFeedbackAndSignOut-pick-up-where-you-left-off.png"
+  },
+  {
+    "test": "testDraftRecoverySaveFeedbackAndSignOut",
+    "name": "Cleared note with undo",
+    "file": "testDraftRecoverySaveFeedbackAndSignOut-cleared-note-with-undo.png"
+  },
+  {
+    "test": "testDraftRecoverySaveFeedbackAndSignOut",
+    "name": "Saved note",
+    "file": "testDraftRecoverySaveFeedbackAndSignOut-saved-note.png"
+  },
+  {
+    "test": "testDraftRecoverySaveFeedbackAndSignOut",
+    "name": "Restored saved job",
+    "file": "testDraftRecoverySaveFeedbackAndSignOut-restored-saved-job.png"
+  },
+  {
+    "test": "testDraftRecoverySaveFeedbackAndSignOut",
+    "name": "Recent and other jobs",
+    "file": "testDraftRecoverySaveFeedbackAndSignOut-recent-and-other-jobs.png"
+  },
+  {
+    "test": "testDraftRecoverySaveFeedbackAndSignOut",
+    "name": "Your account",
+    "file": "testDraftRecoverySaveFeedbackAndSignOut-your-account.png"
+  },
+  {
+    "test": "testLargeTextLayout",
+    "name": "Welcome sign-in buttons",
+    "file": "testLargeTextLayout-welcome-sign-in-buttons.png"
+  },
+  {
+    "test": "testLargeTextLayout",
+    "name": "Email sign-in screen",
+    "file": "testLargeTextLayout-email-sign-in-screen.png"
+  },
+  {
+    "test": "testLargeTextLayout",
+    "name": "Email code",
+    "file": "testLargeTextLayout-email-code.png"
+  },
+  {
+    "test": "testLargeTextLayout",
+    "name": "Business setup",
+    "file": "testLargeTextLayout-business-setup.png"
+  },
+  {
+    "test": "testLargeTextLayout",
+    "name": "Business setup keyboard",
+    "file": "testLargeTextLayout-business-setup-keyboard.png"
+  },
+  {
+    "test": "testLargeTextLayout",
+    "name": "Large text home",
+    "file": "testLargeTextLayout-large-text-home.png"
+  },
+  {
+    "test": "testLargeTextLayout",
+    "name": "Your jobs",
+    "file": "testLargeTextLayout-your-jobs.png"
+  },
+  {
+    "test": "testLargeTextLayout",
+    "name": "Empty job form",
+    "file": "testLargeTextLayout-empty-job-form.png"
+  },
+  {
+    "test": "testLargeTextLayout",
+    "name": "Add a job",
+    "file": "testLargeTextLayout-add-a-job.png"
+  },
+  {
+    "test": "testLargeTextLayout",
+    "name": "New job details",
+    "file": "testLargeTextLayout-new-job-details.png"
+  },
+  {
+    "test": "testLargeTextLayout",
+    "name": "Note keyboard",
+    "file": "testLargeTextLayout-note-keyboard.png"
+  },
+  {
+    "test": "testLargeTextLayout",
+    "name": "Note kept after connection failure",
+    "file": "testLargeTextLayout-note-kept-after-connection-failure.png"
+  },
+  {
+    "test": "testLargeTextLayout",
+    "name": "Pick up where you left off",
+    "file": "testLargeTextLayout-pick-up-where-you-left-off.png"
+  },
+  {
+    "test": "testLargeTextLayout",
+    "name": "Cleared note with undo",
+    "file": "testLargeTextLayout-cleared-note-with-undo.png"
+  },
+  {
+    "test": "testLargeTextLayout",
+    "name": "Saved note",
+    "file": "testLargeTextLayout-saved-note.png"
+  },
+  {
+    "test": "testLargeTextLayout",
+    "name": "Restored saved job",
+    "file": "testLargeTextLayout-restored-saved-job.png"
+  },
+  {
+    "test": "testLargeTextLayout",
+    "name": "Your account",
+    "file": "testLargeTextLayout-your-account.png"
+  },
+  {
+    "test": "testLateNoteSavePreservesNewDraftAcrossNavigation",
+    "name": "Welcome sign-in buttons",
+    "file": "testLateNoteSavePreservesNewDraftAcrossNavigation-welcome-sign-in-buttons.png"
+  },
+  {
+    "test": "testLateNoteSavePreservesNewDraftAcrossNavigation",
+    "name": "Email sign-in screen",
+    "file": "testLateNoteSavePreservesNewDraftAcrossNavigation-email-sign-in-screen.png"
+  },
+  {
+    "test": "testLateNoteSavePreservesNewDraftAcrossNavigation",
+    "name": "Email code",
+    "file": "testLateNoteSavePreservesNewDraftAcrossNavigation-email-code.png"
+  },
+  {
+    "test": "testLateNoteSavePreservesNewDraftAcrossNavigation",
+    "name": "Business setup",
+    "file": "testLateNoteSavePreservesNewDraftAcrossNavigation-business-setup.png"
+  },
+  {
+    "test": "testLateNoteSavePreservesNewDraftAcrossNavigation",
+    "name": "Business setup keyboard",
+    "file": "testLateNoteSavePreservesNewDraftAcrossNavigation-business-setup-keyboard.png"
+  },
+  {
+    "test": "testLateNoteSavePreservesNewDraftAcrossNavigation",
+    "name": "Your jobs",
+    "file": "testLateNoteSavePreservesNewDraftAcrossNavigation-your-jobs.png"
+  },
+  {
+    "test": "testLateNoteSavePreservesNewDraftAcrossNavigation",
+    "name": "Empty job form",
+    "file": "testLateNoteSavePreservesNewDraftAcrossNavigation-empty-job-form.png"
+  },
+  {
+    "test": "testLateNoteSavePreservesNewDraftAcrossNavigation",
+    "name": "Add a job",
+    "file": "testLateNoteSavePreservesNewDraftAcrossNavigation-add-a-job.png"
+  },
+  {
+    "test": "testLateNoteSavePreservesNewDraftAcrossNavigation",
+    "name": "New job details",
+    "file": "testLateNoteSavePreservesNewDraftAcrossNavigation-new-job-details.png"
+  },
+  {
+    "test": "testLateNoteSavePreservesNewDraftAcrossNavigation",
+    "name": "Pending save after reopening job",
+    "file": "testLateNoteSavePreservesNewDraftAcrossNavigation-pending-save-after-reopening-job.png"
+  },
+  {
+    "test": "testLateNoteSavePreservesNewDraftAcrossNavigation",
+    "name": "Loaded notes leave editor in place",
+    "file": "testLateNoteSavePreservesNewDraftAcrossNavigation-loaded-notes-leave-editor-in-place.png"
+  },
+  {
+    "test": "testLateNoteSavePreservesNewDraftAcrossNavigation",
+    "name": "New writing survives delayed save",
+    "file": "testLateNoteSavePreservesNewDraftAcrossNavigation-new-writing-survives-delayed-save.png"
+  },
+  {
+    "test": "testLateNoteSavePreservesNewDraftAcrossNavigation",
+    "name": "Your account",
+    "file": "testLateNoteSavePreservesNewDraftAcrossNavigation-your-account.png"
+  }
+]

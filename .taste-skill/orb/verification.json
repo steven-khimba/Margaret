@@ -1,0 +1,70 @@
+{
+  "verifiedAtUTC": "2026-11-02T08:48:02Z",
+  "baseCommit": "77b6b33115a2eaf00aa265517ee5932501e0b900",
+  "sourceState": "Local working tree; unreleased",
+  "sourceSha256": {
+    "apps/ios/Sources/CallView.swift": "6f42a3ba4533af9c195ca127ac34d18015430bb7812472f19ac05488a715c7a9",
+    "apps/ios/Sources/VoiceOrb.swift": "b2d6d92f4bbbee5f0c90cc0696a19bfe4f1e998d5577973dbe333b2b64f9e175",
+    "apps/ios/Tests/VoiceVisualTests.swift": "b7072aff123e5a5128ab338e04b8ae4f038f9a218c7a173fb541d8f1b49081ec",
+    "apps/ios/Tests/VoiceOrbVisualTests.swift": "aa1a77fae159510ceee8295ee47f23a9b1bb93d3cdfd59ed4dad5baca6776370",
+    "apps/ios/Margaret.xcodeproj/project.pbxproj": "125fca813a70c17179bb725258f571851f89330717081ee1d86bf2986ba319b6"
+  },
+  "style": {
+    "id": "true-black-flat",
+    "seed": 1025997951,
+    "reference": "https://ui.elevenlabs.io/docs/components/orb",
+    "tokens": "existing MargaretTheme ink, surface and confirmation accent"
+  },
+  "checks": {
+    "repositoryTests": 119,
+    "guards": 65,
+    "browserJourneys": 10,
+    "scopedNativeTests": 9,
+    "nativeUIJourneys": 2,
+    "nativeLint": "passed",
+    "galleryRefresh": "passed"
+  },
+  "nativeBundle": "/tmp/margaret-orb-final.xcresult",
+  "galleryBundle": "/tmp/margaret-orb-gallery.xcresult",
+  "logs": [
+    "/tmp/margaret-orb-final-check.log",
+    "/tmp/margaret-orb-e2e.log",
+    "/tmp/margaret-orb-native-lint.log"
+  ],
+  "motion": {
+    "maximumRequestedFPS": 30,
+    "input": "connection and mute state; no speech-volume measurement",
+    "frameComparisonPassed": [
+      "active call changes frames",
+      "Reduce Motion freezes frames",
+      "muted call freezes frames",
+      "background freezes frames",
+      "covering sheet freezes frames",
+      "ended call freezes frames"
+    ]
+  },
+  "visualReview": {
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "textSizes": [
+      "regular",
+      "maximum accessibility"
+    ],
+    "states": [
+      "connecting",
+      "connected",
+      "muted on speaker",
+      "ended",
+      "denied microphone",
+      "job review",
+      "saving job",
+      "job save error"
+    ],
+    "lowerScrollCaptures": true,
+    "screenshots": 59,
+    "browserDOMInspector": "Not applicable to SwiftUI"
+  },
+  "boundary": "Local simulator and fixture-provider evidence. Physical-device audio and a new TestFlight distribution have not been performed."
+}

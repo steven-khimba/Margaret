@@ -1,0 +1,74 @@
+{
+  "verifiedAt": "2026-11-02T14:18:04.002875+00:00",
+  "scope": "Local implementation; synthetic weather/provider fixtures and real iOS simulator rendering. No deployment or device/TestFlight verification.",
+  "repository": {
+    "command": "npm run check",
+    "result": "passed",
+    "testFiles": 39,
+    "tests": 170,
+    "guardAssertions": 65,
+    "log": "/tmp/margaret-weather-background-verified-check.log"
+  },
+  "browser": {
+    "command": "npm run test:e2e",
+    "result": "passed",
+    "tests": 11,
+    "log": "/tmp/margaret-weather-background-e2e-final.log"
+  },
+  "native": {
+    "simulator": "iPhone 18 Pro Max / iOS 27",
+    "isolatedFinalSimulator": "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+    "logicTests": 17,
+    "visualTestGroups": 16,
+    "durationPersistenceUIJourneys": 1,
+    "results": [
+      "native-groups.json",
+      "native-final.json"
+    ],
+    "reviewed": [
+      "sun",
+      "rain",
+      "changing conditions",
+      "brief one-percent rain",
+      "partial forecast",
+      "night",
+      "unknown probability",
+      "unavailable",
+      "out of range",
+      "past",
+      "loading",
+      "unplanned",
+      "job list",
+      "new job",
+      "planned time sheet",
+      "read only",
+      "error",
+      "calendar",
+      "time picker",
+      "keyboard",
+      "disabled save"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "textSizes": [
+      "regular",
+      "accessibility"
+    ],
+    "finalResult": "Passed"
+  },
+  "assets": {
+    "source": "https://meteocons.com",
+    "version": "3.0.0-next.10",
+    "style": "svg-static/flat",
+    "license": "apps/ios/Sources/Meteocons-LICENSE.txt"
+  },
+  "behavior": {
+    "duration": "Optional, continuous 1-24 hours in UI; up to 1440 integer minutes in API. Unset duration only covers the start period.",
+    "rain": "All overlapping periods checked; any positive provider probability, including a value rounded below 1%, retains a wet visual cue.",
+    "inProgress": "Remaining period duration fills the background.",
+    "missing": "Unknown periods are neutral; known rain is retained if later periods fail."
+  },
+  "preview": "weather-changing-light-regular.png"
+}

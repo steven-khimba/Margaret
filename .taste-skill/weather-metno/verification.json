@@ -1,0 +1,86 @@
+{
+  "status": "implemented and locally verified",
+  "scope": "Atmospheric sky scenes for all current MET Norway Locationforecast symbol variants; no deployment or TestFlight upload.",
+  "provider": {
+    "conditions": 41,
+    "symbols": 83,
+    "source": "https://github.com/metno/weathericons/blob/89e3173756248b4696b9b10677b66c4ef435db53/weather/legend.csv",
+    "checkedOn": "2026-11-02"
+  },
+  "behavior": [
+    "Clear, fair, partly cloudy, overcast and fog",
+    "Light, moderate and heavy rain, sleet and snow",
+    "Showers, continuous precipitation and independent thunder",
+    "Provider-supplied day, night and polar twilight; constant symbols remain constant",
+    "Exact provider spelling including two legacy typos",
+    "Unknown symbols remain neutral; independent precipitation evidence retains a cue",
+    "Shared native labels preserve intensity, type, thunder, showers and phase"
+  ],
+  "checks": {
+    "snapshot": "/tmp/margaret-metno-verification",
+    "reason": "Isolated source snapshot avoids temporary intentionally failing guard probes from other sessions in the shared checkout.",
+    "sourceHashes": "verification-source-hashes.json",
+    "matchingCurrentWeatherFiles": 140,
+    "check": {
+      "result": "passed",
+      "tests": 200,
+      "files": 45,
+      "guardAssertions": 65,
+      "log": "/tmp/margaret-metno-check.log"
+    },
+    "e2e": {
+      "passed": 14,
+      "log": "/tmp/margaret-metno-e2e.log"
+    },
+    "fixtureFormat": {
+      "result": "passed",
+      "log": "/tmp/margaret-metno-final-fixtures.log"
+    },
+    "swiftlint": {
+      "violations": 0,
+      "log": "/tmp/margaret-metno-swiftlint.log"
+    }
+  },
+  "native": {
+    "device": "Margaret Weather QA / iPhone 18 Pro Max / iOS 27.0",
+    "build": "/tmp/margaret-metno-final-build.log",
+    "recordingRun": {
+      "passed": 36,
+      "visualGroups": 22,
+      "resultBundle": "/tmp/margaret-metno-native.xcresult"
+    },
+    "offlineRun": {
+      "passed": 34,
+      "logicTests": 28,
+      "visualGroups": 6,
+      "artworkServerStopped": true,
+      "resultBundle": "/tmp/margaret-metno-offline.xcresult"
+    },
+    "screenshots": 192,
+    "reviewed": [
+      "New precipitation and sky scenes",
+      "Light and dark",
+      "Accessibility 5 including scrolled content",
+      "Job list, detail, changing and incomplete forecast",
+      "Schedule sheets, disabled and error states"
+    ],
+    "captureNote": "Two screenshots in the broad capture had missing text layers outside the weather card. Offline replay produced complete renders; those captures are used in the reviewed skies contact sheet."
+  },
+  "tests": {
+    "allPublishedSymbols": "Every code and label compared with independent pinned provider legend; 83 distinct render hashes in each appearance.",
+    "contrast": "Every sampled pixel across all 83 symbols in both appearances meets 4.5:1 for shared 68 percent secondary ink.",
+    "regressions": "Precipitation density, mixed/thunder type retention, changing intervals, one-second fractional chance, unknown time, dimensions, authenticated PNG endpoint."
+  },
+  "offlineFixtures": 84,
+  "previews": [
+    "precipitation-review.png",
+    "skies-review.png",
+    "accessibility-review.png",
+    "timeline-review.png",
+    "forms-review.png",
+    "lists-review.png",
+    "all-symbols-light.png",
+    "all-symbols-dark.png"
+  ],
+  "boundaries": "Synthetic local forecasts and mocked provider workflows; no physical device or live provider release claimed."
+}

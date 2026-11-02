@@ -1,0 +1,8 @@
+{
+  "source": "same server PNG",
+  "dimensions": {
+    "width": 480,
+    "height": 320
+  },
+  "scope": "Browser image decoding and composition preview, not the production web job screen"
+}

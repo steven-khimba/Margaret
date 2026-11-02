@@ -1,0 +1,63 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "98ADD33B-9E35-4569-8026-91C33BB1223B",
+        "deviceName" : "iPhone 18 Pro Max",
+        "exportedFileName" : "0FADC25D-7B87-4FFE-87EB-6C7B81B07F4D.ips",
+        "isAssociatedWithFailure" : false,
+        "originalFileName" : "Margaret-2026-11-01-192638.ips",
+        "suggestedHumanReadableName" : "Crash Log 2026-11-01 at 07.26.38 p.m..ips",
+        "timestamp" : 1793561198.651
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "98ADD33B-9E35-4569-8026-91C33BB1223B",
+        "deviceName" : "iPhone 18 Pro Max",
+        "exportedFileName" : "602BEBAA-B1AC-4150-8E64-F69F34145098.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Native Apple authorization hierarchy_0_27D8AC00-11B0-4FB5-A4C2-321543D1B646.txt",
+        "timestamp" : 1793561196.207
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "98ADD33B-9E35-4569-8026-91C33BB1223B",
+        "deviceName" : "iPhone 18 Pro Max",
+        "exportedFileName" : "AA441B79-9C99-4AA2-B43E-4FFDE3377E52.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Native Apple authorization_0_851B4913-0963-45FC-9CB0-0F5CDDF3938E.png",
+        "timestamp" : 1793561196.206
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "98ADD33B-9E35-4569-8026-91C33BB1223B",
+        "deviceName" : "iPhone 18 Pro Max",
+        "exportedFileName" : "E52710E2-E6C3-42CE-BF09-E08EF2541A92",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-11-01 at 07.26.36 p.m.",
+        "timestamp" : 1793561196.058
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "98ADD33B-9E35-4569-8026-91C33BB1223B",
+        "deviceName" : "iPhone 18 Pro Max",
+        "exportedFileName" : "8DEAB725-E4CB-43AC-84EA-89CED16F7945.mp4",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Screen Recording 2026-11-01 at 07.26.30 p.m..mp4",
+        "timestamp" : 1793561190.274
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "98ADD33B-9E35-4569-8026-91C33BB1223B",
+        "deviceName" : "iPhone 18 Pro Max",
+        "exportedFileName" : "B2B3114E-AE90-47CA-A53D-F9D0E4516924.jpeg",
+        "isAssociatedWithFailure" : true,
+        "suggestedHumanReadableName" : "Screenshot 2026-11-01 at 07.26.38 p.m..jpeg",
+        "timestamp" : 1793561198.594
+      }
+    ],
+    "testIdentifier" : "MargaretUITests/testNativeAppleAuthorizationPresentation()",
+    "testIdentifierURL" : "test://com.apple.xcode/Margaret/MargaretUITests/MargaretUITests/testNativeAppleAuthorizationPresentation"
+  }
+]

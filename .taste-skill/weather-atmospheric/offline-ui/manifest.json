@@ -1,0 +1,659 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "2CBCB7C5-4694-420A-9A4C-072163B46866.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Weather partial dark accessibility lower_0_B5FA0A97-7F3B-4D2A-9C99-CB4E86A059FA.png",
+        "timestamp" : 1793641996.753
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "5CDA8FBF-CBDC-4DD7-BA4E-2828A2A31159.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Weather partial dark accessibility_0_3EDF18EA-EA4A-410C-859C-032A397FB697.png",
+        "timestamp" : 1793641996.598
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "E673B73B-179A-48C3-8FC5-36169E2A6E61.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Weather brief rain dark accessibility lower_0_35F4B90D-8353-46F0-9B0D-ABCF3C996071.png",
+        "timestamp" : 1793641995.9
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "59B26ED3-46B0-4C15-899C-AB913C5FDFA5.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Weather brief rain dark accessibility_0_008A89DE-F74C-4D73-9EF0-D61B4A390359.png",
+        "timestamp" : 1793641995.756
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "02054804-583A-4917-872C-BFD2E51611AF.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Weather changing dark accessibility lower_0_72D17536-42AB-42EB-8614-491596A8468C.png",
+        "timestamp" : 1793641995.085
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "F8A487CD-80D8-4B9B-92E4-7C71DBD8B1F2.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Weather changing dark accessibility_0_A4651746-F97E-4AA5-AEA1-820AE4C1B7E5.png",
+        "timestamp" : 1793641994.954
+      }
+    ],
+    "testIdentifier" : "WeatherVisualTests/testDarkAccessibilityChangingWeather()",
+    "testIdentifierURL" : "test://com.apple.xcode/Margaret/MargaretTests/WeatherVisualTests/testDarkAccessibilityChangingWeather"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "686885D7-CDB7-44D5-81AE-8BE919964A13.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Weather unknown probability dark regular lower_0_A6302CAF-B1F5-4B87-98F7-CE7C47D1B856.png",
+        "timestamp" : 1793642001.022
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "46E1A111-097B-4377-BB7E-DA364445C139.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Weather unknown probability dark regular_0_DA8245E5-2569-4A09-914B-4B2031653E9C.png",
+        "timestamp" : 1793642000.858
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "A7105224-700E-4AF1-86AE-8DB92EFDD6D9.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Weather night dark regular lower_0_AE445674-5638-4B6E-8330-029DE9F582C4.png",
+        "timestamp" : 1793642000.198
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "7154A4B3-D8D1-4146-B46D-5545167927C4.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Weather night dark regular_0_ED7D3787-2CBE-4104-8749-ADC9F54CC024.png",
+        "timestamp" : 1793642000.034
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "F5BE099E-E804-44ED-A825-737197B9B9E7.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Weather expanded customer dark regular lower_0_5A4D71CB-3866-42FB-8417-60E62BBC9EDA.png",
+        "timestamp" : 1793641999.364
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "2541EFC0-8F69-4C65-9834-837945EF58E4.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Weather expanded customer dark regular_0_A62484E3-11B2-4642-8083-63100A3F7609.png",
+        "timestamp" : 1793641999.203
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "AFC91285-1D84-4ABC-B2CA-84EFB16A65E8.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Weather rain dark regular lower_0_877D123C-1FE9-42FB-8DB0-5C2926870C3F.png",
+        "timestamp" : 1793641998.508
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "B91FDFF7-89D4-43CD-937F-B3877F577E41.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Weather rain dark regular_0_8C928B50-25F2-411C-91E8-9F3A2E41AF48.png",
+        "timestamp" : 1793641998.344
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "7742F1C5-FD38-4D5A-A82B-CC0AAC748297.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Weather sun dark regular lower_0_C66F20F9-0E7A-4455-9C1C-CA284607B289.png",
+        "timestamp" : 1793641997.657
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "0154DD51-52FC-4370-A7ED-AA7D8877B684.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Weather sun dark regular_0_7CC4BF14-F4FF-4ADE-AEA6-7488C73F121A.png",
+        "timestamp" : 1793641997.496
+      }
+    ],
+    "testIdentifier" : "WeatherVisualTests/testDarkWeather()",
+    "testIdentifierURL" : "test://com.apple.xcode/Margaret/MargaretTests/WeatherVisualTests/testDarkWeather"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "A7D58595-F676-4A31-8AA4-D5A088D920E2.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Weather partial light accessibility lower_0_9D4F28FF-0D7B-48AC-8A8F-5FFA6667D230.png",
+        "timestamp" : 1793642003.519
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "6DAF9377-7B99-4D9E-A736-1A6B5E4867E4.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Weather partial light accessibility_0_9982B771-C350-4F9E-9671-9179FF75E5D2.png",
+        "timestamp" : 1793642003.374
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "EB123957-367E-466C-9B71-428D20A7EBBF.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Weather brief rain light accessibility lower_0_7CB9230D-5FE8-49FE-9FA4-484C7BFDAD73.png",
+        "timestamp" : 1793642002.72
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "20E0A96E-9308-482E-9B22-5B0EBFA3E700.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Weather brief rain light accessibility_0_11C7DE98-9F3E-4F7C-9724-4B8F982EE9A3.png",
+        "timestamp" : 1793642002.576
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "C9647F79-E261-49D7-8044-3D45C8071798.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Weather changing light accessibility lower_0_89FB44E6-9D67-46D9-9E42-D2118C20A920.png",
+        "timestamp" : 1793642001.904
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "A2DE19A5-DA17-42AF-AFE6-1CBFCF4764FE.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Weather changing light accessibility_0_54E246F5-1702-4385-9505-D7E1ACEE2869.png",
+        "timestamp" : 1793642001.739
+      }
+    ],
+    "testIdentifier" : "WeatherVisualTests/testLightAccessibilityChangingWeather()",
+    "testIdentifierURL" : "test://com.apple.xcode/Margaret/MargaretTests/WeatherVisualTests/testLightAccessibilityChangingWeather"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "CE50763D-48EB-4689-98C4-B72D54BF2853.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Weather unknown probability light regular lower_0_1E4C1669-B6C3-45EC-8AD7-569205401C54.png",
+        "timestamp" : 1793642007.645
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "5413F172-B1D0-491B-9D7D-4107ABB33A20.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Weather unknown probability light regular_0_13225C0D-ED4B-4CF5-B440-4E36B1B5AAD3.png",
+        "timestamp" : 1793642007.494
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "D9BD70C3-32FF-471E-8B1C-334FDE04BC4F.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Weather night light regular lower_0_AB514B30-D17F-4377-92CA-E280F4C34F2C.png",
+        "timestamp" : 1793642006.827
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "4459064D-0FCA-4EEA-A84F-709CEA24882B.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Weather night light regular_0_530B7326-25AC-44CD-8D2B-56521F312DED.png",
+        "timestamp" : 1793642006.675
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "C6A68971-04B5-4FCE-A99D-AA8C61B9AF2E.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Weather expanded customer light regular lower_0_0D5A0450-9AC8-4DEE-B449-5C964BEAA167.png",
+        "timestamp" : 1793642006.004
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "6C28C1B5-647D-4F34-92C6-82B0DB1CDC0E.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Weather expanded customer light regular_0_845F42F0-0828-475B-B619-C9365E729785.png",
+        "timestamp" : 1793642005.859
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "AC1AE10C-5CB5-4E56-842A-2D26FB593406.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Weather rain light regular lower_0_37FC43FC-C762-4230-8E65-9970BDB40075.png",
+        "timestamp" : 1793642005.186
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "69182F9E-705C-4945-8CD7-921206969F43.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Weather rain light regular_0_EE502A8A-18CF-4ED0-9D9B-F5046B242D14.png",
+        "timestamp" : 1793642005.043
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "5B7FDB75-C0D2-4040-8D02-88DDEE4FB470.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Weather sun light regular lower_0_E0215DEB-A631-4B03-8E6D-697AC26DF1D1.png",
+        "timestamp" : 1793642004.38
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "A2913B7D-E8A8-49E2-98BE-2BE2CFE57197.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Weather sun light regular_0_5DF7B7C1-47BF-47E8-861F-3E9C7B3B80B1.png",
+        "timestamp" : 1793642004.227
+      }
+    ],
+    "testIdentifier" : "WeatherVisualTests/testLightWeather()",
+    "testIdentifierURL" : "test://com.apple.xcode/Margaret/MargaretTests/WeatherVisualTests/testLightWeather"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "7429B44D-6DDC-4CF6-8E2E-E0F84AD9965F.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Your account_0_CA2B6BB6-EC7E-42B1-B908-547B6D9D89C2.png",
+        "timestamp" : 1793642118.687
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "3008BA65-6567-4427-93BA-04AEFF2F194E.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Jobs with heading action_0_B36AA087-AE51-4641-B938-F27E0A124C13.png",
+        "timestamp" : 1793642116.605
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "8D3C052F-3852-453B-B084-DAE51DA52DCD.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Empty note editor_0_AB827BB2-A65F-4F28-B708-DFBC2DD85D39.png",
+        "timestamp" : 1793642106.86
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "0DFC5B42-A42C-49BB-8C9D-E0F6B947E095.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Restored notebook without status tag_0_347B8A49-3DEC-4965-82FC-B7D5C700B819.png",
+        "timestamp" : 1793642103.922
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "B6ABE192-4753-4C9D-A78C-84E944A7D094.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Saved note_0_C0B53384-0A55-45DA-834A-25F4A1162E29.png",
+        "timestamp" : 1793642095.583
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "13FD6043-147A-4A8C-B408-1A823CD20741.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Cleared note with undo_0_F7DEEF0A-C576-4268-96CF-C084AC1AB77C.png",
+        "timestamp" : 1793642093.261
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "3EEF51F6-3E12-4C60-8C80-A3BAB2FE1104.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Pick up where you left off_0_B6DABA68-B582-4DD0-92BE-9D9ED84F45B5.png",
+        "timestamp" : 1793642088.162
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "0BAEF1CB-A95F-4AB5-8A2C-C8387E4DCC0C.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Notebook after uncertain save_0_D6BF7946-436E-4622-A6A6-74AF2E46058A.png",
+        "timestamp" : 1793642081.468
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "016D6A65-C54A-4BBC-9D7D-84086FFBE310.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Note kept after connection failure_0_2224F190-7859-4143-8A6C-5D31CB66B941.png",
+        "timestamp" : 1793642079.577
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "2B6828B7-C5D6-4230-B18D-52FAEA64A14B.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Notebook keeps note options in its editor_0_DE6C670A-EF49-4B15-A4D9-5F253EC0C677.png",
+        "timestamp" : 1793642073.632
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "F9B149E3-177F-475B-9C02-C9A560626835.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Note options with learning excluded_0_35546C99-D3FB-4474-AF11-A6021D2C8C47.png",
+        "timestamp" : 1793642072.835
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "17B64142-147B-4E4B-9C0E-9F03D37B17AF.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Note keyboard_0_267BDAEE-650D-42FD-808B-B3E9AED78DAB.png",
+        "timestamp" : 1793642068.702
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "D9A1C6A8-4E20-4C70-92AE-9F3E12B7F604.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Notebook customer link sheet_0_3D9195F0-3765-45EE-AD66-79DB1C672A77.png",
+        "timestamp" : 1793642062.206
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "9377E3C5-8D2C-417E-9B68-02D8C4B11C8D.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "New notebook without enquiry tag_0_76BF3C57-B5EC-48E1-8D83-8DB1D6C5D85F.png",
+        "timestamp" : 1793642058.727
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "35094ABB-6E1A-40D6-A01E-2CB8B1638EFE.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Add a job_0_D59EAA75-3642-4499-BCD3-03BCCB0132DB.png",
+        "timestamp" : 1793642046.558
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "AD431727-DE88-415D-AC7F-8666CFAEB4F8.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Empty job form_0_0B1050F3-0DBC-4E9A-9096-45EA0257D7B2.png",
+        "timestamp" : 1793642043.202
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "3421AC34-E548-4332-B094-45F3415A0368.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Your jobs_0_E9EFB673-E942-40BF-8FB4-E96CC565E07C.png",
+        "timestamp" : 1793642042.381
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "38F54692-DBE8-480F-A506-93FAEE09FEDA.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Calling unavailable without a server key_0_67F44455-75AB-4274-8D1E-E8F017256B37.png",
+        "timestamp" : 1793642040.91
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "983CDF84-FB6C-4652-A969-E92D77519D9C.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Voice first home_0_3A9E9126-DACB-47DD-846A-9FB788B98BCB.png",
+        "timestamp" : 1793642039.186
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "582E0D19-47E2-4D58-9474-60E2CCDD2D7C.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Business setup keyboard_0_30244F4D-4BA1-4108-9492-DBA7CFCC7173.png",
+        "timestamp" : 1793642035.671
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "5D3FF59E-FE6D-474D-9EF0-17D5EA49529C.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Business setup_0_F5436D80-FAE0-46AD-B8B7-A1814B95DAFB.png",
+        "timestamp" : 1793642033.76
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "0D479757-2F67-46C7-A7AF-7DF205271762.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Email code_0_4C511892-DCB0-4248-AE4D-D23C73D54E01.png",
+        "timestamp" : 1793642028.417
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "D3E0FF0E-0B51-4975-8DCB-CF5B61B57D38.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Email sign-in screen_0_2EE6A40A-D2D4-47CA-829C-A9B11B2158A0.png",
+        "timestamp" : 1793642023.33
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "75BC4CF2-87A5-4B2E-A322-45FB818EFAFE.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Welcome sign-in buttons_0_0B9BC54A-6826-4242-AC02-922CA878318C.png",
+        "timestamp" : 1793642021.351
+      }
+    ],
+    "testIdentifier" : "MargaretUITests/testDraftRecoverySaveFeedbackAndSignOut()",
+    "testIdentifierURL" : "test://com.apple.xcode/Margaret/MargaretUITests/MargaretUITests/testDraftRecoverySaveFeedbackAndSignOut"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "2338B315-AEA5-498F-942F-494963A1D610.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Your account_0_FDEBA3EE-BFFA-4B36-9B60-F96879446AB7.png",
+        "timestamp" : 1793642183.242
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "752EC261-D1BD-4D10-9011-556D696E85E5.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Planned time cleared without changing customer_0_1F676DD5-C5ED-495E-BCF0-F148285C2906.png",
+        "timestamp" : 1793642181.131
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "55356823-650B-47F5-9CE9-3F042C5EFD4C.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Saved planned time sheet_0_E881AC9F-028C-4BF8-ACC1-AE8AFEB3ABDC.png",
+        "timestamp" : 1793642175.906
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "3203D425-403D-4AA7-99B4-D884ECF0BAD2.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Job has a saved planned time_0_88C05E47-9C1A-42C3-A86A-0D5AE54616C0.png",
+        "timestamp" : 1793642174.014
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "78F8C880-3072-4A00-B1D2-D93AD966B8A1.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Eight hour job duration_0_8EB92F52-5ACD-4C58-9B77-A4D9267691F0.png",
+        "timestamp" : 1793642172.096
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "2851DE20-A3D8-4908-999B-18CECE0BE6C0.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Planned time picker_0_030BD0DE-C4FA-494F-A23F-9850A5202BAC.png",
+        "timestamp" : 1793642167.266
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "C9E29207-DEDD-4902-A1B4-1156DA109025.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Planned date calendar_0_F55A84C2-3132-4D25-BD4E-FF157CD3861A.png",
+        "timestamp" : 1793642161.358
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "E2DD1447-9A7D-46D4-84DE-87B7F8D3175E.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "New job planned date and time_0_7AE10FCA-2A9F-452B-9076-0CCDCFF3827C.png",
+        "timestamp" : 1793642160.006
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "77C26B04-00F4-49EA-915D-445531460DE8.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Business setup keyboard_0_7349DD71-D4A9-48B8-9A59-A70B7B65AED8.png",
+        "timestamp" : 1793642150.14
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "DB8DEC1A-27AF-4F61-A47A-C261E7C7659C.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Business setup_0_F49B36E7-317E-4FFC-B8E0-AFFD764EBF10.png",
+        "timestamp" : 1793642148.285
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "372CD07E-D8C4-4D73-918C-E62F1FAC2F34.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Email code_0_84F53F15-C875-4DC7-BB0D-45B165754E51.png",
+        "timestamp" : 1793642143.219
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "7BBAD543-6413-46D2-A25B-50D60DAD99A0.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Email sign-in screen_0_36562412-465B-4A4A-AF37-55C9DF386C7B.png",
+        "timestamp" : 1793642138.745
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "B1C7CC05-E5BA-431B-ACAA-D126B54DEC27.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Welcome sign-in buttons_0_EB3E79E3-AF0C-4605-B2D9-F056437A9280.png",
+        "timestamp" : 1793642136.907
+      }
+    ],
+    "testIdentifier" : "MargaretUITests/testPlannedTimePersistsAndCanBeCleared()",
+    "testIdentifierURL" : "test://com.apple.xcode/Margaret/MargaretUITests/MargaretUITests/testPlannedTimePersistsAndCanBeCleared"
+  }
+]

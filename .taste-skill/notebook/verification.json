@@ -1,0 +1,87 @@
+{
+  "baseCommit": "77b6b33115a2eaf00aa265517ee5932501e0b900",
+  "sourceState": "Local working tree; no new TestFlight upload for this change",
+  "selection": "Notebook without Enquiry/status tag on the job detail page",
+  "style": {
+    "id": "true-black-flat",
+    "seed": 977201031,
+    "tokens": "MargaretTheme and MargaretComponents"
+  },
+  "sourceSha256": {
+    "apps/ios/Sources/JobView.swift": "57f3ad9ae3a1633531306bb0a57dfaa82b62b3b7bb42f09ad2b4e801a4b99c9a",
+    "apps/ios/Sources/NoteEditorView.swift": "1420d9c21e568728bc39eb3ed748ba16a7666fb0aa350c626e350e7ab75a3fb7",
+    "apps/ios/Sources/PilotRepository.swift": "f441248437de17fda65d41ba17b78ae89e3266ab39e869b0a6d1d145a288f8d4",
+    "apps/ios/Margaret.xcodeproj/project.pbxproj": "2849591a140d9c31b2b3ead4a181ab8530cb9d33eca47e3096553a4f7b89ef36",
+    "apps/ios/UITests/MargaretUITests.swift": "855a41cd43990b810d9d968d9f01996b25c0828689a8aba5dc8a99d5f4a59017",
+    "apps/ios/UITests/NoteEditorUITests.swift": "3ebf4e8e391a58c544e79a00ee8afd386a740be93fe8406760f2da19af38066a",
+    "apps/ios/UITests/CustomerIsolationUITests.swift": "ba500f728f863d2301e26b9e5ccc294fa23f82ba2ebb0c65218c987d68f4bd0b",
+    "apps/ios/UITests/CallingSetupUITests.swift": "a9fd954c666674cbee17dd3c22eca34cc897a415842190d2a893300192131b7f",
+    "apps/ios/Tests/NotebookVisualTests.swift": "1d2c073ccdc6be9ab3eca689e83d5e1240c1ad96cbe17debb416c736f78f0964"
+  },
+  "checks": {
+    "repositoryTests": 119,
+    "guardAssertions": 65,
+    "browserJourneys": 10,
+    "nativeScopedTests": 12,
+    "nativeLint": "passed",
+    "visualRenderStates": 36,
+    "nativeUIJourneys": 8
+  },
+  "bundles": {
+    "nativeScopedAndDarkRecovery": "/tmp/margaret-notebook-recovery-dark.xcresult",
+    "darkUIRegressions": "/tmp/margaret-notebook-dark.xcresult",
+    "lightLargeText": "/tmp/margaret-notebook-large-recovery.xcresult",
+    "lightRecovery": "/tmp/margaret-notebook-recovery-light.xcresult",
+    "lateSaveAcrossNavigation": "/tmp/margaret-notebook-final-late.xcresult"
+  },
+  "uiCoverage": [
+    "Notebook, save, clear, undo, recovery and sign-out",
+    "Large-text notebook and editor",
+    "Direct call with pinned customer and retained draft",
+    "Remote customer change blocks restored draft",
+    "Historical conversation remains in original customer history",
+    "Visible failed-save recovery with expanded note options in light/dark and regular/accessibility text",
+    "Delayed save preserves newer writing, editor geometry and draft after relaunch"
+  ],
+  "visualReview": {
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "textSizes": [
+      "regular",
+      "maximum accessibility"
+    ],
+    "screens": [
+      "Notebook",
+      "Note editor sheet",
+      "Customer link sheet",
+      "Job call"
+    ],
+    "states": [
+      "populated",
+      "empty",
+      "read error",
+      "disabled save",
+      "draft",
+      "keyboard",
+      "learning excluded",
+      "stale customer",
+      "failed save recovery",
+      "pending save across navigation"
+    ],
+    "nativePhotos": 64,
+    "browserDOMInspector": "Not applicable to SwiftUI"
+  },
+  "intermediateFailuresResolved": [
+    "Initial large-text option taps targeted a row below the fixed footer; tests now scroll to the visible switch before tapping.",
+    "The error screenshot showed offscreen feedback; the editor now scrolls failed-save recovery into view, with geometric visibility assertions."
+  ],
+  "logs": [
+    "/tmp/margaret-notebook-verified-check.log",
+    "/tmp/margaret-notebook-e2e.log",
+    "/tmp/margaret-notebook-native-lint.log"
+  ],
+  "boundary": "Local and simulator evidence with isolated mock providers. Physical-device acceptance and a new TestFlight release have not been performed.",
+  "verifiedAtUTC": "2026-11-02T08:25:58Z"
+}

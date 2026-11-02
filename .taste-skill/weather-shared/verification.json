@@ -1,0 +1,63 @@
+{
+  "verifiedAt": "2026-11-02T14:41:04.966956+00:00",
+  "result": "passed",
+  "scope": "Local implementation and synthetic forecasts. No deployment, physical-device or Android screen verification.",
+  "rendering": "One server PNG renderer. Native iOS displays returned pixels; browser preview decodes the same PNG. Web/Android workspace weather integration remains to be connected.",
+  "endpoint": "POST /api/weather/background",
+  "check": {
+    "tests": 174,
+    "files": 40,
+    "guardAssertions": 65,
+    "log": "/tmp/margaret-weather-shared-check.log"
+  },
+  "browserJourneys": {
+    "passed": 11,
+    "log": "/tmp/margaret-weather-shared-e2e.log"
+  },
+  "workerDryRun": {
+    "result": "passed",
+    "log": "/tmp/margaret-weather-shared-worker-dry-run.log"
+  },
+  "workerPixelParity": "Cloudflare test decodes generated PNG and compares every RGBA pixel against the same local renderer.",
+  "native": {
+    "logicTests": 20,
+    "visualGroups": 12,
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "textSizes": [
+      "regular",
+      "accessibility5"
+    ],
+    "results": "native-results.json",
+    "offlineFixtureReplay": {
+      "passed": 2,
+      "failed": 0,
+      "bundle": "/tmp/margaret-weather-shared-offline.xcresult"
+    }
+  },
+  "reviewed": [
+    "sun",
+    "rain",
+    "night",
+    "unknown probability",
+    "changing timeline",
+    "brief one-percent rain",
+    "partial forecast",
+    "job list",
+    "schedule sheets",
+    "disabled save",
+    "read only",
+    "error"
+  ],
+  "before": "../weather-subtle/before/weather-changing-light-regular.png",
+  "after": "weather-changing-light-regular.png",
+  "browserPreview": "web-preview.png",
+  "sourceHashes": {
+    "apps/api/src/weather-artwork.ts": "b4caab9ae6a14242ff74110ddf238ee3450aa296b0add89abf755b2ffbf64157",
+    "apps/api/src/weather-png.ts": "bd1c42ca60caaa0657bddcb42f4e5907c3306d54593099fbc211c40aa3528cc3",
+    "apps/ios/Sources/JobWeatherArtwork.swift": "a454b457a8b0a6178b1ad9411507c8280a84553d41e23dab1499c31205ad9c3c",
+    "apps/ios/Sources/JobWeatherView.swift": "9f0ce9e4f5236a4b488e4576e7080c3cbe1b435fe2fda7e3c00b3dc3c0e61d9d"
+  }
+}

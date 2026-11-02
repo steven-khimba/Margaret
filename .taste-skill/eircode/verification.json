@@ -1,0 +1,57 @@
+{
+  "scope": "local working tree; no deployment or TestFlight upload",
+  "baseCommit": "77b6b33",
+  "repository": {
+    "check": "/tmp/margaret-address-completed-check.log",
+    "tests": 123,
+    "guardAssertions": 65,
+    "nativeLint": "/tmp/margaret-address-completed-lint.log",
+    "diffCheck": "passed"
+  },
+  "browser": {
+    "command": "npm run test:e2e",
+    "tests": 10,
+    "log": "/tmp/margaret-address-e2e.log",
+    "providers": "local fixtures",
+    "existingScreenshots": "restored byte for byte"
+  },
+  "simulator": {
+    "device": "iPhone 18 Pro Max",
+    "os": "iOS 27",
+    "unitAndVisualTests": 22,
+    "results": [
+      "/tmp/margaret-address-final-native.xcresult",
+      "/tmp/margaret-address-edge-cases.xcresult"
+    ],
+    "uiResults": [
+      "/tmp/margaret-address-keyboard-bounds.xcresult",
+      "/tmp/margaret-address-code-sync.xcresult"
+    ],
+    "uiJourneys": 2,
+    "provider": "mocked for call/job/save, Apple Maps app for destination",
+    "keyboardBounds": "asserted full active field is inside viewport in regular and largest accessibility text"
+  },
+  "liveProvider": {
+    "platform": "macOS 26.7.1 MapKit",
+    "publicEircode": "D02 XR20",
+    "result": "Leinster House, Kildare Street, Dublin 2, D02 XR20, Ireland",
+    "country": "IE",
+    "receipt": "public-address-lookup.txt"
+  },
+  "limitations": [
+    "Apple coverage is best effort with manual fallback.",
+    "No physical iPhone or live voice conversation verified.",
+    "iOS 17-25 CLGeocoder fallback compiled, not exercised on an older OS.",
+    "Simulator location services were off; verified destination and driving directions mode, not an active navigation session."
+  ],
+  "visualReview": [
+    "light and dark",
+    "regular and accessibility text",
+    "saved address sheet and notebook row",
+    "new job form",
+    "lookup busy, failure, success",
+    "address load failure",
+    "empty/disabled save",
+    "keyboard and Maps destination"
+  ]
+}

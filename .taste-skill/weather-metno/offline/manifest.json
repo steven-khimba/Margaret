@@ -1,0 +1,398 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "8EED4030-E2A5-4AAE-99FA-CCB556704768.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Weather heavysnowshowers_day dark accessibility lower_0_0590CC17-27A1-488B-86D0-98526691C099.png",
+        "timestamp" : 1793643372.074
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "62E39011-B4F3-438D-AAB7-F07A24016042.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Weather heavysnowshowers_day dark accessibility_0_E17A8309-F1E9-4021-9F84-E9E17DE58F35.png",
+        "timestamp" : 1793643371.933
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "DD26BB7F-9220-4B63-A30A-F6577235B47A.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Weather lightssleetshowersandthunder_polartwilight dark accessibility lower_0_AD8DBDB1-1321-4C40-8AFF-669D60BD2701.png",
+        "timestamp" : 1793643371.269
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "91045713-4960-4F20-BF43-5FE4A5064752.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Weather lightssleetshowersandthunder_polartwilight dark accessibility_0_305AF767-C488-49FD-ADD4-0F0DC3C15E81.png",
+        "timestamp" : 1793643371.136
+      }
+    ],
+    "testIdentifier" : "WeatherVisualTests/testMETDarkAccessibility()",
+    "testIdentifierURL" : "test://com.apple.xcode/Margaret/MargaretTests/WeatherVisualTests/testMETDarkAccessibility"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "DAB242C0-71F4-4C48-A4A5-9C54E8350C19.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Weather heavysnowandthunder dark regular lower_0_89DA263B-B64F-4DB3-B4BE-494C70680053.png",
+        "timestamp" : 1793643375.41
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "E57921B3-0495-4A33-A072-BEBE7BB17E9C.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Weather heavysnowandthunder dark regular_0_6732E12E-4311-42D5-825A-7BC65F095439.png",
+        "timestamp" : 1793643375.247
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "D0F7D246-A839-4348-A374-E2EA28D1E2D0.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Weather sleetandthunder dark regular lower_0_7A0B4141-AABB-4865-8241-C83F965410FD.png",
+        "timestamp" : 1793643374.582
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "351ECEB2-9CDC-4A62-8BB1-72DE3E82F069.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Weather sleetandthunder dark regular_0_B8558720-5EF9-4F70-BDFC-DB0FFECA0A1D.png",
+        "timestamp" : 1793643374.43
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "DC3F4EFC-4378-4A8A-A36C-641DBEF64BA4.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Weather heavyrain dark regular lower_0_E4198BD0-30A2-4294-8040-57A5CB76D03F.png",
+        "timestamp" : 1793643373.758
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "682572C1-568F-4D76-93C5-E55CD687B519.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Weather heavyrain dark regular_0_761DE5B8-5F93-4A75-A038-54DE343ED68A.png",
+        "timestamp" : 1793643373.606
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "2398114F-6CE1-4E18-B75F-85F4EB89E891.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Weather lightrain dark regular lower_0_A78D3238-A5C3-4670-A31F-1ACE042CB723.png",
+        "timestamp" : 1793643372.945
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "22FAFC75-B91A-48FF-8FE2-0DB9575F5AA6.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Weather lightrain dark regular_0_D1B5BE89-25D5-44EA-8CDB-B829A335ADAC.png",
+        "timestamp" : 1793643372.798
+      }
+    ],
+    "testIdentifier" : "WeatherVisualTests/testMETDarkPrecipitation()",
+    "testIdentifierURL" : "test://com.apple.xcode/Margaret/MargaretTests/WeatherVisualTests/testMETDarkPrecipitation"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "923BCDFD-E6C7-4F73-8F06-7F9311162111.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Weather fog dark regular lower_0_E967FAB8-0D49-42A5-970C-02273DC31A69.png",
+        "timestamp" : 1793643378.801
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "E47F8EFC-A2F2-4CC9-B1EF-8420DCC6F0C3.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Weather fog dark regular_0_4FAE8740-F648-49C3-9EE6-2CAF48C75FD8.png",
+        "timestamp" : 1793643378.641
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "09BCBEA5-B1A1-411B-AEAC-A602EFE4EAA6.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Weather rainshowers_night dark regular lower_0_B83EF850-5B8F-4760-A6BE-264E12097684.png",
+        "timestamp" : 1793643377.972
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "47154458-E4FF-41F0-BFCA-F90BBCD489D2.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Weather rainshowers_night dark regular_0_64878B81-D487-4761-A7ED-306C8BFFC51F.png",
+        "timestamp" : 1793643377.831
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "E6DE16DA-50AF-48D5-A575-ACC57711D0C0.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Weather partlycloudy_polartwilight dark regular lower_0_FD69DE4E-7718-48DE-BEDD-631025760895.png",
+        "timestamp" : 1793643377.142
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "91DB8BD2-EDF8-4CA6-99E7-E5BE5D3C49F6.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Weather partlycloudy_polartwilight dark regular_0_00AB8DBF-7D90-4F60-BA82-B9C8603D6F33.png",
+        "timestamp" : 1793643376.969
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "92B0932F-8285-4B2D-BFF6-20616C96490E.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Weather fair_day dark regular lower_0_5AE43DEE-8137-4EF7-9815-D257416FA1DA.png",
+        "timestamp" : 1793643376.288
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "5867B0EE-D890-4083-A069-D881684E5DD9.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Weather fair_day dark regular_0_CC96CBA8-8517-44A0-9714-0D45AA3D67A0.png",
+        "timestamp" : 1793643376.15
+      }
+    ],
+    "testIdentifier" : "WeatherVisualTests/testMETDarkSkies()",
+    "testIdentifierURL" : "test://com.apple.xcode/Margaret/MargaretTests/WeatherVisualTests/testMETDarkSkies"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "4728C97B-55AC-42ED-8584-2A4AE5CE169F.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Weather heavysnowshowers_day light accessibility lower_0_FEA0DBC5-363B-4ABA-8F9B-27F1F0ECD693.png",
+        "timestamp" : 1793643380.569
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "BA39E5AA-7F3F-4FAE-AD4A-7B98730C28E2.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Weather heavysnowshowers_day light accessibility_0_6E33CE8B-6F2B-41E5-8CAB-03C8B09471F0.png",
+        "timestamp" : 1793643380.412
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "C2178403-FD40-4ACD-8725-6D7B9931BF52.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Weather lightssleetshowersandthunder_polartwilight light accessibility lower_0_60DE0DEF-F610-4C5D-9321-CBFE086CB623.png",
+        "timestamp" : 1793643379.73
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "F79DF9DD-2231-4F27-A561-B787D1AB4F6D.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Weather lightssleetshowersandthunder_polartwilight light accessibility_0_9B0A6725-00B1-4515-98E7-E0A7A840BC05.png",
+        "timestamp" : 1793643379.571
+      }
+    ],
+    "testIdentifier" : "WeatherVisualTests/testMETLightAccessibility()",
+    "testIdentifierURL" : "test://com.apple.xcode/Margaret/MargaretTests/WeatherVisualTests/testMETLightAccessibility"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "5DDC2E64-F799-4A06-B8EF-79A5433F620B.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Weather heavysnowandthunder light regular lower_0_578F4E08-8DDD-450A-B714-4CF54586D8E6.png",
+        "timestamp" : 1793643383.936
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "925BAD80-1BB6-4D61-ACC7-565900E24913.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Weather heavysnowandthunder light regular_0_BF5DE766-D71D-4DE3-8955-57C2C338E42B.png",
+        "timestamp" : 1793643383.777
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "8069168C-A471-4F6A-BC72-90270C926FA6.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Weather sleetandthunder light regular lower_0_F4D39643-DAB0-42CC-9BCC-B2A20C3A2916.png",
+        "timestamp" : 1793643383.107
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "9B6A4CB5-ED5D-4145-9973-7C2D267E2FBD.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Weather sleetandthunder light regular_0_311B2889-6DC2-4542-B393-C49B178E6F44.png",
+        "timestamp" : 1793643382.947
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "D5745ED0-E500-4D73-B974-A8056F8D27BD.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Weather heavyrain light regular lower_0_9298B2D9-AD3E-448E-B9F7-58C3D4CE1F05.png",
+        "timestamp" : 1793643382.278
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "7D237507-9193-438F-ACD1-4AE2EB13F9A4.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Weather heavyrain light regular_0_AB501B73-7425-4FB1-8AA6-7C5E821B72E3.png",
+        "timestamp" : 1793643382.133
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "FADFF578-E164-4E55-835D-74695A8BD83F.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Weather lightrain light regular lower_0_BE4BF10C-1E0F-4B28-B757-33492A3057F5.png",
+        "timestamp" : 1793643381.473
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "3D41B126-2D99-4E41-828F-6B375EA03737.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Weather lightrain light regular_0_D04822AC-6F13-462F-8F7D-E274B22DFB7B.png",
+        "timestamp" : 1793643381.331
+      }
+    ],
+    "testIdentifier" : "WeatherVisualTests/testMETLightPrecipitation()",
+    "testIdentifierURL" : "test://com.apple.xcode/Margaret/MargaretTests/WeatherVisualTests/testMETLightPrecipitation"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "61894805-6943-429E-86FA-72F74FB86C21.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Weather fog light regular lower_0_764DF685-A901-4E69-B5F3-913D99419892.png",
+        "timestamp" : 1793643387.394
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "F2C7DF40-F7F4-43EE-B705-F226B2D57272.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Weather fog light regular_0_C932A14C-4659-46DA-B642-C3DDDC6308E3.png",
+        "timestamp" : 1793643387.228
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "21BCC231-51D7-4579-968E-1D7F71121289.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Weather rainshowers_night light regular lower_0_BBDB607C-B13C-44EF-9F1C-22CF85D99C25.png",
+        "timestamp" : 1793643386.54
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "A9ECC59C-05B3-4946-B1FB-E503EFDE64DC.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Weather rainshowers_night light regular_0_DCA61861-B148-4419-B483-434DD86AB85E.png",
+        "timestamp" : 1793643386.384
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "643AE32A-09BD-474F-800A-6113C2874893.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Weather partlycloudy_polartwilight light regular lower_0_287BC470-BFE0-4B99-A637-72BD1BC29B1B.png",
+        "timestamp" : 1793643385.69
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "5F794F57-5412-4DF0-B6E4-7F16A53A1DBD.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Weather partlycloudy_polartwilight light regular_0_1FC7B1C0-BA53-4304-8769-371627562090.png",
+        "timestamp" : 1793643385.53
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "6A91371D-2874-4E25-A9D1-113B87F408D2.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Weather fair_day light regular lower_0_36CD16A1-2465-411C-8CA3-EF07F83E9624.png",
+        "timestamp" : 1793643384.843
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A653C71A-6DB5-4577-B0F8-4F01A5C6F423",
+        "deviceName" : "Margaret Weather QA",
+        "exportedFileName" : "00915AE0-FA3F-4100-91D2-9A845B8A3045.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Weather fair_day light regular_0_478B1AE9-2C57-401B-9A82-70AD8301643B.png",
+        "timestamp" : 1793643384.681
+      }
+    ],
+    "testIdentifier" : "WeatherVisualTests/testMETLightSkies()",
+    "testIdentifierURL" : "test://com.apple.xcode/Margaret/MargaretTests/WeatherVisualTests/testMETLightSkies"
+  }
+]

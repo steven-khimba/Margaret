@@ -1,0 +1,104 @@
+[
+  {
+    "bundle": "/tmp/margaret-wb2-DarkAccessibilityChangingWeather.xcresult",
+    "result": "Passed",
+    "passed": 1,
+    "failed": 0
+  },
+  {
+    "bundle": "/tmp/margaret-wb2-DarkAccessibilityForms.xcresult",
+    "result": "Passed",
+    "passed": 1,
+    "failed": 0
+  },
+  {
+    "bundle": "/tmp/margaret-wb2-DarkAccessibilityUnknownWeather.xcresult",
+    "result": "Passed",
+    "passed": 1,
+    "failed": 0
+  },
+  {
+    "bundle": "/tmp/margaret-wb2-DarkAccessibilityWeather.xcresult",
+    "result": "Passed",
+    "passed": 1,
+    "failed": 0
+  },
+  {
+    "bundle": "/tmp/margaret-wb2-DarkChangingWeather.xcresult",
+    "result": "Passed",
+    "passed": 1,
+    "failed": 0
+  },
+  {
+    "bundle": "/tmp/margaret-wb2-DarkForms.xcresult",
+    "result": "Passed",
+    "passed": 1,
+    "failed": 0
+  },
+  {
+    "bundle": "/tmp/margaret-wb2-DarkUnknownWeather.xcresult",
+    "result": "Passed",
+    "passed": 1,
+    "failed": 0
+  },
+  {
+    "bundle": "/tmp/margaret-wb2-DarkWeather.xcresult",
+    "result": "Passed",
+    "passed": 1,
+    "failed": 0
+  },
+  {
+    "bundle": "/tmp/margaret-wb2-LightAccessibilityChangingWeather.xcresult",
+    "result": "Passed",
+    "passed": 1,
+    "failed": 0
+  },
+  {
+    "bundle": "/tmp/margaret-wb2-LightAccessibilityForms.xcresult",
+    "result": "Passed",
+    "passed": 1,
+    "failed": 0
+  },
+  {
+    "bundle": "/tmp/margaret-wb2-LightAccessibilityUnknownWeather.xcresult",
+    "result": "Passed",
+    "passed": 1,
+    "failed": 0
+  },
+  {
+    "bundle": "/tmp/margaret-wb2-LightAccessibilityWeather.xcresult",
+    "result": "Passed",
+    "passed": 1,
+    "failed": 0
+  },
+  {
+    "bundle": "/tmp/margaret-wb2-LightChangingWeather.xcresult",
+    "result": "Passed",
+    "passed": 1,
+    "failed": 0
+  },
+  {
+    "bundle": "/tmp/margaret-wb2-LightForms.xcresult",
+    "result": "Passed",
+    "passed": 1,
+    "failed": 0
+  },
+  {
+    "bundle": "/tmp/margaret-wb2-LightUnknownWeather.xcresult",
+    "result": "Passed",
+    "passed": 1,
+    "failed": 0
+  },
+  {
+    "bundle": "/tmp/margaret-wb2-LightWeather.xcresult",
+    "result": "Passed",
+    "passed": 1,
+    "failed": 0
+  },
+  {
+    "bundle": "/tmp/margaret-wb2-logic.xcresult",
+    "result": "Passed",
+    "passed": 17,
+    "failed": 0
+  }
+]

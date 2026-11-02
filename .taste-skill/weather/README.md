@@ -1,0 +1,17 @@
+# Planned job weather
+
+A native job may have an optional planned instant and IANA time zone. The job form, a planned-time editor and Margaret's reviewed job proposal retain those fields. This is an internal plan, not a booking, notification or automatic reschedule. The default UI time zone is Europe/Dublin; persisted values are UTC instants. Summer offsets are covered by API tests.
+
+During a call, `get_weather` requests a customer, address/Eircode, confirmed date/time with offset and time zone. It reads a forecast without saving anything. Only completed tool items run, call IDs are deduplicated, six requests are allowed per call, and call end cancels outstanding work. Older clients do not receive the tool or extra job proposal fields. New clients advertise `weatherLookup`; deploy the API before distributing the new native build.
+
+The job list and notebook show a monochrome condition symbol and temperature when date, time and location are available. The notebook adds a provider-supplied precipitation percentage when present. Unknown percentages remain unknown. Forecast details disclose the actual 1/6/12-hour period, resolved location, update time, wind and source; compact icons do not replace the notes or call action. MET Norway and CC BY 4.0 attribution are available on both surfaces.
+
+Apple geocoding resolves the supplied site without requesting the user's location. An Eircode must match the returned Irish address; plain addresses must resolve unambiguously. The authenticated backend sends only coordinates, rounded to three decimal places, to MET Norway. No customer names, addresses, job IDs or user IP forwarding are included in provider requests. Public grid forecasts can share an in-memory bounded cache; native reports remain keyed to their business-owned store and the exact job/customer/context/address/time/time-zone snapshot. Editing an address or planned time invalidates that job's forecast; signing out/backgrounding cancels native lookup work. No weather data is written to customer memories.
+
+The provider adapter honors Expires and Last-Modified/304, bounds response size and pending requests, spaces new grid requests, times out network calls, and backs off for provider failure or Retry-After. Missing, past, out-of-range, ambiguous or unavailable forecasts are explicit. It never substitutes today's conditions, infers precipitation probability from amount or cloud cover, or changes a job date based on weather.
+
+Storage: PostgreSQL migration `0010_job_schedule.sql`; private Cloudflare SQLite version 4 via an explicit forward step. The API checks tenant membership, office role and exact customer/context/job versions for schedule edits. Null explicitly clears the plan. Existing voice job idempotency remains compatible because new fields have no parse-time defaults.
+
+Verification receipts are in verification.json. Provider evidence uses a public venue in Dublin, not customer data. Simulator UI and rendered forecasts use isolated fixtures; a real voice call and physical iPhone are not claimed. These changes have not been deployed or uploaded to TestFlight.
+
+Sources: [MET Norway terms](https://api.met.no/doc/TermsOfService), [data model and forecast periods](https://docs.api.met.no/doc/locationforecast/datamodel.html), [licence](https://api.met.no/doc/License), [OpenAI live delegation](https://developers.openai.com/api/docs/guides/live-delegation).

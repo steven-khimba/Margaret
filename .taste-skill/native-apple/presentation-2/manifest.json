@@ -1,0 +1,26 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "98ADD33B-9E35-4569-8026-91C33BB1223B",
+        "deviceName" : "iPhone 18 Pro Max",
+        "exportedFileName" : "10F71CC4-30A5-4194-8C36-25B08586EE12.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Native Apple authorization hierarchy_0_5779F87F-2488-4BFA-9CDA-FA3BE12F07AF.txt",
+        "timestamp" : 1793561260.641
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "98ADD33B-9E35-4569-8026-91C33BB1223B",
+        "deviceName" : "iPhone 18 Pro Max",
+        "exportedFileName" : "D87298A6-9FCC-410C-84C6-BDA1A1B33C3A.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Native Apple authorization_0_1583AA9A-6DED-4DD6-903C-75C330DECB38.png",
+        "timestamp" : 1793561260.597
+      }
+    ],
+    "testIdentifier" : "MargaretUITests/testNativeAppleAuthorizationPresentation()",
+    "testIdentifierURL" : "test://com.apple.xcode/Margaret/MargaretUITests/MargaretUITests/testNativeAppleAuthorizationPresentation"
+  }
+]

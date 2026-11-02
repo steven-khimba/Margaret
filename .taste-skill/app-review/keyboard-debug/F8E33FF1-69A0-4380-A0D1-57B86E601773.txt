@@ -1,0 +1,9 @@
+Failed to tap "Continue your draft" Button: No matches found for Elements matching predicate '"Continue your draft" IN identifiers' from input {(
+    Button, label: 'Sheet Grabber', value: Expanded,
+    Button, identifier: 'dictation', label: 'Dictate', Disabled,
+    Button, identifier: 'xmark', label: 'Close',
+    Button, label: 'Done',
+    Button, label: 'Get started',
+    Button, label: 'Sign in',
+    Button, label: 'Use another email or resend'
+)}

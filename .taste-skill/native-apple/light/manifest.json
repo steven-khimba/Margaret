@@ -1,0 +1,59 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "5E294187-B45E-4242-A416-6A46B8041BAC.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Welcome after native Apple dismissal_0_12EDBEDA-08D3-4ECA-B412-741C2D9A22C7.png",
+        "timestamp" : 1793561439.393
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "6E144BDF-DA90-4A39-BC96-B5EEBAD7E261.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Native Apple authorization_0_C38132AE-A299-4CD9-8D35-DCE73B9AFC33.png",
+        "timestamp" : 1793561437.64
+      }
+    ],
+    "testIdentifier" : "AppleSignInUITests/testNativeAppleAuthorizationPresentation()",
+    "testIdentifierURL" : "test://com.apple.xcode/Margaret/MargaretUITests/AppleSignInUITests/testNativeAppleAuthorizationPresentation"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "C4F41F5D-87A0-4E83-A889-298AD3ACDA44.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Sign-in options landscape_0_9D93D006-E926-4937-A323-37948B62DF0F.png",
+        "timestamp" : 1793561449.082
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "337295E8-7DE4-4539-AB4E-B1CF4D45284F.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Welcome landscape_0_5E64CF19-8E1E-4137-B4DE-D5EC747F4FDE.png",
+        "timestamp" : 1793561447.25
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "CE2D121E-AF3F-4745-BD16-1A5EC5E69AD1.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Welcome portrait_0_D7CEB77C-ABEF-470A-BD3D-E443EA24FC44.png",
+        "timestamp" : 1793561445.713
+      }
+    ],
+    "testIdentifier" : "MargaretUITests/testWelcomePortraitAndLandscape()",
+    "testIdentifierURL" : "test://com.apple.xcode/Margaret/MargaretUITests/MargaretUITests/testWelcomePortraitAndLandscape"
+  }
+]

@@ -1,0 +1,34 @@
+{
+  "date": "2026-11-02",
+  "scope": "Native customer record and explicit contact editing",
+  "design": "Existing MargaretTheme and MargaretComponents; read-only values, outlined contact actions, separate edit sheet",
+  "review": [
+    "Customer name leads; no linking picker or record identifiers on the read-only screen.",
+    "Light and dark, missing details, read/save errors and largest accessibility text reviewed.",
+    "Phone and address keyboards reviewed in real sheets. The focused address stays above keyboard Done.",
+    "Maps visibly receives the saved customer address."
+  ],
+  "verification": {
+    "repository_check": "Passed in isolated source copy; /tmp/margaret-customer-isolated-final-check.log",
+    "guards": 65,
+    "browser_journeys": 11,
+    "native_model_tests": 4,
+    "native_visual_tests": 1,
+    "native_ui_journeys": 2,
+    "native_ui_results": [
+      "/tmp/margaret-customer-reviewed-light.xcresult",
+      "/tmp/margaret-customer-accessibility-verified.xcresult"
+    ],
+    "external_boundary": "Call and WhatsApp URLs validated; no calls placed or messages sent. Default Maps destination verified in simulator. No deployment or TestFlight upload performed by this task."
+  },
+  "source_sha256": {
+    "apps/ios/Sources/CustomerContact.swift": "b12490c6f771f056964c05c719113e8820fbf2486c7bc0ceb2980e79de9d9f50",
+    "apps/ios/Sources/CustomerDetails.swift": "5106987793c5b40278e463ac1ecd135569899c7b2f3439dedbc65109796109c3",
+    "apps/ios/Sources/CustomerRecordView.swift": "739af84ebce98062742cb11eb220917f3498ef9a11a92dc10914df7fe38f46ce",
+    "apps/ios/Sources/CustomerEditView.swift": "63d11c762e99a35a968f36928d4c8ff3caa9756afdc13db01ed09959418dbb3d",
+    "apps/api/src/routes-customers.ts": "254477d6998b502173c7f4cfe08b20fe4db39f6618ce03425e903a4215e514da",
+    "apps/api/src/job-creation.ts": "18221e5695482c24bc9b698f79b2ff31e1569cf36e009d57fd5050d7bfbb7d35",
+    "packages/domain/src/customers.ts": "24ae36f2fbde498f19559950b019a9e1f779ae8f59118f10f6609403a80e5531",
+    "vitest.config.ts": "c3d8c85c12d24ec0850cdcbed26ef62a0500f666789c71fe121a8fc862f03fda"
+  }
+}

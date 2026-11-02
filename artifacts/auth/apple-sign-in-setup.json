@@ -1,0 +1,51 @@
+{
+  "configuredAt": "2026-11-01T18:39:16.411Z",
+  "teamId": "Q7B779J9VA",
+  "appId": "ie.margaret.app",
+  "servicesId": "ie.margaret.app.auth",
+  "appleKeyId": "LGDA5YQJ4W",
+  "domain": "margaret-api.stevenkearney.workers.dev",
+  "callback": "https://margaret-api.stevenkearney.workers.dev/auth/callback/apple",
+  "worker": "margaret-api",
+  "secretNames": ["APPLE_CLIENT_ID", "APPLE_CLIENT_SECRET"],
+  "clientSecretIssuedAt": "2026-11-01T18:39:13.000Z",
+  "clientSecretExpiresAt": "2027-04-30T18:39:13.000Z",
+  "rotation": "Generate a new ES256 client-secret JWT with the protected signing key and replace APPLE_CLIENT_SECRET before expiry.",
+  "verification": {
+    "localSignature": true,
+    "check": "passed: 77 tests, 65 guard assertions",
+    "browserTests": "passed: 5",
+    "audit": "zero vulnerabilities",
+    "workerDryRun": "passed",
+    "live": {
+      "status": 302,
+      "providerHost": "appleid.apple.com",
+      "clientId": "ie.margaret.app.auth",
+      "callback": "https://margaret-api.stevenkearney.workers.dev/auth/callback/apple",
+      "responseMode": "form_post",
+      "statePresent": true,
+      "stateCookieSecure": true,
+      "cacheControl": "no-store"
+    },
+    "applePage": {
+      "rendered": true,
+      "heading": "Use your Apple Account to sign in to Margaret Sign In",
+      "credentialEntryRequired": true,
+      "userSignInCompleted": false,
+      "physicalDevice": false
+    },
+    "marketingCalculator": {
+      "rendered": true,
+      "days": 3,
+      "dailyPriceMinor": 15000,
+      "totalMinor": 45000
+    },
+    "marketingApiDenial": {
+      "status": 503,
+      "cacheControl": "no-store"
+    }
+  },
+  "previousWorkerVersion": "6a2428a9-0fc1-49cb-bc6e-d6c32575f438",
+  "workerVersion": "b6b47c8d-9453-4c73-95c9-2e52fa086b2c",
+  "deploymentChange": "Secret change only; existing Worker code and asset deployment retained."
+}

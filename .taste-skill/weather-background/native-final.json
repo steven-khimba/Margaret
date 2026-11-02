@@ -1,0 +1,38 @@
+[
+  {
+    "bundle": "/tmp/margaret-wb-final-ui.xcresult",
+    "result": "Passed",
+    "passed": 1,
+    "failed": 0
+  },
+  {
+    "bundle": "/tmp/margaret-wb-final-LightAccessibilityChangingWeather.xcresult",
+    "result": "Passed",
+    "passed": 1,
+    "failed": 0
+  },
+  {
+    "bundle": "/tmp/margaret-wb-final-DarkAccessibilityChangingWeather.xcresult",
+    "result": "Passed",
+    "passed": 1,
+    "failed": 0
+  },
+  {
+    "bundle": "/tmp/margaret-wb-final-LightAccessibilityForms.xcresult",
+    "result": "Passed",
+    "passed": 1,
+    "failed": 0
+  },
+  {
+    "bundle": "/tmp/margaret-wb-final-DarkAccessibilityForms.xcresult",
+    "result": "Passed",
+    "passed": 1,
+    "failed": 0
+  },
+  {
+    "bundle": "/tmp/margaret-wb-final-logic.xcresult",
+    "result": "Passed",
+    "passed": 17,
+    "failed": 0
+  }
+]

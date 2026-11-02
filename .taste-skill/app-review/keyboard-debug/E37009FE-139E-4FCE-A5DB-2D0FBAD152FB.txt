@@ -1,0 +1,4 @@
+Query chain:
+ →Find: Target Application 'ie.margaret.app'
+  ↪︎Find: Descendants matching type TextField
+    ↪︎Find: Elements matching predicate '"Business name" IN identifiers'
