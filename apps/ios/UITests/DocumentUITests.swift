@@ -121,7 +121,7 @@ import XCTest
       app.buttons["keyboard-dismiss"].tap()
     }
     let scroll = app.scrollViews.firstMatch
-    for _ in 0..<32 {
+    for _ in 0..<64 {
       let frame = scroll.frame
       let top = frame.minY + 12
       let bottom = frame.maxY - 20
@@ -129,8 +129,9 @@ import XCTest
         && field.frame.minY >= top && field.frame.maxY <= bottom { return }
       let origin = app.coordinate(withNormalizedOffset: .zero)
       let downward = field.exists && field.frame.minY < top
-      let start = downward ? top + 12 : bottom - 12
-      let end = downward ? bottom - 12 : top + 12
+      let distance = min(100, max(30, abs(field.frame.midY - (top + bottom) / 2)))
+      let start = downward ? top + 30 : bottom - 30
+      let end = start + (downward ? distance : -distance)
       origin.withOffset(CGVector(dx: frame.minX + 12, dy: start)).press(
         forDuration: 0.05,
         thenDragTo: origin.withOffset(CGVector(dx: frame.minX + 12, dy: end)))
