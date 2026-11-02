@@ -1,0 +1,38 @@
+{
+  "at": "2026-11-02T12:53:14.865Z",
+  "scope": "Real provider WebRTC; synthetic silence; all latest native capabilities; no production account or customer data",
+  "connection": "connected",
+  "channel": "open",
+  "events": [
+    {
+      "type": "session.started",
+      "bytes": 20165
+    },
+    {
+      "type": "session.output_transcript.delta",
+      "bytes": 127
+    },
+    {
+      "type": "session.output_transcript.delta",
+      "bytes": 129
+    },
+    {
+      "type": "session.output_transcript.delta",
+      "bytes": 139
+    },
+    {
+      "type": "session.output_transcript.delta",
+      "bytes": 131
+    }
+  ],
+  "greetingTranscript": " Hey, how's your afternoon going?",
+  "media": [
+    {
+      "bytesReceived": 45233,
+      "totalSamplesReceived": 479040,
+      "totalAudioEnergy": 0.065764168402907
+    }
+  ],
+  "originalUnmodifiedProviderStartupBytes": 20122,
+  "transcriptObservation": "The second test added a read-only output transcript subscription; production event permissions were unchanged."
+}

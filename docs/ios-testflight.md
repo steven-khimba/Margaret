@@ -1,8 +1,14 @@
 # iOS TestFlight release
 
-Current candidate: **0.1.0 (14)**, bundle **ie.margaret.app**, Apple team **Q7B779J9VA**.
+Current candidate: **0.1.0 (15)**, bundle **ie.margaret.app**, Apple team **Q7B779J9VA**.
 
 On 1 November 2026, builds **2, 3, 4 and 5** were expired at the user’s request. Build 6 was the only verified active TestFlight build before this upload; it has not been expired by the build 7 release. Apple retains expired build records. Evidence: `artifacts/releases/testflight-older-builds-expired.jpg`; receipt: `artifacts/releases/testflight-older-builds-expired.json`.
+
+## Build 15 — prepared for internal testing
+
+Build **0.1.0 (15)** fixes the discarded startup event that blocked the spoken welcome and audio controls. Customer, address and planned time now share one compact job section, with larger-text spacing and full accessible labels. [Review](reviews/2026-11-02-build-15.md); [What to Test](release-notes/0.1.0-15.md).
+
+The release is frozen separately from concurrent checkout work. The existing production backend remains the build-14 deployment; this native fix requires no backend change. Frozen-source preflight passed **142 repository tests, 65 guard assertions, 10 browser journeys**, native lint, zero audit vulnerabilities and a Worker dry run. Exact archive and distribution evidence will be recorded in `artifacts/releases/testflight-build-15.json`. Physical iPhone audio routing remains unverified.
 
 ## Build 14 — distributed to Margaret Internal
 

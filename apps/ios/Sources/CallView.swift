@@ -129,10 +129,14 @@ struct CallView: View {
       }
       .buttonStyle(MargaretButtonStyle(primary: false, outlined: true))
       .accessibilityValue(call.muted ? "Microphone off" : "Microphone on")
-      Button("Speaker", systemImage: call.speaker ? "speaker.wave.2.fill" : "speaker.wave.2") {
+      Button(
+        call.speaker ? "Speaker on" : "Speaker",
+        systemImage: call.speaker ? "speaker.wave.2.fill" : "speaker.wave.2"
+      ) {
         call.toggleSpeaker()
       }
       .buttonStyle(MargaretButtonStyle(primary: false, outlined: true))
+      .accessibilityLabel("Speaker")
       .accessibilityValue(call.speaker ? "On" : "Off")
     }
     .disabled(!active)

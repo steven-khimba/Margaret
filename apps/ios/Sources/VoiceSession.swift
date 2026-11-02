@@ -180,10 +180,12 @@ import Observation
     } catch { self.error = VoiceError.unconfirmed.localizedDescription }
   }
   func toggleMute() {
+    guard phase == .connected else { return }
     muted.toggle()
     transport.mute(muted)
   }
   func toggleSpeaker() {
+    guard phase == .connected else { return }
     do {
       try transport.speaker(!speaker)
       speaker.toggle()

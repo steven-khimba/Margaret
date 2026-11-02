@@ -53,6 +53,7 @@
 		6EF8A45E3AE4D9F23CEFE4C9 /* VoiceAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = B029565D5107A12A7FA69AC3 /* VoiceAPI.swift */; };
 		6F9CA6669B231CCC7791B5B1 /* AddressVisualTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DCCA68DC3451DE4DDB569FE /* AddressVisualTests.swift */; };
 		70A2B2804A8C3DC1623F30DE /* VoiceJobCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF35E03CA90D5D0A5D720515 /* VoiceJobCoordinator.swift */; };
+		76A4FA74B7E0AF50A3BC316B /* voice-session-started.json in Resources */ = {isa = PBXBuildFile; fileRef = 397B44CCE71B06188065D736 /* voice-session-started.json */; };
 		796727DE6B315D62D2913A5C /* CallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BA1D6AAB0B33B82EFDEA06C /* CallView.swift */; };
 		7BDAFCB5253311919ECEBDA3 /* AuthSessionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0635218A0AC6E9444C2B17A /* AuthSessionTests.swift */; };
 		7DEFACE80359AC479EF18A6C /* WeatherTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52417C60CC12B8EDFFB2DACB /* WeatherTests.swift */; };
@@ -147,6 +148,7 @@
 		37A4E436B1FFA3E1E310C191 /* VoiceEircodeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceEircodeTests.swift; sourceTree = "<group>"; };
 		37FB0ADAA23EB89D7F8F855E /* WorkspaceMemoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkspaceMemoryTests.swift; sourceTree = "<group>"; };
 		3857EAF9F6E043FE7DF15033 /* MargaretChoice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MargaretChoice.swift; sourceTree = "<group>"; };
+		397B44CCE71B06188065D736 /* voice-session-started.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "voice-session-started.json"; sourceTree = "<group>"; };
 		3A00EB9588880A18B1A78BB8 /* VoiceTransport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceTransport.swift; sourceTree = "<group>"; };
 		3C3C4F09EFE931E993945324 /* AppleSignInUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppleSignInUITests.swift; sourceTree = "<group>"; };
 		40F3D1E98A8D5C79A1CE42AE /* SpokenEircode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpokenEircode.swift; sourceTree = "<group>"; };
@@ -294,6 +296,14 @@
 			path = Sources;
 			sourceTree = "<group>";
 		};
+		43CAAF9B872285B3C7FAC90F /* Fixtures */ = {
+			isa = PBXGroup;
+			children = (
+				397B44CCE71B06188065D736 /* voice-session-started.json */,
+			);
+			path = Fixtures;
+			sourceTree = "<group>";
+		};
 		56D43D035D976C5BEB69CBDE /* UITests */ = {
 			isa = PBXGroup;
 			children = (
@@ -364,6 +374,7 @@
 				52417C60CC12B8EDFFB2DACB /* WeatherTests.swift */,
 				4EAC7B96DCD4B8669C2C20A8 /* WeatherVisualTests.swift */,
 				37FB0ADAA23EB89D7F8F855E /* WorkspaceMemoryTests.swift */,
+				43CAAF9B872285B3C7FAC90F /* Fixtures */,
 			);
 			path = Tests;
 			sourceTree = "<group>";
@@ -376,6 +387,7 @@
 			buildConfigurationList = AF31B0766DA1F1B577670B39 /* Build configuration list for PBXNativeTarget "MargaretTests" */;
 			buildPhases = (
 				F2F88B51FC40162D47FEB8C9 /* Sources */,
+				BDBCB29B1119FE4B6199A9FE /* Resources */,
 			);
 			buildRules = (
 			);
@@ -483,6 +495,14 @@
 			files = (
 				9D905001A36E1CFED3775F3F /* Assets.xcassets in Resources */,
 				E614C710A74AE34AA0A9ADBC /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BDBCB29B1119FE4B6199A9FE /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				76A4FA74B7E0AF50A3BC316B /* voice-session-started.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -675,7 +695,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 14;
+				CURRENT_PROJECT_VERSION = 15;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = Q7B779J9VA;
 				ENABLE_NS_ASSERTIONS = NO;
@@ -739,7 +759,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 14;
+				CURRENT_PROJECT_VERSION = 15;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = Q7B779J9VA;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;

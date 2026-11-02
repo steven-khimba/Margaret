@@ -68,6 +68,15 @@ struct VoiceToolResultItem: Encodable {
 
 /// Only a completed function item is actionable. Argument deltas never trigger a save.
 struct VoiceWireEvent: Decodable, Sendable {
+  /// Startup echoes the resolved configuration, including instructions and tool schemas.
+  /// Decode only the fields we use; keep tool/transcript events on their smaller bound.
+  static func decode(_ data: Data, isBinary: Bool = false) -> Self? {
+    guard !isBinary, data.count <= 524_288,
+      let event = try? JSONDecoder().decode(Self.self, from: data),
+      event.type == "session.started" || data.count <= 16_384
+    else { return nil }
+    return event
+  }
   let type: String
   let event: VoiceWireNested?
   var eventID: String?

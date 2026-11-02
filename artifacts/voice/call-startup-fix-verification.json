@@ -1,0 +1,39 @@
+{
+  "date": "2026-11-02",
+  "scope": "Local iOS call startup, audio-control activation and job details layout; no deployment or TestFlight upload",
+  "cause": "The complete provider session.started message exceeded the native 16384-byte event cutoff, suppressing connected state, the welcome and control activation.",
+  "providerEvidence": "artifacts/voice/startup-diagnostic-2026-11-02.json",
+  "repositoryCheck": {
+    "command": "npm run check",
+    "exitCode": 0,
+    "tests": 147,
+    "guardAssertions": 65
+  },
+  "browser": {
+    "command": "MARGARET_E2E_API_PORT=8805 MARGARET_E2E_WEB_PORT=5195 npm run test:e2e",
+    "exitCode": 0,
+    "journeys": 10
+  },
+  "nativeSuite": {
+    "tests": 108,
+    "failures": 0,
+    "resultBundle": "/tmp/margaret-call-native-full.xcresult"
+  },
+  "finalNativeRegressionAndVisuals": {
+    "tests": 6,
+    "failures": 0,
+    "resultBundle": "/tmp/margaret-call-final-visual.xcresult",
+    "screenshots": ".taste-skill/call-debug/final/"
+  },
+  "nativeUI": {
+    "tests": 4,
+    "failures": 0,
+    "resultBundle": "/tmp/margaret-call-ui.xcresult",
+    "screenshots": ".taste-skill/call-debug/journeys/"
+  },
+  "limits": [
+    "Provider evidence uses browser WebRTC with synthetic silence in an isolated call, not a production customer workspace.",
+    "Simulator call visuals use fixture media. Physical iPhone microphone, earpiece, speaker and Bluetooth acceptance remain unverified.",
+    "Native changes are not available in TestFlight until a new build is distributed."
+  ]
+}

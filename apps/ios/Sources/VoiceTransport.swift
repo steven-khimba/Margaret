@@ -189,8 +189,7 @@ extension NativeVoiceTransport: RTCPeerConnectionDelegate, RTCDataChannelDelegat
   nonisolated func dataChannel(
     _ dataChannel: RTCDataChannel, didReceiveMessageWith buffer: RTCDataBuffer
   ) {
-    guard !buffer.isBinary, buffer.data.count <= 16_384,
-      let event = try? JSONDecoder().decode(VoiceWireEvent.self, from: buffer.data)
+    guard let event = VoiceWireEvent.decode(buffer.data, isBinary: buffer.isBinary)
     else { return }
     let value: VoiceEvent?
     switch event.type {

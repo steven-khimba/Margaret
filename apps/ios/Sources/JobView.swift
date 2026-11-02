@@ -20,6 +20,7 @@ struct JobView: View {
   @State private var activeCall: JobCall?
   @State private var activeEditor: NoteEditor?
   @State private var excludeLearning = false
+  @ScaledMetric(relativeTo: .body) private var detailIconWidth: CGFloat = 22
   @Environment(\.dismiss) private var dismiss
 
   private var currentJob: Job { store.jobs.first { $0.id == job.id } ?? job }
@@ -66,46 +67,14 @@ struct JobView: View {
           Text(currentJob.title).font(.title.weight(.semibold))
             .accessibilityAddTraits(.isHeader)
         }
-        customerLink
-        Button {
-          showAddress = true
-        } label: {
-          HStack(spacing: 16) {
-            VStack(alignment: .leading, spacing: 8) {
-              Text("Job address").font(.callout).foregroundStyle(MargaretTheme.muted)
-              Text(currentJob.site.isEmpty ? "Add an address or Eircode" : currentJob.site)
-                .frame(maxWidth: .infinity, alignment: .leading)
-            }
-            Image(systemName: "chevron.right").foregroundStyle(MargaretTheme.muted)
-          }
-          .contentShape(Rectangle())
+        jobDetails
+        Button("Call Margaret", systemImage: "phone") {
+          var api = store.session.voiceAPI()
+          api.context = .job(currentJob)
+          activeCall = JobCall(api: api, label: "\(currentJob.customer) · \(currentJob.title)")
         }
-        .buttonStyle(.plain).accessibilityIdentifier("job-address")
-        VStack(alignment: .leading, spacing: 12) {
-          Button { showSchedule = true } label: {
-            HStack(spacing: 16) {
-              VStack(alignment: .leading, spacing: 8) {
-                Text("Planned time").font(.callout).foregroundStyle(MargaretTheme.muted)
-                Text(currentJob.plannedDate.map { JobDate.label($0, zone: currentJob.zone) } ?? "Add a date and time")
-                  .frame(maxWidth: .infinity, alignment: .leading)
-              }
-              Image(systemName: "chevron.right").foregroundStyle(MargaretTheme.muted)
-            }.contentShape(Rectangle())
-          }
-          .buttonStyle(.plain).accessibilityIdentifier("job-schedule")
-          JobWeatherView(job: currentJob, store: store.weather)
-        }
-
-        VStack(alignment: .leading, spacing: 10) {
-          Button("Call Margaret", systemImage: "phone") {
-            var api = store.session.voiceAPI()
-            api.context = .job(currentJob)
-            activeCall = JobCall(api: api, label: "\(currentJob.customer) · \(currentJob.title)")
-          }
-          .accessibilityIdentifier("call-about-job")
-          .buttonStyle(MargaretButtonStyle(primary: false, outlined: true))
-          Text("About this job").font(.callout).foregroundStyle(MargaretTheme.muted)
-        }
+        .accessibilityIdentifier("call-about-job")
+        .buttonStyle(MargaretButtonStyle(primary: false, outlined: true))
         MargaretSection(title: "Notes") {
           if let error {
             MargaretFeedback(text: error)
@@ -136,11 +105,10 @@ struct JobView: View {
       }
       MargaretBottomAction {
         VStack(alignment: .leading, spacing: 12) {
-          Text(
-            hasDraft
-              ? "You have an unfinished note." : "Notes stay with this job."
-          )
-          .font(.callout).foregroundStyle(MargaretTheme.muted)
+          if hasDraft {
+            Text("You have an unfinished note.")
+              .font(.callout).foregroundStyle(MargaretTheme.muted)
+          }
           Button(hasDraft ? "Continue note" : "Add note", systemImage: "square.and.pencil") {
             activeEditor = NoteEditor()
           }
@@ -187,27 +155,51 @@ struct JobView: View {
     }
   }
 
-  private var customerLink: some View {
-    Button {
-      showCustomerLink = true
-    } label: {
-      HStack(spacing: 16) {
-        VStack(alignment: .leading, spacing: 8) {
-          Text("Customer").font(.callout).foregroundStyle(MargaretTheme.muted)
-          Text(currentJob.customer).font(.headline)
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        Image(systemName: "chevron.right").foregroundStyle(MargaretTheme.muted)
+  private var jobDetails: some View {
+    VStack(alignment: .leading, spacing: 0) {
+      detailRow(
+        currentJob.customer, icon: "person", identifier: "job-customer",
+        label: "Customer: \(currentJob.customer)"
+      ) { showCustomerLink = true }
+      detailRow(
+        currentJob.site.isEmpty ? "Add an address or Eircode" : currentJob.site,
+        icon: "mappin.and.ellipse", identifier: "job-address",
+        label: "Job address: \(currentJob.site.isEmpty ? "Add an address or Eircode" : currentJob.site)"
+      ) { showAddress = true }
+      let plannedTime = currentJob.plannedDate.map { JobDate.label($0, zone: currentJob.zone) }
+        ?? "Add a date and time"
+      detailRow(
+        plannedTime, icon: "calendar", identifier: "job-schedule",
+        label: "Planned time: \(plannedTime)"
+      ) { showSchedule = true }
+      if currentJob.plannedDate != nil && !currentJob.site.isEmpty {
+        JobWeatherView(job: currentJob, store: store.weather).padding(16)
+      }
+    }
+    .background(
+      MargaretTheme.surface, in: RoundedRectangle(cornerRadius: MargaretTheme.fieldRadius))
+    .accessibilityElement(children: .contain)
+  }
+
+  private func detailRow(
+    _ value: String, icon: String, identifier: String, label: String,
+    action: @escaping () -> Void
+  ) -> some View {
+    Button(action: action) {
+      HStack(alignment: .firstTextBaseline, spacing: 14) {
+        Image(systemName: icon).foregroundStyle(MargaretTheme.muted)
+          .frame(width: detailIconWidth).accessibilityHidden(true)
+        Text(value).frame(maxWidth: .infinity, alignment: .leading)
+          .fixedSize(horizontal: false, vertical: true)
+        Image(systemName: "chevron.right").font(.callout)
+          .foregroundStyle(MargaretTheme.muted).accessibilityHidden(true)
       }
       .padding(16)
-      .background(
-        MargaretTheme.surface, in: RoundedRectangle(cornerRadius: MargaretTheme.fieldRadius)
-      )
+      .frame(minHeight: MargaretTheme.controlHeight)
       .contentShape(Rectangle())
     }
     .buttonStyle(.plain)
-    .accessibilityIdentifier("job-customer")
-    .accessibilityLabel("Customer: \(currentJob.customer)")
-    .accessibilityHint("Opens the customer link for this job")
+    .accessibilityIdentifier(identifier)
+    .accessibilityLabel(label)
   }
 }

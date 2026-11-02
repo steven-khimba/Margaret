@@ -1,8 +1,40 @@
 import { describe, expect, it, vi } from "vitest";
 import { VoiceCalls } from "../apps/api/src/voice-calls";
 import { voiceWelcome } from "../apps/api/src/voice-welcome";
+import { voiceSessionConfig } from "../apps/api/src/voice-session-config";
+import { readFile } from "node:fs/promises";
 
 describe("Margaret's warm call opening", () => {
+  it("keeps the native startup regression fixture aligned with all current capabilities", async () => {
+    const raw = await readFile(
+      "apps/ios/Tests/Fixtures/voice-session-started.json",
+      "utf8",
+    );
+    const fixture: unknown = JSON.parse(raw);
+    expect(Buffer.byteLength(raw)).toBeGreaterThan(16_384);
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-11-02T11:59:00Z"));
+    try {
+      expect(fixture).toEqual({
+        type: "session.started",
+        event_id: "fixture-startup",
+        session: {
+          id: "live_fixture",
+          ...voiceSessionConfig(
+            "",
+            undefined,
+            true,
+            true,
+            true,
+            true,
+            voiceWelcome(Date.parse("2026-11-02T11:59:00Z")),
+          ),
+        },
+      });
+    } finally {
+      vi.useRealTimers();
+    }
+  });
   it("uses Irish local time including daylight saving and keeps the overnight greeting natural", () => {
     for (const [instant, wording] of [
       ["2026-11-02T04:59:00Z", "Hey, how are you getting on?"],
