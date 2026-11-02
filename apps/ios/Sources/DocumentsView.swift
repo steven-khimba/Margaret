@@ -28,12 +28,6 @@ struct DocumentsView: View {
       MargaretHeader(title: "Documents", back: { dismiss() }, busy: workspace.busy)
       MargaretPage {
         if let job { MargaretSection(title: job.customer) { Text(job.title) } }
-        if workspace.owner {
-          NavigationLink("Business and bank details") { DocumentSettingsView(workspace: workspace) }
-            .buttonStyle(MargaretButtonStyle(primary: false, outlined: true))
-          NavigationLink("Your PDF style") { DocumentTemplateView(workspace: workspace) }
-            .buttonStyle(MargaretButtonStyle(primary: false, outlined: true))
-        }
         if documents.isEmpty && !workspace.busy {
           MargaretSection(title: "Estimates, quotations and invoices") {
             Text(

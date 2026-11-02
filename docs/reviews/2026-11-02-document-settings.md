@@ -1,0 +1,9 @@
+# Document settings navigation
+
+Removed Business and bank details and Your PDF style from Documents. Both now live in Settings, visible to the business owner, using the existing editors and API. Settings did not previously link to either editor. Its document workspace persists while navigating between the screens. Job-specific and all-job document lists retain their current list, empty state and New document action.
+
+This is a small change within the existing Margaret design system. The design skill's web inspector cannot inspect SwiftUI; actual local simulator images were reviewed instead. The existing visual suite now also captures an empty job document list. Review covered light/dark appearances, regular/maximum accessibility text, document sheets, keyboard, disabled actions and connection-error feedback. The existing Settings interaction journey now opens both destinations, verifies their loaded controls, returns and closes Settings. Fixture data is synthetic; no live business details were changed.
+
+Verification passed: `npm run check` (201 tests across 46 files, 65 guard assertions), `npm run test:e2e` (14 journeys), SwiftLint, seven local native visual tests and one local native navigation journey. The visual run produced 142 screenshots and the interaction run produced 10. Unrelated working-tree changes remain outside this commit. No service deployment or TestFlight upload was performed for this change.
+
+Evidence: [Documents dark](../../artifacts/reviews/document-settings-2026-11-02/documents-dark.png), [Documents light](../../artifacts/reviews/document-settings-2026-11-02/documents-light.png), [Settings dark](../../artifacts/reviews/document-settings-2026-11-02/settings-dark.png), [Settings large text](../../artifacts/reviews/document-settings-2026-11-02/settings-large-text.png), [navigation](../../artifacts/reviews/document-settings-2026-11-02/navigation.jpg).

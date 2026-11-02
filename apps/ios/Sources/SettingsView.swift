@@ -5,6 +5,15 @@ struct SettingsView: View {
   @Environment(\.dismiss) private var dismiss
   @Environment(\.dynamicTypeSize) private var typeSize
   @State private var showPermissions = false
+  @State private var documents: DocumentWorkspace
+
+  init(store: MargaretStore) {
+    self.store = store
+    _documents = State(
+      initialValue: DocumentWorkspace(
+        api: store.session.documentAPI(),
+        owner: store.session.businesses.first { $0.id == store.session.businessID }?.role == "owner"))
+  }
 
   var body: some View {
     VStack(spacing: 0) {
@@ -38,6 +47,10 @@ struct SettingsView: View {
         .foregroundStyle(MargaretTheme.ink)
         if store.session.businesses.first(where: { $0.id == store.session.businessID })?.role
           == "owner" {
+          NavigationLink("Business and bank details") { DocumentSettingsView(workspace: documents) }
+            .foregroundStyle(MargaretTheme.ink).frame(minHeight: 44)
+          NavigationLink("Your PDF style") { DocumentTemplateView(workspace: documents) }
+            .foregroundStyle(MargaretTheme.ink).frame(minHeight: 44)
           NavigationLink("What Margaret remembers") { LearningView(workspace: store) }
             .foregroundStyle(MargaretTheme.ink).frame(minHeight: 44)
         }

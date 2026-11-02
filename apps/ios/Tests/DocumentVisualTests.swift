@@ -87,17 +87,21 @@ import XCTest
           name: "Documents list", dark: dark, large: large)
         XCTAssertEqual(workspace.documents.first?.customerName, "Sample customer")
         XCTAssertNotNil(workspace.profile)
+        let empty = DocumentWorkspace(api: fixtureAPI(fixtures, empty: true), owner: true)
+        try await capture(
+          DocumentsView(store: store, job: job, workspace: empty),
+          name: "Job documents empty", dark: dark, large: large)
         try await capture(
           DocumentJobChooser(jobs: [job, other], choose: { _ in }),
           name: "Choose document job", dark: dark, large: large)
       }
     }
   }
-  private func fixtureAPI(_ fixtures: CommercialDocumentTests) -> DocumentAPI {
+  private func fixtureAPI(_ fixtures: CommercialDocumentTests, empty: Bool = false) -> DocumentAPI {
     DocumentAPI { path, _, _, _, _ in
       if path == "api/documents" {
         return try JSONSerialization.data(withJSONObject: [
-          "documents": [
+          "documents": empty ? [] : [
             [
               "id": "document", "kind": "estimate", "status": "draft", "version": 1,
               "number": NSNull(), "customer_name": "Sample customer", "job_title": "Front garden",
