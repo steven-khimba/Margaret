@@ -1,0 +1,52 @@
+{
+  "version": "0.1.0",
+  "build": "24",
+  "bundleId": "ie.margaret.app",
+  "sourceCommit": "a1332ea38d4fd900efde6c97b519db53aa5fc4df",
+  "sourceManifest": "artifacts/releases/testflight-build-24-source.json",
+  "sourceFiles": 565,
+  "binarySha256": "3d2d9fa5bd7c2a176bfe85c764dd05c5c0f33a6705bda2c87fee46866c1d8699",
+  "archivePath": "apps/ios/.build/releases/Margaret-0.1.0-24.xcarchive",
+  "signatureVerified": true,
+  "serviceUrl": "https://margaret-api.stevenkearney.workers.dev",
+  "appleEntitlement": true,
+  "debugAuthOverrideExcluded": true,
+  "iosBuildPolicy": "All native builds, tests, archive and signing run locally only.",
+  "nativeTests": {
+    "passed": true,
+    "tests": 16,
+    "resultBundle": "/tmp/margaret-build24-native.xcresult"
+  },
+  "visualReview": {
+    "lightDarkAccessibility": true,
+    "directory": "artifacts/reviews/build-24-2026-11-02",
+    "review": "docs/reviews/2026-11-02-build-24.md"
+  },
+  "checks": {
+    "check": "/tmp/margaret-build24-check.log",
+    "browser": "/tmp/margaret-build24-e2e.log",
+    "audit": "/tmp/margaret-build24-audit.log",
+    "workerDryRun": "/tmp/margaret-build24-dry-run.log",
+    "nativeLint": "/tmp/margaret-build24-lint.log",
+    "passed": true,
+    "repositoryTests": 213,
+    "guards": 65,
+    "browserJourneys": 14,
+    "auditVulnerabilities": 0,
+    "workerDryRunPassed": true,
+    "nativeLintPassed": true,
+    "liveHealth": 200,
+    "anonymousPrivateRoute": 401
+  },
+  "uploaded": true,
+  "distributionVerified": false,
+  "physicalDeviceVerified": false,
+  "backendDeploymentRequired": false,
+  "targetInternalGroup": "Margaret Internal",
+  "uploadAcceptedAtUTC": "2026-11-02T22:08:32.749Z",
+  "exportSucceeded": true,
+  "doNotUploadBuildAgain": true,
+  "uploadLog": "/tmp/margaret-build24-upload.log",
+  "uploadWarning": "Existing WebRTC framework dSYM is missing; framework crash symbolication is limited.",
+  "betaNotes": "docs/release-notes/0.1.0-24.md"
+}
