@@ -1,5 +1,7 @@
 # iOS TestFlight release
 
+Build policy: **iOS builds, simulator tests, archives and signing run locally only.** Do not build iOS on GitHub Actions or Xcode Cloud. GitHub runs the web/API and browser checks; release receipts retain local native verification and signing evidence.
+
 Current candidate: **0.1.0 (15)**, bundle **ie.margaret.app**, Apple team **Q7B779J9VA**.
 
 On 1 November 2026, builds **2, 3, 4 and 5** were expired at the user’s request. Build 6 was the only verified active TestFlight build before this upload; it has not been expired by the build 7 release. Apple retains expired build records. Evidence: `artifacts/releases/testflight-older-builds-expired.jpg`; receipt: `artifacts/releases/testflight-older-builds-expired.json`.

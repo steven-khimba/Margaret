@@ -30,6 +30,8 @@ These rules apply to this repository. Keep changes reviewable and make `npm run 
 
 ## Verification
 
+Build, test, archive and sign iOS locally only. Do not run iOS builds in GitHub Actions or Xcode Cloud. GitHub checks cover web and API code; release receipts must record the local native checks and archive evidence.
+
 Run `npm run check`, then `npm run test:e2e` for user-facing or route changes. Use `npm run guards:test` to prove intentionally violating examples are rejected. Run `npm audit --audit-level=moderate` and a Worker dry run before publishing. Verify the live hostname, TLS, rendered page, calculator, and API denial after deployment. Report local, mocked-provider, simulator, and live evidence separately.
 
 ## Native visual consistency
