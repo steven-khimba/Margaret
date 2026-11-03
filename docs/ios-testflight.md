@@ -2,9 +2,13 @@
 
 Build policy: **All checks, builds, simulator tests, archives and signing run locally only.** GitHub is for Git hosting; do not use GitHub Actions or Xcode Cloud. Release receipts retain local verification and signing evidence.
 
-Current TestFlight release: **0.1.0 (34)**. Bundle **ie.margaret.app**, Apple team **Q7B779J9VA**.
+Current TestFlight release: **0.1.0 (35)**. Bundle **ie.margaret.app**, Apple team **Q7B779J9VA**.
 
 On 1 November 2026, builds **2, 3, 4 and 5** were expired at the user’s request. Build 6 was the only verified active TestFlight build before this upload; it has not been expired by the build 7 release. Apple retains expired build records. Evidence: `artifacts/releases/testflight-older-builds-expired.jpg`; receipt: `artifacts/releases/testflight-older-builds-expired.json`.
+
+## Build 35 — distributed to Margaret Internal
+
+App Store Connect shows **0.1.0 (35)** as **Testing** for the existing tester in **Margaret Internal**. English (U.K.) testing notes are saved. The build carries explicit VAT requests into draft preparation, verifies layout persistence, handles reciprocal spoken farewells and starts media negotiation earlier. The production synthetic call received greeting audio and exercised the native farewell matcher when the provider omitted the end-call tool. Physical-iPhone greeting latency remains unmeasured. [Release receipt](../artifacts/releases/testflight-build-35.json) · [What to Test](release-notes/0.1.0-35.md).
 
 ## Build 34 — distributed to Margaret Internal
 

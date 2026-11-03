@@ -1,0 +1,71 @@
+{
+  "version": "0.1.0",
+  "build": 35,
+  "source": "e03d9c1d1ffb6704c046f00aa1112377a8f40681",
+  "bundleId": "ie.margaret.app",
+  "serviceOrigin": "https://margaret-api.stevenkearney.workers.dev",
+  "archivePath": "apps/ios/.build/releases/Margaret-0.1.0-35.xcarchive",
+  "binarySha256": "8aa31ee2028b71cb8d79c2478bd11b261f2b7720422359094aff120fa3ed278d",
+  "signatureVerified": true,
+  "appId": "6829481757",
+  "targetGroup": "Margaret Internal",
+  "betaNotes": "docs/release-notes/0.1.0-35.md",
+  "physicalDeviceVerified": false,
+  "repositoryTestsPassed": 259,
+  "guardAssertions": 71,
+  "browserJourneysPassed": 17,
+  "dependencyAuditVulnerabilities": 0,
+  "workerDryRun": true,
+  "localNativeTests": {
+    "executed": 238,
+    "skipped": 1,
+    "failures": 0
+  },
+  "nativeLint": true,
+  "workerVersion": "47c02d5b-d5ff-4637-8e1d-626b13cabcb0",
+  "liveSmoke": {
+    "httpsHealth": true,
+    "renderedSignIn": true,
+    "privateAPIDenied": true,
+    "publicCalculator": true,
+    "modelCases": [
+      "layout",
+      "revision",
+      "vat",
+      "goodbye"
+    ],
+    "syntheticWebRTC": {
+      "requiresVatTool": true,
+      "assistantTranscriptReceived": true,
+      "hasDraftRevision": true,
+      "hasPDFReview": true,
+      "model": "gpt-6-astra",
+      "endCallReceived": false,
+      "hangupPath": "reciprocal_farewell",
+      "providerHangup": true,
+      "tapToReceivedSpeechMs": 1459,
+      "earlyOfferCandidates": 0
+    },
+    "toolOnlyFarewellTimedOut": true,
+    "gatherBeforeSubmitSample": {
+      "providerHangup": true,
+      "tapToReceivedSpeechMs": 2195,
+      "offerCandidates": 2
+    }
+  },
+  "uploaded": true,
+  "exportSucceeded": true,
+  "uploadAcceptedAtUTC": "2026-11-03T18:57:01Z",
+  "processingVerified": true,
+  "testingNotesSaved": true,
+  "distributionVerified": true,
+  "status": "Testing — Margaret Internal",
+  "testerCount": 1,
+  "buildId": "28952687-4cf9-4f0e-8074-53165726a3b8",
+  "distributionVerifiedAtUTC": "2026-11-03T19:00:10Z",
+  "evidence": [
+    "artifacts/releases/testflight-build-35-distributed.png",
+    "artifacts/releases/testflight-build-35-group-and-notes.png"
+  ],
+  "uploadWarning": "WebRTC framework dSYM missing; framework crash symbolication is limited."
+}
