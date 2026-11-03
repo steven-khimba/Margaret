@@ -126,14 +126,21 @@ private func documentListData(_ customer: String) throws -> Data {
     var api = VoiceAPI { _, _, _ in Data() }
     api.documents = DocumentAPI { _, _, _, _, _ in Data() }
     let coordinator = VoiceCommercialCoordinator(api: api, transport: transport)
-    let details = VoiceDocumentDetails(
+    let incomplete = VoiceCommercialCall(id: "missing", document: .init(
       kind: "estimate", workDescription: "Work", notes: "",
-      lines: [VoiceDocumentLine(description: "Work", quantity: nil, unitPrice: nil)])
+      lines: [.init(description: "Work", quantity: nil, unitPrice: nil)]))
+    coordinator.receive(incomplete, busy: false)
+    coordinator.receive(incomplete, busy: false)
+    XCTAssertNil(coordinator.pending)
+    XCTAssertEqual(transport.results.map(\.status), ["draft_not_saved_ask_for_net_unit_price_for_line_1"])
+
+    let details = VoiceDocumentDetails(kind: "estimate", workDescription: "Work", notes: "",
+      lines: [.init(description: "Work", quantity: "1", unitPrice: "400")])
     let first = VoiceCommercialCall(id: "first", document: details)
     coordinator.receive(first, busy: false)
     coordinator.receive(first, busy: false)
     XCTAssertEqual(coordinator.pending?.id, "first")
-    XCTAssertTrue(transport.results.isEmpty)
+    XCTAssertEqual(transport.resultIDs, ["missing"])
     coordinator.receive(VoiceCommercialCall(id: "second", document: details), busy: false)
     XCTAssertEqual(transport.results.last?.status, "busy_reviewing_details")
     coordinator.close()
