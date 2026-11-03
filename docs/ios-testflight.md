@@ -6,11 +6,11 @@ Release candidate: **0.1.0 (32)**; current TestFlight release: **0.1.0 (31)**. B
 
 On 1 November 2026, builds **2, 3, 4 and 5** were expired at the user’s request. Build 6 was the only verified active TestFlight build before this upload; it has not been expired by the build 7 release. Apple retains expired build records. Evidence: `artifacts/releases/testflight-older-builds-expired.jpg`; receipt: `artifacts/releases/testflight-older-builds-expired.json`.
 
-## Build 32 — local archive verified
+## Build 32 — uploaded and processing
 
 Build **0.1.0 (32)** includes the committed voice continuity, upcoming/historical job access, in-call photos/files, job-note/estimate attachments and Home menu changes. Existing live Astra delegation is preserved; the separate offline feature is excluded. [What to Test](release-notes/0.1.0-32.md); [review](reviews/2026-11-03-build-32.md).
 
-Local checks passed 259 repository tests, 71 guards, 17 browser journeys, native lint, zero audit vulnerabilities and Worker dry run. A fresh signed simulator run passed 213 native tests with one physical-device protection skip. The local archive passed signature, bundle/version, production service URL, photo-permission, privacy/assets and Debug override checks. Backend deployment, Apple upload, processing, notes and internal group distribution are recorded separately in the release receipt; distribution is not yet claimed here.
+Local checks passed 259 repository tests, 71 guards, 17 browser journeys, native lint, zero audit vulnerabilities and Worker dry run. A fresh signed simulator run passed 213 native tests with one physical-device protection skip. The local archive passed signature, bundle/version, production service URL, photo-permission, privacy/assets and Debug override checks. Worker 7f496728-8190-4e4c-b135-5728e79ba0b0 is live. Apple accepted the upload at 17:11:38 UTC on 3 November 2026 and started processing it. Internal assignment is pending. [Release receipt](../artifacts/releases/testflight-build-32.json).
 
 ## Build 31 — distributed to Margaret Internal
 
