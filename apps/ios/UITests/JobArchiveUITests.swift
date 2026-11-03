@@ -16,8 +16,7 @@ import XCTest
       ]
     }
     try await signIn(app)
-    reveal(app.buttons["Archived jobs"], in: app)
-    app.buttons["Archived jobs"].tap()
+    openArchivedJobs(app, large: large)
     XCTAssertTrue(
       app.staticTexts[
         "No archived jobs. Jobs you archive will stay here with their notes and documents."
@@ -70,8 +69,7 @@ import XCTest
   }
   private func restoreArchivedJob(_ app: XCUIApplication, large: Bool) async throws {
     let confirm = app.alerts.buttons.matching(identifier: "confirm-job-archive").firstMatch
-    reveal(app.buttons["Archived jobs"], in: app)
-    app.buttons["Archived jobs"].tap()
+    openArchivedJobs(app, large: large)
     let row = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "archived-job-"))
       .firstMatch
     XCTAssertTrue(row.waitForExistence(timeout: 10))
@@ -98,5 +96,20 @@ import XCTest
     capture(app, name: "Restored active job \(large)")
     resumed.tap()
     XCTAssertTrue(app.buttons["open-note-editor"].waitForExistence(timeout: 10))
+  }
+
+  private func openArchivedJobs(_ app: XCUIApplication, large: Bool) {
+    let options = app.buttons["jobs-options"]
+    reveal(options, in: app)
+    XCTAssertTrue(options.isHittable)
+    XCTAssertGreaterThanOrEqual(options.frame.width, 44)
+    XCTAssertGreaterThanOrEqual(options.frame.height, 44)
+    XCTAssertFalse(app.buttons["Archived jobs"].exists)
+    capture(app, name: "Home with hidden archived jobs \(large)")
+    options.tap()
+    let archived = app.buttons["Archived jobs"]
+    XCTAssertTrue(archived.waitForExistence(timeout: 5))
+    capture(app, name: "Jobs options menu \(large)")
+    archived.tap()
   }
 }

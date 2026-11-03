@@ -105,3 +105,5 @@ Compatible native calls expose `prepare_note` for additions, complete replacemen
 ## Job options
 
 An active job's header offers a neutral three-dot Job options menu for owners and admins. Archive job appears inside it; there is no large inline archive action in the notebook. The target is 44 points and labelled for VoiceOver. Archiving retains the current confirmation and safe retry, disables navigation while pending and displays failure feedback in the notebook. Add note remains the primary bottom action. Archived notebooks retain their primary Restore job action; crew do not get archive options.
+
+The home Jobs heading also offers a three-dot Jobs options menu, with Archived jobs inside. The large home archive-list button is removed. Add a job stays visible; at accessibility sizes it stacks beneath the heading/menu row. Settings retains the gear in the Margaret header. Crew do not see the archive-list menu. Both menus use the shared 44-point MargaretOptionsMenu.

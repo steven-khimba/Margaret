@@ -7,7 +7,7 @@ import XCTest
   func testJobsHeadingInLightDarkAndAccessibilityText() async throws {
     for dark in [false, true] {
       for large in [false, true] {
-        for state in ["jobs", "draft", "empty", "loading", "error"] {
+        for state in ["jobs", "draft", "empty", "loading", "error", "crew"] {
           let store = try fixture(state: state)
           defer { store.memory.enquiry = EnquiryDraft() }
           try await capture(store, state: state, dark: dark, large: large)
@@ -37,6 +37,10 @@ import XCTest
         return (data, response)
       })
     let store = MargaretStore(session: session)
+    session.businessID = "visual-business"
+    session.businesses = [
+      Business(id: "visual-business", name: "Garden care", role: state == "crew" ? "crew" : "owner")
+    ]
     store.jobs = ["empty", "loading"].contains(state) ? [] : jobs
     store.memory.lastJobID = "gate"
     if state == "draft" {
