@@ -6,6 +6,10 @@ Current release: **0.1.0 (28)**, bundle **ie.margaret.app**, Apple team **Q7B779
 
 On 1 November 2026, builds **2, 3, 4 and 5** were expired at the user’s request. Build 6 was the only verified active TestFlight build before this upload; it has not been expired by the build 7 release. Apple retains expired build records. Evidence: `artifacts/releases/testflight-older-builds-expired.jpg`; receipt: `artifacts/releases/testflight-older-builds-expired.json`.
 
+## Unreleased job search — release remains held
+
+Active and archived jobs can be searched by title, customer or address, including Eircodes. Local verification passed 241 repository tests, 65 guards, 17 browser journeys, native lint and 15 focused native tests/journeys; reviewed 108 state captures and 38 interaction captures. Audit found zero vulnerabilities and Worker dry run passed. [Review](reviews/2026-11-03-job-search.md). This later source change is not included in the existing build 30 archive. A new matching local archive is required before a future upload. No export, upload or internal distribution is performed while the user’s release hold remains in place.
+
 ## Build 30 — local archive; release held
 
 Build **0.1.0 (30)** moves Archived jobs into the Home **Jobs options** three-dot menu. Add a job remains visible and Settings keeps its gear; crew visibility is unchanged. It also includes build 29’s individual Job options menu. [Review](reviews/2026-11-03-archived-jobs-menu.md); [What to Test](release-notes/0.1.0-30.md).
