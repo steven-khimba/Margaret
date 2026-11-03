@@ -5,7 +5,7 @@ export const reviewPDFTool = {
   name: "finish_pdf_review",
   strict: true,
   description:
-    "Close only the visible draft PDF when the live caller says it looks right. Use the reviewKey from the displayed PDF result. Set keepLayout only if they explicitly accept keeping this layout. Never approves or sends a document.",
+    "Close only the visible draft PDF when the live caller says it looks right. Use the reviewKey from the displayed PDF result. Set keepLayout true for an affirmative answer to the combined question about the PDF and retaining its layout. For a PDF-only question use false. Never approves or sends a document.",
   parameters: {
     type: "object",
     additionalProperties: false,
@@ -40,5 +40,21 @@ export const reviseDraftTool = {
       "quantity",
       "unitPrice",
     ],
+  },
+};
+
+export const reviseDraftWithVAT = {
+  ...reviseDraftTool,
+  parameters: {
+    ...reviseDraftTool.parameters,
+    properties: {
+      ...reviseDraftTool.parameters.properties,
+      requiresVat: {
+        type: "boolean",
+        description:
+          "True for an explicit request to add VAT to this line, including plus VAT.",
+      },
+    },
+    required: [...reviseDraftTool.parameters.required, "requiresVat"],
   },
 };

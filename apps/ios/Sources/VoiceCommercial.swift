@@ -24,6 +24,7 @@ struct VoiceDocumentDetails: Decodable, Sendable {
   let workDescription: String
   let notes: String
   let lines: [VoiceDocumentLine]
+  var requiresVat: Bool?
   var missingField: String? {
     for (offset, line) in lines.enumerated() {
       if line.unitPrice == nil { return "net_unit_price_for_line_\(offset + 1)" }
@@ -201,8 +202,9 @@ extension VoiceWireEvent {
       return
     }
     if reported {
-      if status == "draft_saved_pdf_displayed", let key = draft?.visibleReviewKey {
-        do { try transport.pdfVisible(key, askLayout: needsLayoutChoice) } catch {
+      if status == "draft_saved_pdf_displayed", let key = draft?.visibleReviewKey,
+        let tax = draft?.document?.snapshot.tax {
+        do { try transport.pdfVisible(key, askLayout: needsLayoutChoice, vatMinor: tax) } catch {
           self.error = "The PDF is open. Use Close to return to the call."
         }
       }
@@ -213,6 +215,7 @@ extension VoiceWireEvent {
   }
   func close() {
     closed = true
+    if draft?.vatJob != nil { draft?.abandonVATSetup(); pending = nil; draft = nil }
     if draft?.document == nil && draft?.saving != true { pending = nil; draft = nil }
   }
   func revisePDF(_ revision: VoiceDraftRevision, blocked: Bool) async {
@@ -226,28 +229,48 @@ extension VoiceWireEvent {
     // A successful write still waits for the replacement PDF view to appear.
     if revisionCallID == revision.id, status != "revision_saved_opening_pdf" { report(status: status) }
   }
+  var layoutReviewKey: String? { needsLayoutChoice ? draft?.visibleReviewKey : nil }
+  private var completedReview: (key: String, status: String)?
+  private(set) var layoutError: String?
+  func clearLayoutError() { layoutError = nil }
+  func keepVisibleLayout(key: String, blocked: Bool) async {
+    let outcome = await completeReview(key: key, keepLayout: true, blocked: blocked)
+    if !closed && outcome != "no_matching_pdf_review" {
+      do { try transport.layoutOutcome(outcome) } catch {
+        self.error = "The layout result could not reach the call."
+      }
+    }
+  }
   func finishPDF(_ review: VoicePDFReview, blocked: Bool) async {
     guard !closed, seen.insert(review.id).inserted else { return }
-    guard !blocked, !reviewingPDF, let draft, let doc = draft.document, draft.pdf != nil,
-      !draft.busy, review.key == draft.visibleReviewKey, reported else {
-      reply(review.id, status: "no_matching_pdf_review")
-      return
-    }
+    let status = await completeReview(key: review.key, keepLayout: review.keepLayout, blocked: blocked)
+    if !closed { reply(review.id, status: status) }
+  }
+  private func completeReview(key: String, keepLayout: Bool, blocked: Bool) async -> String {
+    if let completedReview, completedReview.key == key { return completedReview.status }
+    guard !closed, !blocked, !reviewingPDF, let draft, let doc = draft.document,
+      draft.pdf != nil, !draft.busy, key == draft.visibleReviewKey, reported else { return "no_matching_pdf_review" }
+    layoutError = nil
     reviewingPDF = true
     defer { reviewingPDF = false }
     var status = "pdf_review_closed_draft_only"
-    if review.keepLayout, owner, let pref = draft.workspace.preference, !pref.confirmed {
+    if keepLayout, owner, let pref = draft.workspace.preference, !pref.confirmed {
       do {
         guard pref.template.id == doc.snapshot.template.id else { throw DocumentFailure.changed }
         let result: DocumentPreference = try await draft.workspace.api.request(
           "api/document-templates/\(pref.template.id)/activate", method: "POST",
           body: TemplateActivation(preferenceVersion: pref.version))
+        guard result.confirmed, result.template.id == pref.template.id else { throw DocumentFailure.changed }
         draft.workspace.preference = result
         status = "pdf_review_closed_layout_saved"
-      } catch { status = "pdf_review_closed_layout_not_confirmed" }
+      } catch {
+        layoutError = "The layout could not be confirmed. Keep this PDF open and retry, or close it."
+        return "layout_save_unconfirmed_pdf_still_open"
+      }
     }
+    completedReview = (key, status)
     if self.draft === draft { dismissCompletedDraft() }
-    if !closed { reply(review.id, status: status) }
+    return status
   }
   private var needsLayoutChoice: Bool { owner && draft?.workspace.preference?.confirmed == false }
   private var reviewingPDF = false
@@ -255,7 +278,8 @@ extension VoiceWireEvent {
     let displayed = status == "draft_saved_pdf_displayed"
     do {
       try transport.toolResult(callID: id, output: VoiceToolOutput(status: status,
-        reviewKey: displayed ? draft?.visibleReviewKey : nil, askLayout: displayed ? needsLayoutChoice : nil))
+        reviewKey: displayed ? draft?.visibleReviewKey : nil, askLayout: displayed ? needsLayoutChoice : nil,
+        vatMinor: displayed ? draft?.document?.snapshot.tax : nil))
     } catch {
       self.error = "The result could not reach the call. Check Documents after the call."
     }

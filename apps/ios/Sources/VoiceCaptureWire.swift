@@ -29,7 +29,13 @@ struct VoiceCaptureCall: Sendable {
 }
 extension VoiceWireEvent {
   var inputFragment: VoiceInputFragment? {
-    guard type == "session.input_transcript.delta", let eventID, !eventID.isEmpty,
+    type == "session.input_transcript.delta" ? transcriptFragment : nil
+  }
+  var assistantFragment: VoiceInputFragment? {
+    type == "session.output_transcript.delta" ? transcriptFragment : nil
+  }
+  private var transcriptFragment: VoiceInputFragment? {
+    guard let eventID, !eventID.isEmpty,
       eventID.count <= 256,
       let delta, !delta.isEmpty, delta.count <= 500, delta.utf8.count <= 2000,
       let startMs, let endMs, startMs >= 0, endMs >= startMs, endMs <= 3_600_000

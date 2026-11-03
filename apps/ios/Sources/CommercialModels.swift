@@ -28,6 +28,7 @@ struct DocumentProfile: Codable {
   var displayEmail: String?
   var phone: String?
   var terms: String?
+  var canAddVAT: Bool { vatStatus == "registered" && defaultTaxBps > 0 }
   var displayContact: String {
     [displayEmail ?? "", phone ?? "", contact].filter { !$0.isEmpty }.joined(separator: "\n")
   }

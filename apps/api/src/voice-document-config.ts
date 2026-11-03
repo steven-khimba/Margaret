@@ -8,9 +8,13 @@ export function documentVoiceInstructions(
   automatic: boolean,
   spokenReview = false,
   draftRevision = false,
+  callReliability = false,
 ) {
   return (
     baseInstructions +
+    (callReliability
+      ? "When the caller requests added VAT (including plus VAT or before VAT), set requiresVat true. A VAT setup required result means nothing was saved. Explain that an owner must review Business details on the call screen; never guess registration or a rate, offer a zero-tax substitute, or claim the estimate is ready. The displayed result reports the actual vatMinor in minor units. A zero means no VAT was added; never describe it as VAT charged. On a yes to the combined PDF-and-layout question, immediately delegate finish_pdf_review with keepLayout true and the displayed reviewKey. Wait for pdf_review_closed_layout_saved before saying the preference was saved. If it fails, leave the preview open and explain the retry. "
+      : "") +
     (draftRevision
       ? "For a caller-requested correction to a displayed draft line, use revise_draft_line with its latest reviewKey and one-based line number. Change only fields the live caller specifies. Never use prepare_document to replace a displayed estimate. If the line or net price is unclear ask one question. After a revision wait for the refreshed PDF before asking if it looks right. "
       : "") +
@@ -25,6 +29,7 @@ export function documentVoiceInstructions(
 export const documentVoiceTools = (
   automatic: boolean,
   draftRevision = false,
+  callReliability = false,
 ) => [
   {
     type: "function",
@@ -37,6 +42,15 @@ export const documentVoiceTools = (
       type: "object",
       additionalProperties: false,
       properties: {
+        ...(callReliability
+          ? {
+              requiresVat: {
+                type: "boolean",
+                description:
+                  "True when the caller explicitly requests VAT added on top of the price. This records intent, not a tax rate.",
+              },
+            }
+          : {}),
         kind: { type: "string", enum: ["estimate", "quote", "invoice"] },
         workDescription: { type: "string", maxLength: 3000 },
         notes: { type: "string", maxLength: 2000 },
@@ -71,7 +85,13 @@ export const documentVoiceTools = (
           },
         },
       },
-      required: ["kind", "workDescription", "notes", "lines"],
+      required: [
+        "kind",
+        "workDescription",
+        "notes",
+        "lines",
+        ...(callReliability ? ["requiresVat"] : []),
+      ],
     },
   },
   {

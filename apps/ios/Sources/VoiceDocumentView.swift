@@ -1,10 +1,12 @@
 import SwiftUI
 
 struct VoiceDocumentView: View {
+  @State private var showVATSettings = false
   let draft: VoiceDocumentDraft
   var attach: (() -> Void)?
   let close: () -> Void
   private var title: String {
+    if draft.vatJob != nil { return "Check VAT" }
     if draft.busy || draft.needsSaveRetry { return "Your draft" }
     return draft.document == nil ? "Choose the job" : "Draft saved"
   }
@@ -49,7 +51,11 @@ struct VoiceDocumentView: View {
             }
             if let error = draft.error { MargaretFeedback(text: error) }
           }
-          if draft.error != nil {
+          if draft.vatJob != nil {
+            if draft.workspace.owner {
+              MargaretBottomAction { Button("Review VAT settings") { showVATSettings = true } }
+            }
+          } else if draft.error != nil {
             MargaretBottomAction {
               Button(draft.retryTitle) {
                 Task { await draft.retry() }
@@ -60,6 +66,9 @@ struct VoiceDocumentView: View {
       }
     }
     .background(MargaretTheme.ground)
+    .margaretSheet(isPresented: $showVATSettings, onDismiss: {
+      Task { await draft.resumeAfterVATSetup() }
+    }, content: { DocumentSettingsView(workspace: draft.workspace) })
     .interactiveDismissDisabled()
 
   }

@@ -30,6 +30,7 @@ import Observation
     if revision != nil { return "Retry change" }
     return document == nil ? "Try again" : "Open draft PDF"
   }
+  private(set) var vatJob: Job?
   private var attempt: DocumentWrite?
   var needsSaveRetry: Bool { attempt != nil && document == nil && error != nil }
   var didSave: ((CommercialDocument) -> Void)?
@@ -77,6 +78,16 @@ import Observation
       guard jobs.contains(where: { $0.id == job.id }), let profile = workspace.profile else {
         throw DocumentFailure.changed
       }
+      if details.requiresVat == true && !profile.canAddVAT {
+        vatJob = job
+        error = workspace.owner
+          ? "You asked for VAT on top. Check your VAT registration and default rate before saving this draft."
+          : "You asked for VAT on top. A business owner needs to configure VAT before this draft can be saved."
+        reported?("vat_setup_required_nothing_saved")
+        return
+      }
+      vatJob = nil
+      error = nil
       var input = DocumentWrite(
         context: try DocumentContext(job: job), profile: profile, notes: details.notes)
       if let attachments, attachments.context == .job(job), details.kind == "estimate" {
@@ -145,17 +156,26 @@ import Observation
       let job = jobs.first(where: { $0.id == document.snapshot.context.jobId }),
       job.customerID == document.snapshot.context.customerId,
       job.contextVersion == document.snapshot.context.contextVersion,
-      let input = change.apply(to: DocumentWrite(
+      var input = change.apply(to: DocumentWrite(
         document: document, profile: document.snapshot.seller, context: document.snapshot.context))
     else { return "no_matching_pdf_or_valid_line_change" }
+    if change.requiresVat == true, input.lines[change.lineNumber - 1].taxBps == 0 {
+      input.lines[change.lineNumber - 1].taxBps = nil
+      if let profile = workspace.profile { input.profileVersion = profile.version }
+    }
     revision = (document, input)
     visibleReviewKey = nil
     reviewKey = nil
     pdf = nil
+    if change.requiresVat == true, workspace.profile?.canAddVAT != true {
+      vatJob = job
+      error = "You asked for VAT on top. A business owner must check the VAT settings before changing this draft."
+      return "vat_setup_required_revision_not_saved"
+    }
     return await saveRevision()
   }
   private func saveRevision() async -> String {
-    guard !busy, let revision else { return "busy_reviewing_details" }
+    guard !busy, vatJob == nil, let revision else { return "busy_reviewing_details" }
     busy = true
     saving = true
     error = nil
@@ -230,3 +250,17 @@ import Observation
   }
 }
 private struct VoiceDocumentJobs: Decodable { let jobs: [Job] }
+
+extension VoiceDocumentDraft {
+  func abandonVATSetup() { vatJob = nil }
+  func resumeAfterVATSetup() async {
+    guard let job = vatJob, let profile = workspace.profile, profile.canAddVAT else { return }
+    if let revision {
+      var input = revision.input
+      input.profileVersion = profile.version
+      self.revision = (revision.original, input)
+      vatJob = nil
+      _ = await saveRevision()
+    } else { await choose(job) }
+  }
+}

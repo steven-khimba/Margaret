@@ -121,6 +121,7 @@ export class VoiceCalls {
     jobContinuity = false,
     spokenReview = false,
     draftRevision = false,
+    callReliability = false,
   ) {
     if (!this.available) {
       fail(503, "Calling Margaret is not set up yet.");
@@ -142,6 +143,7 @@ export class VoiceCalls {
             jobContinuity,
             ...(spokenReview ? { spokenReview } : {}),
             ...(draftRevision ? { draftRevision } : {}),
+            ...(callReliability ? { callReliability } : {}),
           })
         : jobSearch
           ? JSON.stringify({
@@ -276,6 +278,7 @@ export class VoiceCalls {
                 jobContinuity,
                 spokenReview,
                 draftRevision,
+                callReliability,
               ),
               client: {
                 data_channel: {
@@ -289,6 +292,9 @@ export class VoiceCalls {
                   allowed_server_events: [
                     { type: "session.started" },
                     { type: "session.closed" },
+                    ...(callReliability
+                      ? [{ type: "session.output_transcript.delta" }]
+                      : []),
                     { type: "error" },
                     ...(codeCapture
                       ? [

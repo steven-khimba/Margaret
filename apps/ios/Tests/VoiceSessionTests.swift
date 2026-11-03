@@ -28,6 +28,8 @@ import XCTest
     if failCapture { throw VoiceError.connection }
     confirmations.append((kind, value))
   }
+  var layoutOutcomes: [String] = []
+  func layoutOutcome(_ status: String) throws { layoutOutcomes.append(status) }
   var attachmentContexts: [CallAttachmentDiscussion] = []
   func attachmentContext(_ context: CallAttachmentDiscussion) throws {
     if failCapture || closed { throw VoiceError.connection }
@@ -95,7 +97,8 @@ import XCTest
     let transport = VoiceFixtureTransport()
     let call = VoiceSession(api: api, transport: transport, tone: VoiceFixtureTone())
     let starting = Task { await call.start() }
-    await Task.yield()
+    for _ in 0..<100 where available == nil { await Task.yield() }
+    XCTAssertNotNil(available)
     XCTAssertEqual(transport.offers, 0)
     XCTAssertTrue(call.canChangeAudio)
     call.toggleMute()
@@ -144,7 +147,7 @@ import XCTest
     }
     let ringing = VoiceSession(api: waitingAPI, transport: VoiceFixtureTransport(), tone: tone)
     let starting = Task { await ringing.start() }
-    await Task.yield()
+    for _ in 0..<100 where availability == nil { await Task.yield() }
     let clock = ContinuousClock()
     let began = clock.now
     ringing.hangUp()
@@ -257,7 +260,7 @@ import XCTest
     let transport = VoiceFixtureTransport()
     let call = VoiceSession(api: api, transport: transport, tone: VoiceFixtureTone())
     let starting = Task { await call.start() }
-    await Task.yield()
+    for _ in 0..<100 where resume == nil { await Task.yield() }
     await call.end()
     resume?.resume(returning: Data("{\"available\":true}".utf8))
     await starting.value

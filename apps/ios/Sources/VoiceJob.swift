@@ -47,6 +47,7 @@ struct VoiceToolOutput: Encodable {
   let status: String
   var reviewKey: String?
   var askLayout: Bool?
+  var vatMinor: Int?
   var jobID: String?
   var noteID: String?
   var note: VoiceNoteRecord?
@@ -60,7 +61,7 @@ struct VoiceToolOutput: Encodable {
   var value: String?
   var captureID: String?
   enum CodingKeys: String, CodingKey {
-    case reviewKey, askLayout, status, customer, eircode, address, weather, kind, value, note, jobSearch
+    case reviewKey, askLayout, vatMinor, status, customer, eircode, address, weather, kind, value, note, jobSearch
     case captureID = "capture_id"
     case readBack = "read_back"
     case jobID = "job_id"

@@ -35,6 +35,9 @@ import Observation
   private var ringing = false
   private var welcome: String?
   private var welcomed = false
+  private var exchange = VoiceExchange()
+  private var exchangeTimer: Task<Void, Never>?
+  private var pendingExchange: VoiceExchange.Action?
   private var endedCaptures: Set<String> = []
   private var deadline: Task<Void, Never>?
   private var cleanup: Task<Void, Never>?
@@ -91,10 +94,12 @@ import Observation
     guard !started, !cancelled else { return }
     started = true
     ringing = true
+    let availability = Task { try await api.available() }
+    defer { availability.cancel() }
     await tone.start()
     do {
       try checkActive()
-      guard try await api.available() else { throw VoiceError.unavailable }
+      guard try await availability.value else { throw VoiceError.unavailable }
       try checkActive()
       let offer = try await transport.offer()
       try checkActive()
@@ -142,10 +147,10 @@ import Observation
     case .draftRevision(let revision):
       Task { await commercial.revisePDF(revision, blocked: attachments.reviewing) }
     case .pdfReview(let review):
-      Task { await commercial.finishPDF(review, blocked: attachments.reviewing) }
-    case .endCall:
-      endedByMargaret = true
-      hangUp()
+      let keep = review.keepLayout || exchange.action == .keepLayout(review.key)
+      Task { await commercial.finishPDF(.init(id: review.id, key: review.key, keepLayout: keep),
+        blocked: attachments.reviewing) }
+    case .endCall: endFromMargaret()
     case .connected: connected()
     case .closed: remoteClosed()
     case .failed:
@@ -153,6 +158,10 @@ import Observation
       Task { await end(failed: true) }
     default: receiveWork(event)
     }
+  }
+  private func endFromMargaret() {
+    endedByMargaret = true
+    hangUp()
   }
   private func connected() {
     Task {
@@ -190,6 +199,8 @@ import Observation
     commercial.close()
     notes.close()
     schedule.close()
+    exchangeTimer?.cancel()
+    exchange = VoiceExchange()
     deadline?.cancel()
     transport.onEvent = nil
     transport.close()
@@ -244,7 +255,7 @@ extension VoiceSession {
       prepareReview()
       schedule.receive(proposal, busy: pendingJob != nil || notes.pending != nil
         || commercial.pending != nil || codes.awaitingConfirmation)
-    case .capture, .inputFragment, .captureBoundary: receiveCapture(event)
+    case .capture, .inputFragment, .assistantFragment, .captureBoundary: receiveCapture(event)
     case .note(let proposal):
       prepareReview()
       notes.receive(proposal, busy: pendingJob != nil || commercial.pending != nil
@@ -298,6 +309,24 @@ extension VoiceSession {
       try transport.toolResult(callID: proposal.id, output: VoiceToolOutput(status: "busy_reviewing_details"))
     } catch { self.error = VoiceError.connection.localizedDescription }
   }
+  private func observe(_ fragment: VoiceInputFragment, from speaker: VoiceExchange.Speaker) {
+    guard phase == .connected else { return }
+    exchange.append(fragment, from: speaker, reviewKey: commercial.layoutReviewKey)
+    let next = exchange.action
+    if next == pendingExchange { return }
+    exchangeTimer?.cancel()
+    pendingExchange = next
+    guard let action = next else { return }
+    exchangeTimer = Task { [weak self] in
+      do { try await Task.sleep(for: .milliseconds(1100)) } catch { return }
+      guard let self, !cancelled, phase == .connected, exchange.action == action else { return }
+      switch action {
+      case .endCall: endFromMargaret()
+      case .keepLayout(let key):
+        await commercial.keepVisibleLayout(key: key, blocked: attachments.reviewing)
+      }
+    }
+  }
   private func receiveCapture(_ event: VoiceEvent) {
     switch event {
     case .capture(let call):
@@ -309,7 +338,10 @@ extension VoiceSession {
       } else {
         codes.receive(call)
       }
-    case .inputFragment(let fragment): codes.receive(fragment)
+    case .assistantFragment(let fragment): observe(fragment, from: .assistant)
+    case .inputFragment(let fragment):
+      observe(fragment, from: .caller)
+      codes.receive(fragment)
     case .captureBoundary(let boundary): codes.receive(boundary)
     default: break
     }

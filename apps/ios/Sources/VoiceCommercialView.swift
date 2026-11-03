@@ -39,6 +39,15 @@ struct VoiceCommercialView: View {
     .margaretSheet(isPresented: Binding(get: { attachments?.presented == true }, set: { _ in })) {
       if let attachments { CallAttachmentPicker(coordinator: attachments) }
     }
+    .alert("Layout not confirmed", isPresented: Binding(get: { coordinator.layoutError != nil },
+      set: { if !$0 { coordinator.clearLayoutError() } })) {
+      Button("Retry") {
+        if let key = coordinator.layoutReviewKey {
+          Task { await coordinator.keepVisibleLayout(key: key, blocked: attachments?.reviewing == true) }
+        }
+      }
+      Button("Keep reviewing", role: .cancel) {}
+    } message: { Text("Your draft is saved. Margaret couldn’t confirm the layout for future documents.") }
     .interactiveDismissDisabled()
     .onAppear { coordinator.presenting(call.id) }
     .task { await load() }

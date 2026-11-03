@@ -15,6 +15,7 @@ import {
 } from "./voice-document-config";
 import {
   reviseDraftTool,
+  reviseDraftWithVAT,
   reviewPDFTool,
   spokenJobConfirmation,
 } from "./voice-review-config";
@@ -50,12 +51,14 @@ export function voiceSessionConfig(
   jobContinuity = false,
   spokenReview = false,
   draftRevision = false,
+  callReliability = false,
 ) {
   const documentFlow = commercialDocuments
     ? documentVoiceInstructions(
         automaticDocumentDrafts,
         spokenReview,
         draftRevision,
+        callReliability,
       )
     : "";
   const addressFlow = addressLookup
@@ -196,10 +199,19 @@ export function voiceSessionConfig(
           ...(weatherLookup ? [weatherTool] : []),
           ...(codeCapture ? codeCaptureTools : []),
           ...(commercialDocuments
-            ? documentVoiceTools(automaticDocumentDrafts, draftRevision)
+            ? documentVoiceTools(
+                automaticDocumentDrafts,
+                draftRevision,
+                callReliability,
+              )
             : []),
           ...(spokenReview && automaticDocumentDrafts && commercialDocuments
-            ? [reviewPDFTool, ...(draftRevision ? [reviseDraftTool] : [])]
+            ? [
+                reviewPDFTool,
+                ...(draftRevision
+                  ? [callReliability ? reviseDraftWithVAT : reviseDraftTool]
+                  : []),
+              ]
             : []),
           ...(endCall ? [endCallTool] : []),
           ...(noteManagement ? [noteVoiceTool] : []),

@@ -10,8 +10,8 @@ struct CallView: View {
   @Environment(\.dynamicTypeSize) private var typeSize
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
   private let contextLabel: String?
-  init(api: VoiceAPI, contextLabel: String? = nil) {
-    _call = State(initialValue: VoiceSession(api: api))
+  init(api: VoiceAPI, contextLabel: String? = nil, requestedAt: ContinuousClock.Instant = .now) {
+    _call = State(initialValue: VoiceSession(api: api, transport: NativeVoiceTransport(requestedAt: requestedAt)))
     self.contextLabel = contextLabel
   }
   init(call: VoiceSession) {

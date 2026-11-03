@@ -15,6 +15,7 @@ struct JobView: View {
   @State private var confirmingArchive = false
   @State var customerExpanded = false
   private struct JobCall: Identifiable {
+    let requestedAt = ContinuousClock.now
     let id = UUID()
     let api: VoiceAPI
     let label: String
@@ -175,7 +176,7 @@ struct JobView: View {
     .margaretFullScreenCover(
       item: $activeCall, onDismiss: { Task { await load() } },
       content: { snapshot in
-        CallView(api: snapshot.api, contextLabel: snapshot.label)
+        CallView(api: snapshot.api, contextLabel: snapshot.label, requestedAt: snapshot.requestedAt)
       }
     )
     .toolbar(.hidden, for: .navigationBar)

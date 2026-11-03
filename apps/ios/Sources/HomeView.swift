@@ -8,6 +8,7 @@ struct HomeView: View {
   @State private var createdJob: Job?
   @State private var showAccount = false
   @State private var showCall = false
+  @State private var callRequestedAt = ContinuousClock.now
   @State private var showArchivedJobs = false
   @State private var showDocuments = false
   @State private var searchQuery: String
@@ -98,7 +99,10 @@ struct HomeView: View {
       .safeAreaInset(edge: .bottom) {
         if !searchFocused {
           MargaretBottomAction {
-            Button("Call Margaret", systemImage: "phone") { showCall = true }
+            Button("Call Margaret", systemImage: "phone") {
+              callRequestedAt = .now
+              showCall = true
+            }
               .accessibilityIdentifier("call-margaret")
               .buttonStyle(MargaretButtonStyle())
           }
@@ -134,7 +138,7 @@ struct HomeView: View {
       }
       .margaretFullScreenCover(
         isPresented: $showCall, onDismiss: { Task { await store.refresh() } },
-        content: { CallView(api: store.session.voiceAPI()) }
+        content: { CallView(api: store.session.voiceAPI(), requestedAt: callRequestedAt) }
       )
     }
   }

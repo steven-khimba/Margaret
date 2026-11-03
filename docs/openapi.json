@@ -2629,6 +2629,10 @@
                     "default": false,
                     "type": "boolean"
                   },
+                  "callReliability": {
+                    "default": false,
+                    "type": "boolean"
+                  },
                   "endCall": {
                     "default": false,
                     "type": "boolean"
@@ -2658,6 +2662,7 @@
                   "jobContinuity",
                   "spokenReview",
                   "draftRevision",
+                  "callReliability",
                   "endCall",
                   "automaticDocumentDrafts",
                   "sdp"

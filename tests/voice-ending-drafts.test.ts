@@ -85,6 +85,7 @@ describe("Native call ending and automatic document drafts", () => {
         automaticDocumentDrafts: true,
         spokenReview: true,
         draftRevision: true,
+        callReliability: true,
         jobContinuity: true,
       };
       const request = (body: typeof input) =>
@@ -125,6 +126,9 @@ describe("Native call ending and automatic document drafts", () => {
         409,
       );
       expect((await request({ ...input, spokenReview: false })).status).toBe(
+        409,
+      );
+      expect((await request({ ...input, callReliability: false })).status).toBe(
         409,
       );
       expect((await request(input)).status).toBe(201);

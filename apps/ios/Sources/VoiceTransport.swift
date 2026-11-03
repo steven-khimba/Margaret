@@ -1,5 +1,6 @@
 import AVFAudio
 import Foundation
+import OSLog
 import WebRTC
 
 enum VoiceEvent: Sendable {
@@ -16,6 +17,7 @@ enum VoiceEvent: Sendable {
   case weather(VoiceWeatherCall)
   case jobSearch(VoiceJobSearchCall)
   case eircodeCheck(VoiceEircodeCheck)
+  case assistantFragment(VoiceInputFragment)
   case inputFragment(VoiceInputFragment)
   case captureBoundary(VoiceCaptureBoundary)
   case capture(VoiceCaptureCall)
@@ -32,14 +34,15 @@ enum VoiceEvent: Sendable {
   func finishClosing() async
   func toolResult(callID: String, output: VoiceToolOutput) throws
   func captureMode(_ kind: CodeKind?, captureID: String) throws -> String
+  func layoutOutcome(_ status: String) throws
   func attachmentContext(_ context: CallAttachmentDiscussion) throws
-  func pdfVisible(_ key: String, askLayout: Bool) throws
+  func pdfVisible(_ key: String, askLayout: Bool, vatMinor: Int) throws
   func confirmedReadback(kind: CodeKind, value: String) throws
 }
 
 extension VoiceTransport {
   func attachmentContext(_ context: CallAttachmentDiscussion) throws { throw VoiceError.unavailable }
-  func pdfVisible(_ key: String, askLayout: Bool) throws { throw VoiceError.unavailable }
+  func pdfVisible(_ key: String, askLayout: Bool, vatMinor: Int) throws { throw VoiceError.unavailable }
   func finishClosing() async {}
 }
 
@@ -64,13 +67,17 @@ private struct VoiceMediaCleanup: @unchecked Sendable {
   private var loudspeaker = false
   private var closing: Task<Void, Never>?
   private var generation = 0
+  private let requestedAt: ContinuousClock.Instant
+  private var audioProbe: Task<Void, Never>?
   private let permission: @MainActor () async -> Bool
 
   init(
+    requestedAt: ContinuousClock.Instant = .now,
     permission: @escaping @MainActor () async -> Bool = {
       AVAudioApplication.shared.recordPermission == .granted
     }
   ) {
+    self.requestedAt = requestedAt
     self.permission = permission
     super.init()
   }
@@ -109,17 +116,9 @@ private struct VoiceMediaCleanup: @unchecked Sendable {
       }
     }
     try await setDescription(RTCSessionDescription(type: .offer, sdp: offer), local: true)
-    return try await gatheredOffer()
-  }
-
-  private func gatheredOffer() async throws -> String {
-    for _ in 0..<100 {
-      try Task.checkCancellation()
-      guard let peer else { throw CancellationError() }
-      if peer.iceGatheringState == .complete, let sdp = peer.localDescription?.sdp { return sdp }
-      try await Task.sleep(for: .milliseconds(100))
-    }
-    throw VoiceError.connection
+    // The provider supplies remote ICE candidates. Local gathering and connectivity
+    // checks can continue while the server creates the session.
+    return offer
   }
 
   func accept(_ sdp: String) async throws {
@@ -127,6 +126,32 @@ private struct VoiceMediaCleanup: @unchecked Sendable {
     // peer close. A separate application lease would activate input too early.
     configureSpeaker()
     try await setDescription(RTCSessionDescription(type: .answer, sdp: sdp), local: false)
+    let mediaConnected = ContinuousClock.now
+    audioProbe = Task { [weak self] in
+      for _ in 0..<120 {
+        guard !Task.isCancelled, let self, let peer else { return }
+        let audible = await withCheckedContinuation { continuation in
+          peer.statistics { report in
+            let inbound = report.statistics.values.contains { stat in
+              stat.type == "inbound-rtp" && (stat.values["kind"] as? String) == "audio"
+                && ((stat.values["totalAudioEnergy"] as? NSNumber)?.doubleValue ?? 0) > 0
+                && ((stat.values["jitterBufferEmittedCount"] as? NSNumber)?.intValue ?? 0) > 0
+            }
+            continuation.resume(returning: inbound)
+          }
+        }
+        if audible, !Task.isCancelled {
+          let elapsed = requestedAt.duration(to: .now).components
+          let milliseconds = elapsed.seconds * 1000 + elapsed.attoseconds / 1_000_000_000_000_000
+          let media = mediaConnected.duration(to: .now).components
+          let handoff = media.seconds * 1000 + media.attoseconds / 1_000_000_000_000_000
+          let logger = Logger(subsystem: "ie.margaret.app", category: "CallTiming")
+          logger.info("Tap to inbound speech: \(milliseconds) ms; negotiated media to speech: \(handoff) ms")
+          return
+        }
+        do { try await Task.sleep(for: .milliseconds(150)) } catch { return }
+      }
+    }
   }
 
   private func setDescription(_ description: RTCSessionDescription, local: Bool) async throws {
@@ -193,6 +218,8 @@ private struct VoiceMediaCleanup: @unchecked Sendable {
     }
   }
   func close() {
+    audioProbe?.cancel()
+    audioProbe = nil
     generation += 1
     microphone?.isEnabled = false
     channel?.delegate = nil
@@ -277,7 +304,8 @@ extension VoiceWireEvent {
       ?? eircodeCheck.map { .eircodeCheck($0) } ?? jobSearchCall.map { .jobSearch($0) }
   }
   private var captureEvent: VoiceEvent? {
-    captureCall.map { .capture($0) } ?? inputFragment.map { .inputFragment($0) }
+    assistantFragment.map { .assistantFragment($0) } ?? captureCall.map { .capture($0) }
+      ?? inputFragment.map { .inputFragment($0) }
       ?? captureBoundary.map { .captureBoundary($0) }
   }
 }
