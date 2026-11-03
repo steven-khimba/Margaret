@@ -1,0 +1,5 @@
+# Archive menu visual review
+
+Component scope: keep MargaretTheme and MargaretComponents. Move Archive job to a native three-dot header menu; keep Add note as the primary notebook action and Restore job on archived notebooks. No new art direction, palette or page layout. Native screenshot review covers both themes, regular/maximum text, menu, confirmation/cancel, busy/disabled and failure states. DOM inspection is inapplicable to SwiftUI. Review results are recorded in docs/reviews/2026-11-03-archive-menu.md.
+
+Reviewed all 72 final state captures and 39 actual interaction captures. The menu occupies the neutral header slot, the standalone Archive button is absent and Add note stays primary. The 44-point menu target is hittable with both text sizes; the system popup and confirmation remain readable. Busy states disable header/content/footer. Failure text wraps within the page margins, and lower positions retain access. Archived Restore remains primary. Both complete interactions and seven native model/visual tests passed. No browser inspector result is claimed for SwiftUI.

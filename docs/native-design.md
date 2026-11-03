@@ -101,3 +101,7 @@ The scene vocabulary covers MET Norway's 41 conditions and 83 complete symbol co
 ## Notes from calls
 
 Compatible native calls expose `prepare_note` for additions, complete replacements and archiving. The review sheet uses the shared header, page, labelled fields, section, feedback and bottom action. A pinned job keeps its exact customer/context binding; otherwise the caller selects an actual job, restricted to the selected customer when present. Existing notes are selected by exact ID or explicitly on screen. Updates show the original and editable replacement. Archiving shows the retained note and explains its removal from active notes and future call context. One Save note or Archive note action commits the reviewed change. Saving locks editing; uncertain retries keep the same operation and exact body. Closing after an uncertain attempt reports an unknown outcome, never cancellation. Error feedback stays beside the save action. All iOS builds and visual checks for this feature run locally.
+
+## Job options
+
+An active job's header offers a neutral three-dot Job options menu for owners and admins. Archive job appears inside it; there is no large inline archive action in the notebook. The target is 44 points and labelled for VoiceOver. Archiving retains the current confirmation and safe retry, disables navigation while pending and displays failure feedback in the notebook. Add note remains the primary bottom action. Archived notebooks retain their primary Restore job action; crew do not get archive options.

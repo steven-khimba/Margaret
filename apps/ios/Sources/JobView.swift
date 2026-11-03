@@ -12,6 +12,7 @@ struct JobView: View {
   @State private var showAddress = false
   @State private var showSchedule = false
   @State private var archiving: JobArchiveModel
+  @State private var confirmingArchive = false
   @State var customerExpanded = false
   private struct JobCall: Identifiable {
     let id = UUID()
@@ -23,11 +24,14 @@ struct JobView: View {
   @State private var activeEditor: NoteEditor?
   @Environment(\.dismiss) private var dismiss
 
-  init(store: MargaretStore, job: Job, customerExpanded: Bool = false) {
+  init(
+    store: MargaretStore, job: Job, customerExpanded: Bool = false,
+    archiveModel: JobArchiveModel? = nil
+  ) {
     self.store = store
     self.job = job
     _customerExpanded = State(initialValue: customerExpanded)
-    _archiving = State(initialValue: JobArchiveModel(api: store.session.documentAPI()))
+    _archiving = State(initialValue: archiveModel ?? JobArchiveModel(api: store.session.documentAPI()))
   }
   private var currentJob: Job { (store.jobs + store.archivedJobs).first { $0.id == job.id } ?? job }
   private var office: Bool {
@@ -49,6 +53,16 @@ struct JobView: View {
     !(store.memory.notes[job.id] ?? "").isEmpty || !store.memory.attachments(jobID: job.id).isEmpty
   }
   private var visibleNotes: [SiteNote] { notesContext == context ? notes : [] }
+  private var headerActions: [MargaretHeaderAction] {
+    guard office, !currentJob.isArchived else { return [] }
+    return [
+      MargaretHeaderAction(
+        title: "Archive job", systemImage: "archivebox", disabled: archiving.blocked,
+        perform: {
+          if archiving.pending != nil { saveArchive() } else { confirmingArchive = true }
+        })
+    ]
+  }
 
   private func load() async {
     let selected = currentJob
@@ -73,8 +87,9 @@ struct JobView: View {
     VStack(spacing: 0) {
       MargaretHeader(
         title: currentJob.isArchived ? "Archived job" : "Job", back: { dismiss() },
-        disabled: archiving.busy, busy: loading,
-        activityLabel: "Getting your notes")
+        actions: headerActions, actionsLabel: "Job options",
+        disabled: archiving.busy, busy: loading || archiving.busy,
+        activityLabel: archiving.busy ? "Updating job" : "Getting your notes")
       MargaretPage {
         JobSummaryView(
           job: currentJob, weather: store.weather, expanded: $customerExpanded,
@@ -129,7 +144,7 @@ struct JobView: View {
         }
         if let warning = store.memory.storageWarning { MargaretFeedback(text: warning) }
         if office, !currentJob.isArchived {
-          JobArchiveControl(model: archiving, job: currentJob, changed: archiveChanged)
+          if let error = archiving.error { MargaretFeedback(text: error) }
         }
       }
       .disabled(archiving.busy)
@@ -151,9 +166,12 @@ struct JobView: View {
           }
         }
       }
+      .disabled(archiving.busy)
     }
     .foregroundStyle(MargaretTheme.ink)
     .background(MargaretTheme.ground)
+    .modifier(JobArchiveConfirmation(
+      job: currentJob, archiving: true, confirming: $confirmingArchive, save: saveArchive))
     .fullScreenCover(
       item: $activeCall, onDismiss: { Task { await load() } },
       content: { snapshot in
@@ -196,6 +214,10 @@ struct JobView: View {
   private func archiveChanged(_ saved: Job) {
     store.applyArchiveChange(saved)
     dismiss()
+  }
+
+  private func saveArchive() {
+    Task { if let saved = await archiving.save(job: currentJob) { archiveChanged(saved) } }
   }
 
 }
