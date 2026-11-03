@@ -25,7 +25,9 @@ struct JobAddressView: View {
           if canEdit {
             AddressFields(
               site: $site, identity: snapshot.id + "|" + (snapshot.customerID ?? ""),
-              focus: $focused, resolver: resolver, lookup: addressLookup
+              focus: $focused, resolver: resolver, lookup: addressLookup,
+              saving: saving, canSave: changed && site.count <= 500 && !loading,
+              save: { Task { await save() } }
             )
             .disabled(saving || loading)
           } else {
@@ -38,18 +40,6 @@ struct JobAddressView: View {
           Button("Reload saved address") { Task { await load() } }
             .buttonStyle(MargaretButtonStyle(primary: false, outlined: true)).disabled(
               saving || loading)
-        }
-      }
-      if canEdit && focused == nil {
-        MargaretBottomAction {
-          Button {
-            Task { await save() }
-          } label: {
-            MargaretActionLabel(title: "Save address", busy: saving)
-          }
-          .disabled(
-            snapshot == nil || !changed || saving || site.count > 500 || addressLookup.busy
-              || loading)
         }
       }
     }

@@ -12,10 +12,14 @@ import XCTest
     let model = ReloadedAddress()
     let lookup = AddressLookupState()
     window.frame = scene.coordinateSpace.bounds
-    window.rootViewController = UIHostingController(rootView:
-      ReloadedAddressPreview(model: model, lookup: lookup))
+    window.rootViewController = UIHostingController(
+      rootView:
+        ReloadedAddressPreview(model: model, lookup: lookup))
     window.makeKeyAndVisible()
-    defer { window.isHidden = true; original?.makeKey() }
+    defer {
+      window.isHidden = true
+      original?.makeKey()
+    }
     try await Task.sleep(for: .milliseconds(200))
     let code = try XCTUnwrap(textField(in: window))
     XCTAssertEqual(code.text, "D02 XR20")
@@ -40,7 +44,8 @@ import XCTest
           status: "enquiry", customerID: "address-customer", contextVersion: 1, version: 1)
         let store = fixture(job: job)
         try await capture(
-          JobView(store: store, job: job, customerExpanded: true), name: "Job address row \(variant)", dark: dark,
+          JobView(store: store, job: job, customerExpanded: true),
+          name: "Job address row \(variant)", dark: dark,
           large: large)
         try await capture(
           JobAddressView(store: store, job: job), name: "Saved address \(variant)", dark: dark,
@@ -52,16 +57,18 @@ import XCTest
           EnquiryView(store: store, onCreated: { _ in }), name: "New job address \(variant)",
           dark: dark, large: large)
         store.memory.enquiry = EnquiryDraft()
-        for state in ["success", "failure", "busy"] {
+        for state in ["success", "failure", "busy", "saving"] {
           let lookup = AddressLookupState()
-          let host = AddressPreview(address: state == "success" ? address : "", lookup: lookup)
+          let host = AddressPreview(
+            address: state == "success" || state == "saving" ? address : "",
+            lookup: lookup, saving: state == "saving")
           if state == "success" {
             lookup.start(
               code: "D02 XR20",
               resolver: EircodeLookup(fetch: { _ in
                 [AddressCandidate(address: self.address, countryCode: "IE")]
               }), apply: { _ in })
-          } else {
+          } else if state != "saving" {
             lookup.start(
               code: "D02 XR20",
               resolver: EircodeLookup(fetch: { _ in
@@ -147,14 +154,18 @@ private struct ReloadedAddressPreview: View {
 private struct AddressPreview: View {
   @State var address: String
   let lookup: AddressLookupState
+  var saving = false
   @FocusState private var focus: AddressFocus?
   var body: some View {
     VStack(spacing: 0) {
       MargaretHeader(title: "Job address", close: {})
       MargaretPage {
-        AddressFields(site: $address, identity: "preview", focus: $focus, lookup: lookup)
+        AddressFields(
+          site: $address, identity: "preview", focus: $focus, lookup: lookup,
+          saving: saving, canSave: !address.isEmpty, save: {}
+        )
+        .disabled(saving)
       }
-      MargaretBottomAction { Button("Save address") {}.disabled(lookup.busy || address.isEmpty) }
     }
     .background(MargaretTheme.ground).foregroundStyle(MargaretTheme.ink)
   }

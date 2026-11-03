@@ -1,0 +1,46 @@
+{
+  "devicesAndConfigurations": [
+    {
+      "device": {
+        "architecture": "arm64",
+        "deviceId": "9CB8E5FC-0D18-4C4D-A138-73FB3F51347A",
+        "deviceName": "Margaret Business QA",
+        "modelName": "iPhone 18 Pro",
+        "osBuildNumber": "24A434",
+        "osVersion": "27.0",
+        "platform": "iOS Simulator"
+      },
+      "expectedFailures": 0,
+      "failedTests": 1,
+      "passedTests": 6,
+      "skippedTests": 0,
+      "testPlanConfiguration": {
+        "configurationId": "1",
+        "configurationName": "Test Scheme Action"
+      }
+    }
+  ],
+  "environmentDescription": "Margaret · Built with macOS 26.7.1",
+  "expectedFailures": 0,
+  "failedTests": 1,
+  "finishTime": 1793664086.167,
+  "passedTests": 6,
+  "result": "Failed",
+  "runtimeWarnings": [],
+  "skippedTests": 0,
+  "startTime": 1793664021.507,
+  "statistics": [],
+  "testFailures": [
+    {
+      "failureText": "Failed to tap \"keyboard-dismiss\" Button: No matches found for Elements matching predicate '\"keyboard-dismiss\" IN identifiers' from input {(\n    Button, identifier: 'xmark', label: 'Close',\n    Button, label: 'Look up address',\n    Button, label: 'Save address',\n    Button, identifier: 'chevron.left', label: 'Back',\n    Button, identifier: 'open-note-editor', label: 'Add note',\n    Button, identifier: 'call-about-job', label: 'Call Margaret',\n    Button, label: 'Documents',\n    Button, identifier: 'archive-job', label: 'Archive job',\n    Button, identifier: 'job-customer-disclosure', label: 'Customer and address', value: Expanded,\n    Button, identifier: 'job-customer', label: 'Customer: Public venue',\n    Button, identifier: 'job-address', label: 'Job address: Add an address or Eircode',\n    Button, identifier: 'job-schedule', label: 'Planned time: Add a date and time'\n)}",
+      "targetName": "MargaretUITests",
+      "testIdentifier": 7,
+      "testIdentifierString": "MargaretUITests/testJobAddressLookupFailureManualSaveAndMapsLink()",
+      "testIdentifierURL": "test://com.apple.xcode/Margaret/MargaretUITests/MargaretUITests/testJobAddressLookupFailureManualSaveAndMapsLink",
+      "testName": "testJobAddressLookupFailureManualSaveAndMapsLink()"
+    }
+  ],
+  "title": "Test - Margaret",
+  "topInsights": [],
+  "totalTestCount": 7
+}
