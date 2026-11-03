@@ -75,7 +75,10 @@
     "scripts/openapi-voice.ts": "bd1a5edfc3975039d500b5fab7414e79914a3f9bf6752e196bcb8a764f55763a",
     "scripts/openapi.ts": "65139d08cb4690b8d3f53ad9ac9e8f32cfe2b39da78d1712dcab0347e7e6b6f8",
     "docs/openapi.json": "93d3dedf7a4cc734c52e1cad23a354f3d49bb9c70a911ff0db3d801dbe941466",
-    "apps/ios/Tests/Fixtures/voice-session-started.json": "3d890384d3a63129f93ae3a339ad070719a6d766ec2c7c0982409ee7d240f765"
+    "apps/ios/Tests/Fixtures/voice-session-started.json": "3d890384d3a63129f93ae3a339ad070719a6d766ec2c7c0982409ee7d240f765",
+    "AGENTS.md": "65aadb83a64f821760e56f2e4ee523c84780536bc3704596fc892ede472ebc34",
+    "README.md": "c2df36ceadf1280c5d490f0f7d18a5309721c0c538b0218d9ef680b0bc039d9a",
+    "package.json": "5aeb72989e2fe2a1c853d4873d5239f1d37719542b60295b664b8ba54d012823"
   },
   "isolatedValidation": {
     "checkedAtUTC": "2026-11-03T14:22:06.454145+00:00",
@@ -98,5 +101,23 @@
       "audit": "/tmp/margaret-voice-search-merge-node24-audit.log",
       "worker": "/tmp/margaret-voice-search-merge-node24-worker.log"
     }
+  },
+  "localOnlyVerification": {
+    "checkedAtUTC": "2026-11-03T14:34:37.134229+00:00",
+    "command": "npm run verify",
+    "runtime": "Node v24.16.0",
+    "repositoryTests": 251,
+    "guardAssertions": 65,
+    "browserJourneys": 17,
+    "auditVulnerabilities": 0,
+    "workerDryRun": "passed",
+    "nativeSource": "Unchanged from the locally passed 33-test native suite",
+    "log": "/tmp/margaret-local-verify-final.log"
+  },
+  "repositoryAutomation": {
+    "githubActionsEnabled": false,
+    "workflowRemoved": ".github/workflows/check.yml",
+    "mergeGate": "Local verification only",
+    "policyFiles": ["AGENTS.md", "README.md", "package.json"]
   }
 }

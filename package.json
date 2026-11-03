@@ -9,6 +9,7 @@
   "scripts": {
     "dev": "concurrently -k \"npm run dev -w @margaret/api\" \"npm run dev -w @margaret/web\" \"npm run dev -w @margaret/site\"",
     "check": "npm run lint && npm run format:check && npm run architecture:check && npm run guards:test && npm run typecheck && npm run contracts:check && npm test && npm run build && npm run artifacts:check",
+    "verify": "npm run check && npm run test:e2e && npm audit --audit-level=moderate && npm exec -w @margaret/api -- wrangler deploy --dry-run",
     "typecheck": "tsc --noEmit && npm run typecheck -w @margaret/site",
     "test": "vitest run",
     "build": "npm run build -w @margaret/web && npm run build -w @margaret/site",
