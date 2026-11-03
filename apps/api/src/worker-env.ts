@@ -34,6 +34,7 @@ export interface WorkerEnv {
   LEARNING_MODE?: string;
   LEARNING_TASK_CAP?: string;
   REASONING_MODEL?: string;
+  VOICE_REASONING_MODEL?: string;
   AI_TASK_CAP?: string;
   GOOGLE_CLIENT_ID?: string;
   GOOGLE_CLIENT_SECRET?: string;

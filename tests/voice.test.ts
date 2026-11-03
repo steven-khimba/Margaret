@@ -78,6 +78,8 @@ describe("Bounded native voice calls", () => {
         },
         delegation: {
           responses: {
+            model: "gpt-6-astra",
+            reasoning: { effort: "medium" },
             parallel_tool_calls: false,
             tools: [{ name: "prepare_job", strict: true }],
           },

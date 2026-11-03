@@ -31,7 +31,7 @@ const addressInstructions =
 /** Server-owned voice behaviour. A tool prepares details; the user confirms them in the app. */
 export function voiceSessionConfig(
   context: string,
-  model = "gpt-6.1-sol",
+  model = "gpt-6-astra",
   addressLookup = false,
   weatherLookup = false,
   spokenEircode = false,
@@ -97,6 +97,7 @@ export function voiceSessionConfig(
       type: "responses",
       responses: {
         model,
+        reasoning: { effort: "medium" },
         max_output_tokens: noteManagement
           ? 8000
           : commercialDocuments

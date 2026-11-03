@@ -48,7 +48,7 @@ export class BusinessWorkspace extends DurableObject<WorkerEnv> {
         key: env.OPENAI_API_KEY,
         enabled: env.ENABLE_LIVE,
         monthlyStartCap: env.VOICE_MONTHLY_START_CAP,
-        reasoningModel: env.REASONING_MODEL,
+        reasoningModel: env.VOICE_REASONING_MODEL,
         observe: async (provider, user, operation) => {
           const row = state.storage.sql
             .exec("SELECT business_id FROM workspace_identity WHERE id=1")
