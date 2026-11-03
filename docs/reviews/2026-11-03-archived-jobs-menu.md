@@ -9,3 +9,7 @@ Verification passed locally: `npm run check` (241 tests in 58 files, 65 guards),
 Evidence: `.taste-skill/archived-jobs-menu/` and `artifacts/reviews/archived-jobs-menu-2026-11-03/`. Simulator results: `/tmp/margaret-archived-jobs-menu-native.xcresult`, `/tmp/margaret-archived-jobs-menu-light.xcresult`, `/tmp/margaret-archived-jobs-menu-dark.xcresult`. This does not establish physical-device behavior or a production archive mutation. Local iOS build, test, archive and signing only; GitHub checks cover web/API/browser code.
 
 Release evidence is recorded separately after archive/upload. Build 30 includes the individual Archive job menu introduced in build 29. Build 29's accepted upload must not be uploaded again; its portal verification was awaiting Apple browser sign-in.
+
+Build 30 was archived and signed locally from source `1141288`; its 635-file source manifest, signature, Apple entitlement, privacy/assets, production service URL and debug-override exclusion were verified. The user then requested holding release for remaining changes. **No export or upload of build 30 was performed.** The Codex browser loads Apple’s sign-in form; Chrome’s prior stalled widget is separate evidence. No processing, saved notes, internal distribution or physical-device acceptance is claimed.
+
+[PR #7](https://github.com/steven-khimba/Margaret/pull/7) merged as `f2827b1` after both source and PR GitHub web/API/browser gates passed. The merge tree is identical to signed source `1141288`. Release remains held at the user’s request.

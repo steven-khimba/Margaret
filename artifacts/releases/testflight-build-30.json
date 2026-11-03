@@ -1,0 +1,105 @@
+{
+  "sourceCommit": "1141288232271db316861aaf2d998cd28c605128",
+  "version": "0.1.0",
+  "build": "30",
+  "appId": "6830481757",
+  "bundleId": "ie.margaret.app",
+  "binarySha256": "81a6c106a3ffdff573c8b49072ac9f5a509680a5313cd6ef41d600bcc8112651",
+  "signatureVerified": true,
+  "appleEntitlement": true,
+  "privacyManifest": true,
+  "assetCatalogPresent": true,
+  "debugAuthOverrideExcluded": true,
+  "serviceUrl": "https://margaret-api.stevenkearney.workers.dev",
+  "sourceFilesVerified": 635,
+  "sourceManifest": "artifacts/releases/testflight-build-30-source.json",
+  "archivePath": "apps/ios/.build/releases/Margaret-0.1.0-30.xcarchive",
+  "archiveLog": "/tmp/margaret-build30-archive.log",
+  "pullRequest": "https://github.com/steven-khimba/Margaret/pull/7",
+  "iosBuildPolicy": "All iOS build, simulator test, archive and signing work ran locally only.",
+  "archiveVerifiedAtUTC": "2026-11-03T12:31:22.044556+00:00",
+  "nativeTests": {
+    "passed": true,
+    "tests": 7,
+    "archiveAndStoreTests": 6,
+    "visualMatrixTests": 1,
+    "finalResult": "/tmp/margaret-archived-jobs-menu-native.xcresult"
+  },
+  "nativeInteractions": {
+    "passed": true,
+    "journeys": 2,
+    "lightResult": "/tmp/margaret-archived-jobs-menu-light.xcresult",
+    "lightSeconds": 93.649,
+    "darkMaximumTextResult": "/tmp/margaret-archived-jobs-menu-dark.xcresult",
+    "darkMaximumTextSeconds": 105.725,
+    "hiddenInlineArchiveVerified": true,
+    "menuTouchTarget44PointsVerified": true,
+    "menuCancelArchiveRestoreAndNotesVerified": true
+  },
+  "visualReview": {
+    "reviewed": true,
+    "nativeStateCaptures": 36,
+    "nativeJourneyCaptures": 48,
+    "directory": ".taste-skill/archived-jobs-menu",
+    "review": "docs/reviews/2026-11-03-archived-jobs-menu.md",
+    "browserInspectorApplicable": false,
+    "reason": "Native SwiftUI component update; actual simulator screenshots and native source guards reviewed."
+  },
+  "checks": {
+    "passed": true,
+    "repositoryTests": 241,
+    "testFiles": 58,
+    "guards": 65,
+    "browserJourneys": 17,
+    "nativeLintPassed": true,
+    "auditVulnerabilities": 0,
+    "workerDryRunPassed": true,
+    "logs": {
+      "repository": "/tmp/margaret-archived-jobs-menu-check.log",
+      "browser": "/tmp/margaret-archived-jobs-menu-e2e-final.log",
+      "nativeLint": "/tmp/margaret-archived-jobs-menu-lint.log",
+      "audit": "/tmp/margaret-archived-jobs-menu-audit.log",
+      "workerDryRun": "/tmp/margaret-archived-jobs-menu-dryrun.log"
+    },
+    "githubRuns": [
+      "https://github.com/steven-khimba/Margaret/actions/runs/41636347900",
+      "https://github.com/steven-khimba/Margaret/actions/runs/41636304589"
+    ],
+    "sourceAndPrGithubWebApiBrowserPassed": true
+  },
+  "backendDeploymentRequired": false,
+  "apiWebDomainDatabaseUnchanged": true,
+  "liveHealthReceipt": "artifacts/releases/build-30-live-health.json",
+  "uploaded": false,
+  "distributionVerified": false,
+  "physicalDeviceVerified": false,
+  "authenticatedProductionArchiveMutationVerified": false,
+  "targetInternalGroup": "Margaret Internal",
+  "betaNotes": "docs/release-notes/0.1.0-30.md",
+  "exportSucceeded": false,
+  "releaseHeldAtUserRequest": true,
+  "releaseHoldRecordedAtUTC": "2026-11-03T12:36:05.119721+00:00",
+  "distributionStatus": "Release held at user request before export/upload, pending remaining changes. Local signed archive exists.",
+  "processingVerified": false,
+  "testingNotesSaved": false,
+  "browserSignIn": {
+    "chromeStatus": "Sign-in widget stalled after authResult=FAILED.",
+    "codexBrowserStatus": "Working Apple sign-in form visible; authentication required.",
+    "evidence": "artifacts/releases/testflight-build-30-codex-sign-in.png"
+  },
+  "postArchiveSourceCheck": {
+    "runtimeUnchanged": true,
+    "manifestFilesVerifiedUnchanged": 633,
+    "changedDocumentationOnly": [
+      "docs/ios-testflight.md",
+      "docs/reviews/2026-11-03-archived-jobs-menu.md"
+    ],
+    "archiveBinaryUnchanged": true,
+    "uploadDirectoryAbsent": true,
+    "verifiedAtUTC": "2026-11-03T12:39:50.641161+00:00"
+  },
+  "mergedCommit": "f2827b177e1d8c8ef415bb67b79b49a13dc60008",
+  "mergedRuntimeMatchesSignedSource": true,
+  "mergedSourceTree": "a42c14b7d87fbe5d2a126b16a7023964333e06e0",
+  "signedSourceTree": "a42c14b7d87fbe5d2a126b16a7023964333e06e0"
+}

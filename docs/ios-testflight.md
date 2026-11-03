@@ -6,6 +6,14 @@ Current release: **0.1.0 (28)**, bundle **ie.margaret.app**, Apple team **Q7B779
 
 On 1 November 2026, builds **2, 3, 4 and 5** were expired at the user’s request. Build 6 was the only verified active TestFlight build before this upload; it has not been expired by the build 7 release. Apple retains expired build records. Evidence: `artifacts/releases/testflight-older-builds-expired.jpg`; receipt: `artifacts/releases/testflight-older-builds-expired.json`.
 
+## Build 30 — local archive; release held
+
+Build **0.1.0 (30)** moves Archived jobs into the Home **Jobs options** three-dot menu. Add a job remains visible and Settings keeps its gear; crew visibility is unchanged. It also includes build 29’s individual Job options menu. [Review](reviews/2026-11-03-archived-jobs-menu.md); [What to Test](release-notes/0.1.0-30.md).
+
+Local verification passed 241 repository tests, 65 guards, 17 browser journeys, native lint, seven native model/visual tests and two complete archive/cancel/restore UI journeys. Reviewed 36 state captures and 48 journey captures. Audit found zero vulnerabilities; Worker dry run and live TLS/health/private-route denial/public-site smoke passed. No backend deployment is needed.
+
+[PR #7](https://github.com/steven-khimba/Margaret/pull/7), source **1141288**, merged as **f2827b1** with an identical tree after both source and PR GitHub web/API/browser gates passed. The locally signed archive matches its 635-file source manifest. Signature, version, Apple entitlement, privacy/assets, production URL and debug-override exclusion passed. **The user requested holding release for remaining changes before upload. Build 30 has not been exported or uploaded.** No processing, saved beta notes or internal assignment is claimed. The Codex browser loads Apple’s sign-in form and requires authentication. Build 28 remains the current verified release. [Release receipt](../artifacts/releases/testflight-build-30.json).
+
 ## Build 29 — uploaded; internal distribution awaits Apple sign-in
 
 Build **0.1.0 (29)** moves Archive job into the active notebook header's three-dot **Job options** menu and removes the large inline button. Confirmation, cancel, safe retry and Restore job remain. Add note stays primary and editing/navigation disable during archive requests. [Review](reviews/2026-11-03-archive-menu.md); [What to Test](release-notes/0.1.0-29.md).
