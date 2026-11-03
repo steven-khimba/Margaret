@@ -7,9 +7,20 @@ import { JobInput } from "../../../packages/domain/src/index";
 import { confirmedVoiceJob } from "./job-creation";
 import type { Services } from "./context";
 import { fail } from "./context";
+import { jobSearchInput } from "../../../packages/domain/src/job-search";
+import { searchJobs, voiceJobOverview } from "./job-search";
+import { boundedVoiceContext } from "./voice-context";
 
 export function registerVoice(services: Services) {
   const { app, config, office, scoped } = services;
+  app.post("/api/voice/jobs/search", async (c) => {
+    const principal = c.get("principal");
+    office(principal);
+    const input = jobSearchInput.parse(await c.req.json());
+    return c.json(
+      await scoped(principal, (tx) => searchJobs(tx, principal, input)),
+    );
+  });
   app.post("/api/voice/jobs", async (c) => {
     const p = c.get("principal");
     office(p);
@@ -46,6 +57,7 @@ export function registerVoice(services: Services) {
         codeCapture: z.boolean().default(false),
         commercialDocuments: z.boolean().default(false),
         noteManagement: z.boolean().default(false),
+        jobSearch: z.boolean().default(false),
         endCall: z.boolean().default(false),
         automaticDocumentDrafts: z.boolean().default(false),
         sdp: z.string().startsWith("v=0").max(100_000),
@@ -65,14 +77,17 @@ export function registerVoice(services: Services) {
         input.excludeLearning,
         config.env.RETAIN_VOICE_TRANSCRIPTS === "true",
       );
-      const selected = await selectedContext(tx, principal, scope, "");
+      const selected = {
+        ...(await selectedContext(tx, principal, scope, "")),
+        jobOverview: await voiceJobOverview(tx, principal, Date.now()),
+      };
       if (input.commercialDocuments) {
-        return JSON.stringify({
+        return boundedVoiceContext({
           ...selected,
           documentTemplate: await documentStyleContext(tx, principal),
         });
       }
-      return JSON.stringify(selected);
+      return boundedVoiceContext(selected);
     });
     return c.json(
       await config.voice.create(
@@ -88,6 +103,7 @@ export function registerVoice(services: Services) {
         input.endCall,
         input.automaticDocumentDrafts,
         input.noteManagement,
+        input.jobSearch,
       ),
       201,
     );

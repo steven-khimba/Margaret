@@ -1,0 +1,102 @@
+{
+  "checkedAtUTC": "2026-11-03T14:15:46.580539+00:00",
+  "scope": "Voice job overview and historical search",
+  "reviewStatus": "No remaining actionable findings in the reviewed scope",
+  "fixedFindings": [
+    {
+      "priority": "P1",
+      "problem": "Large selected notes/memories plus the overview could exceed the native startup event limit.",
+      "fix": "Bound the complete context to 64 KiB, omit whole records with explicit omission counters and retain overview continuation. Batch trimming avoids repeated large serialization."
+    },
+    {
+      "priority": "P1",
+      "problem": "Completed search calls with malformed arguments were silently ignored.",
+      "fix": "Recognize the completed call and return clarification; validate reversed date ranges before HTTP."
+    },
+    {
+      "priority": "P2",
+      "problem": "The raw jobs JSON budget did not bound the doubly encoded native function-result frame.",
+      "fix": "Measure the actual shared transport encoding, trim whole jobs, and recompute continuation; oversized singleton replies report unavailable."
+    },
+    {
+      "priority": "P2",
+      "problem": "SQLite ASCII lower() missed Irish accents and apostrophe variants.",
+      "fix": "Apply the same explicit Irish-vowel and apostrophe folding in both SQL adapters and request terms; map excerpts back to original character offsets."
+    },
+    {
+      "priority": "P2",
+      "problem": "The server could return a continuation offset above the maximum accepted by its request schema.",
+      "fix": "Use safe-integer offset validation consistently in the API, function schema and native client."
+    }
+  ],
+  "validation": {
+    "repositoryTests": 251,
+    "testFiles": 61,
+    "guardAssertions": 65,
+    "browserJourneys": 17,
+    "localNativeVoiceTests": 33,
+    "nativeLint": "passed",
+    "workerDryRun": "passed",
+    "providers": "mocked in private SQLite and native API regressions",
+    "physicalDeviceAcceptance": false,
+    "realProviderSpeechSearchVerified": false
+  },
+  "release": {
+    "backendDeployed": false,
+    "nativeArchiveCreated": false,
+    "testFlightUploaded": false
+  },
+  "logs": {
+    "check": "/tmp/margaret-voice-search-review-check.log",
+    "browser": "/tmp/margaret-voice-search-review-e2e.log",
+    "native": "/tmp/margaret-voice-search-review-native.log",
+    "nativeResult": "/tmp/margaret-voice-search-review-native.xcresult",
+    "worker": "/tmp/margaret-voice-search-review-worker.log"
+  },
+  "sourceSHA256": {
+    "apps/api/src/job-search.ts": "78dca3269dc32f313e0c3f1bc78c99e4b7b1ea39b5451bfe8817ca7d7c86cefe",
+    "apps/api/src/voice-context.ts": "fa719dc714c92fd99ada93d385bb58157ccd5df0d1370187068a84afe9699a77",
+    "apps/api/src/voice-job-search-config.ts": "fe970eb880da12ab823ef1a0560722a7b3bf1a20ea252b7c98ce1115f59fc75a",
+    "apps/api/src/routes-voice.ts": "46add6506344c30f243409dded6a63717ff89cf7932946a29aa6faa9a343ac8d",
+    "apps/api/src/voice-calls.ts": "2aa79a2faece38c3832b95c06576e5d0b2db4a793cf61a030cac9afde8527a3d",
+    "apps/api/src/voice-session-config.ts": "91c8ee3b1d2aa33f23d4289826f53fe1997e5fd0036dbe612073918ae6cfe0da",
+    "apps/api/src/voice-note-config.ts": "1c7e64affd90b91e4e128459156cbb0cc37d52b73d862776558d21cc3b4c3cfa",
+    "packages/domain/src/job-search.ts": "41cd1a3f84e8e51068fb8a5a5f5df239dec407ba712dc3a9a599a6d28a7d6859",
+    "apps/ios/Sources/VoiceJobSearch.swift": "99e47239ef591deb3d995d11bcc2c2b66a6363c16a59f88f9e5a05a4bffaf33a",
+    "apps/ios/Sources/VoiceAPI.swift": "18fe7aa4f3cf74ee8df9b8f88064b7a4730a4233657d1635b66708dd3190ece7",
+    "apps/ios/Sources/VoiceJob.swift": "b06904d94db191ffa8c5b0b7276402b089eeeb213731f08df4d431c37f1b4b7b",
+    "apps/ios/Sources/VoiceTransport.swift": "790ee5b9b50f7405a197b78088b8331f7021a7a943e4dc606473181052337cef",
+    "apps/ios/Sources/VoiceSession.swift": "8febe2f6d8d24286be43b5084c3e99b9915f78db9267b8455b2df2f09e541905",
+    "apps/ios/Tests/VoiceJobSearchTests.swift": "b2650a6e829f46dd0b96a1349a3f23dea499ed2ce32a0c660023e82be55b9426",
+    "tests/voice-job-search.test.ts": "eab6f836af9e138511b013fd8f726e29a8f5379c0577fb4e05899b9695f64f33",
+    "tests/voice-job-search-review.test.ts": "9c35136082c1338e559a8c10666099d9223a1c4e7cb96ae5d3b994bf088ac4ed",
+    "tests/voice-job-search-cloudflare.test.ts": "43659df879f752c4879077ef325dbbde6d19881389a8343c837530a2a10612ca",
+    "tests/voice-welcome.test.ts": "5ab4bafc1e3d7fea2a499bc5d4767fb944586bdc7e097ec4b52e9e5504b9d1f6",
+    "scripts/openapi-voice.ts": "bd1a5edfc3975039d500b5fab7414e79914a3f9bf6752e196bcb8a764f55763a",
+    "scripts/openapi.ts": "65139d08cb4690b8d3f53ad9ac9e8f32cfe2b39da78d1712dcab0347e7e6b6f8",
+    "docs/openapi.json": "93d3dedf7a4cc734c52e1cad23a354f3d49bb9c70a911ff0db3d801dbe941466",
+    "apps/ios/Tests/Fixtures/voice-session-started.json": "3d890384d3a63129f93ae3a339ad070719a6d766ec2c7c0982409ee7d240f765"
+  },
+  "isolatedValidation": {
+    "checkedAtUTC": "2026-11-03T14:22:06.454145+00:00",
+    "baseCommit": "f5dbcb1f8e9adb1801ea87fad1a865d5caa0ae28",
+    "runtime": "Node v24.16.0",
+    "check": {
+      "tests": 251,
+      "files": 61,
+      "guardAssertions": 65,
+      "passed": true
+    },
+    "browserJourneys": 17,
+    "auditVulnerabilities": 0,
+    "workerDryRun": "passed",
+    "nativeEvidence": "All reviewed native source hashes match the locally tested 33-test source.",
+    "excludedChanges": "Pre-existing build-31 release records and generated browser review files are outside this commit.",
+    "logs": {
+      "check": "/tmp/margaret-voice-search-merge-node24-check.log",
+      "browser": "/tmp/margaret-voice-search-merge-node24-e2e.log",
+      "audit": "/tmp/margaret-voice-search-merge-node24-audit.log",
+      "worker": "/tmp/margaret-voice-search-merge-node24-worker.log"
+    }
+  }
+}

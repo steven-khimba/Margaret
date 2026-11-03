@@ -1,6 +1,6 @@
+import { addVoicePaths } from "./openapi-voice";
 import { forgetMemoriesInput } from "../apps/api/src/forget-memories";
 import { addJobArchivePaths } from "./openapi-job-archive";
-import { voiceNoteSubmission } from "../packages/domain/src/notes";
 import { createOpenAPIPaths } from "./openapi-builder";
 import {
   googleAttemptInput,
@@ -26,7 +26,6 @@ import {
   memoryInput,
   reviewInput,
   draftInput,
-  boundLearningContext,
 } from "../packages/domain/src/learning";
 import { required } from "../packages/domain/src/required";
 import { writeFile, readFile } from "node:fs/promises";
@@ -167,55 +166,7 @@ Object.assign(required(required(paths["/api/assistant"]).post), {
     },
   ],
 });
-route(
-  "/api/voice/jobs",
-  "post",
-  "Save explicitly confirmed voice job details with idempotent retry",
-  z.toJSONSchema(
-    z
-      .object({
-        operation: z.uuid(),
-        confirmed: z.literal(true),
-        job: JobInput.strict(),
-      })
-      .strict(),
-  ),
-);
-route(
-  "/api/voice/notes",
-  "post",
-  "Add, update or archive an explicitly reviewed note with exact context, version and idempotent retry",
-  z.toJSONSchema(voiceNoteSubmission),
-);
-route("/api/voice", "get", "Check native voice availability for this business");
-route(
-  "/api/voice/sessions",
-  "post",
-  "Start a bounded native voice discussion; requires configured voice service",
-  z.toJSONSchema(
-    z
-      .object({
-        operation: z.uuid(),
-        context: boundLearningContext.default({}),
-        excludeLearning: z.boolean().default(false),
-        addressLookup: z.boolean().default(false),
-        weatherLookup: z.boolean().default(false),
-        spokenEircode: z.boolean().default(false),
-        codeCapture: z.boolean().default(false),
-        commercialDocuments: z.boolean().default(false),
-        noteManagement: z.boolean().default(false),
-        endCall: z.boolean().default(false),
-        automaticDocumentDrafts: z.boolean().default(false),
-        sdp: z.string().startsWith("v=0").max(100000),
-      })
-      .strict(),
-  ),
-);
-route(
-  "/api/voice/sessions/{operation}/end",
-  "post",
-  "End the caller's voice session",
-);
+addVoicePaths({ paths, route });
 route("/api/gmail/messages", "get", "Read recent Gmail message metadata");
 route(
   "/api/gmail/messages/{id}/import",

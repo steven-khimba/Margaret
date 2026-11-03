@@ -117,13 +117,14 @@ export class VoiceCalls {
     endCall = false,
     automaticDocumentDrafts = false,
     noteManagement = false,
+    jobSearch = false,
   ) {
     if (!this.available) {
       fail(503, "Calling Margaret is not set up yet.");
     }
     await this.expire(false);
     const hash = await digest(
-      noteManagement
+      jobSearch
         ? JSON.stringify({
             sdp,
             addressLookup,
@@ -134,8 +135,9 @@ export class VoiceCalls {
             endCall,
             automaticDocumentDrafts,
             noteManagement,
+            jobSearch,
           })
-        : endCall || automaticDocumentDrafts
+        : noteManagement
           ? JSON.stringify({
               sdp,
               addressLookup,
@@ -145,8 +147,9 @@ export class VoiceCalls {
               commercialDocuments,
               endCall,
               automaticDocumentDrafts,
+              noteManagement,
             })
-          : commercialDocuments
+          : endCall || automaticDocumentDrafts
             ? JSON.stringify({
                 sdp,
                 addressLookup,
@@ -154,27 +157,38 @@ export class VoiceCalls {
                 spokenEircode,
                 codeCapture,
                 commercialDocuments,
+                endCall,
+                automaticDocumentDrafts,
               })
-            : codeCapture
+            : commercialDocuments
               ? JSON.stringify({
                   sdp,
                   addressLookup,
                   weatherLookup,
                   spokenEircode,
                   codeCapture,
+                  commercialDocuments,
                 })
-              : spokenEircode
+              : codeCapture
                 ? JSON.stringify({
                     sdp,
                     addressLookup,
                     weatherLookup,
                     spokenEircode,
+                    codeCapture,
                   })
-                : weatherLookup
-                  ? JSON.stringify({ sdp, addressLookup, weatherLookup })
-                  : addressLookup
-                    ? JSON.stringify({ sdp, addressLookup })
-                    : sdp,
+                : spokenEircode
+                  ? JSON.stringify({
+                      sdp,
+                      addressLookup,
+                      weatherLookup,
+                      spokenEircode,
+                    })
+                  : weatherLookup
+                    ? JSON.stringify({ sdp, addressLookup, weatherLookup })
+                    : addressLookup
+                      ? JSON.stringify({ sdp, addressLookup })
+                      : sdp,
     );
     const reservation = await this.locked(async (state) => {
       const existing = state.calls.find((call) => call.operation === operation);
@@ -239,6 +253,7 @@ export class VoiceCalls {
                 endCall,
                 automaticDocumentDrafts,
                 noteManagement,
+                jobSearch,
               ),
               client: {
                 data_channel: {

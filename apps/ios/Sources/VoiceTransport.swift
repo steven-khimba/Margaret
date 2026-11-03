@@ -10,6 +10,7 @@ enum VoiceEvent: Sendable {
   case commercial(VoiceCommercialCall)
   case address(VoiceAddressLookup)
   case weather(VoiceWeatherCall)
+  case jobSearch(VoiceJobSearchCall)
   case eircodeCheck(VoiceEircodeCheck)
   case inputFragment(VoiceInputFragment)
   case captureBoundary(VoiceCaptureBoundary)
@@ -164,13 +165,11 @@ private struct VoiceMediaCleanup: @unchecked Sendable {
     }
   }
   func toolResult(callID: String, output: VoiceToolOutput) throws {
-    let encoder = JSONEncoder()
-    let result = try encoder.encode(output)
-    guard let text = String(data: result, encoding: .utf8), let channel else {
+    guard let channel else {
       throw VoiceError.connection
     }
-    let message = VoiceToolResult(item: .init(callID: callID, output: text))
-    guard channel.sendData(RTCDataBuffer(data: try encoder.encode(message), isBinary: false)),
+    let message = try VoiceToolResult.encoded(callID: callID, output: output)
+    guard channel.sendData(RTCDataBuffer(data: message, isBinary: false)),
       channel.sendData(
         RTCDataBuffer(data: Data("{\"type\":\"response.create\"}".utf8), isBinary: false))
     else { throw VoiceError.connection }
@@ -252,6 +251,7 @@ extension NativeVoiceTransport: RTCPeerConnectionDelegate, RTCDataChannelDelegat
       let business: VoiceEvent? =
         event.proposal.map { .job($0) } ?? event.addressLookup.map { .address($0) }
         ?? event.weatherCall.map { .weather($0) } ?? event.eircodeCheck.map { .eircodeCheck($0) }
+        ?? event.jobSearchCall.map { .jobSearch($0) }
       let capture: VoiceEvent? =
         event.captureCall.map { .capture($0) }
         ?? event.inputFragment.map { .inputFragment($0) }
