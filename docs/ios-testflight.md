@@ -2,13 +2,13 @@
 
 Build policy: **All checks, builds, simulator tests, archives and signing run locally only.** GitHub is for Git hosting; do not use GitHub Actions or Xcode Cloud. Release receipts retain local verification and signing evidence.
 
-Current TestFlight release: **0.1.0 (32)**. Bundle **ie.margaret.app**, Apple team **Q7B779J9VA**.
+Current TestFlight release: **0.1.0 (33)**. Bundle **ie.margaret.app**, Apple team **Q7B779J9VA**.
 
 On 1 November 2026, builds **2, 3, 4 and 5** were expired at the user’s request. Build 6 was the only verified active TestFlight build before this upload; it has not been expired by the build 7 release. Apple retains expired build records. Evidence: `artifacts/releases/testflight-older-builds-expired.jpg`; receipt: `artifacts/releases/testflight-older-builds-expired.json`.
 
-## Build 33 — upload accepted
+## Build 33 — distributed to Margaret Internal
 
-Apple accepted **0.1.0 (33)** at **17:33 UTC on 3 November 2026**. Do not upload it again. Processing, English (U.K.) testing notes and Margaret Internal assignment are separate from upload. [Review and local verification](reviews/2026-11-03-spoken-pdf-review.md) · [Release receipt](../artifacts/releases/testflight-build-33.json) · [What to Test](release-notes/0.1.0-33.md).
+Apple accepted **0.1.0 (33)** at **17:33 UTC on 3 November 2026**. Do not upload it again. App Store Connect shows **Testing** for the one tester in **Margaret Internal**, with the English (U.K.) testing notes saved. [Review and local verification](reviews/2026-11-03-spoken-pdf-review.md) · [Release receipt](../artifacts/releases/testflight-build-33.json) · [What to Test](release-notes/0.1.0-33.md).
 
 ## Build 32 — distributed to Margaret Internal
 

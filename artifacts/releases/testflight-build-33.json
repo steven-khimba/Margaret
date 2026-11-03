@@ -38,8 +38,16 @@
   "uploaded": true,
   "exportSucceeded": true,
   "uploadAcceptedAtUTC": "2026-11-03T17:33:04Z",
-  "processingVerified": false,
-  "testingNotesSaved": false,
-  "distributionVerified": false,
-  "uploadWarning": "WebRTC framework dSYM missing; framework crash symbolication is limited."
+  "processingVerified": true,
+  "testingNotesSaved": true,
+  "distributionVerified": true,
+  "uploadWarning": "WebRTC framework dSYM missing; framework crash symbolication is limited.",
+  "status": "Testing — Margaret Internal",
+  "testerCount": 1,
+  "buildId": "4852b4b7-5cc9-4aef-a0be-7ed62cbc71dc",
+  "distributionVerifiedAtUTC": "2026-11-03T17:55:33Z",
+  "evidence": [
+    "artifacts/releases/testflight-build-33-distributed.png",
+    "artifacts/releases/testflight-build-33-group-and-notes.png"
+  ]
 }
