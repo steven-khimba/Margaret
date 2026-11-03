@@ -11,6 +11,7 @@ import type {
 } from "@cloudflare/workers-types";
 import { z } from "zod";
 import { documentSchema } from "../../../packages/db/src/document-schema";
+import { noteFileSchema } from "../../../packages/db/src/note-file-schema";
 import { cloudflareSchema } from "../../../packages/db/src/cloudflare-schema";
 import { workspaceDatabase } from "./sqlite-database";
 import { workspaceIdentity } from "./workspace-directory";
@@ -207,6 +208,17 @@ export class BusinessWorkspace extends DurableObject<WorkerEnv> {
       const noteColumns = this.state.storage.sql
         .exec("PRAGMA table_info(notes)")
         .toArray();
+      if (
+        !this.state.storage.sql
+          .exec(
+            "SELECT name FROM sqlite_master WHERE type='table' AND name='note_files'",
+          )
+          .toArray().length
+      ) {
+        this.state.storage.transactionSync(() =>
+          this.state.storage.sql.exec(noteFileSchema(bid)),
+        );
+      }
       this.state.storage.transactionSync(() => {
         if (!noteColumns.some((column) => column.name === "version")) {
           this.state.storage.sql.exec(

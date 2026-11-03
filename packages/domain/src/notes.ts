@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { noteFile } from "./note-attachments";
 
 export const noteRecord = z
   .object({
@@ -7,6 +8,7 @@ export const noteRecord = z
     version: z.number().int().positive().default(1),
     status: z.enum(["active", "archived"]).default("active"),
     created_at: z.string(),
+    attachments: z.array(noteFile).max(5).optional(),
   })
   .passthrough();
 const context = {

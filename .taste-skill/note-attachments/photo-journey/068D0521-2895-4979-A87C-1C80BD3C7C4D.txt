@@ -1,0 +1,97 @@
+Attributes: Application, 0x10b718640, pid: 77418, label: 'Margaret'
+Element subtree:
+ →Application, 0x10b718640, pid: 77418, label: 'Margaret'
+    Window (Main), 0x1159c2a80, {{0.0, 0.0}, {390.0, 844.0}}
+      Other, 0x1159c2580, {{0.0, 0.0}, {390.0, 844.0}}
+        Other, 0x1159c2440, {{0.0, 0.0}, {390.0, 844.0}}
+          Other, 0x1159c1a40, {{-390.0, -844.0}, {1170.0, 2532.0}}
+          Other, 0x1159c1540, {{0.0, 0.0}, {390.0, 844.0}}
+            Other, 0x1159c1680, {{0.0, 0.0}, {390.0, 844.0}}
+              Other, 0x1159c2d00, {{0.0, 0.0}, {390.0, 844.0}}
+                Other, 0x1159c2bc0, {{0.0, 0.0}, {390.0, 844.0}}
+                  Other, 0x1159c3200, {{0.0, 0.0}, {390.0, 844.0}}
+                    Other, 0x1159c30c0, {{0.0, 0.0}, {390.0, 844.0}}
+                      Other, 0x1159c17c0, {{0.0, 0.0}, {390.0, 844.0}}
+                        Button, 0x1159c2f80, {{40.7, 77.7}, {8.3, 14.7}}, identifier: 'chevron.left', label: 'Back'
+                        StaticText, 0x1159c3340, {{80.0, 71.8}, {37.7, 26.3}}, identifier: 'screen-title', label: 'Job'
+                        ScrollView, 0x1159c3700, {{0.0, 111.0}, {390.0, 589.7}}
+                          Other, 0x1159c35c0, {{0.0, 111.0}, {390.0, 614.3}}
+                            Other, 0x1159c2080, {{24.0, 155.0}, {342.0, 193.7}}
+                              Other, 0x1159c21c0, {{24.0, 135.0}, {342.0, 322.0}}
+                              Other, 0x1159c2300, {{24.0, 135.0}, {342.0, 322.0}}
+                              StaticText, 0x1159c3840, {{40.0, 155.0}, {147.3, 67.7}}, label: 'Photo-only site record'
+                              Other, 0x1159c26c0, {{24.0, 240.7}, {342.0, 108.0}}
+                                Button, 0x1159c2800, {{24.0, 240.7}, {342.0, 54.0}}, identifier: 'job-customer-disclosure', label: 'Customer and address', value: Collapsed
+                                  StaticText, 0x1159c3e80, {{24.0, 240.7}, {342.0, 54.0}}, label: 'Customer and address'
+                                  Image, 0x1159c3480, {{43.7, 260.0}, {14.7, 15.7}}, identifier: 'person', label: 'Person Silhouette'
+                                  Image, 0x1159c2e40, {{334.3, 265.0}, {13.7, 7.7}}, identifier: 'chevron.down', label: 'Go Down'
+                                Button, 0x1159c2940, {{24.0, 294.7}, {342.0, 54.0}}, identifier: 'job-schedule', label: 'Planned time: Add a date and time'
+                                  StaticText, 0x1159c3ac0, {{24.0, 294.7}, {342.0, 54.0}}, label: 'Add a date and time'
+                                  Image, 0x1159c3c00, {{42.7, 314.3}, {16.7, 15.3}}, identifier: 'calendar', label: 'Calendar'
+                                  Image, 0x1159c3980, {{341.3, 315.3}, {7.7, 13.7}}, identifier: 'chevron.right', label: 'Forward'
+                            Button, 0x1159c3d40, {{24.0, 376.7}, {342.0, 54.0}}, identifier: 'call-about-job', label: 'Call Margaret'
+                              StaticText, 0x1159c1f40, {{24.0, 376.7}, {342.0, 54.0}}, label: 'Call Margaret'
+                              Image, 0x1159c1e00, {{129.3, 395.7}, {17.0, 16.7}}, identifier: 'phone', label: 'Call'
+                            Button, 0x1159c1900, {{24.0, 458.7}, {342.0, 54.0}}, label: 'Documents'
+                            StaticText, 0x1159c1cc0, {{24.0, 540.7}, {47.3, 20.3}}, label: 'Notes'
+                            StaticText, 0x1159c1b80, {{24.0, 577.0}, {304.0, 42.3}}, label: 'No notes yet. Add anything you need to remember about this job.'
+                            Button, 0x11598d2c0, {{24.0, 647.3}, {342.0, 54.0}}, identifier: 'archive-job', label: 'Archive job'
+                              StaticText, 0x11598da40, {{150.5, 664.2}, {89.0, 20.3}}, label: 'Archive job'
+                          Other, 0x11598d900, {{357.0, 111.0}, {30.0, 589.7}}, label: 'Vertical scroll bar, 2 pages', value: 0%
+                            Other, 0x11598db80, {{384.0, 803.0}, {3.0, 7.0}}
+                          Other, 0x11598dcc0, {{357.0, 111.0}, {30.0, 589.7}}, label: 'Vertical scroll bar, 2 pages', value: 0%
+                            Other, 0x11598de00, {{384.0, 803.0}, {3.0, 7.0}}
+                        StaticText, 0x11598e580, {{24.0, 712.7}, {207.7, 19.3}}, label: 'You have an unfinished note.'
+                        Button, 0x11598e6c0, {{24.0, 744.0}, {342.0, 54.0}}, identifier: 'open-note-editor', label: 'Continue note'
+                          StaticText, 0x11598f480, {{24.0, 744.0}, {342.0, 54.0}}, label: 'Continue note'
+                          Image, 0x11598f5c0, {{127.7, 761.3}, {18.3, 18.3}}, identifier: 'square.and.pencil', label: 'Compose'
+                Toolbar, 0x11598f700, {{0.0, 0.0}, {390.0, 844.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                  Other, 0x11598f980, {{0.0, 0.0}, {390.0, 844.0}}
+      Other, 0x11598fac0, {{0.0, 0.0}, {390.0, 844.0}}
+        Other, 0x11598fe80, {{-390.0, -844.0}, {1170.0, 2532.0}}
+        Other, 0x11598df40, {{0.0, 47.0}, {390.0, 797.0}}
+          Other, 0x11598e1c0, {{0.0, 47.0}, {390.0, 797.0}}
+            Other, 0x11598e440, {{0.0, 47.0}, {390.0, 797.0}}
+              Other, 0x11598e300, {{0.0, 47.0}, {390.0, 797.0}}
+                StaticText, 0x11598e080, {{24.0, 71.8}, {107.3, 26.3}}, identifier: 'screen-title', label: 'Add a note'
+                Button, 0x11598cdc0, {{337.3, 78.3}, {13.3, 13.3}}, identifier: 'xmark', label: 'Close'
+                ScrollView, 0x11598f0c0, {{0.0, 111.0}, {390.0, 621.0}}
+                  Other, 0x11598ee40, {{0.0, 111.0}, {390.0, 784.0}}
+                    StaticText, 0x11598fd40, {{24.0, 135.0}, {177.7, 20.3}}, label: 'Photo-only site record'
+                    StaticText, 0x11598ebc0, {{24.0, 163.3}, {126.3, 20.3}}, label: 'For Public venue'
+                    StaticText, 0x11598e940, {{24.0, 211.7}, {38.3, 20.3}}, label: 'Note'
+                    TextView, 0x11598d540, {{36.0, 260.0}, {318.0, 160.0}}, label: 'Site note'
+                      Other, 0x11598f200, {{321.0, 260.0}, {30.0, 160.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                        Other, 0x11598e800, {{348.0, 385.0}, {3.0, 32.0}}
+                    Button, 0x11598ed00, {{24.0, 471.8}, {81.0, 20.3}}, label: 'Clear draft'
+                    StaticText, 0x11598ea80, {{24.0, 532.0}, {127.0, 20.3}}, label: 'Photos and files'
+                    Button, 0x11598f340, {{24.0, 568.3}, {282.0, 44.0}}, label: 'Photo-444420AD.jpg'
+                      StaticText, 0x11598ef80, {{24.0, 568.3}, {282.0, 44.0}}, label: 'Photo-444420AD.jpg'
+                      Image, 0x11598f840, {{26.0, 583.0}, {20.0, 15.7}}, identifier: 'photo', label: 'Photo'
+                    Button, 0x116184000, {{337.3, 583.7}, {13.3, 13.3}}, identifier: 'xmark', label: 'Remove Photo-444420AD.jpg'
+                    Button, 0x116184140, {{24.0, 628.3}, {342.0, 54.0}}, label: 'Take a photo', Disabled
+                      StaticText, 0x116184280, {{24.0, 628.3}, {342.0, 54.0}}, label: 'Take a photo', Disabled
+                      Image, 0x1161843c0, {{130.3, 647.3}, {20.7, 16.3}}, identifier: 'camera', label: 'Camera', Disabled
+                    Button, 0x116184500, {{24.0, 694.3}, {342.0, 54.0}}, label: 'Choose photos'
+                      StaticText, 0x116184640, {{24.0, 694.3}, {342.0, 54.0}}, label: 'Choose photos'
+                      Image, 0x116184780, {{120.3, 712.7}, {21.3, 17.7}}, identifier: 'photo.on.rectangle', label: 'Photo On A Rectangle'
+                    Button, 0x1161848c0, {{24.0, 760.3}, {342.0, 54.3}}, label: 'Attach files'
+                      StaticText, 0x116184a00, {{24.0, 760.3}, {342.0, 54.3}}, label: 'Attach files'
+                      Image, 0x116184b40, {{137.3, 777.7}, {17.7, 19.7}}, identifier: 'paperclip', label: 'Attachments'
+                    StaticText, 0x116184c80, {{24.0, 830.7}, {340.7, 40.3}}, label: 'Up to five photos or files, 5 MB in total. Photos are resized.'
+                  Other, 0x116184dc0, {{357.0, 111.0}, {30.0, 621.0}}, label: 'Vertical scroll bar, 2 pages', value: 0%
+                    Other, 0x116184f00, {{384.0, 114.0}, {3.0, 585.7}}
+                  Other, 0x116185040, {{357.0, 111.0}, {30.0, 621.0}}, label: 'Vertical scroll bar, 2 pages', value: 0%
+                    Other, 0x116185180, {{384.0, 114.0}, {3.0, 585.7}}
+                Button, 0x1161852c0, {{24.0, 744.0}, {342.0, 54.0}}, identifier: 'save-note', label: 'Save note'
+                  StaticText, 0x116185400, {{155.8, 760.8}, {78.3, 20.3}}, label: 'Save note'
+    Window, 0x116185540, {{0.0, 0.0}, {390.0, 844.0}}
+      Other, 0x116185680, {{0.0, 0.0}, {390.0, 844.0}}
+        Other, 0x1161857c0, {{0.0, 0.0}, {390.0, 844.0}}
+Path to element:
+ →Application, 0x10b718640, pid: 77418, label: 'Margaret'
+Query chain:
+ →Find: Target Application 'ie.margaret.app'
+  Output: {
+    Application, 0x116185900, pid: 77418, label: 'Margaret'
+  }

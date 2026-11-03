@@ -22,6 +22,7 @@ struct SavedNoteDraft {
   let text: String
   let context: NoteDraftContext?
   var excludeLearning = false
+  var attachments: [NoteFile] = []
 }
 enum NoteDraftError: LocalizedError {
   case unbound, customerChanged
@@ -37,9 +38,10 @@ enum NoteDraftError: LocalizedError {
 }
 
 private struct WorkspaceDraftSnapshot: Codable {
-  var version = 3
+  var version = 4
   var enquiry = EnquiryDraft()
   var notes: [String: String] = [:]
+  var noteAttachments: [String: [NoteFile]] = [:]
   var noteContexts: [String: NoteDraftContext] = [:]
   var noteExclusions: [String: Bool] = [:]
   var noteRevisions: [String: UUID] = [:]
@@ -47,7 +49,7 @@ private struct WorkspaceDraftSnapshot: Codable {
   var pendingNotes: [String: PendingNoteSave] = [:]
   enum CodingKeys: CodingKey {
     case version, enquiry, notes, noteContexts, lastJobID, noteExclusions, noteRevisions
-    case pendingEnquiry, pendingNotes
+    case pendingEnquiry, pendingNotes, noteAttachments
   }
   init() {}
   init(from decoder: Decoder) throws {
@@ -57,6 +59,8 @@ private struct WorkspaceDraftSnapshot: Codable {
     notes = try values.decode([String: String].self, forKey: .notes)
     noteContexts =
       try values.decodeIfPresent([String: NoteDraftContext].self, forKey: .noteContexts) ?? [:]
+    noteAttachments =
+      try values.decodeIfPresent([String: [NoteFile]].self, forKey: .noteAttachments) ?? [:]
     lastJobID = try values.decodeIfPresent(String.self, forKey: .lastJobID)
     noteExclusions = try values.decodeIfPresent([String: Bool].self, forKey: .noteExclusions) ?? [:]
     noteRevisions = try values.decodeIfPresent([String: UUID].self, forKey: .noteRevisions) ?? [:]
@@ -77,6 +81,7 @@ private struct WorkspaceDraftSnapshot: Codable {
       for jobID in Set(oldValue.keys).union(notes.keys) where oldValue[jobID] != notes[jobID] {
         noteRevisions[jobID] = UUID()
         if notes[jobID] == nil {
+          noteAttachments[jobID] = nil
           noteContexts[jobID] = nil
           noteExclusions[jobID] = nil
         }
@@ -84,6 +89,7 @@ private struct WorkspaceDraftSnapshot: Codable {
       persist()
     }
   }
+  private var noteAttachments: [String: [NoteFile]] = [:]
   private var noteContexts: [String: NoteDraftContext] = [:]
   private var noteExclusions: [String: Bool] = [:]
   private(set) var pendingEnquiry: PendingEnquirySave?
@@ -98,7 +104,8 @@ private struct WorkspaceDraftSnapshot: Codable {
   }
   func noteContext(jobID: String) -> NoteDraftContext? { noteContexts[jobID] }
   func updateNote(job: Job, text: String) {
-    if notes[job.id] == nil || notes[job.id]?.isEmpty == true {
+    if (notes[job.id] == nil || notes[job.id]?.isEmpty == true)
+      && attachments(jobID: job.id).isEmpty {
       if let customerId = job.customerID, let version = job.contextVersion {
         noteContexts[job.id] = NoteDraftContext(customerId: customerId, contextVersion: version)
       }
@@ -108,7 +115,31 @@ private struct WorkspaceDraftSnapshot: Codable {
   func restoreNote(jobID: String, draft: SavedNoteDraft) {
     noteContexts[jobID] = draft.context
     noteExclusions[jobID] = draft.excludeLearning
+    noteAttachments[jobID] = draft.attachments
     notes[jobID] = draft.text
+  }
+  var attachmentDirectory: URL {
+    fileURL.deletingPathExtension().appendingPathExtension("attachments")
+  }
+  func pendingAttachments(jobID: String) -> [NoteFile] {
+    pendingNotes[jobID]?.input.attachments ?? []
+  }
+  func attachments(jobID: String) -> [NoteFile] { noteAttachments[jobID] ?? [] }
+  func setAttachments(job: Job, files: [NoteFile]) throws {
+    guard let customerId = job.customerID, let contextVersion = job.contextVersion else {
+      throw NoteDraftError.unbound
+    }
+    if let context = noteContexts[job.id],
+      context.customerId != customerId || context.contextVersion != contextVersion {
+      throw NoteFileFailure.changed
+    }
+    var saved = snapshot()
+    saved.notes[job.id] = saved.notes[job.id] ?? ""
+    saved.noteContexts[job.id] = NoteDraftContext(
+      customerId: customerId, contextVersion: contextVersion)
+    saved.noteAttachments[job.id] = files
+    saved.noteRevisions[job.id] = UUID()
+    try commit(saved)
   }
   private var noteRevisions: [String: UUID] = [:]
   func noteRevision(jobID: String) -> UUID? { noteRevisions[jobID] }
@@ -138,7 +169,7 @@ private struct WorkspaceDraftSnapshot: Codable {
     do {
       let decoded = try JSONDecoder().decode(
         WorkspaceDraftSnapshot.self, from: Data(contentsOf: fileURL))
-      guard [1, 2, 3].contains(decoded.version) else { throw PilotError.unsupportedVersion }
+      guard [1, 2, 3, 4].contains(decoded.version) else { throw PilotError.unsupportedVersion }
       saved = decoded
     } catch CocoaError.fileReadNoSuchFile {
       // A new workspace has no drafts yet.
@@ -148,6 +179,7 @@ private struct WorkspaceDraftSnapshot: Codable {
         "Your saved drafts couldn’t be opened. They haven’t been changed. Keep this screen open to keep new writing."
     }
     enquiry = saved.enquiry
+    noteAttachments = saved.noteAttachments
     noteContexts = saved.noteContexts
     noteExclusions = saved.noteExclusions
     noteRevisions = saved.noteRevisions
@@ -155,12 +187,19 @@ private struct WorkspaceDraftSnapshot: Codable {
     pendingNotes = saved.pendingNotes
     notes = saved.notes
     lastJobID = saved.lastJobID
+    if canWrite {
+      let retained = Set(
+        saved.noteAttachments.values.flatMap { $0.map(\.id) }
+          + saved.pendingNotes.values.flatMap { ($0.input.attachments ?? []).map(\.id) })
+      pruneAttachmentFiles(retaining: retained)
+    }
   }
 
   private func snapshot() -> WorkspaceDraftSnapshot {
     var saved = WorkspaceDraftSnapshot()
     saved.enquiry = enquiry
     saved.notes = notes
+    saved.noteAttachments = noteAttachments
     saved.noteContexts = noteContexts
     saved.noteExclusions = noteExclusions
     saved.noteRevisions = noteRevisions
@@ -204,6 +243,7 @@ private struct WorkspaceDraftSnapshot: Codable {
     defer { applyingSnapshot = false }
     enquiry = saved.enquiry
     notes = saved.notes
+    noteAttachments = saved.noteAttachments
     noteContexts = saved.noteContexts
     noteExclusions = saved.noteExclusions
     noteRevisions = saved.noteRevisions
@@ -238,7 +278,9 @@ private struct WorkspaceDraftSnapshot: Codable {
     if let pending = saved.pendingNotes[jobID] {
       // An explicit retry can confirm a cleared/undone draft with identical content.
       // Edits made after this attempt begins still get a different revision.
-      guard pending.input == input, saved.notes[jobID] == input.text else { return pending }
+      guard pending.input == input, saved.notes[jobID] == input.text,
+        (saved.noteAttachments[jobID] ?? []) == (input.attachments ?? [])
+      else { return pending }
       let confirmed = PendingNoteSave(
         operation: pending.operation, input: pending.input,
         revision: saved.noteRevisions[jobID] ?? UUID())
@@ -259,6 +301,7 @@ private struct WorkspaceDraftSnapshot: Codable {
     var saved = snapshot()
     if saved.noteRevisions[jobID] == pending.revision {
       saved.notes[jobID] = nil
+      saved.noteAttachments[jobID] = nil
       saved.noteContexts[jobID] = nil
       saved.noteExclusions[jobID] = nil
       saved.noteRevisions[jobID] = nil

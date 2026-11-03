@@ -1,5 +1,6 @@
 import { plannedTime, timeZone, jobDuration } from "./schedule";
 import { z } from "zod";
+import { noteFilesInput } from "./note-attachments";
 export type Role = "owner" | "admin" | "crew";
 export type Principal = { userId: string; businessId: string; role: Role };
 export const JobInput = z.object({
@@ -15,12 +16,18 @@ export const JobInput = z.object({
     .enum(["painting", "plumbing", "tree_garden", "unspecified"])
     .default("painting"),
 });
-export const NoteInput = z.object({
-  customerId: z.string().min(1).optional(),
-  contextVersion: z.number().int().positive().optional(),
-  text: z.string().trim().min(1).max(10000),
-  excludeLearning: z.boolean().default(false),
-});
+export const NoteInput = z
+  .object({
+    customerId: z.string().min(1).optional(),
+    contextVersion: z.number().int().positive().optional(),
+    text: z.string().trim().max(10000),
+    excludeLearning: z.boolean().default(false),
+    attachments: noteFilesInput.optional(),
+  })
+  .refine(
+    (note) => note.text.length > 0 || (note.attachments?.length ?? 0) > 0,
+    "Write a note or add a photo or file.",
+  );
 export const QuoteInput = z.object({
   version: z.number().int().positive(),
   excludeLearning: z.boolean().default(false),

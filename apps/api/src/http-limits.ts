@@ -1,11 +1,19 @@
 import { bodyLimit } from "hono/body-limit";
 import { every, except } from "hono/combine";
 
-// Photos alone have a larger bound; ordinary JSON requests retain their original limit.
+const noteUpload = (path: string, method: string) =>
+  method === "POST" && /^\/api\/jobs\/[^/]+\/notes$/.test(path);
+// Notes can atomically save bounded files; other JSON requests keep their original limit.
 export const applicationBodyLimit = every(
-  bodyLimit({ maxSize: 1024 * 1024 }),
+  bodyLimit({ maxSize: 8 * 1024 * 1024 }),
   except(
-    (c) => c.req.path === "/api/document-assets" && c.req.method === "POST",
+    (c) => noteUpload(c.req.path, c.req.method),
+    bodyLimit({ maxSize: 1024 * 1024 }),
+  ),
+  except(
+    (c) =>
+      noteUpload(c.req.path, c.req.method) ||
+      (c.req.path === "/api/document-assets" && c.req.method === "POST"),
     bodyLimit({ maxSize: 128 * 1024 }),
   ),
 );

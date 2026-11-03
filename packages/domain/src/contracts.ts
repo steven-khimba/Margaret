@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { noteFile } from "./note-attachments";
 import { QuoteInput } from "./index";
 export const jobRecord = z.object({
   id: z.string(),
@@ -78,7 +79,12 @@ export const workspaceRecord = z.object({
 });
 export const jobDetail = jobRecord.extend({
   notes: z.array(
-    z.object({ id: z.string(), body: z.string(), created_at: z.string() }),
+    z.object({
+      id: z.string(),
+      body: z.string(),
+      created_at: z.string(),
+      attachments: z.array(noteFile).max(5).optional(),
+    }),
   ),
   quotes: z.array(quoteRecord),
 });

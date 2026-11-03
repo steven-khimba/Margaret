@@ -1,5 +1,6 @@
 import { learningSchema } from "./learning-schema";
 import { documentSchema } from "./document-schema";
+import { noteFileSchema } from "./note-file-schema";
 // Each business lives in a separate SQLite-backed Durable Object. The CHECK
 // constraints also reject accidentally inserting another business's identifier.
 export function cloudflareSchema(businessId: string): string {
@@ -30,6 +31,7 @@ CREATE UNIQUE INDEX jobs_source_message ON jobs(business_id,source_message_id) W
 CREATE INDEX actions_business ON actions(business_id,status);
 ` +
     learningSchema(businessId) +
-    documentSchema(businessId)
+    documentSchema(businessId) +
+    noteFileSchema(businessId)
   );
 }

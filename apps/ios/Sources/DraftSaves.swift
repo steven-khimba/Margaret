@@ -24,6 +24,7 @@ struct EnquirySubmission: Encodable {
   }
 }
 struct NoteSubmission: Codable, Equatable {
+  var attachments: [NoteFile]?
   let text: String
   let excludeLearning: Bool
   let customerId: String

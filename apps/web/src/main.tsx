@@ -1,3 +1,4 @@
+import { NoteFiles } from "./NoteFiles";
 import { CustomerLink } from "./CustomerLink";
 import { JobBrowser } from "./JobBrowser";
 import { JobArchiveAction } from "./JobArchiveAction";
@@ -278,7 +279,14 @@ function App() {
                 <p>{selected.site || "No site address yet"}</p>
                 {selected.notes.map((n) => (
                   <article className="note" key={n.id}>
-                    <p>{n.body}</p>
+                    {n.body && <p>{n.body}</p>}
+                    {n.attachments && (
+                      <NoteFiles
+                        jobId={selected.id}
+                        noteId={n.id}
+                        files={n.attachments}
+                      />
+                    )}
                     <small>
                       {new Date(n.created_at).toLocaleString("en-IE")}
                     </small>

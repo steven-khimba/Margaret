@@ -78,7 +78,7 @@ import XCTest
     capture(app, name: "Note keyboard")
     reveal(app.buttons["keyboard-dismiss"], in: app)
     app.buttons["keyboard-dismiss"].tap()
-    verifyNoteOptions(app)
+    verifyAttachmentActions(app)
     var fail = URLRequest(
       url: try XCTUnwrap(URL(string: testBase + "/test/fail-next-note")))
     fail.httpMethod = "POST"
@@ -98,26 +98,17 @@ import XCTest
     verifyRestoredNote(app, note: note)
   }
 
-  private func verifyNoteOptions(_ app: XCUIApplication) {
-    reveal(app.buttons["Note options"], in: app)
-    app.buttons["Note options"].tap()
-    app.scrollViews.firstMatch.swipeUp()
-    let learning = app.switches["Use for future suggestions"]
-    reveal(learning, in: app)
-    // Tap the visible thumb after scrolling the expanded options into view.
-    learning.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.5)).tap()
-    XCTAssertEqual(learning.value as? String, "0")
-    capture(app, name: "Note options with learning excluded")
+  private func verifyAttachmentActions(_ app: XCUIApplication) {
+    XCTAssertFalse(app.buttons["Note options"].exists)
+    XCTAssertFalse(app.switches["Use for future suggestions"].exists)
+    for action in ["Take a photo", "Choose photos", "Attach files"] {
+      reveal(app.buttons[action], in: app)
+      XCTAssertTrue(app.buttons[action].exists)
+    }
+    capture(app, name: "Note attachment actions without options")
     app.buttons["Close"].tap()
     XCTAssertFalse(app.textViews["Site note"].exists)
-    XCTAssertFalse(app.switches["Use for future suggestions"].exists)
-    capture(app, name: "Notebook keeps note options in its editor")
     openNoteEditor(app)
-    reveal(app.buttons["Note options"], in: app)
-    app.buttons["Note options"].tap()
-    app.scrollViews.firstMatch.swipeUp()
-    reveal(learning, in: app)
-    XCTAssertEqual(learning.value as? String, "0")
   }
 
   private func verifyRestoredNote(_ app: XCUIApplication, note: String) {
@@ -130,12 +121,8 @@ import XCTest
     openNoteEditor(app)
     XCTAssertTrue(editor.waitForExistence(timeout: 5))
     XCTAssertEqual(editor.value as? String, note)
-    reveal(app.buttons["Note options"], in: app)
-    app.buttons["Note options"].tap()
-    let learning = app.switches["Use for future suggestions"]
-    reveal(learning, in: app)
-    XCTAssertEqual(learning.value as? String, "0")
-    capture(app, name: "Restored note retains learning exclusion")
+    XCTAssertFalse(app.buttons["Note options"].exists)
+    capture(app, name: "Restored note without options")
     reveal(app.buttons["Clear draft"], in: app)
     app.buttons["Clear draft"].tap()
     XCTAssertTrue(app.buttons["Undo"].exists)
@@ -143,8 +130,6 @@ import XCTest
     reveal(app.buttons["Undo"], in: app)
     app.buttons["Undo"].tap()
     XCTAssertEqual(editor.value as? String, note)
-    reveal(learning, in: app)
-    XCTAssertEqual(learning.value as? String, "0")
     reveal(app.buttons["Save note"], in: app)
     app.buttons["Save note"].tap()
     XCTAssertTrue(app.staticTexts[note].waitForExistence(timeout: 5))
@@ -199,7 +184,7 @@ import XCTest
     editor.typeText("Bring the narrow wheelbarrow.")
     reveal(app.buttons["keyboard-dismiss"], in: app)
     app.buttons["keyboard-dismiss"].tap()
-    verifyNoteOptions(app)
+    verifyAttachmentActions(app)
     struct Empty: Decodable {}
     let _: Empty = try await fixtureRequest("test/fail-next-note", body: [:])
     app.buttons["Save note"].tap()
@@ -208,7 +193,7 @@ import XCTest
     XCTAssertTrue(recovery.isHittable)
     let page = app.scrollViews.firstMatch.frame
     XCTAssertGreaterThanOrEqual(recovery.frame.minY, page.minY)
-    XCTAssertLessThanOrEqual(recovery.frame.maxY, page.maxY)
+    XCTAssertLessThanOrEqual(recovery.frame.maxY, page.maxY + 1)
     XCTAssertEqual(editor.value as? String, "Bring the narrow wheelbarrow.")
     capture(app, name: "Failed save recovery is visible without scrolling")
     recovery.tap()

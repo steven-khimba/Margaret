@@ -67,6 +67,11 @@ route(
 );
 route("/api/jobs/{id}", "get", "Read an authorised job");
 route(
+  "/api/jobs/{id}/notes/{noteId}/files/{fileId}",
+  "get",
+  "Download an attachment from an authorised current-context note",
+);
+route(
   "/api/jobs/{id}/address",
   "patch",
   "Update the selected job address with customer binding and optimistic concurrency",

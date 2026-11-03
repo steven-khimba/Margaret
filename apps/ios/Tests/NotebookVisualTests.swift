@@ -38,6 +38,31 @@ import XCTest
     }
   }
 
+  func testAttachmentDraftsAndSavedFilesInLightDarkAndAccessibilityText() async throws {
+    let job = Job(
+      id: "attachments-visual", title: "Gate measurements", customer: "Public venue", site: "",
+      status: "enquiry", customerID: "customer-visual", contextVersion: 1)
+    for dark in [false, true] {
+      for large in [false, true] {
+        let variant = "\(dark ? "dark" : "light") \(large ? "accessibility" : "regular")"
+        let store = store(job: job, state: "attachments")
+        try await capture(
+          JobView(store: store, job: job), name: "Saved attachment notebook \(variant)", dark: dark,
+          large: large)
+        try store.memory.addAttachment(
+          job: job, name: "Gate measurements.txt", contentType: "text/plain",
+          data: Data("Gate width: 90 cm".utf8))
+        try await capture(
+          editor(store: store, job: job, large: large), name: "Attachment-only draft \(variant)",
+          dark: dark, large: large)
+        store.memory.updateNote(job: job, text: "Bring the narrow wheelbarrow.")
+        try await capture(
+          editor(store: store, job: job, large: large),
+          name: "Text and attachment draft \(variant)", dark: dark, large: large)
+      }
+    }
+  }
+
   func testNoteDatesDecodeBothServerFormatsAndLegacyNotes() throws {
     let prefix = "{\"id\":\"note\",\"body\":\"Remember the gate\""
     for suffix in [
@@ -86,19 +111,28 @@ import XCTest
       serviceURL: URL(string: "https://\(UUID().uuidString).example.test"),
       transport: { request in
         if state == "error" { throw URLError(.notConnectedToInternet) }
-        let notes =
+        var notes =
           state == "empty"
           ? "[]"
           : """
           [{"id":"gate","body":"Side gate is 90 cm wide.","created_at":"2026-11-02T08:40:00.000Z"},
           {"id":"patio","body":"Customer would like a quote for the rear patio.","created_at":"2026-11-01T16:20:00Z"}]
           """
+        if state == "attachments" {
+          let file = NoteFile(
+            id: "33333333-3333-4333-8333-333333333333", name: "Gate measurements.txt",
+            contentType: "text/plain", byteCount: 17, hash: NoteFile.fingerprint(Data("Gate width: 90 cm".utf8)))
+          let saved = SiteNote(
+            id: "file-note", body: "", createdAt: "2026-11-03T00:00:00Z", attachments: [file])
+          notes = try XCTUnwrap(String(data: JSONEncoder().encode([saved]), encoding: .utf8))
+        }
         let url = try XCTUnwrap(request.url)
         let response = try XCTUnwrap(
           HTTPURLResponse(
             url: url, statusCode: 200, httpVersion: nil, headerFields: nil))
         if url.path == "/api/customers" {
-          let customer = CustomerRecord(id: "customer-visual", name: job.customer, email: "", site: "Dublin")
+          let customer = CustomerRecord(
+            id: "customer-visual", name: job.customer, email: "", site: "Dublin")
           return (try JSONEncoder().encode([customer]), response)
         }
         return (
@@ -140,7 +174,7 @@ import XCTest
     try await Task.sleep(for: .milliseconds(650))
     window.layoutIfNeeded()
     record(window, name: name)
-    if large {
+    do {
       scrollToBottom(window)
       try await Task.sleep(for: .milliseconds(150))
       record(window, name: name + " lower")

@@ -189,6 +189,9 @@ app.post("/test/fail-next-note", (c) => {
   failNextNote = true;
   return c.json({ ready: true });
 });
+const noteAttempts: { status: number; files: number; issuePaths: string[] }[] =
+  [];
+app.get("/test/note-attempts", (c) => c.json(noteAttempts));
 serve({
   fetch: async (request) => {
     if (
@@ -265,7 +268,32 @@ serve({
         { status: 503 },
       );
     }
-    return app.fetch(request);
+    const response = await app.fetch(request);
+    if (
+      request.method === "POST" &&
+      /^\/api\/jobs\/[^/]+\/notes$/.test(new URL(request.url).pathname)
+    ) {
+      const raw: unknown = await response.clone().json();
+      const parsed = z
+        .object({
+          attachments: z.array(z.unknown()).optional(),
+          issues: z
+            .array(
+              z.object({ path: z.array(z.union([z.string(), z.number()])) }),
+            )
+            .optional(),
+        })
+        .safeParse(raw);
+      noteAttempts.push({
+        status: response.status,
+        files: parsed.data?.attachments?.length ?? 0,
+        issuePaths:
+          parsed.data?.issues?.map((issue) =>
+            issue.path.map(String).join("."),
+          ) ?? [],
+      });
+    }
+    return response;
   },
   port: Number(process.env.MARGARET_E2E_API_PORT || "8799"),
   hostname: "127.0.0.1",
