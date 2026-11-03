@@ -129,6 +129,21 @@ for (const [file, source, expected] of [
   ],
   [
     "apps/ios/Sources/Probe.swift",
+    "view.sheet(isPresented: binding) { panel }",
+    "preserve accessibility text size",
+  ],
+  [
+    "apps/ios/Sources/Probe.swift",
+    "view.fullScreenCover(item: selection) { panel }",
+    "preserve accessibility text size",
+  ],
+  [
+    "apps/ios/Sources/Probe.swift",
+    "view.\n sheet (isPresented: binding) { panel }",
+    "preserve accessibility text size",
+  ],
+  [
+    "apps/ios/Sources/Probe.swift",
     "Form { Text(label) }",
     "shared Margaret forms",
   ],
@@ -164,6 +179,18 @@ for (const [file, source] of [
   [
     "apps/ios/Sources/Probe.swift",
     'MargaretField(title: "Form { Color( .glassProminent") { input }',
+  ],
+  [
+    "apps/ios/Sources/Probe.swift",
+    "view.margaretSheet(isPresented: binding) { panel }",
+  ],
+  [
+    "apps/ios/Sources/Probe.swift",
+    "view.margaretFullScreenCover(item: selection) { panel }",
+  ],
+  [
+    "apps/ios/Sources/MargaretPresentation.swift",
+    "content.sheet(isPresented: binding) { panel.environment(key, size) }",
   ],
   ["apps/ios/Sources/MargaretTheme.swift", "Color(uiColor: .systemBackground)"],
   ["apps/ios/Tests/Probe.swift", "Color(uiColor: .systemBackground)"],

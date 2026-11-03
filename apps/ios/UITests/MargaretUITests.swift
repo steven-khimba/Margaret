@@ -11,6 +11,21 @@ import XCTest
     add(attachment)
   }
 
+  func openNewJob(_ app: XCUIApplication) {
+    let options = app.buttons["jobs-options"]
+    XCTAssertTrue(options.waitForExistence(timeout: 10))
+    reveal(options, in: app)
+    XCTAssertFalse(app.buttons["New job"].exists)
+    capture(app, name: "Home with New job in options")
+    options.tap()
+    let create = app.buttons["New job"]
+    XCTAssertTrue(create.waitForExistence(timeout: 5))
+    XCTAssertTrue(create.isEnabled)
+    capture(app, name: "Jobs options with New job")
+    create.tap()
+    XCTAssertTrue(app.textFields["job-customer"].waitForExistence(timeout: 5))
+  }
+
   func expandCustomerAndAddress(_ app: XCUIApplication) {
     let disclosure = app.buttons["job-customer-disclosure"]
     XCTAssertTrue(disclosure.waitForExistence(timeout: 10))
@@ -49,7 +64,7 @@ import XCTest
     app.buttons["Continue with email"].tap()
     XCTAssertTrue(app.staticTexts["Sign in with email"].waitForExistence(timeout: 5))
     capture(app, name: "Email sign-in screen")
-    XCTAssertFalse(app.buttons["Add a job"].exists)
+    XCTAssertFalse(app.buttons["New job"].exists)
     let email = existingEmail ?? "native-\(UUID().uuidString.prefix(8))@example.test".lowercased()
     reveal(app.textFields["Email"], in: app)
     app.textFields["Email"].tap()
@@ -103,10 +118,7 @@ import XCTest
   func verifyEnquiryRecovery(_ app: XCUIApplication) {
     capture(app, name: "Your jobs")
     let title = "Hall and stairs"
-    let add =
-      app.buttons["Add a job"].exists
-      ? app.buttons["Add a job"] : app.buttons["Continue your draft"]
-    add.tap()
+    openNewJob(app)
     capture(app, name: "Empty job form")
     let customer = app.textFields["Who’s it for?"]
     customer.tap()
@@ -121,11 +133,11 @@ import XCTest
       app.buttons["keyboard-dismiss"].tap()
     }
     app.buttons["Close"].tap()
-    XCTAssertTrue(app.buttons["Continue your draft"].waitForExistence(timeout: 5))
+    XCTAssertTrue(app.buttons["jobs-options"].waitForExistence(timeout: 5))
     app.terminate()
     app.launch()
-    XCTAssertTrue(app.buttons["Continue your draft"].waitForExistence(timeout: 10))
-    app.buttons["Continue your draft"].tap()
+    XCTAssertTrue(app.buttons["jobs-options"].waitForExistence(timeout: 10))
+    openNewJob(app)
     XCTAssertEqual(work.value as? String, String(title))
     reveal(app.buttons["Save job"], in: app)
     app.buttons["Save job"].tap()
@@ -145,7 +157,7 @@ import XCTest
 
   private func verifyJobsList(_ app: XCUIApplication) {
     app.buttons["Back"].tap()
-    app.buttons["Add a job"].tap()
+    openNewJob(app)
     app.textFields["Who’s it for?"].tap()
     app.textFields["Who’s it for?"].typeText("Conor Byrne")
     let work = app.descendants(matching: .any).matching(identifier: "job-title").firstMatch
@@ -159,10 +171,11 @@ import XCTest
     XCTAssertTrue(app.staticTexts["Jobs"].waitForExistence(timeout: 5))
     XCTAssertFalse(app.staticTexts["Other jobs"].exists)
     XCTAssertFalse(app.staticTexts["Pick up where you left off"].exists)
-    XCTAssertEqual(app.buttons.matching(NSPredicate(format: "label == %@", "Add a job")).count, 1)
+    XCTAssertFalse(app.buttons["New job"].exists)
+    XCTAssertTrue(app.buttons["jobs-options"].exists)
     XCTAssertEqual(app.staticTexts.matching(identifier: "Hall and stairs").count, 1)
     XCTAssertEqual(app.staticTexts.matching(identifier: "Kitchen touch-ups").count, 1)
-    capture(app, name: "Jobs with heading action")
+    capture(app, name: "Jobs with creation in options")
     app.buttons["resume-job"].tap()
   }
 
@@ -175,7 +188,7 @@ import XCTest
     app.terminate()
     app.launch()
     XCTAssertTrue(app.buttons["Continue with email"].waitForExistence(timeout: 5))
-    XCTAssertFalse(app.buttons["Add a job"].exists)
+    XCTAssertFalse(app.buttons["New job"].exists)
   }
 
   func testLargeTextLayout() async throws {

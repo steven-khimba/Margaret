@@ -1,0 +1,82 @@
+{
+  "date": "2026-11-03",
+  "baseCommit": "7915c4683d5fc1b72459ff80f27a77e124c96091",
+  "callReviewed": "14:12 call prior to the empty 14:45 call; private transcript retained only under ignored .data/diagnostics",
+  "scope": [
+    "Saved job continuity for general business calls",
+    "Phone review and transactional normalization",
+    "Reviewed, idempotent internal planned-time changes",
+    "Temporary code capture lifecycle and explicit stop",
+    "Completed note tool routing",
+    "Concise question/confirmation/goodbye policy",
+    "New job in the Jobs options menu",
+    "Shared native presentations with enforced Dynamic Type propagation"
+  ],
+  "review": {
+    "method": "Manual code and simulator screenshot review",
+    "unresolvedScopedCodeFindings": 0,
+    "fixedReviewFindings": [
+      "Completed draft must report its result and finish loading before yielding to another review",
+      "Missing scheduledAt must never be interpreted as explicit removal",
+      "Hangup clears unfinished job review without reporting an unconfirmed save",
+      "Loading indicator needs scaled layout space at maximum text size"
+    ]
+  },
+  "localWebAPI": {
+    "command": "MARGARET_E2E_API_PORT=18861 MARGARET_E2E_WEB_PORT=18862 npm run verify",
+    "isolatedCheckout": "/private/tmp/margaret-smooth-call-review",
+    "result": "passed",
+    "testFiles": 62,
+    "tests": 253,
+    "guards": 71,
+    "browserJourneys": 17,
+    "auditVulnerabilities": 0,
+    "workerDryRun": "passed",
+    "log": "/tmp/margaret-smooth-local-gate.log"
+  },
+  "nativeLint": {
+    "result": "passed",
+    "inlineSuppressionsAdded": false,
+    "negativeProbe": "npm run lint:ios rejected a temporary direct .sheet call; probe was removed and clean lint passed"
+  },
+  "nativeSimulator": {
+    "device": "iPhone 17e and Margaret Business QA, iOS 27 simulator",
+    "exactCheckoutResults": [
+      {
+        "path": "/tmp/margaret-text-size-exact.xcresult",
+        "passedTests": 10,
+        "failedTests": 0
+      },
+      {
+        "path": "/tmp/margaret-capture-text-size-exact.xcresult",
+        "passedTests": 2,
+        "failedTests": 0
+      }
+    ],
+    "textSizeMatrix": "Boolean/item sheets and full-screen covers at large, xxxLarge, accessibility1 and accessibility5; 16 combinations plus dismissal callbacks",
+    "broadRun": {
+      "path": "/tmp/margaret-presentation-guards-2.xcresult",
+      "passedTests": 248,
+      "failedTests": 4,
+      "skippedTests": 1,
+      "failureReason": "Test process killed with signal kill, not an assertion failure. All four affected methods passed in isolated reruns. Cause of broad-run kills remains unverified."
+    },
+    "screenshots": {
+      "broadRunExported": 1068,
+      "visualReview": "Reviewed changed review/loading/saving/error/capture and migrated presentation states using actual simulator screenshots in regular/accessibility text and light/dark themes. Curated contact sheets are stored alongside this receipt."
+    }
+  },
+  "evidenceBoundaries": {
+    "provider": "mocked",
+    "storage": "PostgreSQL and private Cloudflare SQLite test runtime",
+    "backendDeployedByThisChange": false,
+    "nativeArchiveOrTestFlightUpload": false,
+    "physicalVoiceAcceptance": false,
+    "audioDropoutCause": "Not established by the transcript"
+  },
+  "remainingAcceptance": [
+    "Release backend and native capabilities before expecting the complete workflow on a device",
+    "Repeat the new-job \u2192 estimate \u2192 planned time \u2192 goodbye call on a physical iPhone",
+    "Confirm real speech turn-taking, recognition and audio routes; deterministic tests cannot prove model compliance"
+  ]
+}

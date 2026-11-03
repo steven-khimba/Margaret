@@ -87,7 +87,7 @@ extension VoiceWireEvent {
   private(set) var draft: VoiceDocumentDraft?
   let api: DocumentAPI?
   let owner: Bool
-  let context: LearningSelection
+  private(set) var context: LearningSelection
   private let transport: any VoiceTransport
   private var seen: Set<String> = []
   private var closed = false
@@ -97,6 +97,15 @@ extension VoiceWireEvent {
     owner = api.documentOwner
     context = api.context
     self.transport = transport
+  }
+  func dismissCompletedDraft() {
+    guard reported, draft?.document != nil, draft?.saving != true, draft?.busy != true else { return }
+    pending = nil
+    draft = nil
+  }
+  func bindSavedJob(_ job: Job) {
+    guard !closed, pending == nil, job.customerID != nil, job.contextVersion != nil else { return }
+    context = .job(job)
   }
   func receive(_ call: VoiceCommercialCall, busy: Bool) {
     guard !closed, !seen.contains(call.id) else { return }

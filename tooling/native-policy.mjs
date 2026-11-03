@@ -29,6 +29,13 @@ export function nativeSourceProblems(source, file) {
   }
   if (file.startsWith("apps/ios/Sources/") && file.endsWith(".swift")) {
     if (
+      !file.endsWith("/MargaretPresentation.swift") &&
+      /\.\s*(?:sheet|fullScreenCover)\s*\(/.test(code)
+    )
+      problems.push(
+        `${file}: use margaretSheet or margaretFullScreenCover to preserve accessibility text size.`,
+      );
+    if (
       /\.glass(?:Prominent|Effect)?\b|\b(?:Linear|Radial|Angular)Gradient\s*\(/.test(
         code,
       )

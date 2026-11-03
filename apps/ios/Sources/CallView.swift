@@ -44,7 +44,7 @@ struct CallView: View {
             VoiceOrb(
               phase: call.phase, muted: call.muted,
               visible: call.pendingJob == nil && call.commercial.pending == nil
-                && call.notes.pending == nil && !showPermissions,
+                && call.notes.pending == nil && call.schedule.pending == nil && !showPermissions,
               reduceMotion: reduceMotion
             )
             .frame(width: orbSize(in: space.size), height: orbSize(in: space.size))
@@ -88,20 +88,23 @@ struct CallView: View {
     }
     .background(MargaretTheme.ground)
     .interactiveDismissDisabled(!finished)
-    .sheet(isPresented: Binding(get: { call.pendingJob != nil }, set: { _ in })) {
+    .margaretSheet(isPresented: Binding(get: { call.pendingJob != nil }, set: { _ in })) {
       if let proposal = call.pendingJob {
-        VoiceJobReview(proposal: proposal, call: call).environment(\.dynamicTypeSize, typeSize)
+        VoiceJobReview(proposal: proposal, call: call)
       }
     }
-    .sheet(isPresented: Binding(get: { call.commercial.pending != nil }, set: { _ in })) {
+    .margaretSheet(isPresented: Binding(get: { call.commercial.pending != nil }, set: { _ in })) {
       if let proposal = call.commercial.pending {
         VoiceCommercialView(coordinator: call.commercial, call: proposal)
       }
     }
-    .sheet(isPresented: Binding(get: { call.notes.pending != nil }, set: { _ in })) {
+    .margaretSheet(isPresented: Binding(get: { call.notes.pending != nil }, set: { _ in })) {
       VoiceNoteReview(coordinator: call.notes)
     }
-    .sheet(isPresented: $showPermissions) { CallingPermissionSheet() }
+    .margaretSheet(isPresented: Binding(get: { call.schedule.pending != nil }, set: { _ in })) {
+      VoiceScheduleReview(coordinator: call.schedule)
+    }
+    .margaretSheet(isPresented: $showPermissions) { CallingPermissionSheet() }
     .task { await call.start() }
     .onDisappear { call.hangUp() }
     .onChange(of: call.phase) { _, phase in

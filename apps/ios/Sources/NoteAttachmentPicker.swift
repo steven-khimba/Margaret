@@ -82,7 +82,7 @@ struct NoteAttachmentPicker: View {
         } catch { self.error = error.localizedDescription }
       }
     }
-    .sheet(isPresented: $camera) {
+    .margaretSheet(isPresented: $camera) {
       DocumentCamera { image in
         camera = false
         guard let image else { return }

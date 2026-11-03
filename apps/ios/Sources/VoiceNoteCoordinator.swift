@@ -14,6 +14,7 @@ import Observation
   var text = ""
   var excludeLearning: Bool
   private let api: VoiceAPI
+  private var context: LearningSelection
   private let transport: any VoiceTransport
   private var seen: Set<String> = []
   private var closed = false
@@ -32,8 +33,13 @@ import Observation
   }
   init(api: VoiceAPI, transport: any VoiceTransport) {
     self.api = api
+    context = api.context
     self.transport = transport
     excludeLearning = api.excludeLearning
+  }
+  func bindSavedJob(_ job: Job) {
+    guard !closed, pending == nil, job.customerID != nil, job.contextVersion != nil else { return }
+    context = .job(job)
   }
   func receive(_ call: VoiceNoteCall, busy: Bool) {
     guard !closed, seen.insert(call.id).inserted else { return }
@@ -67,11 +73,11 @@ import Observation
         NoteJobEnvelope.self, from: api.send("api/bootstrap", "GET", nil))
       guard token == generation, !closed else { return }
       jobs = envelope.jobs.filter { job in
-        (api.context.customerId == nil || job.customerID == api.context.customerId)
-          && (api.context.jobId == nil
-            || (job.id == api.context.jobId && job.contextVersion == api.context.contextVersion))
+        (context.customerId == nil || job.customerID == context.customerId)
+          && (context.jobId == nil
+            || (job.id == context.jobId && job.contextVersion == context.contextVersion))
       }
-      if api.context.jobId != nil {
+      if context.jobId != nil {
         guard let job = jobs.first else { throw PilotError.jobUnavailable }
         await choose(job)
         return

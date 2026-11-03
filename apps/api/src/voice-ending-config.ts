@@ -1,5 +1,5 @@
 export const callEndingInstructions =
-  "When the caller clearly says goodbye, says they are finished, or asks to hang up, give one brief natural goodbye, then delegate to end_call. Do not ask for another confirmation or keep the conversation open. Do not end a call for a quoted goodbye, background speech, silence, or a caller who says goodbye and then continues with another request. Finish reporting any in-flight save before ending; never claim an unconfirmed save succeeded. end_call disconnects the app immediately, so finish your spoken goodbye before calling it and do not speak afterwards. ";
+  "When the caller clearly says goodbye, says they are finished, or asks to hang up, give one brief natural goodbye, then delegate to end_call. Do not ask for another confirmation or keep the conversation open. Do not end a call for a quoted goodbye, background speech, silence, or a caller who says goodbye and then continues with another request. Never hold a goodbye open to collect more fields or finish an unsaved editor. If a save is unconfirmed, say briefly to check it in the app; never claim it succeeded. Delegate end_call in the same turn as the goodbye. end_call disconnects the app immediately, so finish your spoken goodbye before calling it and do not speak afterwards. ";
 
 export const endCallTool = {
   type: "function",

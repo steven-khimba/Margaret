@@ -5,12 +5,20 @@ struct VoiceJobDetails: Codable, Sendable, Equatable {
   let title: String
   let site: String
   let trade: String
+  var phone: String?
+  var durationMinutes: Int?
   var scheduledAt: String?
   var timeZone: String?
   var valid: Bool {
     !customer.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && customer.count <= 160
       && !title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && title.count <= 200
       && site.count <= 500
+      && (phone.map {
+        $0.count <= 50 && (7...15).contains($0.filter { $0.isASCII && $0.isNumber }.count)
+          && ($0.hasPrefix("+") || $0.hasPrefix("0"))
+          && $0.range(of: #"^[+0-9 ().-]+$"#, options: .regularExpression) != nil
+      } ?? true)
+      && (durationMinutes.map { (1...1440).contains($0) } ?? true)
       && (scheduledAt.map { JobDate.parse($0) != nil && timeZone != nil } ?? true)
       && (timeZone.map { TimeZone(identifier: $0) != nil } ?? true)
       && ["painting", "plumbing", "tree_garden", "unspecified"].contains(trade)

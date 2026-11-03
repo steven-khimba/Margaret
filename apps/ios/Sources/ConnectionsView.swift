@@ -92,7 +92,7 @@ struct ConnectionsView: View {
         }
       }
     }
-    .sheet(isPresented: $confirmDisconnect) {
+    .margaretSheet(isPresented: $confirmDisconnect) {
       GmailDisconnectView(connection: connection)
     }
     .task { await connection.refresh() }

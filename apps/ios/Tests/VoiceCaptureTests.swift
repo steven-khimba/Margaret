@@ -69,8 +69,12 @@ import XCTest
     XCTAssertEqual(transport.results.last?.value, "D02 XR20")
     XCTAssertNil(transport.results.last?.jobID)
     XCTAssertTrue(transport.confirmations.isEmpty)
+    XCTAssertNil(codes.capture)
+    XCTAssertNil(codes.readback)
+    fragment(codes, "unrelated later conversation", id: "after-confirm")
     show(codes, value: "T12 AB12", id: "late-readback")
-    XCTAssertEqual(codes.readback?.value, "D02 XR20")
+    XCTAssertNil(codes.readback)
+    XCTAssertEqual(transport.results.last?.status, "stale_capture_start_again")
     codes.close()
   }
   func testManualOverrideCorrectionAndOldCaptureCannotReplaceNewDetail() throws {

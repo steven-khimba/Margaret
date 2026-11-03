@@ -43,7 +43,7 @@ struct DocumentPhotoPicker: View {
         item = nil
       }
     }
-    .sheet(isPresented: $camera) {
+    .margaretSheet(isPresented: $camera) {
       DocumentCamera { image in
         camera = false
         if let image {

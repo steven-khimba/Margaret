@@ -62,6 +62,7 @@ struct MargaretOptionsMenu: View {
 }
 
 struct MargaretHeader: View {
+  @ScaledMetric(relativeTo: .body) private var activitySize = 24
   let title: String
   var wordmark = false
   var back: (() -> Void)?
@@ -96,7 +97,7 @@ struct MargaretHeader: View {
               .accessibilityIdentifier("screen-loading")
           }
         }
-        .frame(width: 24, height: 24)
+        .frame(width: activitySize, height: activitySize)
       }
       if let close {
         Button(action: close) { Image(systemName: "xmark").frame(width: 44, height: 44) }

@@ -98,8 +98,7 @@ import XCTest
   }
 
   private func addSearchJob(_ app: XCUIApplication, title: String, customer: String, site: String) {
-    reveal(app.buttons["Add a job"], in: app)
-    app.buttons["Add a job"].tap()
+    openNewJob(app)
     app.textFields["job-customer"].tap()
     app.textFields["job-customer"].typeText(customer)
     let work = app.descendants(matching: .any).matching(identifier: "job-title").firstMatch

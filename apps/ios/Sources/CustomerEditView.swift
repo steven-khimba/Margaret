@@ -83,7 +83,7 @@ struct CustomerEditView: View {
     }
     .foregroundStyle(MargaretTheme.ink).background(MargaretTheme.ground)
     .interactiveDismissDisabled(details.saving)
-    .sheet(isPresented: $showLink) { CustomerLinkView(store: details.workspace, job: details.job) }
+    .margaretSheet(isPresented: $showLink) { CustomerLinkView(store: details.workspace, job: details.job) }
     .onAppear { details.error = nil }
   }
 }

@@ -172,24 +172,24 @@ struct JobView: View {
     .background(MargaretTheme.ground)
     .modifier(JobArchiveConfirmation(
       job: currentJob, archiving: true, confirming: $confirmingArchive, save: saveArchive))
-    .fullScreenCover(
+    .margaretFullScreenCover(
       item: $activeCall, onDismiss: { Task { await load() } },
       content: { snapshot in
         CallView(api: snapshot.api, contextLabel: snapshot.label)
       }
     )
     .toolbar(.hidden, for: .navigationBar)
-    .sheet(isPresented: $showSchedule) {
+    .margaretSheet(isPresented: $showSchedule) {
       JobScheduleView(store: store, job: currentJob).presentationDetents([.large])
     }
-    .sheet(isPresented: $showAddress) {
+    .margaretSheet(isPresented: $showAddress) {
       JobAddressView(store: store, job: currentJob).presentationDetents([.large])
     }
-    .sheet(
+    .margaretSheet(
       isPresented: $showCustomerLink, onDismiss: { Task { await load() } },
       content: { CustomerRecordView(store: store, job: currentJob) }
     )
-    .sheet(
+    .margaretSheet(
       item: $activeEditor, onDismiss: { Task { await load() } },
       content: { editor in
         NoteEditorView(store: store, job: currentJob) {

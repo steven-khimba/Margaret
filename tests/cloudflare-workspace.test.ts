@@ -79,6 +79,7 @@ describe("Cloudflare business storage", () => {
     const created = await a.scoped("/api/jobs", "POST", {
       customer: "Venue",
       title: "Gate",
+      phone: "087 123 4567",
       scheduledAt: "2026-11-05T09:00:00+00:00",
       durationMinutes: 480,
       timeZone: "Europe/Dublin",
@@ -105,6 +106,33 @@ describe("Cloudflare business storage", () => {
         .parse(await saved.json()).scheduled_at,
     ).toBeNull();
     expect((await a.scoped(path, "PATCH", input)).status).toBe(409);
+    const voice = {
+      operation: crypto.randomUUID(),
+      confirmed: true,
+      jobId: job.id,
+      change: {
+        ...input,
+        version: 2,
+        scheduledAt: "2026-11-06T08:00:00Z",
+        durationMinutes: 240,
+      },
+    };
+    expect((await b.scoped("/api/voice/schedule", "POST", voice)).status).toBe(
+      404,
+    );
+    const voiceSaved = await a.scoped("/api/voice/schedule", "POST", voice);
+    expect(voiceSaved.status).toBe(200);
+    const result = jobRecord.passthrough().parse(await voiceSaved.json());
+    expect(result.version).toBe(3);
+    expect(result.duration_minutes).toBe(240);
+    const replay = await a.scoped("/api/voice/schedule", "POST", voice);
+    expect(replay.status).toBe(200);
+    expect(await replay.json()).toEqual(result);
+    const customer = await a.scoped(`/api/customers/${job.customer_id}`);
+    expect(
+      z.object({ phone: z.string() }).parse(await customer.json()).phone,
+    ).toBe("+353871234567");
+
     expect(
       (
         await a.scoped(path, "PATCH", {

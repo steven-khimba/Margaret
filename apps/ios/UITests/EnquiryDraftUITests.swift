@@ -16,7 +16,7 @@ import XCTest
       ]
     }
     try await signIn(app, existingEmail: fixture.email)
-    app.buttons["Add a job"].tap()
+    openNewJob(app)
     let choice = app.buttons["Customer record"]
     XCTAssertTrue(choice.waitForExistence(timeout: 5))
     choice.tap()
@@ -34,14 +34,14 @@ import XCTest
     reveal(app.buttons["keyboard-dismiss"], in: app)
     app.buttons["keyboard-dismiss"].tap()
     app.buttons["Close"].tap()
-    app.buttons["Continue your draft"].tap()
+    openNewJob(app)
     try await assertEnquiryCustomer(choice, label: fixture.customer.label)
     capture(app, name: "Existing customer enquiry after sheet dismissal")
     app.buttons["Close"].tap()
     app.terminate()
     app.launch()
-    XCTAssertTrue(app.buttons["Continue your draft"].waitForExistence(timeout: 10))
-    app.buttons["Continue your draft"].tap()
+    XCTAssertTrue(app.buttons["jobs-options"].waitForExistence(timeout: 10))
+    openNewJob(app)
     try await assertEnquiryCustomer(choice, label: fixture.customer.label)
     XCTAssertEqual(work.value as? String, title)
     XCTAssertFalse(app.textFields["Who’s it for?"].isEnabled)

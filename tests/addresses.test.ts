@@ -153,7 +153,7 @@ describe("Voice address capability", () => {
         "ask whether the caller knows the Eircode",
       );
       expect(instructions).toContain("Never invent or guess");
-      expect(instructions).toContain("ask for the full address manually");
+      expect(instructions).toContain("ask for it only if missing");
       expect(instructions).toContain("never proves customer identity");
       expect(instructions).toContain("including the Eircode");
     }

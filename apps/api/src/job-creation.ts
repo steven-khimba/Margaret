@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { customerPhone } from "../../../packages/domain/src/customers";
 import type { JobInput } from "../../../packages/domain/src/index";
 import { type Principal } from "../../../packages/domain/src/index";
 import { jobRecord } from "../../../packages/domain/src/contracts";
@@ -20,6 +21,9 @@ export async function insertJob(
   let customerName = input.customer;
   let customerEmail = input.email || "";
   if (input.customerId) {
+    if (input.phone) {
+      fail(400, "Edit the existing customer’s phone in their customer record.");
+    }
     const row =
       (
         await tx.query(
@@ -30,9 +34,34 @@ export async function insertJob(
     customerName = z.string().parse(row.name);
     customerEmail = z.string().parse(row.email);
   } else {
+    let phone = "";
+    if (input.phone) {
+      const business = z
+        .object({ country: z.enum(["IE", "GB"]) })
+        .parse(
+          (
+            await tx.query("SELECT country FROM businesses WHERE id=$1", [
+              p.businessId,
+            ])
+          ).rows[0],
+        );
+      phone =
+        customerPhone(input.phone, business.country) ??
+        fail(
+          400,
+          "Enter a full phone number, including its area or country code.",
+        );
+    }
     await tx.query(
-      "INSERT INTO customers(id,business_id,name,email,site) VALUES($1,$2,$3,$4,$5)",
-      [customerId, p.businessId, input.customer, input.email || "", input.site],
+      "INSERT INTO customers(id,business_id,name,email,site,phone) VALUES($1,$2,$3,$4,$5,$6)",
+      [
+        customerId,
+        p.businessId,
+        input.customer,
+        input.email || "",
+        input.site,
+        phone,
+      ],
     );
   }
   const { rows } = await tx.query(

@@ -10,6 +10,7 @@ import Observation
   private(set) var needsMicrophone = false
   private(set) var endedByMargaret = false
   let commercial: VoiceCommercialCoordinator
+  let schedule: VoiceScheduleCoordinator
   let jobs: VoiceJobCoordinator
   let notes: VoiceNoteCoordinator
   let eircode: CallEircodeState
@@ -33,6 +34,7 @@ import Observation
   private var ringing = false
   private var welcome: String?
   private var welcomed = false
+  private var endedCaptures: Set<String> = []
   private var deadline: Task<Void, Never>?
   private var cleanup: Task<Void, Never>?
   var canChangeAudio: Bool { phase == .connecting || phase == .connected }
@@ -45,6 +47,7 @@ import Observation
     let display = CallEircodeState()
     eircode = display
     codes = VoiceCaptureCoordinator(transport: transport, display: display)
+    schedule = VoiceScheduleCoordinator(api: api, transport: transport)
     jobs = VoiceJobCoordinator(api: api, transport: transport)
     jobSearch = VoiceJobSearchCoordinator(api: api, transport: transport)
     notes = VoiceNoteCoordinator(api: api, transport: transport)
@@ -59,6 +62,12 @@ import Observation
     self.transport = transport
     self.tone = tone
     transport.onEvent = { [weak self] event in self?.receive(event) }
+    jobs.saved = { [weak self] job in
+      guard let self, !self.cancelled, api.context.customerId == nil, api.context.jobId == nil else { return }
+      self.commercial.bindSavedJob(job)
+      self.notes.bindSavedJob(job)
+      self.schedule.bindSavedJob(job)
+    }
   }
   func start() async {
     guard !started, !cancelled else { return }
@@ -123,34 +132,6 @@ import Observation
     default: receiveWork(event)
     }
   }
-  private func receiveWork(_ event: VoiceEvent) {
-    switch event {
-    case .capture, .inputFragment, .captureBoundary: receiveCapture(event)
-    case .note(let proposal):
-      notes.receive(
-        proposal, busy: pendingJob != nil || commercial.pending != nil || codes.awaitingConfirmation
-      )
-    case .commercial(let proposal):
-      commercial.receive(
-        proposal, busy: pendingJob != nil || notes.pending != nil || codes.awaitingConfirmation)
-    case .job(let proposal): receiveJob(proposal)
-    case .address(let lookup): addresses.receive(lookup)
-    case .weather(let call): forecasts.receive(call)
-    case .jobSearch(let call): jobSearch.receive(call)
-    case .eircodeCheck(let call): eircodes.receive(call)
-    default: break
-    }
-  }
-  private func receiveJob(_ proposal: VoiceJobProposal) {
-    guard commercial.pending != nil || notes.pending != nil || codes.awaitingConfirmation else {
-      jobs.receive(proposal)
-      return
-    }
-    do {
-      try transport.toolResult(
-        callID: proposal.id, output: VoiceToolOutput(status: "busy_reviewing_details"))
-    } catch { self.error = VoiceError.connection.localizedDescription }
-  }
   private func connected() {
     Task {
       await stopRinging()
@@ -162,22 +143,6 @@ import Observation
         self.error = VoiceError.connection.localizedDescription
         await end(failed: true)
       }
-    }
-  }
-  private func receiveCapture(_ event: VoiceEvent) {
-    switch event {
-    case .capture(let call):
-      if commercial.pending != nil || notes.pending != nil {
-        do {
-          try transport.toolResult(
-            callID: call.id, output: VoiceToolOutput(status: "busy_reviewing_details"))
-        } catch { self.error = VoiceError.connection.localizedDescription }
-      } else {
-        codes.receive(call)
-      }
-    case .inputFragment(let fragment): codes.receive(fragment)
-    case .captureBoundary(let boundary): codes.receive(boundary)
-    default: break
     }
   }
   private func remoteClosed() { hangUp() }
@@ -198,8 +163,10 @@ import Observation
     jobSearch.close()
     eircodes.close()
     codes.close()
+    jobs.close()
     commercial.close()
     notes.close()
+    schedule.close()
     deadline?.cancel()
     transport.onEvent = nil
     transport.close()
@@ -237,5 +204,76 @@ import Observation
       try transport.speaker(!speaker)
       speaker.toggle()
     } catch { self.error = "The audio output couldn’t change. Check your connected headphones." }
+  }
+}
+
+extension VoiceSession {
+  private func receiveWork(_ event: VoiceEvent) {
+    switch event {
+    case .endCapture(let id): endCapture(id)
+    case .schedule(let proposal):
+      prepareReview()
+      schedule.receive(proposal, busy: pendingJob != nil || notes.pending != nil
+        || commercial.pending != nil || codes.awaitingConfirmation)
+    case .capture, .inputFragment, .captureBoundary: receiveCapture(event)
+    case .note(let proposal):
+      prepareReview()
+      notes.receive(proposal, busy: pendingJob != nil || commercial.pending != nil
+        || schedule.pending != nil || codes.awaitingConfirmation)
+    case .commercial(let proposal):
+      prepareReview()
+      commercial.receive(proposal, busy: pendingJob != nil || notes.pending != nil
+        || schedule.pending != nil || codes.awaitingConfirmation)
+    case .job(let proposal): receiveJob(proposal)
+    default: receiveLookup(event)
+    }
+  }
+  private func prepareReview() {
+    commercial.dismissCompletedDraft()
+    if !codes.awaitingConfirmation { codes.stop() }
+  }
+  private func receiveLookup(_ event: VoiceEvent) {
+    switch event {
+    case .address(let lookup): addresses.receive(lookup)
+    case .weather(let call): forecasts.receive(call)
+    case .jobSearch(let call): jobSearch.receive(call)
+    case .eircodeCheck(let call): eircodes.receive(call)
+    default: break
+    }
+  }
+  private func endCapture(_ id: String) {
+    guard endedCaptures.insert(id).inserted else { return }
+    codes.stop()
+    do {
+      try transport.toolResult(callID: id,
+        output: VoiceToolOutput(status: "code_capture_closed_call_transcript_unchanged"))
+    } catch { self.error = VoiceError.connection.localizedDescription }
+  }
+  private func receiveJob(_ proposal: VoiceJobProposal) {
+    prepareReview()
+    guard commercial.pending != nil || notes.pending != nil
+      || schedule.pending != nil || codes.awaitingConfirmation else {
+      jobs.receive(proposal)
+      return
+    }
+    do {
+      try transport.toolResult(callID: proposal.id, output: VoiceToolOutput(status: "busy_reviewing_details"))
+    } catch { self.error = VoiceError.connection.localizedDescription }
+  }
+  private func receiveCapture(_ event: VoiceEvent) {
+    switch event {
+    case .capture(let call):
+      if pendingJob != nil || commercial.pending != nil || notes.pending != nil || schedule.pending != nil {
+        do {
+          try transport.toolResult(
+            callID: call.id, output: VoiceToolOutput(status: "busy_reviewing_details"))
+        } catch { self.error = VoiceError.connection.localizedDescription }
+      } else {
+        codes.receive(call)
+      }
+    case .inputFragment(let fragment): codes.receive(fragment)
+    case .captureBoundary(let boundary): codes.receive(boundary)
+    default: break
+    }
   }
 }

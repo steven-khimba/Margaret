@@ -5,6 +5,8 @@ import WebRTC
 enum VoiceEvent: Sendable {
   case connected, closed, failed
   case endCall(String)
+  case endCapture(String)
+  case schedule(VoiceScheduleCall)
   case job(VoiceJobProposal)
   case note(VoiceNoteCall)
   case commercial(VoiceCommercialCall)
@@ -242,24 +244,32 @@ extension NativeVoiceTransport: RTCPeerConnectionDelegate, RTCDataChannelDelegat
   ) {
     guard let event = VoiceWireEvent.decode(buffer.data, isBinary: buffer.isBinary)
     else { return }
-    let value: VoiceEvent?
-    switch event.type {
-    case "session.started": value = .connected
-    case "session.closed": value = .closed
-    case "error": value = .failed
-    default:
-      let business: VoiceEvent? =
-        event.proposal.map { .job($0) } ?? event.addressLookup.map { .address($0) }
-        ?? event.weatherCall.map { .weather($0) } ?? event.eircodeCheck.map { .eircodeCheck($0) }
-        ?? event.jobSearchCall.map { .jobSearch($0) }
-      let capture: VoiceEvent? =
-        event.captureCall.map { .capture($0) }
-        ?? event.inputFragment.map { .inputFragment($0) }
-        ?? event.captureBoundary.map { .captureBoundary($0) }
-      value =
-        event.endCallID.map { .endCall($0) }
-        ?? business ?? capture ?? event.commercialCall.map { .commercial($0) }
-    }
+    let value = event.action
     if let value { Task { @MainActor [weak self] in self?.onEvent?(value) } }
+  }
+}
+
+extension VoiceWireEvent {
+  var action: VoiceEvent? {
+    switch type {
+    case "session.started": return .connected
+    case "session.closed": return .closed
+    case "error": return .failed
+    default:
+      return endCallID.map { .endCall($0) } ?? endCaptureID.map { .endCapture($0) }
+        ?? reviewEvent ?? lookupEvent ?? captureEvent
+    }
+  }
+  private var reviewEvent: VoiceEvent? {
+    proposal.map { .job($0) } ?? scheduleCall.map { .schedule($0) }
+      ?? noteCall.map { .note($0) } ?? commercialCall.map { .commercial($0) }
+  }
+  private var lookupEvent: VoiceEvent? {
+    addressLookup.map { .address($0) } ?? weatherCall.map { .weather($0) }
+      ?? eircodeCheck.map { .eircodeCheck($0) } ?? jobSearchCall.map { .jobSearch($0) }
+  }
+  private var captureEvent: VoiceEvent? {
+    captureCall.map { .capture($0) } ?? inputFragment.map { .inputFragment($0) }
+      ?? captureBoundary.map { .captureBoundary($0) }
   }
 }

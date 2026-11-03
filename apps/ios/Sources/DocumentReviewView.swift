@@ -50,8 +50,8 @@ struct DocumentReviewView: View {
     .foregroundStyle(MargaretTheme.ink).tint(MargaretTheme.ink).background(MargaretTheme.ground)
     .toolbar(.hidden, for: .navigationBar)
     .task { await reload() }
-    .sheet(item: $preview) { DocumentPDFView(data: $0.data, filename: $0.filename) }
-    .sheet(item: $editor) { item in
+    .margaretSheet(item: $preview) { DocumentPDFView(data: $0.data, filename: $0.filename) }
+    .margaretSheet(item: $editor) { item in
       DocumentEditorView(
         workspace: workspace, job: item.job, editing: copying ? nil : document,
         saved: { result in
@@ -63,7 +63,7 @@ struct DocumentReviewView: View {
     .navigationDestination(item: $nextDocument) { identity in
       DocumentReviewView(workspace: workspace, documentID: identity.id, jobs: jobs)
     }
-    .sheet(isPresented: $credit) {
+    .margaretSheet(isPresented: $credit) {
       if let document {
         DocumentCreditView(workspace: workspace, invoice: document) { result in
           credit = false

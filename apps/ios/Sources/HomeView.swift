@@ -23,15 +23,15 @@ struct HomeView: View {
   private var jobActions: [MargaretHeaderAction] {
     guard office else { return [] }
     return [
+      MargaretHeaderAction(
+        title: "New job", systemImage: "plus", disabled: store.jobs.isEmpty && store.loading,
+        perform: openEnquiry),
       MargaretHeaderAction(title: "Archived jobs", systemImage: "archivebox") {
         showArchivedJobs = true
       }
     ]
   }
 
-  private var addTitle: String {
-    store.memory.enquiry.isEmpty ? "Add a job" : "Continue your draft"
-  }
   private var orderedJobs: [Job] {
     guard let recent = store.recentJob else { return store.jobs }
     return [recent] + store.jobs.filter { $0.id != recent.id }
@@ -51,8 +51,7 @@ struct HomeView: View {
           busy: store.loading, activityLabel: "Getting your jobs")
         MargaretPage(keyboardActive: searchFocused, dismissKeyboard: { searchFocused = false }, content: {
           MargaretSection(
-            title: "Jobs", actionTitle: addTitle, action: openEnquiry,
-            actionDisabled: store.jobs.isEmpty && store.loading,
+            title: "Jobs",
             menuActions: jobActions, menuLabel: "Jobs options", menuIdentifier: "jobs-options"
           ) {
             MargaretJobSearch(query: $searchQuery, focused: $searchFocused)
@@ -113,7 +112,7 @@ struct HomeView: View {
       .navigationDestination(isPresented: $showArchivedJobs) {
         ArchivedJobsView(store: store)
       }
-      .sheet(
+      .margaretSheet(
         isPresented: $showEnquiry,
         onDismiss: {
           if let createdJob { selectedJob = createdJob }
@@ -126,10 +125,10 @@ struct HomeView: View {
       .onChange(of: showEnquiry) { _, shown in
         if shown { createdJob = nil }
       }
-      .sheet(isPresented: $showAccount) {
+      .margaretSheet(isPresented: $showAccount) {
         NavigationStack { SettingsView(store: store) }.presentationDragIndicator(.visible)
       }
-      .fullScreenCover(
+      .margaretFullScreenCover(
         isPresented: $showCall, onDismiss: { Task { await store.refresh() } },
         content: { CallView(api: store.session.voiceAPI()) }
       )

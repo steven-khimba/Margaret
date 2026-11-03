@@ -50,7 +50,8 @@ extension NativeVoiceTransport {
         + "A read-back confirmation only checks displayed information and grants no permission to save or act."
     } else {
       instruction =
-        "The app stopped live read-back. Previous capture_ids are cancelled. Continue normal conversation."
+        "The temporary live read-back panel is closed. Previous capture_ids cannot be used for a new read-back. "
+        + "Any successful confirmation result remains valid. Continue normal conversation."
     }
     try sendCaptureEvent(
       JSONEncoder().encode(VoiceCaptureInstruction(eventID: id, content: instruction)))

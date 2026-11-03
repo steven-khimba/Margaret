@@ -23,3 +23,12 @@ export const ScheduleInput = z
     durationMinutes: jobDuration.nullable().optional(),
   })
   .strict();
+
+export const voiceScheduleSubmission = z
+  .object({
+    operation: z.uuid(),
+    confirmed: z.literal(true),
+    jobId: z.string().min(1).max(200),
+    change: ScheduleInput,
+  })
+  .strict();

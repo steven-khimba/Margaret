@@ -41,7 +41,7 @@ struct CustomerRecordView: View {
     }
     .foregroundStyle(MargaretTheme.ink).background(MargaretTheme.ground)
     .task { await details.load() }
-    .sheet(item: $editing) { customer in
+    .margaretSheet(item: $editing) { customer in
       CustomerEditView(details: details, customer: customer).presentationDetents([.large])
     }
     .onChange(of: currentContext) { _, context in

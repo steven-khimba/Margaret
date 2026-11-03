@@ -1,0 +1,58 @@
+{
+  "checkedAtUTC": "2026-11-03T14:46:19.891345+00:00",
+  "change": "Move the Home Add a job action into Jobs options and label it New job.",
+  "behaviour": [
+    "New job is the first Jobs options item, above Archived jobs.",
+    "Opening New job retains the existing customer-bound draft and restores it after sheet dismissal and app restart.",
+    "The action is disabled while an empty job list initially loads.",
+    "Office-only menu visibility, shared MargaretTheme styling and the 44-point options target apply."
+  ],
+  "design": {
+    "direction": "Existing native component and design system; no new art direction.",
+    "question": "Which job should I return to, or create next?",
+    "review": [
+      "Jobs heading and options retain equal page margins.",
+      "New job and Archived jobs remain readable in native menus at regular and accessibility text sizes.",
+      "Call Margaret remains the sole fixed primary action.",
+      "Inspected populated, draft, empty, loading, error and crew states in both themes, plus entry sheets, disabled actions, keyboard and restored drafts."
+    ],
+    "screenshotsReviewed": 94,
+    "homeStateCaptures": 36,
+    "entryStateCaptures": 32,
+    "journeyCaptures": 26
+  },
+  "validation": {
+    "localVerify": "passed",
+    "repositoryTests": 251,
+    "guardAssertions": 65,
+    "browserJourneys": 17,
+    "auditVulnerabilities": 0,
+    "workerDryRun": "passed",
+    "swiftLint": "passed",
+    "nativeVisualTests": 2,
+    "nativeInteractionJourneys": 2,
+    "nativeResults": [
+      "/tmp/margaret-new-job-menu-light.xcresult",
+      "/tmp/margaret-new-job-menu-dark-large.xcresult"
+    ],
+    "log": "/tmp/margaret-new-job-menu-verify.log"
+  },
+  "release": {
+    "testFlightUploaded": false,
+    "backendDeploymentRequired": false
+  },
+  "sourceSHA256": {
+    "apps/ios/Sources/HomeView.swift": "e85a5137cfc87aeea620fc3a21d4474e5bd251bcd052ac06c68f2065e9715efd",
+    "docs/native-design.md": "4e2bc323add4bb1bb82de3c498161200cd709e51f4585056391f2e79bb07c181",
+    "apps/ios/UITests/CustomerRecordUITests.swift": "3b68311d823a38de6bb8e19f1e7c008629ce5e1771186b17666f9f28af24b104",
+    "apps/ios/UITests/JobSearchUITests.swift": "ac695bdd40e673c2611d6a12294a0bc37ed596f820d3f847f182ca6e47d826aa",
+    "apps/ios/UITests/NoteEditorUITests.swift": "88a02db0379a03cef1c2a69b99a4e8be313ffe46ab45c8fd489fea50caad8ec7",
+    "apps/ios/UITests/WeatherUITests.swift": "f2d633c79b5f79c8bf8d0c0a50f99987e65d68a007c2ae37b7957b23bdced081",
+    "apps/ios/UITests/EnquiryDraftUITests.swift": "080d571529faca173a03b28eaa34a693097f22ea8cbfb75a0ce822b4b7f68b60",
+    "apps/ios/UITests/NoteAttachmentUITests.swift": "7eb189c308577a7f368ef9975b92c2c7ab1896ebba14297c0780c51987427510",
+    "apps/ios/UITests/CustomerIsolationUITests.swift": "e524605608b12048c18b1475e81a18e8037a74e4aa595e641298ee836e185d3e",
+    "apps/ios/UITests/MargaretUITests.swift": "d25d5b44bebaf98d99b6977d54f388c0030cf6903dbf859a30720d721a19aa97",
+    "apps/ios/UITests/CallingSetupUITests.swift": "13f9a0a5c06b70f6c7ce6c75e10a5735db57e92f6eb7ee597ced478cc1bd7214",
+    "apps/ios/UITests/AddressUITests.swift": "8cdd1bcbe1bbb589f37434cff9fb209f3f0e28f8215fcdd93c5a701f49381313"
+  }
+}

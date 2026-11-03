@@ -7,6 +7,7 @@ export const JobInput = z.object({
   customerId: z.string().min(1).max(200).optional(),
   customer: z.string().trim().min(1).max(160),
   email: z.email().optional().or(z.literal("")),
+  phone: z.string().trim().max(50).nullable().optional(),
   title: z.string().trim().min(1).max(200),
   site: z.string().max(500).default(""),
   scheduledAt: plannedTime.nullable().optional(),

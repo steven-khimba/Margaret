@@ -93,7 +93,7 @@ struct DocumentTemplateView: View {
     .tint(MargaretTheme.ink)
     .background(MargaretTheme.ground).toolbar(.hidden, for: .navigationBar)
     .interactiveDismissDisabled(busy || uploading)
-    .sheet(item: $preview) { DocumentPDFView(data: $0.data) }
+    .margaretSheet(item: $preview) { DocumentPDFView(data: $0.data) }
     .task {
       do {
         try await workspace.settings()

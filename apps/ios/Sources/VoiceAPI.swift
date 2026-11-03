@@ -20,6 +20,7 @@ struct VoiceOffer: Encodable {
   var commercialDocuments = false
   let noteManagement = true
   let jobSearch = true
+  let jobContinuity = true
   let endCall = true
   var automaticDocumentDrafts = false
 }

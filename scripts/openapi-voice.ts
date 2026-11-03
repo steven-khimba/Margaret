@@ -1,3 +1,4 @@
+import { voiceScheduleSubmission } from "../packages/domain/src/schedule";
 import { z } from "zod";
 import type { createOpenAPIPaths } from "./openapi-builder";
 import { JobInput } from "../packages/domain/src/index";
@@ -8,6 +9,12 @@ import { jobSearchInput } from "../packages/domain/src/job-search";
 export function addVoicePaths({
   route,
 }: ReturnType<typeof createOpenAPIPaths>) {
+  route(
+    "/api/voice/schedule",
+    "post",
+    "Save an explicitly reviewed planned time with exact job context and idempotent retry",
+    z.toJSONSchema(voiceScheduleSubmission),
+  );
   route(
     "/api/voice/jobs",
     "post",
@@ -56,6 +63,7 @@ export function addVoicePaths({
           commercialDocuments: z.boolean().default(false),
           noteManagement: z.boolean().default(false),
           jobSearch: z.boolean().default(false),
+          jobContinuity: z.boolean().default(false),
           endCall: z.boolean().default(false),
           automaticDocumentDrafts: z.boolean().default(false),
           sdp: z.string().startsWith("v=0").max(100000),

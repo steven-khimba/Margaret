@@ -87,6 +87,6 @@ struct SettingsView: View {
     .background(MargaretTheme.ground)
     .toolbar(.hidden, for: .navigationBar)
     .presentationDetents(typeSize.isAccessibilitySize ? [.large] : [.medium, .large])
-    .sheet(isPresented: $showPermissions) { CallingPermissionSheet() }
+    .margaretSheet(isPresented: $showPermissions) { CallingPermissionSheet() }
   }
 }

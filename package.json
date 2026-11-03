@@ -27,7 +27,7 @@
     "artifacts:check": "node tooling/check-public-artifacts.mjs",
     "smoke:site": "tsx scripts/smoke-site.ts",
     "db:roles": "tsx scripts/provision-db-roles.ts",
-    "lint:ios": "swiftlint lint --strict",
+    "lint:ios": "swiftlint lint --strict && node tooling/check-native-policy.mjs",
     "lint:android": "ktlint 'apps/android/**/*.kt' 'apps/android/**/*.kts'",
     "lint:native": "npm run lint:ios && npm run lint:android",
     "eval:learning": "tsx scripts/evaluate-learning.ts"

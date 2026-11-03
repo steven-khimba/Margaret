@@ -9,6 +9,9 @@ struct VoiceJobReview: View {
       MargaretPage {
         Text("Check what Margaret heard before saving.").foregroundStyle(MargaretTheme.muted)
         MargaretField(title: "Customer") { Text(proposal.details.customer) }
+        if let phone = proposal.details.phone, !phone.isEmpty {
+          MargaretField(title: "Phone") { Text(phone) }
+        }
         MargaretField(title: "Job") { Text(proposal.details.title) }
         MargaretField(title: "Full address") {
           Text(proposal.details.site.isEmpty ? "Not specified" : proposal.details.site)
@@ -17,6 +20,7 @@ struct VoiceJobReview: View {
           MargaretField(title: "Planned time") {
             VStack(alignment: .leading, spacing: 8) {
               Text(JobDate.label(date, zone: proposal.details.timeZone ?? "Europe/Dublin"))
+              if let minutes = proposal.details.durationMinutes { Text("Duration: \(minutes) min") }
               Text("Internal plan only").font(.footnote).foregroundStyle(MargaretTheme.muted)
             }
           }

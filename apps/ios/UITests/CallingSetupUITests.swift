@@ -73,7 +73,7 @@ import XCTest
   func testJobCallRetainsItsCustomerAndAccountHasPermissionSetup() async throws {
     let app = XCUIApplication()
     try await signIn(app)
-    app.buttons["Add a job"].tap()
+    openNewJob(app)
     app.textFields["Who’s it for?"].tap()
     app.textFields["Who’s it for?"].typeText("Photo quote customer")
     let title = app.descendants(matching: .any).matching(identifier: "job-title").firstMatch

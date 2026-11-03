@@ -130,7 +130,7 @@ import Observation
     override(capture.kind)
   }
   func stop() {
-    guard !closed else { return }
+    guard !closed, capture != nil || readback != nil else { return }
     cancelPending()
     reset()
     display.clear()
@@ -146,6 +146,13 @@ import Observation
     item.confirmed = true
     manualSelection = false
     readback = item
+    // Close the panel before resuming the tool, so later speech cannot refill it.
+    reset()
+    display.clear()
+    do { _ = try transport.captureMode(nil, captureID: UUID().uuidString.lowercased()) } catch {
+      fail()
+      return
+    }
     if let toolID = item.toolID {
       reply(
         toolID, status: "information_confirmed_on_screen", captureID: item.captureID,

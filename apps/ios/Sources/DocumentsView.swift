@@ -70,13 +70,13 @@ struct DocumentsView: View {
     .foregroundStyle(MargaretTheme.ink).tint(MargaretTheme.ink).background(MargaretTheme.ground)
     .toolbar(.hidden, for: .navigationBar)
     .task(id: scope) { await workspace.load(job: job) }
-    .sheet(isPresented: $choosingJob) {
+    .margaretSheet(isPresented: $choosingJob) {
       DocumentJobChooser(jobs: store.jobs) { chosen in
         choosingJob = false
         open(chosen)
       }
     }
-    .sheet(item: $editor) { item in
+    .margaretSheet(item: $editor) { item in
       DocumentEditorView(
         workspace: workspace, job: item.job, editing: nil,
         saved: { result in

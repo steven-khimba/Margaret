@@ -52,7 +52,7 @@ struct SignInView: View {
         .frame(maxWidth: .infinity)
       }
       .background(MargaretTheme.ground)
-      .fullScreenCover(isPresented: $showEmail) {
+      .margaretFullScreenCover(isPresented: $showEmail) {
         EmailSignInView(session: session, email: $email, code: $code)
       }
     }

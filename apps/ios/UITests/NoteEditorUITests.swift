@@ -169,7 +169,7 @@ import XCTest
       ]
     }
     try await signIn(app)
-    app.buttons["Add a job"].tap()
+    openNewJob(app)
     app.textFields["Who’s it for?"].tap()
     app.textFields["Who’s it for?"].typeText("Niamh Byrne")
     let title = app.descendants(matching: .any).matching(identifier: "job-title").firstMatch

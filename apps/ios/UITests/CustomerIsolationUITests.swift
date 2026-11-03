@@ -21,10 +21,7 @@ import XCTest
     try await reviewOriginalHistory(app)
   }
   private func createIsolatedDraft(_ app: XCUIApplication, title: String) {
-    let add =
-      app.buttons["Add a job"].exists
-      ? app.buttons["Add a job"] : app.buttons["Continue your draft"]
-    add.tap()
+    openNewJob(app)
     app.textFields["Who’s it for?"].tap()
     app.textFields["Who’s it for?"].typeText("Original customer")
     let work = app.descendants(matching: .any).matching(identifier: "job-title").firstMatch
