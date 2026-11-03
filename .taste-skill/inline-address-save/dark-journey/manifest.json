@@ -1,0 +1,125 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9CB8E5FC-0D18-4C4D-A138-73FB3F51347A",
+        "deviceName" : "Margaret Business QA",
+        "exportedFileName" : "659B3B5B-CC24-4F97-AC96-5B7D8C5F438D.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Your account_0_4398E28B-658E-426A-8D5E-D0256652E7DB.png",
+        "timestamp" : 1793664250.891
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9CB8E5FC-0D18-4C4D-A138-73FB3F51347A",
+        "deviceName" : "Margaret Business QA",
+        "exportedFileName" : "0CD893C6-863F-47EF-AF3C-45F994AD6404.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Apple Maps directions destination_0_301B0CD8-6387-42E4-BF3A-BA1562372DF2.png",
+        "timestamp" : 1793664247.66
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9CB8E5FC-0D18-4C4D-A138-73FB3F51347A",
+        "deviceName" : "Margaret Business QA",
+        "exportedFileName" : "16457CED-8A4E-4CD9-98AB-F691CDC4CEA3.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Persisted address and Eircode_0_7EA08240-2C5A-45ED-86F6-CEAE583ECEB4.png",
+        "timestamp" : 1793664234.226
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9CB8E5FC-0D18-4C4D-A138-73FB3F51347A",
+        "deviceName" : "Margaret Business QA",
+        "exportedFileName" : "888A3D60-8AF5-4F5F-BE0C-52A0B92C6ADC.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Address editor with Maps directions_0_09E4ED23-878A-4804-9B6A-8444D2FFABF5.png",
+        "timestamp" : 1793664230.569
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9CB8E5FC-0D18-4C4D-A138-73FB3F51347A",
+        "deviceName" : "Margaret Business QA",
+        "exportedFileName" : "6D5F4EF8-9F3D-46F1-BCAA-F5858FB547A3.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Address editor keyboard_0_A11F380C-9E5F-461D-B4DB-5A1DA79FCBD2.png",
+        "timestamp" : 1793664229.758
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9CB8E5FC-0D18-4C4D-A138-73FB3F51347A",
+        "deviceName" : "Margaret Business QA",
+        "exportedFileName" : "2B706BC2-BF23-4BF8-AFDB-7F976131E52B.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Empty job address sheet_0_5BF113EB-600D-40B9-97E8-EDDA7BBF5A01.png",
+        "timestamp" : 1793664226.515
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9CB8E5FC-0D18-4C4D-A138-73FB3F51347A",
+        "deviceName" : "Margaret Business QA",
+        "exportedFileName" : "CA519102-0A1B-437A-AA8A-5CA90F527387.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Invalid Eircode with manual fallback_0_16D2D897-38F1-468B-9127-F7AB4C655240.png",
+        "timestamp" : 1793664217.961
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9CB8E5FC-0D18-4C4D-A138-73FB3F51347A",
+        "deviceName" : "Margaret Business QA",
+        "exportedFileName" : "7145D966-14E2-4D94-AC95-DF8B0713AC20.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "New job Eircode keyboard_0_6F690430-D798-45B7-BBF4-687C756E7187.png",
+        "timestamp" : 1793664215.732
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9CB8E5FC-0D18-4C4D-A138-73FB3F51347A",
+        "deviceName" : "Margaret Business QA",
+        "exportedFileName" : "88AEF8C4-3A4C-4ADD-8867-22C74AA6B622.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Business setup keyboard_0_94D591D7-957D-40D9-87D9-7B2F53D56449.png",
+        "timestamp" : 1793664206.747
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9CB8E5FC-0D18-4C4D-A138-73FB3F51347A",
+        "deviceName" : "Margaret Business QA",
+        "exportedFileName" : "8C9B6A56-4DB6-47A4-9873-37BD65FD93BC.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Business setup_0_378DD179-7CF4-4D38-852A-1A5801259800.png",
+        "timestamp" : 1793664204.875
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9CB8E5FC-0D18-4C4D-A138-73FB3F51347A",
+        "deviceName" : "Margaret Business QA",
+        "exportedFileName" : "1ED27DAD-D9F0-4FD8-B921-2A17E61B83DE.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Email code_0_BD658BBA-5DA2-4F26-AB2C-223E1E913714.png",
+        "timestamp" : 1793664199.538
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9CB8E5FC-0D18-4C4D-A138-73FB3F51347A",
+        "deviceName" : "Margaret Business QA",
+        "exportedFileName" : "9DBE024D-3F46-41AB-AEEE-8BE5908C1E7A.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Email sign-in screen_0_BA226A02-5C61-4315-A843-26DECC9987C6.png",
+        "timestamp" : 1793664195.013
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9CB8E5FC-0D18-4C4D-A138-73FB3F51347A",
+        "deviceName" : "Margaret Business QA",
+        "exportedFileName" : "E80125AE-6049-4E61-8EA2-DA877DCBDEBF.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Welcome sign-in buttons_0_494E8712-D587-4135-854D-087180578790.png",
+        "timestamp" : 1793664193.121
+      }
+    ],
+    "testIdentifier" : "MargaretUITests/testJobAddressWithAccessibilityText()",
+    "testIdentifierURL" : "test://com.apple.xcode/Margaret/MargaretUITests/MargaretUITests/testJobAddressWithAccessibilityText"
+  }
+]

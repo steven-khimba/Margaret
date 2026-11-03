@@ -1,0 +1,33 @@
+{
+  "verifiedAtUTC": "2026-11-03T00:04:43.085989+00:00",
+  "origin": "https://margaret-api.stevenkearney.workers.dev",
+  "method": "curl with normal TLS verification",
+  "deploymentRequired": false,
+  "reason": "Only native iOS views, tests, build metadata and review/release evidence changed; API and web source are unchanged.",
+  "checks": [
+    {
+      "path": "/health",
+      "status": 200,
+      "tlsVerified": true,
+      "cacheControl": null
+    },
+    {
+      "path": "/api/jobs",
+      "status": 401,
+      "tlsVerified": true,
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "/api/jobs?archived=true",
+      "status": 401,
+      "tlsVerified": true,
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "/api/document-profile",
+      "status": 401,
+      "tlsVerified": true,
+      "cacheControl": "no-store"
+    }
+  ]
+}

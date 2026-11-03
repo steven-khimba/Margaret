@@ -1,0 +1,116 @@
+{
+  "sourceCommit": "769993854f40d254e698218805671ed1c7c99a99",
+  "version": "0.1.0",
+  "build": "27",
+  "bundleId": "ie.margaret.app",
+  "binarySha256": "9ff5a7c22a74ede8638c24d2645f41accd3f3ccfa5d7af9f75bf8c97bc263217",
+  "signatureVerified": true,
+  "appleEntitlement": true,
+  "privacyManifest": true,
+  "assetCatalogPresent": true,
+  "debugAuthOverrideExcluded": true,
+  "serviceUrl": "https://margaret-api.stevenkearney.workers.dev",
+  "sourceFilesVerified": 615,
+  "sourceManifest": "artifacts/releases/testflight-build-27-source.json",
+  "archivePath": "apps/ios/.build/releases/Margaret-0.1.0-27.xcarchive",
+  "archiveLog": "/tmp/margaret-build27-archive.log",
+  "pullRequest": "https://github.com/steven-khimba/Margaret/pull/3",
+  "iosBuildPolicy": "All iOS build, simulator test, archive and signing work ran locally only.",
+  "archiveVerifiedAtUTC": "2026-11-03T00:05:25.204472+00:00",
+  "nativeTests": {
+    "passed": true,
+    "tests": 8,
+    "visualAndReloadTests": 2,
+    "lookupAndStoreTests": 6,
+    "visualResult": "/tmp/margaret-address-inline-native.xcresult",
+    "regressionResult": "/tmp/margaret-address-inline-light.xcresult"
+  },
+  "nativeInteractions": {
+    "passed": true,
+    "journeys": 2,
+    "lightResult": "/tmp/margaret-address-inline-light-final.xcresult",
+    "darkMaximumTextResult": "/tmp/margaret-address-inline-dark.xcresult",
+    "initialLightInteractionPassed": false,
+    "initialLightResult": "/tmp/margaret-address-inline-light.xcresult",
+    "initialFailure": "The test reveal helper dismissed the keyboard before a second explicit dismissal. The corrected final light and dark journeys passed.",
+    "saveReopenAndMapsDestinationVerified": true,
+    "inlineSaveHittableWithKeyboard": true,
+    "mapsFullWidthVerified": true
+  },
+  "visualReview": {
+    "reviewed": true,
+    "nativeStateCaptures": 64,
+    "nativeJourneyCaptures": 26,
+    "directory": ".taste-skill/inline-address-save",
+    "review": "docs/reviews/2026-11-03-inline-address-save.md",
+    "browserInspectorApplicable": false,
+    "reason": "Native SwiftUI screen; actual simulator screenshots reviewed."
+  },
+  "checks": {
+    "passed": true,
+    "repositoryTests": 235,
+    "testFiles": 56,
+    "guards": 65,
+    "browserJourneys": 16,
+    "nativeLintPassed": true,
+    "auditVulnerabilities": 0,
+    "workerDryRunPassed": true,
+    "logs": {
+      "repository": "/tmp/margaret-address-inline-check.log",
+      "browser": "/tmp/margaret-address-inline-e2e-final.log",
+      "nativeLint": "/tmp/margaret-address-inline-lint-final.log",
+      "audit": "/tmp/margaret-address-inline-audit.log",
+      "workerDryRun": "/tmp/margaret-address-inline-dryrun.log"
+    },
+    "githubRuns": [
+      "https://github.com/steven-khimba/Margaret/actions/runs/41550060572",
+      "https://github.com/steven-khimba/Margaret/actions/runs/41550079848",
+      "https://github.com/steven-khimba/Margaret/actions/runs/41551095225"
+    ],
+    "githubWebApiBrowserPassed": true,
+    "mergedMainWebApiBrowserPassed": true
+  },
+  "backendDeploymentRequired": false,
+  "liveHealthReceipt": "artifacts/releases/build-27-live-health.json",
+  "uploaded": true,
+  "distributionVerified": true,
+  "physicalDeviceVerified": false,
+  "targetInternalGroup": "Margaret Internal",
+  "betaNotes": "docs/release-notes/0.1.0-27.md",
+  "mergedCommit": "6ce5ef80356be336e9a34ee123da1961e19d5755",
+  "mergedRuntimeMatchesSignedSource": true,
+  "uploadAcceptedAtUTC": "2026-11-03T00:13:53.621Z",
+  "exportSucceeded": true,
+  "doNotUploadBuildAgain": true,
+  "uploadLog": "/tmp/margaret-build27-upload.log",
+  "uploadWarning": "Existing WebRTC framework dSYM is missing; framework crash symbolication is limited.",
+  "mergedSourceTree": "4866ecdddd6fee8947c2480932fe55740ba70844",
+  "signedSourceTree": "4866ecdddd6fee8947c2480932fe55740ba70844",
+  "processingVerified": true,
+  "buildId": "36454480-7907-4734-9194-1d39e230a97f",
+  "testingNotesSaved": true,
+  "testflightStatus": "Testing \u2014 Margaret Internal",
+  "portalVerifiedAtUTC": "2026-11-03T00:18:56.117Z",
+  "distributionBrowser": "Chrome through Codex browser",
+  "group": {
+    "id": "d9a82dd1-e6c1-42bb-8ac0-819f9fad1347",
+    "name": "Margaret Internal",
+    "type": "Internal",
+    "testers": 1,
+    "newTestersAdded": false,
+    "permissionsChanged": false
+  },
+  "distributionEvidence": [
+    "artifacts/releases/testflight-build-27-distributed.png",
+    "artifacts/releases/testflight-build-27-group-and-notes.png"
+  ],
+  "postDistributionSourceCheck": {
+    "runtimeUnchanged": true,
+    "manifestFilesVerifiedUnchanged": 613,
+    "changedDocumentationOnly": [
+      "docs/ios-testflight.md",
+      "docs/reviews/2026-11-03-inline-address-save.md"
+    ],
+    "archiveBinaryUnchanged": true
+  }
+}

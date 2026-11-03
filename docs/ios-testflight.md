@@ -2,9 +2,19 @@
 
 Build policy: **iOS builds, simulator tests, archives and signing run locally only.** Do not build iOS on GitHub Actions or Xcode Cloud. GitHub runs the web/API and browser checks; release receipts retain local native verification and signing evidence.
 
-Current release: **0.1.0 (26)**, bundle **ie.margaret.app**, Apple team **Q7B779J9VA**.
+Current release: **0.1.0 (27)**, bundle **ie.margaret.app**, Apple team **Q7B779J9VA**.
 
 On 1 November 2026, builds **2, 3, 4 and 5** were expired at the user’s request. Build 6 was the only verified active TestFlight build before this upload; it has not been expired by the build 7 release. Apple retains expired build records. Evidence: `artifacts/releases/testflight-older-builds-expired.jpg`; receipt: `artifacts/releases/testflight-older-builds-expired.json`.
+
+## Build 27 — distributed to Margaret Internal
+
+Build **0.1.0 (27)** puts **Save** inline inside the Address field, matching **Find** beside Eircode, and gives **Open in Maps** its own full-width outlined action. Accessibility text stacks each field's compact action beneath its editor. The shared Maps action also applies when adding a job and to read-only job addresses. [What to Test](release-notes/0.1.0-27.md); [review](reviews/2026-11-03-inline-address-save.md).
+
+Source **7699938** was merged to main as **6ce5ef8** through [PR #3](https://github.com/steven-khimba/Margaret/pull/3); their trees are identical. Verification passed 235 repository tests, 65 guard assertions, 16 browser journeys, eight focused native visual/reload/lookup/store tests and two actual simulator save/reopen/Maps journeys, including dark maximum text. All 90 native captures were reviewed. The initial light interaction run failed after a test helper dismissed the keyboard before a second dismissal; the corrected final journeys passed. Native lint, audit with zero vulnerabilities and Worker dry run passed. Source, PR and merged main GitHub web/API and browser checks passed. Every native build, test, archive and signing step ran locally only.
+
+No API deployment is required: API, web, domain and database source are unchanged. The existing live HTTPS origin passed health and three anonymous private-route denial checks, including archived jobs. [Live health receipt](../artifacts/releases/build-27-live-health.json).
+
+The locally signed archive matched its 615-file source manifest. Apple accepted the upload at **00:13:53 UTC on 3 November 2026**, with **EXPORT SUCCEEDED**. **Do not upload build 27 again.** Processing is complete, testing notes show **Saved**, and App Store Connect shows **Build 27 — Testing — Margaret Internal**, with the existing **one tester**, verified at **00:18:56 UTC** through the Codex browser. No testers or permissions were added. Evidence: [distribution](../artifacts/releases/testflight-build-27-distributed.png) and [saved notes and group](../artifacts/releases/testflight-build-27-group-and-notes.png). The existing WebRTC dSYM warning limits framework crash symbolication. Physical-device acceptance remains unverified. [Release receipt](../artifacts/releases/testflight-build-27.json).
 
 ## Build 26 — distributed to Margaret Internal
 
