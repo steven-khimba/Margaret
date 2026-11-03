@@ -6,9 +6,15 @@ Current release: **0.1.0 (28)**, bundle **ie.margaret.app**, Apple team **Q7B779
 
 On 1 November 2026, builds **2, 3, 4 and 5** were expired at the user’s request. Build 6 was the only verified active TestFlight build before this upload; it has not been expired by the build 7 release. Apple retains expired build records. Evidence: `artifacts/releases/testflight-older-builds-expired.jpg`; receipt: `artifacts/releases/testflight-older-builds-expired.json`.
 
-## Unreleased job search — release remains held
+## Build 31 — preparing a fresh local release
 
-Active and archived jobs can be searched by title, customer or address, including Eircodes. Local verification passed 241 repository tests, 65 guards, 17 browser journeys, native lint and 15 focused native tests/journeys; reviewed 108 state captures and 38 interaction captures. Audit found zero vulnerabilities and Worker dry run passed. [Review](reviews/2026-11-03-job-search.md). This later source change is not included in the existing build 30 archive. A new matching local archive is required before a future upload. No export, upload or internal distribution is performed while the user’s release hold remains in place. [PR #8](https://github.com/steven-khimba/Margaret/pull/8), source **a62af59**, merged as **16ede27** with an identical tree after source and PR GitHub web/API/browser gates passed.
+Build **0.1.0 (31)** includes job search and both archive menus. The user explicitly resumed TestFlight release after these changes were merged. This is a fresh local archive of the current source, with the native checks and reviewed captures recorded in the [job search verification](../artifacts/reviews/job-search-2026-11-03/verification.json). [What to Test](release-notes/0.1.0-31.md); [review](reviews/2026-11-03-build-31.md).
+
+Local release gates, signing/source verification, upload acceptance and visible internal distribution are recorded as they complete. Build 30 remains an older, unuploaded archive that predates search. Do not upload build 29 again. Build 28 remains the current verified TestFlight release until a newer build’s distribution is visibly confirmed.
+
+## Job search — included in build 31 preparation
+
+Active and archived jobs can be searched by title, customer or address, including Eircodes. Local verification passed 241 repository tests, 65 guards, 17 browser journeys, native lint and 15 focused native tests/journeys; reviewed 108 state captures and 38 interaction captures. Audit found zero vulnerabilities and Worker dry run passed. [Review](reviews/2026-11-03-job-search.md). This later source change is not included in the existing build 30 archive. A new matching local archive is required before a future upload. This work was held before upload at the user’s request. The user has now resumed release; build 31 is being prepared from matching source. [PR #8](https://github.com/steven-khimba/Margaret/pull/8), source **a62af59**, merged as **16ede27** with an identical tree after source and PR GitHub web/API/browser gates passed.
 
 ## Build 30 — local archive; release held
 
