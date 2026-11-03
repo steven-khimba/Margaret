@@ -68,11 +68,45 @@ extension NativeVoiceTransport {
 
 extension NativeVoiceTransport {
   func attachmentContext(_ context: CallAttachmentDiscussion) throws {
-    let encoded = try JSONEncoder().encode(context)
-    guard let text = String(data: encoded, encoding: .utf8), encoded.count <= 24_000 else {
-      throw VoiceError.connection
+    let messages = try VoiceAttachmentMessages.encode(context)
+    for (index, message) in messages.enumerated() {
+      try sendCaptureEvent(message, resume: index == messages.count - 1)
     }
-    let message = VoiceReadbackMessage(item: .init(content: [.init(text: text)]))
-    try sendCaptureEvent(JSONEncoder().encode(message), resume: true)
+  }
+}
+
+/// Long confirmed notes are sent completely, within the existing per-message bound.
+enum VoiceAttachmentMessages {
+  static func encode(_ context: CallAttachmentDiscussion) throws -> [Data] {
+    let whole = try message(context)
+    if whole.count <= 24_000 { return [whole] }
+    let scalars = context.noteText.unicodeScalars.map(String.init)
+    var parts: [String] = []
+    for offset in stride(from: 0, to: scalars.count, by: 1000) {
+      parts.append(scalars[offset..<min(offset + 1000, scalars.count)].joined())
+    }
+    var header = context
+    header.noteText = ""
+    header.noteTextPartCount = parts.count
+    var messages = try parts.enumerated().map { index, text in
+      try message(NotePart(context: context.context, noteId: context.noteId,
+        index: index, total: parts.count, noteText: text))
+    }
+    messages.append(try message(header))
+    guard messages.allSatisfy({ $0.count <= 24_000 }) else { throw VoiceError.connection }
+    return messages
+  }
+  private static func message(_ value: some Encodable) throws -> Data {
+    let encoded = try JSONEncoder().encode(value)
+    guard let text = String(data: encoded, encoding: .utf8) else { throw VoiceError.connection }
+    return try JSONEncoder().encode(VoiceReadbackMessage(item: .init(content: [.init(text: text)])))
+  }
+  private struct NotePart: Encodable {
+    let type = "saved_call_attachment_note"
+    let context: LearningSelection
+    let noteId: String
+    let index: Int
+    let total: Int
+    let noteText: String
   }
 }

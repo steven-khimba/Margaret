@@ -59,4 +59,6 @@ struct CallAttachmentDiscussion: Encodable {
   let destination: String
   let estimateId: String?
   let reading: CallAttachmentReading
+  var noteText = ""
+  var noteTextPartCount = 0
 }

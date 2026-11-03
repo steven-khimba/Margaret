@@ -24,6 +24,7 @@ import Observation
   var canUseEstimates: Bool { api.documents != nil }
   var canSave: Bool {
     job != nil && !files.isEmpty && !loading && !saving && !importing && !delivered && caption.utf16.count <= 10000
+      && (target == "note" || target == "next" || estimates.contains { $0.id == target })
   }
   var estimateReady: Bool { queued || writer?.estimate != nil }
   var attempted: Bool { writer != nil }
@@ -39,6 +40,8 @@ import Observation
   private var queued = false
   private var closed = false
   private var editingEstimate = false
+  private var pinnedEstimateID: String?
+  private var destinationNotice: String?
   init(api: VoiceAPI, transport: any VoiceTransport) {
     self.api = api
     self.transport = transport
@@ -52,20 +55,11 @@ import Observation
       if reading?.status == "unavailable" { analysisOperation = UUID().uuidString.lowercased() }
     }
     if (writer == nil && files.isEmpty) || delivered {
-      job = nil
-      files = []
-      savedNote = nil
-      reading = nil
-      writer = nil
-      caption = ""
-      delivered = false
-      queued = false
-      analysisOperation = UUID().uuidString.lowercased()
-      target = estimate?.id ?? "note"
-      editingEstimate = estimate != nil
-      if let estimate { context = LearningSelection(customerId: estimate.snapshot.context.customerId,
-        jobId: estimate.snapshot.context.jobId, contextVersion: estimate.snapshot.context.contextVersion) }
+      resetBatch()
     }
+    destinationNotice = nil
+    if let estimate { selectEstimate(estimate) }
+    error = destinationNotice
     onOpen?()
     presented = true
   }
@@ -74,7 +68,7 @@ import Observation
     generation = UUID()
     let token = generation
     loading = true
-    error = nil
+    error = destinationNotice
     defer { if generation == token { loading = false } }
     do {
       let result = try await JSONDecoder().decode(Envelope.self, from: api.send("api/bootstrap", "GET", nil))
@@ -94,7 +88,7 @@ import Observation
     loading = true
     job = nil
     estimates = []
-    error = nil
+    error = destinationNotice
     defer { if generation == token { loading = false } }
     do {
       let fresh = try await JSONDecoder().decode(Job.self, from: api.send("api/jobs/" + chosen.id, "GET", nil))
@@ -102,29 +96,39 @@ import Observation
       guard fresh.id == chosen.id, fresh.customerID == chosen.customerID,
         fresh.contextVersion == chosen.contextVersion, !fresh.isArchived else { throw PilotError.jobUnavailable }
       job = fresh
+      var available: [DocumentSummary] = []
       if let documents = api.documents {
-        let list: EstimateEnvelope = try await documents.request(
-          "api/documents", query: LearningSelection.job(fresh).query)
+        available = try await CallAttachmentEstimates.load(api: documents, job: fresh,
+          pinnedID: target == pinnedEstimateID ? pinnedEstimateID : nil)
         guard !closed, generation == token else { return }
-        estimates = list.documents.filter { $0.kind == "estimate" && $0.status == "draft" }
       }
-      if target != "note", target != "next", !estimates.contains(where: { $0.id == target }) {
-        target = "note"
+      if target != "note", target != "next", !available.contains(where: { $0.id == target }) {
+        throw DocumentFailure.changed
       }
-    } catch { if !closed, generation == token { self.error = error.localizedDescription } }
+      estimates = available
+    } catch {
+      if !closed, generation == token {
+        self.error = job != nil && target != "note" && target != "next"
+          ? "This estimate couldn’t be confirmed. Choose another Save as option, or close and reopen to retry."
+          : error.localizedDescription
+      }
+    }
   }
   func chooseAnotherJob() async {
     guard canChooseAnotherJob else { return }
     context = api.context
     job = nil
     estimates = []
+    target = "note"
+    pinnedEstimateID = nil
+    destinationNotice = nil
     await load()
   }
   func add(sourcePhotoID: String? = nil, _ load: () async throws -> LoadedNoteFile) async {
     guard !closed, !frozen, !importing else { return }
     if let sourcePhotoID, files.contains(where: { $0.sourcePhotoID == sourcePhotoID }) { return }
     importing = true
-    error = nil
+    didChooseDestination()
     defer { importing = false }
     do {
       let file = try CallFileLoader.prepare(await load())
@@ -138,6 +142,12 @@ import Observation
     } catch { if !closed { self.error = error.localizedDescription } }
   }
   func remove(_ id: String) { if !frozen { files.removeAll { $0.id == id } } }
+  func didChooseDestination() {
+    if !frozen, target == "note" || target == "next" || estimates.contains(where: { $0.id == target }) {
+      error = nil
+      destinationNotice = nil
+    }
+  }
   func attachMore() {
     guard !closed, !saving, !importing, savedNote != nil else { return }
     files = []
@@ -148,6 +158,7 @@ import Observation
     delivered = false
     queued = false
     error = nil
+    destinationNotice = nil
     analysisOperation = UUID().uuidString.lowercased()
   }
   func save() async {
@@ -217,12 +228,53 @@ import Observation
       filenames: writer.files.map { $0.file.name },
       destination: destination ?? (writer.target == "note" ? "job_note"
         : writer.target == "next" ? "queued_for_next_estimate" : "saved_estimate"),
-      estimateId: writer.estimate?.id, reading: result))
+      estimateId: writer.estimate?.id, reading: result, noteText: note.body))
     delivered = true
     presented = false
   }
   func dismiss() { presented = false; generation = UUID() }
   func close() { closed = true; presented = false; files = []; writer = nil; generation = UUID() }
   private struct Envelope: Decodable { let jobs: [Job] }
-  private struct EstimateEnvelope: Decodable { let documents: [DocumentSummary] }
+}
+
+private extension CallAttachmentCoordinator {
+  func resetBatch() {
+    job = nil
+    estimates = []
+    files = []
+    savedNote = nil
+    reading = nil
+    writer = nil
+    caption = ""
+    delivered = false
+    queued = false
+    analysisOperation = UUID().uuidString.lowercased()
+    target = "note"
+    editingEstimate = false
+    pinnedEstimateID = nil
+  }
+  func selectEstimate(_ estimate: CommercialDocument) {
+    guard !frozen, !importing else {
+      destinationNotice = "Finish the previous attachment batch, then reopen this estimate to add more files."
+      return
+    }
+    let selected = estimate.snapshot.context
+    guard estimate.status == "draft", estimate.snapshot.kind == "estimate",
+      api.context.customerId == nil || api.context.customerId == selected.customerId,
+      api.context.jobId == nil || (api.context.jobId == selected.jobId
+        && api.context.contextVersion == selected.contextVersion),
+      job == nil || job.map(LearningSelection.job) == LearningSelection(customerId: selected.customerId,
+        jobId: selected.jobId, contextVersion: selected.contextVersion)
+    else {
+      destinationNotice = "These files belong to another job or an unavailable estimate. Finish this batch first."
+      return
+    }
+    context = LearningSelection(customerId: selected.customerId, jobId: selected.jobId,
+      contextVersion: selected.contextVersion)
+    target = estimate.id
+    pinnedEstimateID = estimate.id
+    editingEstimate = true
+    job = nil
+    estimates = []
+  }
 }

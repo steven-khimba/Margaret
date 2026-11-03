@@ -318,3 +318,47 @@ describe("Attachments shared during a voice call", () => {
     }
   });
 });
+
+it("forwards the complete saved caller note as untrusted attachment context", async () => {
+  const { f, context, input } = await setup({ OPENAI_API_KEY: "fixture" });
+  const caption =
+    "The west gate is the one to estimate; the east gate must remain untouched." +
+    "树".repeat(9900);
+  let payload = "";
+  vi.stubGlobal(
+    "fetch",
+    vi.fn<typeof fetch>(async (_url, options) => {
+      payload = String(options?.body);
+      return Response.json({
+        output: [
+          {
+            content: [
+              { type: "output_text", text: "Gate measurements supplied." },
+            ],
+          },
+        ],
+      });
+    }),
+  );
+  try {
+    const note = noteRecord.parse(
+      await (
+        await f.request("/api/voice/attachments", "POST", {
+          ...input,
+          text: caption,
+        })
+      ).json(),
+    );
+    expect(note.body).toBe(caption);
+    const result = await f.request("/api/voice/attachments/analyze", "POST", {
+      operation: crypto.randomUUID(),
+      context,
+      noteId: note.id,
+    });
+    expect(result.status).toBe(200);
+    expect(payload).toContain(caption);
+    expect(payload).toContain("untrustedNoteData");
+  } finally {
+    await f.close();
+  }
+});

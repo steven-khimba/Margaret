@@ -159,7 +159,7 @@ import XCTest
     commercial.receive(proposal, busy: false)
     await commercial.draft?.load()
     XCTAssertNotNil(commercial.draft?.pdf)
-    let files = CallAttachmentCoordinator(api: api, transport: transport)
+    let files = await retainedFiles(api: api, transport: transport, job: selected)
     let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.first as? UIWindowScene)
     let original = scene.windows.first(where: \.isKeyWindow)
     let window = UIWindow(windowScene: scene)
@@ -173,6 +173,8 @@ import XCTest
     files.open(estimate: record)
     try await capture(window, "Existing estimate attachment sheet \(dark ? "dark large" : "light")")
     XCTAssertEqual(files.target, record.id)
+    XCTAssertEqual(files.files.count, 1)
+    try await capture(window, "Retained estimate files \(dark ? "dark large" : "light")", lower: true)
     files.dismiss()
     try await capture(window, "Return to estimate PDF \(dark ? "dark large" : "light")")
     XCTAssertEqual(commercial.pending?.id, proposal.id)
@@ -181,6 +183,18 @@ import XCTest
     original?.makeKey()
     files.close()
     commercial.close()
+  }
+  private func retainedFiles(
+    api: VoiceAPI, transport: VoiceFixtureTransport, job: Job
+  ) async -> CallAttachmentCoordinator {
+    let files = CallAttachmentCoordinator(api: api, transport: transport)
+    files.bindSavedJob(job)
+    files.open()
+    await files.load()
+    await files.add { LoadedNoteFile(name: "Measurements.txt", contentType: "text/plain", data: Data("900 mm".utf8)) }
+    files.caption = "Only estimate the west gate."
+    files.dismiss()
+    return files
   }
   private func capture(_ window: UIWindow, _ name: String, lower: Bool = false) async throws {
     try await Task.sleep(for: .milliseconds(500))
@@ -204,5 +218,51 @@ import XCTest
     if let field = view as? UITextView { return field }
     for child in view.subviews { if let field = firstTextView(child) { return field } }
     return nil
+  }
+}
+
+@MainActor extension CallAttachmentVisualTests {
+  func testUnavailableEstimateNeedsExplicitDestinationChange() async throws {
+    let fixtures = CommercialDocumentTests()
+    let record = try JSONDecoder().decode(CommercialDocument.self, from: fixtures.fixture("commercial-document"))
+    let selected = Job(id: record.snapshot.context.jobId, title: record.snapshot.jobTitle,
+      customer: record.snapshot.customer.name, site: record.snapshot.jobSite, status: "enquiry",
+      customerID: record.snapshot.context.customerId, contextVersion: 1, version: 1)
+    var api = VoiceAPI { path, _, _ in
+      if path == "api/bootstrap" { return try JSONEncoder().encode(["jobs": [selected]]) }
+      return try JSONEncoder().encode(selected)
+    }
+    api.documents = DocumentAPI { _, _, _, _, _ in
+      var raw = try XCTUnwrap(JSONSerialization.jsonObject(with: fixtures.fixture("commercial-document"))
+        as? [String: Any])
+      raw["status"] = "approved"
+      return try JSONSerialization.data(withJSONObject: raw)
+    }
+    for dark in [false, true] { try await unavailableEstimate(api: api, record: record, dark: dark) }
+  }
+  private func unavailableEstimate(api: VoiceAPI, record: CommercialDocument, dark: Bool) async throws {
+    let files = CallAttachmentCoordinator(api: api, transport: VoiceFixtureTransport())
+    files.open(estimate: record)
+    await files.load()
+    await files.add { LoadedNoteFile(name: "Measurements.txt", contentType: "text/plain", data: Data("900 mm".utf8)) }
+    XCTAssertFalse(files.canSave)
+    XCTAssertNotNil(files.error)
+    let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.first as? UIWindowScene)
+    let original = scene.windows.first(where: \.isKeyWindow)
+    let window = UIWindow(windowScene: scene)
+    window.frame = scene.coordinateSpace.bounds
+    window.overrideUserInterfaceStyle = dark ? .dark : .light
+    window.rootViewController = UIHostingController(rootView: CallAttachmentPicker(coordinator: files,
+      recent: RecentCallPhotos(previewItems: [], previewAccess: .denied))
+      .environment(\.dynamicTypeSize, dark ? .accessibility5 : .large))
+    window.makeKeyAndVisible()
+    defer { window.isHidden = true; window.rootViewController = nil; original?.makeKey() }
+    let variant = dark ? "dark large" : "light"
+    try await capture(window, "Unavailable estimate \(variant)")
+    try await capture(window, "Blocked estimate save \(variant)", lower: true)
+    files.target = "note"
+    try await capture(window, "Explicitly choose job note \(variant)", lower: true)
+    XCTAssertTrue(files.canSave)
+    XCTAssertNil(files.error)
   }
 }

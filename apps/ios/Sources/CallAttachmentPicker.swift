@@ -90,6 +90,7 @@ struct CallAttachmentPicker: View {
     .interactiveDismissDisabled()
     .quickLookPreview($preview)
     .task { await coordinator.load(); await recent.load() }
+    .onChange(of: coordinator.target) { _, _ in coordinator.didChooseDestination() }
     .onChange(of: photos) { _, selected in
       Task {
         for item in selected {
@@ -152,7 +153,7 @@ struct CallAttachmentPicker: View {
     if let estimate = coordinator.estimates.first(where: { $0.id == coordinator.target }) {
       return estimateLabel(estimate)
     }
-    return "Job note"
+    return coordinator.target == "note" ? "Job note" : "Selected estimate unavailable"
   }
   private func estimateLabel(_ estimate: DocumentSummary) -> String {
     if let number = estimate.number { return number }

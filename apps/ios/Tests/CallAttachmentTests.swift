@@ -33,6 +33,7 @@ import XCTest
     coordinator.open()
     await coordinator.load()
     await coordinator.add { self.textFile }
+    coordinator.caption = "Only estimate the west gate."
     XCTAssertTrue(transport.attachmentContexts.isEmpty)
     await coordinator.save()
     XCTAssertNotNil(coordinator.error)
@@ -48,6 +49,7 @@ import XCTest
     XCTAssertFalse(coordinator.presented)
     XCTAssertEqual(transport.attachmentContexts.last?.reading.status, "ready")
     XCTAssertEqual(transport.attachmentContexts.last?.destination, "job_note")
+    XCTAssertEqual(transport.attachmentContexts.last?.noteText, "Only estimate the west gate.")
   }
   func testUnavailableReadingStillReportsSavedFilesAndNeverClaimsSeenContents() async throws {
     let api = VoiceAPI { [self] path, _, body in

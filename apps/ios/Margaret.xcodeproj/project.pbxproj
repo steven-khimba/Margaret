@@ -65,6 +65,7 @@
 		35D00FBE07847EC4D032F32C /* AddressFields.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C7FCF100451741704059D1C /* AddressFields.swift */; };
 		37D93D73DC6CD712868D3B80 /* VoiceEircodeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37A4E436B1FFA3E1E310C191 /* VoiceEircodeTests.swift */; };
 		3884244139902D7A478C9A20 /* 5faa50b26cf28b693853f5440f7649067ffd54967a112a2ec53476cd63c14ec9.json in Resources */ = {isa = PBXBuildFile; fileRef = B55BE9C3B1C33908E944E4FE /* 5faa50b26cf28b693853f5440f7649067ffd54967a112a2ec53476cd63c14ec9.json */; };
+		39B0F7CD152FF9C12F788455 /* CallAttachmentEstimates.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAC2C1846D6BFCFF52AE7707 /* CallAttachmentEstimates.swift */; };
 		3A1052C2A92F8C8469F0BBA8 /* WelcomeUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0422E6CF894401680F00D74 /* WelcomeUITests.swift */; };
 		3F1B987D3E0E728B505FF52C /* document-profile.json in Resources */ = {isa = PBXBuildFile; fileRef = 38A086BE37553F2F913D6ABF /* document-profile.json */; };
 		3F56F9A00238E67C90E9ECF5 /* CustomerRecordView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F43B061B359ACDC7BE20A7B5 /* CustomerRecordView.swift */; };
@@ -194,6 +195,7 @@
 		A15C0433B7F729F4B3184E83 /* f614adcbf118af82dacf6bcbf1e32480283a99f23e397c4273ff1e47d74b88fc.json in Resources */ = {isa = PBXBuildFile; fileRef = 11F55FA0BB3E7A7658506368 /* f614adcbf118af82dacf6bcbf1e32480283a99f23e397c4273ff1e47d74b88fc.json */; };
 		A15EAFF7A777E1FE8D68C875 /* 2503ba893ca9f32b2f65ad38f760193591bcc7f1335284e153129fff675b5391.json in Resources */ = {isa = PBXBuildFile; fileRef = E178A7025E8B65AE80A1CCBD /* 2503ba893ca9f32b2f65ad38f760193591bcc7f1335284e153129fff675b5391.json */; };
 		A2AB818C9E966F0BBCF65103 /* VoiceJob.swift in Sources */ = {isa = PBXBuildFile; fileRef = 315C4774A89131BC81F66642 /* VoiceJob.swift */; };
+		A2B454FFE4D474D452776D47 /* VoiceAttachmentMessageTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32CC95D630F8F95876D2AE8B /* VoiceAttachmentMessageTests.swift */; };
 		A2F5C0EE64F6552F9A18A108 /* 4ff490aa132b022807ccf62bc9854be50bd8fe1332075e32c56a9396d2c1f6ee.json in Resources */ = {isa = PBXBuildFile; fileRef = FBAAD1B26496471CC3C3984A /* 4ff490aa132b022807ccf62bc9854be50bd8fe1332075e32c56a9396d2c1f6ee.json */; };
 		A4BAF0EDC1BAFF2B35003B9B /* 9cf49a1edfcb5b5918a98d1f5bf4666a134196b9a3f3978fcf37fec36abfe7cb.json in Resources */ = {isa = PBXBuildFile; fileRef = D3AAFF00078E0F1F582EA6EA /* 9cf49a1edfcb5b5918a98d1f5bf4666a134196b9a3f3978fcf37fec36abfe7cb.json */; };
 		A60E10D5C790A44D09B6933E /* 443cace46f9165f92d22925a27d8f878b3a2b33dc9e278f74c8a56c865507345.json in Resources */ = {isa = PBXBuildFile; fileRef = 9129C328A085D6B3E41587CE /* 443cace46f9165f92d22925a27d8f878b3a2b33dc9e278f74c8a56c865507345.json */; };
@@ -278,6 +280,7 @@
 		F81CD07D3C058A98A30E9135 /* SpokenDigits.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94D5FDDE80C2ED219BAD6A44 /* SpokenDigits.swift */; };
 		F92817824AC7F06A0E4FDAAE /* WeatherSymbol.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABA44A795CE809BA8DFE97FE /* WeatherSymbol.swift */; };
 		F93071B3CC7EC875CF24C870 /* 4138ea21515f3a29b6ba6a1ed83db9d69cf4be55599dcecdf9491ad8d0a43222.json in Resources */ = {isa = PBXBuildFile; fileRef = A52FE9058E275EC0D659AFC8 /* 4138ea21515f3a29b6ba6a1ed83db9d69cf4be55599dcecdf9491ad8d0a43222.json */; };
+		FAD36985DCF69967702AE835 /* CallAttachmentRecoveryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9B9587E7D8784FAD5A2BCF4 /* CallAttachmentRecoveryTests.swift */; };
 		FB77324C848F94B38EBE3D26 /* VoiceDraftVisualTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C52537F55A3C62A2E55CFE4 /* VoiceDraftVisualTests.swift */; };
 		FBDE6D84E98BF285A3C18078 /* JobSearchUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 812F5D6FBE3AD441D5798634 /* JobSearchUITests.swift */; };
 		FC1CB0CE31B99717C116B995 /* PilotRepositoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83B5ACF436184E6F2119DDB0 /* PilotRepositoryTests.swift */; };
@@ -361,6 +364,7 @@
 		315C4774A89131BC81F66642 /* VoiceJob.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceJob.swift; sourceTree = "<group>"; };
 		31EDED4A75DAFBA548CF80EF /* VoiceCallFlowTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceCallFlowTests.swift; sourceTree = "<group>"; };
 		32B8F580BF9847F4B20283E2 /* VoiceJobSearchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceJobSearchTests.swift; sourceTree = "<group>"; };
+		32CC95D630F8F95876D2AE8B /* VoiceAttachmentMessageTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceAttachmentMessageTests.swift; sourceTree = "<group>"; };
 		33F3C4F6440DA85F627D6874 /* b90ec668c1644d4765ada5357f2fe89fcafa800a32a17c76fbcb21782c60f7c1.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = b90ec668c1644d4765ada5357f2fe89fcafa800a32a17c76fbcb21782c60f7c1.json; sourceTree = "<group>"; };
 		344EF7DBA6A7EDDA23C06E6F /* JobSummaryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JobSummaryView.swift; sourceTree = "<group>"; };
 		34687FB2CBE895A230DD2F40 /* VoiceNoteCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceNoteCoordinator.swift; sourceTree = "<group>"; };
@@ -509,6 +513,7 @@
 		B53825F1A50F5C019498B282 /* CustomerEditView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomerEditView.swift; sourceTree = "<group>"; };
 		B55BE9C3B1C33908E944E4FE /* 5faa50b26cf28b693853f5440f7649067ffd54967a112a2ec53476cd63c14ec9.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = 5faa50b26cf28b693853f5440f7649067ffd54967a112a2ec53476cd63c14ec9.json; sourceTree = "<group>"; };
 		B99A43153D84F5F9537A8658 /* JobWeatherArtwork.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JobWeatherArtwork.swift; sourceTree = "<group>"; };
+		B9B9587E7D8784FAD5A2BCF4 /* CallAttachmentRecoveryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CallAttachmentRecoveryTests.swift; sourceTree = "<group>"; };
 		B9C16DAB7C4E6041FAACFD4C /* JobArchiveTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JobArchiveTests.swift; sourceTree = "<group>"; };
 		B9C55CF92691196217F9FE49 /* VoiceSessionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceSessionTests.swift; sourceTree = "<group>"; };
 		BA009F51DA1CC16107736B70 /* VoiceScheduleVisualTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceScheduleVisualTests.swift; sourceTree = "<group>"; };
@@ -580,6 +585,7 @@
 		F6AD1EC9326DEA6E9C5B53B0 /* CodeValueTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CodeValueTests.swift; sourceTree = "<group>"; };
 		F74A29632D7B0AC8A748FE84 /* WeatherAreaTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherAreaTests.swift; sourceTree = "<group>"; };
 		FA3E3129C18D806CFF6904B7 /* weather-areas.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "weather-areas.json"; sourceTree = "<group>"; };
+		FAC2C1846D6BFCFF52AE7707 /* CallAttachmentEstimates.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CallAttachmentEstimates.swift; sourceTree = "<group>"; };
 		FB3C1D686C8C9B2F7551796D /* ArchivedJobsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArchivedJobsView.swift; sourceTree = "<group>"; };
 		FBAAD1B26496471CC3C3984A /* 4ff490aa132b022807ccf62bc9854be50bd8fe1332075e32c56a9396d2c1f6ee.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = 4ff490aa132b022807ccf62bc9854be50bd8fe1332075e32c56a9396d2c1f6ee.json; sourceTree = "<group>"; };
 		FD43F48D0CAC819742A3320D /* ce77a029258add1612ea5336a7046dd2768c4241233c42dff34d73c89dcdc878.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = ce77a029258add1612ea5336a7046dd2768c4241233c42dff34d73c89dcdc878.json; sourceTree = "<group>"; };
@@ -610,6 +616,7 @@
 				2D7A8D0B716896D466073493 /* Assets.xcassets */,
 				6E3CFB75F6D2D18C8EFC016B /* AuthSession.swift */,
 				4714044DC4FBC91FE445041F /* CallAttachmentCoordinator.swift */,
+				FAC2C1846D6BFCFF52AE7707 /* CallAttachmentEstimates.swift */,
 				D3174BFC28B4E24430ECA6C0 /* CallAttachmentModels.swift */,
 				245438A1F164E77F64701A96 /* CallAttachmentPicker.swift */,
 				9ADD7C29F8D8F516ADD188B0 /* CallAttachmentWriter.swift */,
@@ -875,6 +882,7 @@
 				0DCCA68DC3451DE4DDB569FE /* AddressVisualTests.swift */,
 				6A667D39932E31BA4BF8F014 /* AppleSignInTests.swift */,
 				A0635218A0AC6E9444C2B17A /* AuthSessionTests.swift */,
+				B9B9587E7D8784FAD5A2BCF4 /* CallAttachmentRecoveryTests.swift */,
 				C1E94E2A0F34FEDA2333EA28 /* CallAttachmentTests.swift */,
 				BC861748F88CB2622926BB05 /* CallAttachmentVisualTests.swift */,
 				A8E55DC37D63445B53EE8140 /* CallEircodeTests.swift */,
@@ -905,6 +913,7 @@
 				411B635EB7635C2964C6993D /* ScheduleTests.swift */,
 				6797E73B5436E98D554E3717 /* SpokenEircodeTests.swift */,
 				02BEBFB055925117C2716B07 /* VoiceAddressTests.swift */,
+				32CC95D630F8F95876D2AE8B /* VoiceAttachmentMessageTests.swift */,
 				31EDED4A75DAFBA548CF80EF /* VoiceCallFlowTests.swift */,
 				A2D7BF53DE29DD01E19F3A02 /* VoiceCaptureTests.swift */,
 				962493B8CA280BC823638583 /* VoiceCaptureVisualTests.swift */,
@@ -1191,6 +1200,7 @@
 				9C95CA6F23D13D2A699CEC2D /* ArchivedJobsView.swift in Sources */,
 				0B3FC17F778BB26EAA4395E0 /* AuthSession.swift in Sources */,
 				56B62F86593601976D7442FF /* CallAttachmentCoordinator.swift in Sources */,
+				39B0F7CD152FF9C12F788455 /* CallAttachmentEstimates.swift in Sources */,
 				AFE25CB66B42D1D57095D1E5 /* CallAttachmentModels.swift in Sources */,
 				81BAC5ED797A1FB94135BDE7 /* CallAttachmentPicker.swift in Sources */,
 				535511A1D328DB2C834A5EDA /* CallAttachmentWriter.swift in Sources */,
@@ -1325,6 +1335,7 @@
 				6F9CA6669B231CCC7791B5B1 /* AddressVisualTests.swift in Sources */,
 				C067DAFB63EB3F51604093AC /* AppleSignInTests.swift in Sources */,
 				7BDAFCB5253311919ECEBDA3 /* AuthSessionTests.swift in Sources */,
+				FAD36985DCF69967702AE835 /* CallAttachmentRecoveryTests.swift in Sources */,
 				A04B7FB225FBC9A299FDFBB1 /* CallAttachmentTests.swift in Sources */,
 				48354BE8AA336737B62B9BE2 /* CallAttachmentVisualTests.swift in Sources */,
 				2C2D80E1577D67827900CFAC /* CallEircodeTests.swift in Sources */,
@@ -1355,6 +1366,7 @@
 				E7D68A809331DFCAC727E91E /* ScheduleTests.swift in Sources */,
 				54E78C281D023569BF7B0A94 /* SpokenEircodeTests.swift in Sources */,
 				3044F5B688E8DE2DB9DEBA80 /* VoiceAddressTests.swift in Sources */,
+				A2B454FFE4D474D452776D47 /* VoiceAttachmentMessageTests.swift in Sources */,
 				AF96ED625B27963DBD1A837A /* VoiceCallFlowTests.swift in Sources */,
 				29759C3F39E539680C23FBB7 /* VoiceCaptureTests.swift in Sources */,
 				2581B0DC1EB84F0C167CC9B3 /* VoiceCaptureVisualTests.swift in Sources */,
