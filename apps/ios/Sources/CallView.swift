@@ -18,7 +18,7 @@ struct CallView: View {
     contextLabel = nil
   }
 
-  private var hasReadback: Bool { call.codes.capture != nil || call.eircode.item != nil }
+  private var hasReadback: Bool { call.codes.capture != nil }
   private var active: Bool { call.phase == .connected }
   private var finished: Bool { call.phase == .ended || call.phase == .failed }
   private var status: String {
@@ -43,7 +43,7 @@ struct CallView: View {
             Spacer(minLength: 0)
             VoiceOrb(
               phase: call.phase, muted: call.muted,
-              visible: call.pendingJob == nil && call.commercial.pending == nil
+              visible: !call.jobs.showReview && !call.commercial.showReview
                 && call.notes.pending == nil && call.schedule.pending == nil
                 && !call.attachments.presented && !showPermissions,
               reduceMotion: reduceMotion
@@ -51,8 +51,6 @@ struct CallView: View {
             .frame(width: orbSize(in: space.size), height: orbSize(in: space.size))
             if call.codes.capture != nil || call.codes.notice != nil {
               CodeCaptureView(codes: call.codes)
-            } else if let item = call.eircode.item {
-              CallEircodeView(item: item).id(item.callID)
             }
             callStatus
             if let error = call.error ?? (call.pendingJob == nil ? call.jobError : nil)
@@ -68,9 +66,8 @@ struct CallView: View {
             }
             if !finished { audioControls }
             if !finished {
-              Button("Photos and files", systemImage: "paperclip") { call.attachments.open() }
-                .buttonStyle(MargaretButtonStyle(primary: false, outlined: true))
-                .disabled(!active).accessibilityIdentifier("call-attachments")
+              CallSourceButtons(coordinator: call.attachments)
+                .disabled(!active || call.pendingJob != nil || call.commercial.pending != nil)
             }
             if !finished { CodeCaptureMenu(codes: call.codes).disabled(!active) }
             Spacer(minLength: 0)
@@ -97,12 +94,12 @@ struct CallView: View {
     }
     .background(MargaretTheme.ground)
     .interactiveDismissDisabled(!finished)
-    .margaretSheet(isPresented: Binding(get: { call.pendingJob != nil }, set: { _ in })) {
+    .margaretSheet(isPresented: Binding(get: { call.jobs.showReview }, set: { _ in })) {
       if let proposal = call.pendingJob {
         VoiceJobReview(proposal: proposal, call: call)
       }
     }
-    .margaretSheet(isPresented: Binding(get: { call.commercial.pending != nil }, set: { _ in })) {
+    .margaretSheet(isPresented: Binding(get: { call.commercial.showReview }, set: { _ in })) {
       if let proposal = call.commercial.pending {
         VoiceCommercialView(coordinator: call.commercial, call: proposal, attachments: call.attachments)
       }
@@ -119,6 +116,7 @@ struct CallView: View {
     }
     .margaretSheet(isPresented: $showPermissions) { CallingPermissionSheet() }
     .task { await call.start() }
+    .task(id: call.commercial.pending?.id) { await call.commercial.draft?.load() }
     .onDisappear { call.hangUp() }
     .onChange(of: call.phase) { _, phase in
       if phase == .ended && !call.endedByMargaret { closeScreen() }

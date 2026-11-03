@@ -111,6 +111,14 @@ extension VoiceWireEvent {
     guard let id = context.jobId, let bundle = attachmentBundles[id], bundle.context == context else { return nil }
     return bundle
   }
+  private(set) var presentedID: String?
+  func presenting(_ id: String) { if pending?.id == id { presentedID = id } }
+  var showReview: Bool {
+    guard let pending else { return false }
+    if presentedID == pending.id { return true }
+    guard let draft else { return true }
+    return draft.pdf != nil || draft.error != nil || draft.editor != nil || (draft.loaded && context.jobId == nil)
+  }
   func dismissCompletedDraft() {
     guard reported, draft?.document != nil, draft?.saving != true, draft?.busy != true else { return }
     pending = nil
@@ -152,13 +160,13 @@ extension VoiceWireEvent {
       let draft = VoiceDocumentDraft(
         workspace: DocumentWorkspace(api: api, owner: owner), context: context, details: details,
         attachments: bundle)
-      draft.reported = { [weak self] status in
-        if status.hasPrefix("draft_saved"), let bundle,
+      draft.didSave = { [weak self] saved in
+        if let bundle, saved.snapshot.attachments?.map(\.input) == bundle.files,
           self?.attachmentBundles[bundle.job.id]?.files == bundle.files {
           self?.attachmentBundles[bundle.job.id] = nil
         }
-        self?.report(status: status)
       }
+      draft.reported = { [weak self] status in self?.report(status: status) }
       self.draft = draft
     }
     pending = call
@@ -169,7 +177,15 @@ extension VoiceWireEvent {
     draft = nil
   }
   private func report(status: String) {
-    guard !closed, !reported, let pending else { return }
+    guard !closed, let pending else { return }
+    if reported {
+      if status == "draft_saved_pdf_displayed", let key = draft?.visibleReviewKey {
+        do { try transport.pdfVisible(key, askLayout: needsLayoutChoice) } catch {
+          self.error = "The PDF is open. Use Close to return to the call."
+        }
+      }
+      return
+    }
     reported = true
     reply(pending.id, status: status)
   }
@@ -177,8 +193,37 @@ extension VoiceWireEvent {
     closed = true
     if draft?.document == nil && draft?.saving != true { pending = nil; draft = nil }
   }
+  func finishPDF(_ review: VoicePDFReview, blocked: Bool) async {
+    guard !closed, seen.insert(review.id).inserted else { return }
+    guard !blocked, !reviewingPDF, let draft, let doc = draft.document, draft.pdf != nil,
+      !draft.busy, review.key == draft.visibleReviewKey, reported else {
+      reply(review.id, status: "no_matching_pdf_review")
+      return
+    }
+    reviewingPDF = true
+    defer { reviewingPDF = false }
+    var status = "pdf_review_closed_draft_only"
+    if review.keepLayout, owner, let pref = draft.workspace.preference, !pref.confirmed {
+      do {
+        guard pref.template.id == doc.snapshot.template.id else { throw DocumentFailure.changed }
+        let result: DocumentPreference = try await draft.workspace.api.request(
+          "api/document-templates/\(pref.template.id)/activate", method: "POST",
+          body: TemplateActivation(preferenceVersion: pref.version))
+        draft.workspace.preference = result
+        status = "pdf_review_closed_layout_saved"
+      } catch { status = "pdf_review_closed_layout_not_confirmed" }
+    }
+    if self.draft === draft { dismissCompletedDraft() }
+    if !closed { reply(review.id, status: status) }
+  }
+  private var needsLayoutChoice: Bool { owner && draft?.workspace.preference?.confirmed == false }
+  private var reviewingPDF = false
   private func reply(_ id: String, status: String) {
-    do { try transport.toolResult(callID: id, output: VoiceToolOutput(status: status)) } catch {
+    let displayed = status == "draft_saved_pdf_displayed"
+    do {
+      try transport.toolResult(callID: id, output: VoiceToolOutput(status: status,
+        reviewKey: displayed ? draft?.visibleReviewKey : nil, askLayout: displayed ? needsLayoutChoice : nil))
+    } catch {
       self.error = "The result could not reach the call. Check Documents after the call."
     }
   }

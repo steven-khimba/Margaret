@@ -2621,6 +2621,10 @@
                     "default": false,
                     "type": "boolean"
                   },
+                  "spokenReview": {
+                    "default": false,
+                    "type": "boolean"
+                  },
                   "endCall": {
                     "default": false,
                     "type": "boolean"
@@ -2648,6 +2652,7 @@
                   "noteManagement",
                   "jobSearch",
                   "jobContinuity",
+                  "spokenReview",
                   "endCall",
                   "automaticDocumentDrafts",
                   "sdp"

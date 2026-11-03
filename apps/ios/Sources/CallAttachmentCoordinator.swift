@@ -29,7 +29,15 @@ import Observation
   var estimateReady: Bool { queued || writer?.estimate != nil }
   var attempted: Bool { writer != nil }
   var frozen: Bool { attempted || saving }
-  var reviewing: Bool { presented || saving || importing }
+  var choosingSource = false
+  var reviewing: Bool { presented || saving || importing || choosingSource }
+  func beginSource() -> Bool {
+    guard !closed, !reviewing else { return false }
+    if frozen && (!delivered || reading?.status != "ready") { open(); return false }
+    choosingSource = true
+    onOpen?()
+    return true
+  }
   var canOpen: Bool { !closed }
   private let api: VoiceAPI
   private let transport: any VoiceTransport

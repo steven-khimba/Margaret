@@ -34,6 +34,7 @@ describe("Margaret's warm call opening", () => {
             true,
             true,
             true,
+            true,
           ),
         },
       });

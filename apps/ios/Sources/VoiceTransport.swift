@@ -5,6 +5,7 @@ import WebRTC
 enum VoiceEvent: Sendable {
   case connected, closed, failed
   case endCall(String)
+  case pdfReview(VoicePDFReview)
   case endCapture(String)
   case schedule(VoiceScheduleCall)
   case job(VoiceJobProposal)
@@ -31,11 +32,13 @@ enum VoiceEvent: Sendable {
   func toolResult(callID: String, output: VoiceToolOutput) throws
   func captureMode(_ kind: CodeKind?, captureID: String) throws -> String
   func attachmentContext(_ context: CallAttachmentDiscussion) throws
+  func pdfVisible(_ key: String, askLayout: Bool) throws
   func confirmedReadback(kind: CodeKind, value: String) throws
 }
 
 extension VoiceTransport {
   func attachmentContext(_ context: CallAttachmentDiscussion) throws { throw VoiceError.unavailable }
+  func pdfVisible(_ key: String, askLayout: Bool) throws { throw VoiceError.unavailable }
   func finishClosing() async {}
 }
 
@@ -263,7 +266,8 @@ extension VoiceWireEvent {
     }
   }
   private var reviewEvent: VoiceEvent? {
-    proposal.map { .job($0) } ?? scheduleCall.map { .schedule($0) }
+    if let pdfReview { return .pdfReview(pdfReview) }
+    return proposal.map { .job($0) } ?? scheduleCall.map { .schedule($0) }
       ?? noteCall.map { .note($0) } ?? commercialCall.map { .commercial($0) }
   }
   private var lookupEvent: VoiceEvent? {

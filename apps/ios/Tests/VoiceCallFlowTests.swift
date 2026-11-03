@@ -36,6 +36,26 @@ import XCTest
       await call.end()
     }
   }
+  func testSpokenJobConfirmationSkipsSheetAndUnknownSaveOffersSameOperationRetry() async throws {
+    let transport = VoiceFixtureTransport()
+    var attempts: [VoiceJobSubmission] = []
+    let call = VoiceSession(api: VoiceAPI { [self] _, _, body in
+      attempts.append(try XCTUnwrap(body as? VoiceJobSubmission))
+      if attempts.count == 1 { throw VoiceError.connection }
+      return try JSONEncoder().encode(job)
+    }, transport: transport, tone: VoiceFixtureTone())
+    var details = jobDetails
+    details.spokenConfirmation = true
+    transport.onEvent?(.job(.init(id: "spoken", details: details)))
+    XCTAssertFalse(call.jobs.showReview)
+    for _ in 0..<100 where call.jobError == nil { await Task.yield() }
+    XCTAssertTrue(call.jobs.showReview)
+    await call.saveJob()
+    XCTAssertEqual(attempts.count, 2)
+    XCTAssertEqual(attempts.first?.operation, attempts.last?.operation)
+    XCTAssertEqual(transport.results.last?.status, "saved")
+    XCTAssertEqual(call.commercial.context, .job(job))
+  }
   func testSavedJobScheduleNeedsNoPickerAndLostReplyRetainsExactOperation() async throws {
     let transport = VoiceFixtureTransport()
     var attempts: [Data] = []
@@ -107,6 +127,7 @@ import XCTest
     let draft = try XCTUnwrap(call.commercial.draft)
     await draft.load()
     XCTAssertNotNil(draft.pdf)
+    draft.appeared(key: draft.reviewKey)
     XCTAssertEqual(transport.results.last?.status, "draft_saved_pdf_displayed")
     transport.onEvent?(.schedule(.init(id: "time", details: scheduleDetails)))
     XCTAssertNil(call.commercial.pending)

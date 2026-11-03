@@ -42,8 +42,11 @@ describe("Voice job continuity and planned time", () => {
       expect(instructions).toContain(
         "never ask the caller to repeat a clear address",
       );
-      expect(instructions).toContain("same turn as the goodbye");
     }
+    expect(current.instructions).toContain("same turn as the goodbye");
+    expect(current.delegation.responses.instructions).toContain(
+      "call end_call immediately",
+    );
   });
   it("saves the reviewed phone with the new customer and safely replays an exact planned-time confirmation", async () => {
     const f = await workspace();

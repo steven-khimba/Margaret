@@ -10,6 +10,13 @@ import Observation
   private(set) var jobs: [Job] = []
   private(set) var editor: DocumentEditorItem?
   private(set) var document: CommercialDocument?
+  private(set) var reviewKey: String?
+  private(set) var visibleReviewKey: String?
+  func appeared(key: String?) {
+    guard let key, key == reviewKey, visibleReviewKey != key, pdf != nil else { return }
+    visibleReviewKey = key
+    reported?("draft_saved_pdf_displayed")
+  }
   private(set) var pdf: Data?
   private(set) var error: String?
   private(set) var busy = false
@@ -17,6 +24,7 @@ import Observation
   private(set) var loaded = false
   private var attempt: DocumentWrite?
   var needsSaveRetry: Bool { attempt != nil && document == nil && error != nil }
+  var didSave: ((CommercialDocument) -> Void)?
   var reported: ((String) -> Void)?
 
   init(
@@ -93,6 +101,7 @@ import Observation
   }
   func accept(_ saved: CommercialDocument) async {
     document = saved
+    didSave?(saved)
     editor = nil
     await openPDF()
   }
@@ -107,6 +116,7 @@ import Observation
         throw DocumentFailure.changed
       }
       document = saved
+      didSave?(saved)
       saving = false
       busy = false
       await openPDF()
@@ -125,10 +135,13 @@ import Observation
     guard !busy, let document else { return }
     busy = true
     error = nil
+    reviewKey = nil
+    visibleReviewKey = nil
+    pdf = nil
     defer { busy = false }
     do {
       pdf = try await workspace.api.pdf("api/documents/\(document.id)/pdf", hash: document.pdfHash)
-      reported?("draft_saved_pdf_displayed")
+      reviewKey = UUID().uuidString.lowercased()
     } catch {
       self.error = "Your draft is saved. Its PDF couldn’t open. Try again."
       reported?("draft_saved_pdf_unavailable")

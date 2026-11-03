@@ -7,6 +7,7 @@ import Observation
   private(set) var saving = false
   private(set) var error: String?
   var saved: ((Job) -> Void)?
+  var showReview: Bool { proposal != nil && (proposal?.details.spokenConfirmation != true || error != nil) }
   private var closed = false
   private var attempted = false
   private var seen: Set<String> = []
@@ -26,6 +27,9 @@ import Observation
     attempted = false
     error = nil
     proposal = job
+    if job.details.spokenConfirmation == true {
+      Task { if proposal?.id == job.id { await save() } }
+    }
   }
   func save() async {
     guard !closed, let job = proposal, !saving else { return }

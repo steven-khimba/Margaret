@@ -235,6 +235,8 @@ extension VoiceSession {
       return
     }
     switch event {
+    case .pdfReview(let review):
+      Task { await commercial.finishPDF(review, blocked: attachments.reviewing) }
     case .endCapture(let id): endCapture(id)
     case .schedule(let proposal):
       prepareReview()

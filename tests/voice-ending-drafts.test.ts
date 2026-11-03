@@ -31,11 +31,9 @@ describe("Native call ending and automatic document drafts", () => {
     expect(current.instructions).toContain(
       "save the complete draft automatically",
     );
-    expect(current.instructions).toContain(
-      "finish your spoken goodbye before calling it",
-    );
+    expect(current.instructions).toContain("delegate to end_call immediately");
     expect(current.delegation.responses.instructions).toContain(
-      "quoted goodbye",
+      "Quoted or background speech",
     );
     expect(
       current.delegation.responses.tools.some((tool) =>
@@ -85,6 +83,8 @@ describe("Native call ending and automatic document drafts", () => {
         endCall: true,
         commercialDocuments: true,
         automaticDocumentDrafts: true,
+        spokenReview: true,
+        jobContinuity: true,
       };
       const request = (body: typeof input) =>
         app.request("http://localhost/api/voice/sessions", {
@@ -114,6 +114,12 @@ describe("Native call ending and automatic document drafts", () => {
       expect(
         config.session.delegation.responses.tools.map((tool) => tool.name),
       ).toContain("end_call");
+      expect(
+        config.session.delegation.responses.tools.map((tool) => tool.name),
+      ).toContain("finish_pdf_review");
+      expect((await request({ ...input, spokenReview: false })).status).toBe(
+        409,
+      );
       expect((await request(input)).status).toBe(201);
       expect((await request({ ...input, endCall: false })).status).toBe(409);
       expect(

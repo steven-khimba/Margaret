@@ -5,6 +5,7 @@ struct VoiceJobDetails: Codable, Sendable, Equatable {
   let title: String
   let site: String
   let trade: String
+  var spokenConfirmation: Bool?
   var phone: String?
   var durationMinutes: Int?
   var scheduledAt: String?
@@ -44,6 +45,8 @@ struct VoiceJobSubmission: Encodable {
 }
 struct VoiceToolOutput: Encodable {
   let status: String
+  var reviewKey: String?
+  var askLayout: Bool?
   var jobID: String?
   var noteID: String?
   var note: VoiceNoteRecord?
@@ -57,7 +60,7 @@ struct VoiceToolOutput: Encodable {
   var value: String?
   var captureID: String?
   enum CodingKeys: String, CodingKey {
-    case status, customer, eircode, address, weather, kind, value, note, jobSearch
+    case reviewKey, askLayout, status, customer, eircode, address, weather, kind, value, note, jobSearch
     case captureID = "capture_id"
     case readBack = "read_back"
     case jobID = "job_id"

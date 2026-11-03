@@ -16,6 +16,11 @@ import XCTest
       switch path {
       case "api/document-profile": return try fixtures.fixture("document-profile")
       case "api/document-templates": return try fixtures.fixture("document-templates")
+      case "api/document-templates/margaret-standard-v1/activate":
+        let raw = try JSONSerialization.jsonObject(with: fixtures.fixture("document-templates")) as? [String: Any]
+        var pref = try XCTUnwrap(raw?["preference"] as? [String: Any])
+        pref["confirmed"] = true
+        return try JSONSerialization.data(withJSONObject: pref)
       case "api/bootstrap": return try JSONEncoder().encode(["jobs": [job]])
       case "api/documents":
         try await holdSave?()
@@ -50,6 +55,8 @@ import XCTest
       XCTAssertEqual(draft.document?.status, "draft")
       XCTAssertNotNil(draft.pdf)
       XCTAssertNil(draft.editor)
+      XCTAssertTrue(reported.isEmpty)
+      draft.appeared(key: draft.reviewKey)
       XCTAssertEqual(reported, ["draft_saved_pdf_displayed"])
       let writes = requests.filter { $0.method == "POST" }
       XCTAssertEqual(writes.count, 1)
@@ -113,6 +120,38 @@ import XCTest
     XCTAssertNotNil(draft.error)
     XCTAssertFalse(requests.contains { $0.method == "POST" })
   }
+  func testSpokenReviewBindsVisiblePDFAndPersistsOnlyExplicitLayoutAcceptance() async throws {
+    for keep in [false, true] {
+      requests = []
+      let transport = VoiceFixtureTransport()
+      var voice = VoiceAPI { _, _, _ in Data() }
+      voice.documents = api()
+      voice.context = .job(job)
+      voice.documentOwner = true
+      let coordinator = VoiceCommercialCoordinator(api: voice, transport: transport)
+      coordinator.receive(.init(id: "prepare", document: .init(kind: "estimate", workDescription: "Repair",
+        notes: "", lines: [.init(description: "Work", quantity: "1", unitPrice: "100")])), busy: false)
+      XCTAssertFalse(coordinator.showReview)
+      let draft = try XCTUnwrap(coordinator.draft)
+      await draft.load()
+      let key = try XCTUnwrap(draft.reviewKey)
+      await coordinator.finishPDF(.init(id: "early", key: key, keepLayout: true), blocked: false)
+      XCTAssertNotNil(coordinator.pending)
+      draft.appeared(key: key)
+      XCTAssertEqual(transport.results.last?.askLayout, true)
+      await coordinator.finishPDF(.init(id: "wrong", key: "previous", keepLayout: true), blocked: false)
+      await coordinator.finishPDF(.init(id: "nested", key: key, keepLayout: true), blocked: true)
+      XCTAssertNotNil(coordinator.pending)
+      let review = VoicePDFReview(id: "accept", key: key, keepLayout: keep)
+      await coordinator.finishPDF(review, blocked: false)
+      await coordinator.finishPDF(review, blocked: false)
+      XCTAssertNil(coordinator.pending)
+      XCTAssertEqual(requests.filter { $0.path.hasSuffix("/activate") }.count, keep ? 1 : 0)
+      XCTAssertEqual(transport.results.last?.status,
+        keep ? "pdf_review_closed_layout_saved" : "pdf_review_closed_draft_only")
+      XCTAssertFalse(transport.closed)
+    }
+  }
   func testHangupKeepsSavedPDFVisibleAndDoesNotReplyToClosedTransport() async throws {
     let transport = VoiceFixtureTransport()
     var voice = VoiceAPI { _, _, _ in Data() }
@@ -128,6 +167,7 @@ import XCTest
       busy: false)
     let draft = try XCTUnwrap(coordinator.draft)
     await draft.load()
+    draft.appeared(key: draft.reviewKey)
     XCTAssertEqual(transport.results.count, 1)
     coordinator.close()
     XCTAssertNotNil(coordinator.pending)

@@ -40,12 +40,9 @@ struct VoiceCommercialView: View {
       if let attachments { CallAttachmentPicker(coordinator: attachments) }
     }
     .interactiveDismissDisabled()
+    .onAppear { coordinator.presenting(call.id) }
     .task { await load() }
-    .onDisappear {
-      if coordinator.pending?.id == call.id {
-        coordinator.finish(status: "closed_check_documents_for_saved_drafts")
-      }
-    }
+
   }
   private func load() async {
     guard call.template != nil, let api = coordinator.api else { return }

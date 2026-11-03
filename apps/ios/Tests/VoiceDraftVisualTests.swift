@@ -9,6 +9,45 @@ import XCTest
   func testLightAccessibility() async throws { try await screens(dark: false, large: true) }
   func testDarkAccessibility() async throws { try await screens(dark: true, large: true) }
 
+  func testCallOpensReadyPDFAndSpokenAcceptanceReturnsToConnectedCall() async throws {
+    let fixtures = VoiceDocumentDraftTests()
+    let transport = VoiceFixtureTransport()
+    var api = VoiceAPI { path, _, body in
+      if path == "api/voice" { return Data(#"{"available":true}"#.utf8) }
+      if path.hasSuffix("/end") { return Data(#"{"ended":true}"#.utf8) }
+      let offer = try XCTUnwrap(body as? VoiceOffer)
+      return try JSONSerialization.data(withJSONObject: ["operation": offer.operation,
+        "sdp": "v=0 fixture", "expiresAt": (Date().timeIntervalSince1970 + 600) * 1000])
+    }
+    api.documents = fixtures.api()
+    api.context = .job(fixtures.job)
+    let call = VoiceSession(api: api, transport: transport, tone: VoiceFixtureTone())
+    await call.start()
+    transport.onEvent?(.connected)
+    let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.first as? UIWindowScene)
+    let original = scene.windows.first(where: \.isKeyWindow)
+    let window = UIWindow(windowScene: scene)
+    window.rootViewController = UIHostingController(rootView: CallView(call: call))
+    window.makeKeyAndVisible()
+    defer { window.isHidden = true; original?.makeKey() }
+    transport.onEvent?(.commercial(.init(id: "preview", document: .init(kind: "estimate",
+      workDescription: "Repair", notes: "", lines: [.init(description: "Repair", quantity: "1", unitPrice: "100")]))))
+    for _ in 0..<100 where call.commercial.draft?.visibleReviewKey == nil {
+      try await Task.sleep(for: .milliseconds(50))
+    }
+    let key = try XCTUnwrap(call.commercial.draft?.visibleReviewKey)
+    XCTAssertNotNil(window.rootViewController?.presentedViewController)
+    XCTAssertEqual(transport.results.last?.reviewKey, key)
+    transport.onEvent?(.pdfReview(.init(id: "accept", key: key, keepLayout: false)))
+    for _ in 0..<100 where window.rootViewController?.presentedViewController != nil {
+      try await Task.sleep(for: .milliseconds(50))
+    }
+    XCTAssertNil(window.rootViewController?.presentedViewController)
+    XCTAssertEqual(call.phase, .connected)
+    XCTAssertFalse(transport.closed)
+    await call.end()
+  }
+
   private func screens(dark: Bool, large: Bool) async throws {
     let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.first as? UIWindowScene)
     let original = scene.windows.first(where: \.isKeyWindow)

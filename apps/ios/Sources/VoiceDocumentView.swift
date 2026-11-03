@@ -16,6 +16,8 @@ struct VoiceDocumentView: View {
           actions: attach.map { action in [.init(title: "Add photos or files", systemImage: "paperclip",
             disabled: draft.document?.status != "draft" || draft.document?.snapshot.kind != "estimate",
             perform: action)] } ?? [])
+          .onAppear { draft.appeared(key: draft.reviewKey) }
+          .onChange(of: draft.reviewKey) { _, key in draft.appeared(key: key) }
       } else if let editor = draft.editor {
         DocumentEditorView(
           workspace: draft.workspace, job: editor.job, editing: nil,
@@ -59,6 +61,6 @@ struct VoiceDocumentView: View {
     }
     .background(MargaretTheme.ground)
     .interactiveDismissDisabled()
-    .task { await draft.load() }
+
   }
 }
