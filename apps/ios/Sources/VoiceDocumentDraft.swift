@@ -6,6 +6,7 @@ import Observation
   let workspace: DocumentWorkspace
   private let context: LearningSelection
   private let details: VoiceDocumentDetails
+  private let attachments: VoiceDocumentAttachmentBundle?
   private(set) var jobs: [Job] = []
   private(set) var editor: DocumentEditorItem?
   private(set) var document: CommercialDocument?
@@ -18,10 +19,14 @@ import Observation
   var needsSaveRetry: Bool { attempt != nil && document == nil && error != nil }
   var reported: ((String) -> Void)?
 
-  init(workspace: DocumentWorkspace, context: LearningSelection, details: VoiceDocumentDetails) {
+  init(
+    workspace: DocumentWorkspace, context: LearningSelection, details: VoiceDocumentDetails,
+    attachments: VoiceDocumentAttachmentBundle? = nil
+  ) {
     self.workspace = workspace
     self.context = context
     self.details = details
+    self.attachments = attachments
   }
   func load() async {
     guard !loaded, !busy else { return }
@@ -57,6 +62,11 @@ import Observation
       }
       var input = DocumentWrite(
         context: try DocumentContext(job: job), profile: profile, notes: details.notes)
+      if let attachments, attachments.context == .job(job), details.kind == "estimate" {
+        input.attachments = attachments.files
+        input.attachmentNames = attachments.filenames
+        input.photos = attachments.photos
+      }
       input.kind = details.kind
       input.billToAddress = job.site
       input.workDescription = details.workDescription
@@ -92,7 +102,11 @@ import Observation
     saving = true
     error = nil
     do {
-      document = try await workspace.save(attempt, editing: nil)
+      let saved = try await workspace.save(attempt, editing: nil)
+      guard (saved.snapshot.attachments?.map(\.input) ?? []) == (attempt.attachments ?? []) else {
+        throw DocumentFailure.changed
+      }
+      document = saved
       saving = false
       busy = false
       await openPDF()

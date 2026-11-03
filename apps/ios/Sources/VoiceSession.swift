@@ -9,6 +9,7 @@ import Observation
   private(set) var error: String?
   private(set) var needsMicrophone = false
   private(set) var endedByMargaret = false
+  let attachments: CallAttachmentCoordinator
   let commercial: VoiceCommercialCoordinator
   let schedule: VoiceScheduleCoordinator
   let jobs: VoiceJobCoordinator
@@ -52,6 +53,7 @@ import Observation
     jobSearch = VoiceJobSearchCoordinator(api: api, transport: transport)
     notes = VoiceNoteCoordinator(api: api, transport: transport)
     commercial = VoiceCommercialCoordinator(api: api, transport: transport)
+    attachments = CallAttachmentCoordinator(api: api, transport: transport)
     eircodes = VoiceEircodeCoordinator(transport: transport, display: display)
     addresses = VoiceAddressCoordinator(
       transport: transport, resolver: addressLookup, display: display)
@@ -62,11 +64,27 @@ import Observation
     self.transport = transport
     self.tone = tone
     transport.onEvent = { [weak self] event in self?.receive(event) }
+    attachments.onOpen = { [weak self] in self?.codes.stop() }
+    attachments.selected = { [weak self] job in
+      guard let self, api.context.customerId == nil, api.context.jobId == nil else { return }
+      self.commercial.bindSavedJob(job)
+      self.notes.bindSavedJob(job)
+      self.schedule.bindSavedJob(job)
+    }
+    attachments.queue = { [weak self] bundle in
+      guard let self else { throw VoiceError.ended }
+      try self.commercial.queueAttachments(bundle)
+    }
+    attachments.estimateChanged = { [weak self] document in
+      guard let draft = self?.commercial.draft, draft.document?.id == document.id else { return }
+      await draft.accept(document)
+    }
     jobs.saved = { [weak self] job in
       guard let self, !self.cancelled, api.context.customerId == nil, api.context.jobId == nil else { return }
       self.commercial.bindSavedJob(job)
       self.notes.bindSavedJob(job)
       self.schedule.bindSavedJob(job)
+      self.attachments.bindSavedJob(job)
     }
   }
   func start() async {
@@ -163,6 +181,7 @@ import Observation
     jobSearch.close()
     eircodes.close()
     codes.close()
+    attachments.close()
     jobs.close()
     commercial.close()
     notes.close()
@@ -209,6 +228,12 @@ import Observation
 
 extension VoiceSession {
   private func receiveWork(_ event: VoiceEvent) {
+    if attachments.reviewing, let id = reviewID(event) {
+      do {
+        try transport.toolResult(callID: id, output: VoiceToolOutput(status: "busy_reviewing_attachments"))
+      } catch { self.error = VoiceError.connection.localizedDescription }
+      return
+    }
     switch event {
     case .endCapture(let id): endCapture(id)
     case .schedule(let proposal):
@@ -226,6 +251,15 @@ extension VoiceSession {
         || schedule.pending != nil || codes.awaitingConfirmation)
     case .job(let proposal): receiveJob(proposal)
     default: receiveLookup(event)
+    }
+  }
+  private func reviewID(_ event: VoiceEvent) -> String? {
+    switch event {
+    case .job(let call): call.id
+    case .commercial(let call): call.id
+    case .note(let call): call.id
+    case .schedule(let call): call.id
+    default: nil
     }
   }
   private func prepareReview() {

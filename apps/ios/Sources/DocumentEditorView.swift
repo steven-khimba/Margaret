@@ -51,6 +51,7 @@ struct DocumentEditorView: View {
           .font(.footnote).foregroundStyle(MargaretTheme.muted)
         }
         if input.kind != "invoice" { photoFields }
+        supportingFiles
         textField("Notes and terms", text: $input.notes, multiline: true)
       }
       .disabled(busy || unknown || uploading)
@@ -74,6 +75,18 @@ struct DocumentEditorView: View {
       if editing && !unknown { error = nil }
     }
     .onChange(of: input.kind) { _, kind in if kind == "invoice" { input.photos = [] } }
+  }
+  @ViewBuilder private var supportingFiles: some View {
+    if let files = input.attachments, !files.isEmpty {
+      MargaretSection(title: "Supporting files") {
+        ForEach(files, id: \.fileId) { file in
+          Text(input.attachmentNames[file.fileId] ?? "Attached file")
+          Button("Remove from this document") { input.attachments?.removeAll { $0.fileId == file.fileId } }
+            .buttonStyle(MargaretButtonStyle(primary: false, compact: true))
+        }
+        Text("The originals stay in the job note.").font(.callout).foregroundStyle(MargaretTheme.muted)
+      }
+    }
   }
   private var fields: some View {
     VStack(spacing: MargaretTheme.gap) {

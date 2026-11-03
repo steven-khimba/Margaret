@@ -3,6 +3,7 @@ import SwiftUI
 struct VoiceCommercialView: View {
   let coordinator: VoiceCommercialCoordinator
   let call: VoiceCommercialCall
+  var attachments: CallAttachmentCoordinator?
   @State private var workspace: DocumentWorkspace?
   @State private var error: String?
   var body: some View {
@@ -16,7 +17,10 @@ struct VoiceCommercialView: View {
             }, cancelled: { coordinator.finish(status: "cancelled") })
         }
       } else if let draft = coordinator.draft {
-        VoiceDocumentView(draft: draft) {
+        VoiceDocumentView(draft: draft, attach: attachments.flatMap { coordinator -> (() -> Void)? in
+          guard coordinator.canOpen else { return nil }
+          return { coordinator.open(estimate: draft.document) }
+        }) {
           coordinator.finish(status: "closed_check_documents_for_saved_drafts")
         }
       } else {
@@ -31,6 +35,9 @@ struct VoiceCommercialView: View {
           }
         }.background(MargaretTheme.ground)
       }
+    }
+    .margaretSheet(isPresented: Binding(get: { attachments?.presented == true }, set: { _ in })) {
+      if let attachments { CallAttachmentPicker(coordinator: attachments) }
     }
     .interactiveDismissDisabled()
     .task { await load() }

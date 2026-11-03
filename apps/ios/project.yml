@@ -43,6 +43,8 @@ targets:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         ITSAppUsesNonExemptEncryption: false
+        NSPhotoLibraryUsageDescription: Margaret shows your five most recent accessible photos so you can choose which to attach during a call. Only selected photos are uploaded.
+        PHPhotoLibraryPreventAutomaticLimitedAccessAlert: true
         NSCameraUsageDescription: Margaret uses your camera when you choose to take photos for jobs and quotes.
         NSMicrophoneUsageDescription: Margaret uses your microphone only during calls you start.
         UISupportedInterfaceOrientations:

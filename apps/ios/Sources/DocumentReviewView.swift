@@ -21,6 +21,7 @@ struct DocumentReviewView: View {
         if let document {
           DocumentReviewContents(document: document, api: workspace.api)
           if document.status == "draft" { draftActions(document) }
+          DocumentSupportingFiles(api: workspace.api, document: document)
           if document.status == "approved" { approvedActions(document) }
           if document.status == "approved" {
             MargaretSection(title: "Approval record") {

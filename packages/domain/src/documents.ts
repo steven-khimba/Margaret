@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { noteFile } from "./note-attachments";
 import { templateSnapshot } from "./document-templates";
 
 const text = (max: number) =>
@@ -73,6 +74,13 @@ export const documentLineInput = z
     taxBps: z.number().int().min(0).max(10000).nullable(),
   })
   .strict();
+export const documentAttachmentInput = z
+  .object({ noteId: z.string().min(1).max(200), fileId: z.uuid() })
+  .strict();
+export const documentAttachment = noteFile
+  .omit({ id: true })
+  .extend({ noteId: z.string().min(1), fileId: z.uuid() })
+  .strict();
 export const documentWrite = z
   .object({
     operation: z.uuid(),
@@ -95,6 +103,7 @@ export const documentWrite = z
           .strict(),
       )
       .max(6),
+    attachments: z.array(documentAttachmentInput).max(5).optional(),
     templateId: z.string().min(1).max(200).nullable(),
   })
   .strict()
@@ -154,6 +163,7 @@ export const documentSnapshot = z
     notes: text(5000),
     lines: z.array(documentLine).min(1).max(50),
     photos: z.array(documentPhoto).max(6),
+    attachments: z.array(documentAttachment).max(5).optional(),
     template: templateSnapshot,
     net: z.number().int().nonnegative().safe(),
     tax: z.number().int().nonnegative().safe(),

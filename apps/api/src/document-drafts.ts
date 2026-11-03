@@ -1,3 +1,4 @@
+import { resolveDocumentAttachments } from "./document-attachments";
 import { z } from "zod";
 import type { Database } from "../../../packages/db/src/index";
 import type { Principal } from "../../../packages/domain/src/index";
@@ -149,6 +150,16 @@ export async function snapshotDocument(
     workDescription: input.workDescription,
     notes: input.notes,
     photos,
+    ...(input.attachments?.length
+      ? {
+          attachments: await resolveDocumentAttachments(
+            tx,
+            p,
+            input.context,
+            input.attachments,
+          ),
+        }
+      : {}),
     template: await documentTemplate(tx, p, input.templateId),
     ...calculateDocumentLines(input.lines, profile.defaultTaxBps),
     sourceDocumentId: input.sourceDocumentId,

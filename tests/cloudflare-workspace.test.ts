@@ -73,6 +73,56 @@ describe("Cloudflare business storage", () => {
       ).status,
     ).toBe(409);
   });
+  it("saves call attachments inside the private business and retains the read boundary", async () => {
+    const a = await owner(),
+      b = await owner();
+    const job = jobRecord.parse(
+      await (
+        await a.scoped("/api/jobs", "POST", {
+          customer: "Sample venue",
+          title: "Site survey",
+        })
+      ).json(),
+    );
+    const input = {
+      operation: crypto.randomUUID(),
+      confirmed: true,
+      context: {
+        jobId: job.id,
+        customerId: job.customer_id,
+        contextVersion: job.context_version,
+      },
+      text: "",
+      excludeLearning: true,
+      files: [
+        {
+          id: crypto.randomUUID(),
+          name: "Measurements.txt",
+          contentType: "text/plain",
+          byteCount: 4,
+          dataBase64: "dGVzdA==",
+        },
+      ],
+    };
+    expect(
+      (await b.scoped("/api/voice/attachments", "POST", input)).status,
+    ).toBe(404);
+    const saved = await a.scoped("/api/voice/attachments", "POST", input);
+    expect(saved.status).toBe(201);
+    const note = z
+      .object({
+        id: z.string(),
+        attachments: z.array(z.object({ id: z.string(), hash: z.string() })),
+      })
+      .parse(await saved.json());
+    const replay = await a.scoped("/api/voice/attachments", "POST", input);
+    expect(z.object({ id: z.string() }).parse(await replay.json()).id).toBe(
+      note.id,
+    );
+    const path = `/api/jobs/${job.id}/notes/${note.id}/files/${note.attachments[0]?.id ?? "missing"}`;
+    expect(await (await a.scoped(path)).text()).toBe("test");
+    expect((await b.scoped(path)).status).toBe(404);
+  });
   it("saves and clears planned times in isolated SQLite with customer and version checks", async () => {
     const a = await owner(),
       b = await owner();

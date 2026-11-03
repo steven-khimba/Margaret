@@ -1,0 +1,36 @@
+{
+  "baseCommit": "da04bd3f3e07f99bb8a068b58f5b051f887e8a8c",
+  "verification": "local only",
+  "repository": {
+    "command": "npm run verify",
+    "result": "passed",
+    "testFiles": 63,
+    "tests": 258,
+    "guardAssertions": 71,
+    "browserJourneys": 17,
+    "auditVulnerabilities": 0,
+    "workerDryRun": "passed",
+    "node": "24.16.0"
+  },
+  "native": {
+    "sourceLint": "passed",
+    "attachmentTests": 8,
+    "existingVoiceDocumentTransportTests": 46,
+    "visualAndPhotoKitTestMethods": 11,
+    "device": "iPhone 18 Pro",
+    "simulator": "9CB8E5FC-0D18-4C4D-A138-73FB3F51347A",
+    "themes": ["light", "dark"],
+    "dynamicType": ["large", "accessibility5"],
+    "provider": "mocked fixtures",
+    "photoLibrary": "real PhotoKit, seven synthetic assets, five newest fetched",
+    "build": "locally signed Debug simulator"
+  },
+  "pdf": {
+    "pagesRenderedAndReviewed": 2,
+    "source": "synthetic local API estimate"
+  },
+  "deployed": false,
+  "testflightUploaded": false,
+  "physicalDeviceVerified": false,
+  "liveProviderHandoffVerified": false
+}

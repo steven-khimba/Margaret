@@ -1,3 +1,4 @@
+import { registerCallAttachments } from "./routes-call-attachments";
 import { registerNotes } from "./routes-notes";
 import { registerDocuments } from "./routes-documents";
 import { registerDocumentSettings } from "./routes-document-settings";
@@ -174,6 +175,7 @@ export function createApp(config: Config) {
   const services = createServices(app, config);
   registerJobs(services);
   registerNotes(services);
+  registerCallAttachments(services);
   registerQuotes(services);
   registerRecords(services);
   registerLearning(services);

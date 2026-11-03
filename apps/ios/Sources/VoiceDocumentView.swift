@@ -2,6 +2,7 @@ import SwiftUI
 
 struct VoiceDocumentView: View {
   let draft: VoiceDocumentDraft
+  var attach: (() -> Void)?
   let close: () -> Void
   private var title: String {
     if draft.busy || draft.needsSaveRetry { return "Your draft" }
@@ -11,7 +12,10 @@ struct VoiceDocumentView: View {
     Group {
       if let pdf = draft.pdf {
         DocumentPDFView(
-          data: pdf, filename: draft.document?.number ?? "Margaret-draft", closed: close)
+          data: pdf, filename: draft.document?.number ?? "Margaret-draft", closed: close,
+          actions: attach.map { action in [.init(title: "Add photos or files", systemImage: "paperclip",
+            disabled: draft.document?.status != "draft" || draft.document?.snapshot.kind != "estimate",
+            perform: action)] } ?? [])
       } else if let editor = draft.editor {
         DocumentEditorView(
           workspace: draft.workspace, job: editor.job, editing: nil,

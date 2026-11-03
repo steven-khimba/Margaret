@@ -92,19 +92,38 @@ extension VoiceWireEvent {
   private var seen: Set<String> = []
   private var closed = false
   private var reported = false
+  private var attachmentBundles: [String: VoiceDocumentAttachmentBundle] = [:]
   init(api: VoiceAPI, transport: any VoiceTransport) {
     self.api = api.documents
     owner = api.documentOwner
     context = api.context
     self.transport = transport
   }
+  func queueAttachments(_ bundle: VoiceDocumentAttachmentBundle) throws {
+    let old = attachmentBundles[bundle.job.id]
+    let files = (old?.files ?? []) + bundle.files
+    let photos = (old?.photos ?? []) + bundle.photos
+    guard files.count <= 5, photos.count <= 6 else { throw NoteFileFailure.limit }
+    attachmentBundles[bundle.job.id] = VoiceDocumentAttachmentBundle(job: bundle.job, files: files, photos: photos,
+      filenames: (old?.filenames ?? [:]).merging(bundle.filenames) { _, latest in latest })
+  }
+  func attachmentsForActiveJob() -> VoiceDocumentAttachmentBundle? {
+    guard let id = context.jobId, let bundle = attachmentBundles[id], bundle.context == context else { return nil }
+    return bundle
+  }
   func dismissCompletedDraft() {
     guard reported, draft?.document != nil, draft?.saving != true, draft?.busy != true else { return }
     pending = nil
     draft = nil
   }
+  private var draftIsBusy: Bool { draft?.busy == true || draft?.saving == true }
   func bindSavedJob(_ job: Job) {
-    guard !closed, pending == nil, job.customerID != nil, job.contextVersion != nil else { return }
+    guard !closed, job.customerID != nil, job.contextVersion != nil else { return }
+    if pending != nil {
+      guard let saved = draft?.document, !draftIsBusy,
+        saved.snapshot.context.jobId == job.id, saved.snapshot.context.customerId == job.customerID,
+        saved.snapshot.context.contextVersion == job.contextVersion else { return }
+    }
     context = .job(job)
   }
   func receive(_ call: VoiceCommercialCall, busy: Bool) {
@@ -129,9 +148,17 @@ extension VoiceWireEvent {
     }
     reported = false
     if let details = call.document, let api {
+      let bundle = details.kind == "estimate" ? attachmentsForActiveJob() : nil
       let draft = VoiceDocumentDraft(
-        workspace: DocumentWorkspace(api: api, owner: owner), context: context, details: details)
-      draft.reported = { [weak self] status in self?.report(status: status) }
+        workspace: DocumentWorkspace(api: api, owner: owner), context: context, details: details,
+        attachments: bundle)
+      draft.reported = { [weak self] status in
+        if status.hasPrefix("draft_saved"), let bundle,
+          self?.attachmentBundles[bundle.job.id]?.files == bundle.files {
+          self?.attachmentBundles[bundle.job.id] = nil
+        }
+        self?.report(status: status)
+      }
       self.draft = draft
     }
     pending = call

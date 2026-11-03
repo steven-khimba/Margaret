@@ -30,10 +30,12 @@ enum VoiceEvent: Sendable {
   func finishClosing() async
   func toolResult(callID: String, output: VoiceToolOutput) throws
   func captureMode(_ kind: CodeKind?, captureID: String) throws -> String
+  func attachmentContext(_ context: CallAttachmentDiscussion) throws
   func confirmedReadback(kind: CodeKind, value: String) throws
 }
 
 extension VoiceTransport {
+  func attachmentContext(_ context: CallAttachmentDiscussion) throws { throw VoiceError.unavailable }
   func finishClosing() async {}
 }
 

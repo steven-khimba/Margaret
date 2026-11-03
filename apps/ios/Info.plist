@@ -37,6 +37,10 @@
 	<string>Margaret uses your camera when you choose to take photos for jobs and quotes.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Margaret uses your microphone only during calls you start.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Margaret shows your five most recent accessible photos so you can choose which to attach during a call. Only selected photos are uploaded.</string>
+	<key>PHPhotoLibraryPreventAutomaticLimitedAccessAlert</key>
+	<true/>
 	<key>UILaunchScreen</key>
 	<dict/>
 	<key>UISupportedInterfaceOrientations</key>

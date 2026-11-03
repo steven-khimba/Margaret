@@ -87,10 +87,12 @@ struct DocumentWrite: Encodable {
   var notes = ""
   var lines = [DocumentLineInput()]
   var photos: [DocumentPhotoInput] = []
+  var attachments: [DocumentAttachmentInput]?
+  var attachmentNames: [String: String] = [:]
   var templateId: String?
   enum CodingKeys: String, CodingKey {
     case operation, sourceDocumentId, kind, context, profileVersion, issueDate, supplyDate, dueDate
-    case billToAddress, customerVatNumber, workDescription, notes, lines, photos, templateId
+    case billToAddress, customerVatNumber, workDescription, notes, lines, photos, templateId, attachments
   }
   func encode(to encoder: any Encoder) throws {
     var box = encoder.container(keyedBy: CodingKeys.self)
@@ -99,6 +101,7 @@ struct DocumentWrite: Encodable {
     try box.encode(supplyDate, forKey: .supplyDate)
     try box.encode(dueDate, forKey: .dueDate)
     try box.encode(templateId, forKey: .templateId)
+    try box.encodeIfPresent(attachments, forKey: .attachments)
   }
   private func encodeRequired(to box: inout KeyedEncodingContainer<CodingKeys>) throws {
     try box.encode(operation, forKey: .operation)
@@ -152,6 +155,7 @@ struct CommercialSnapshot: Decodable {
   let notes: String
   let lines: [CommercialLine]
   let photos: [CommercialPhoto]
+  var attachments: [CommercialAttachment]?
   let template: DocumentTemplate
   let net: Int
   let tax: Int
@@ -178,6 +182,7 @@ struct DocumentSummary: Decodable, Identifiable {
     case id, kind, status, version, number, total, currency
     case customerName = "customer_name"
     case jobTitle = "job_title"
+    case createdAt = "created_at"
   }
   let id: String
   let kind: String
@@ -188,6 +193,7 @@ struct DocumentSummary: Decodable, Identifiable {
   let jobTitle: String
   let total: Int
   let currency: String
+  var createdAt: String?
 }
 struct DocumentHistory: Decodable {
   enum CodingKeys: String, CodingKey {

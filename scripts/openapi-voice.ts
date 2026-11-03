@@ -1,3 +1,7 @@
+import {
+  callAttachmentSave,
+  callAttachmentAnalysisInput,
+} from "../packages/domain/src/call-attachments";
 import { voiceScheduleSubmission } from "../packages/domain/src/schedule";
 import { z } from "zod";
 import type { createOpenAPIPaths } from "./openapi-builder";
@@ -14,6 +18,23 @@ export function addVoicePaths({
     "post",
     "Save an explicitly reviewed planned time with exact job context and idempotent retry",
     z.toJSONSchema(voiceScheduleSubmission),
+  );
+  route(
+    "/api/voice/attachments",
+    "post",
+    "Save explicitly reviewed call attachments as an idempotent job note",
+    z.toJSONSchema(callAttachmentSave),
+  );
+  route(
+    "/api/voice/attachments/analyze",
+    "post",
+    "Read saved attachments for the current call using a bounded, deduplicated provider request",
+    z.toJSONSchema(callAttachmentAnalysisInput),
+  );
+  route(
+    "/api/documents/{id}/attachments/{fileId}",
+    "get",
+    "Download an immutable supporting file bound to this document snapshot",
   );
   route(
     "/api/voice/jobs",

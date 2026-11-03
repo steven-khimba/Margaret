@@ -13,7 +13,7 @@ import XCTest
   private func screens(dark: Bool, large: Bool) async throws {
     let fixtures = CommercialDocumentTests()
     let record = try JSONDecoder().decode(
-      CommercialDocument.self, from: fixtures.fixture("commercial-document"))
+      CommercialDocument.self, from: supportingFixture(fixtures))
     let api = fixtureAPI(fixtures)
     let workspace = DocumentWorkspace(api: api, owner: true)
     try await workspace.settings()
@@ -125,8 +125,19 @@ import XCTest
       if path == "api/document-profile" { return try fixtures.fixture("document-profile") }
       if path == "api/document-templates" { return try fixtures.fixture("document-templates") }
       if path.hasSuffix("/history") { return Data("[]".utf8) }
-      return try fixtures.fixture("commercial-document")
+      return try self.supportingFixture(fixtures)
     }
+  }
+  private func supportingFixture(_ fixtures: CommercialDocumentTests) throws -> Data {
+    var document = try XCTUnwrap(JSONSerialization.jsonObject(with: fixtures.fixture("commercial-document"))
+      as? [String: Any])
+    var snapshot = try XCTUnwrap(document["snapshot"] as? [String: Any])
+    let bytes = Data("Gate width: 900 mm".utf8)
+    snapshot["attachments"] = [["noteId": "fixture-note", "fileId": "fixture-file",
+      "name": "Gate measurements.txt", "contentType": "text/plain", "byteCount": bytes.count,
+      "hash": NoteFile.fingerprint(bytes)]]
+    document["snapshot"] = snapshot
+    return try JSONSerialization.data(withJSONObject: document)
   }
   private func capture<V: View>(
     _ view: V, name: String, dark: Bool, large: Bool, keyboard: Bool = false

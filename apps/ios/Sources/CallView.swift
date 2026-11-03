@@ -44,7 +44,8 @@ struct CallView: View {
             VoiceOrb(
               phase: call.phase, muted: call.muted,
               visible: call.pendingJob == nil && call.commercial.pending == nil
-                && call.notes.pending == nil && call.schedule.pending == nil && !showPermissions,
+                && call.notes.pending == nil && call.schedule.pending == nil
+                && !call.attachments.presented && !showPermissions,
               reduceMotion: reduceMotion
             )
             .frame(width: orbSize(in: space.size), height: orbSize(in: space.size))
@@ -62,7 +63,15 @@ struct CallView: View {
               Button("Set up microphone") { showPermissions = true }
                 .buttonStyle(MargaretButtonStyle(primary: false, outlined: true))
             }
+            if call.attachments.saving {
+              Text("Saving attachments…").font(.callout).foregroundStyle(MargaretTheme.muted)
+            }
             if !finished { audioControls }
+            if !finished {
+              Button("Photos and files", systemImage: "paperclip") { call.attachments.open() }
+                .buttonStyle(MargaretButtonStyle(primary: false, outlined: true))
+                .disabled(!active).accessibilityIdentifier("call-attachments")
+            }
             if !finished { CodeCaptureMenu(codes: call.codes).disabled(!active) }
             Spacer(minLength: 0)
           }
@@ -95,7 +104,7 @@ struct CallView: View {
     }
     .margaretSheet(isPresented: Binding(get: { call.commercial.pending != nil }, set: { _ in })) {
       if let proposal = call.commercial.pending {
-        VoiceCommercialView(coordinator: call.commercial, call: proposal)
+        VoiceCommercialView(coordinator: call.commercial, call: proposal, attachments: call.attachments)
       }
     }
     .margaretSheet(isPresented: Binding(get: { call.notes.pending != nil }, set: { _ in })) {
@@ -103,6 +112,10 @@ struct CallView: View {
     }
     .margaretSheet(isPresented: Binding(get: { call.schedule.pending != nil }, set: { _ in })) {
       VoiceScheduleReview(coordinator: call.schedule)
+    }
+    .margaretSheet(isPresented: Binding(
+      get: { call.attachments.presented && call.commercial.pending == nil }, set: { _ in })) {
+      CallAttachmentPicker(coordinator: call.attachments)
     }
     .margaretSheet(isPresented: $showPermissions) { CallingPermissionSheet() }
     .task { await call.start() }

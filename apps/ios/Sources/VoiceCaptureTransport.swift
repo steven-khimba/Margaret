@@ -65,3 +65,14 @@ extension NativeVoiceTransport {
     try sendCaptureEvent(encoder.encode(message), resume: true)
   }
 }
+
+extension NativeVoiceTransport {
+  func attachmentContext(_ context: CallAttachmentDiscussion) throws {
+    let encoded = try JSONEncoder().encode(context)
+    guard let text = String(data: encoded, encoding: .utf8), encoded.count <= 24_000 else {
+      throw VoiceError.connection
+    }
+    let message = VoiceReadbackMessage(item: .init(content: [.init(text: text)]))
+    try sendCaptureEvent(JSONEncoder().encode(message), resume: true)
+  }
+}

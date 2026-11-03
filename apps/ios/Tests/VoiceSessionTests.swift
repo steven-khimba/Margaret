@@ -28,6 +28,11 @@ import XCTest
     if failCapture { throw VoiceError.connection }
     confirmations.append((kind, value))
   }
+  var attachmentContexts: [CallAttachmentDiscussion] = []
+  func attachmentContext(_ context: CallAttachmentDiscussion) throws {
+    if failCapture || closed { throw VoiceError.connection }
+    attachmentContexts.append(context)
+  }
   var welcomes: [String] = []
   func welcome(_ instruction: String) throws { welcomes.append(instruction) }
   var offers = 0

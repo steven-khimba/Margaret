@@ -2,7 +2,9 @@ import { bodyLimit } from "hono/body-limit";
 import { every, except } from "hono/combine";
 
 const noteUpload = (path: string, method: string) =>
-  method === "POST" && /^\/api\/jobs\/[^/]+\/notes$/.test(path);
+  method === "POST" &&
+  (path === "/api/voice/attachments" ||
+    /^\/api\/jobs\/[^/]+\/notes$/.test(path));
 // Notes can atomically save bounded files; other JSON requests keep their original limit.
 export const applicationBodyLimit = every(
   bodyLimit({ maxSize: 8 * 1024 * 1024 }),

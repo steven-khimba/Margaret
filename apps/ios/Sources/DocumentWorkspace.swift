@@ -99,6 +99,9 @@ extension DocumentWrite {
         description: $0.description, quantity: DocumentDisplay.decimal($0.quantityMilli, places: 3),
         unitPrice: DocumentDisplay.decimal($0.unitMinor, places: 2), taxBps: $0.taxBps)
     }
+    attachments = snapshot.attachments?.map(\.input)
+    attachmentNames = Dictionary((snapshot.attachments ?? []).map { ($0.fileId, $0.name) },
+      uniquingKeysWith: { first, _ in first })
     photos = snapshot.photos.map { DocumentPhotoInput(id: $0.id, caption: $0.caption) }
     templateId = snapshot.template.id
   }

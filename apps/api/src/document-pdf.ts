@@ -101,6 +101,12 @@ export async function renderDocumentPdf(
   if (snapshot.photos.length) {
     await photos(layout, snapshot, images);
   }
+  if (snapshot.attachments?.length) {
+    layout.heading("Supporting files");
+    for (const file of snapshot.attachments) {
+      layout.paragraph(file.name);
+    }
+  }
   if (snapshot.notes) {
     layout.heading("Notes and terms");
     layout.paragraph(snapshot.notes);
