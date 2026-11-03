@@ -31,6 +31,7 @@ import XCTest
     XCTAssertTrue(note.waitForExistence(timeout: 5))
     note.tap()
     note.typeText("Keep the narrow gate clear.")
+    capture(app, name: "Job note keyboard \(large)")
     if app.buttons["keyboard-dismiss"].exists { app.buttons["keyboard-dismiss"].tap() }
     reveal(app.buttons["Save note"], in: app)
     app.buttons["Save note"].tap()
@@ -39,36 +40,33 @@ import XCTest
     try await restoreArchivedJob(app, large: large)
   }
   private func archiveCurrentJob(_ app: XCUIApplication, large: Bool) async throws {
-    let archive = app.buttons["archive-job"]
-    revealArchiveAction(archive, in: app)
-    capture(app, name: "Archive job action \(large)")
+    let options = app.buttons["header-options"]
+    XCTAssertTrue(options.waitForExistence(timeout: 5))
+    XCTAssertTrue(options.isHittable)
+    XCTAssertGreaterThanOrEqual(options.frame.width, 44)
+    XCTAssertGreaterThanOrEqual(options.frame.height, 44)
+    XCTAssertFalse(app.buttons["Archive job"].exists)
+    XCTAssertFalse(app.buttons["archive-job"].exists)
+    capture(app, name: "Notebook with hidden archive \(large)")
+    options.tap()
+    let archive = app.buttons["Archive job"]
+    XCTAssertTrue(archive.waitForExistence(timeout: 5))
+    capture(app, name: "Job options menu \(large)")
     archive.tap()
     let confirm = app.alerts.buttons.matching(identifier: "confirm-job-archive").firstMatch
     XCTAssertTrue(confirm.waitForExistence(timeout: 5))
     capture(app, name: "Archive job confirmation \(large)")
     app.buttons["Cancel"].tap()
+    XCTAssertTrue(options.waitForExistence(timeout: 5))
+    XCTAssertFalse(archive.exists)
+    options.tap()
     XCTAssertTrue(archive.waitForExistence(timeout: 5))
-    revealArchiveAction(archive, in: app)
     archive.tap()
     XCTAssertTrue(confirm.waitForExistence(timeout: 5))
     confirm.tap()
     XCTAssertTrue(app.buttons["Settings"].waitForExistence(timeout: 10))
     XCTAssertFalse(app.staticTexts["Hall and stairs"].exists)
     capture(app, name: "Active jobs after archive \(large)")
-  }
-  private func revealArchiveAction(_ action: XCUIElement, in app: XCUIApplication) {
-    reveal(action, in: app)
-    let scroll = app.scrollViews.firstMatch
-    let footer = app.buttons["open-note-editor"]
-    for _ in 0..<8 {
-      let bottom = min(scroll.frame.maxY, footer.frame.minY) - 16
-      if action.frame.maxY <= bottom { return }
-      let origin = app.coordinate(withNormalizedOffset: .zero)
-      let start = origin.withOffset(CGVector(dx: 12, dy: bottom - 20))
-      let end = origin.withOffset(CGVector(dx: 12, dy: max(scroll.frame.minY + 20, bottom - 180)))
-      start.press(forDuration: 0.1, thenDragTo: end)
-    }
-    XCTFail("Archive job must be fully visible above Add note")
   }
   private func restoreArchivedJob(_ app: XCUIApplication, large: Bool) async throws {
     let confirm = app.alerts.buttons.matching(identifier: "confirm-job-archive").firstMatch

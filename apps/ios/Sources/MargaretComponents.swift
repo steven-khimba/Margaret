@@ -32,6 +32,14 @@ struct MargaretPage<Content: View>: View {
   }
 }
 
+struct MargaretHeaderAction: Identifiable {
+  let title: String
+  let systemImage: String
+  var disabled = false
+  let perform: () -> Void
+  var id: String { title }
+}
+
 struct MargaretHeader: View {
   let title: String
   var wordmark = false
@@ -39,6 +47,8 @@ struct MargaretHeader: View {
   var close: (() -> Void)?
   var closeLabel = "Close"
   var account: (() -> Void)?
+  var actions: [MargaretHeaderAction] = []
+  var actionsLabel = "More options"
   var disabled = false
   var busy: Bool?
   var activityLabel = "Loading"
@@ -76,6 +86,18 @@ struct MargaretHeader: View {
           Image(systemName: "gearshape").frame(width: 44, height: 44)
         }
         .accessibilityLabel("Settings")
+      }
+      if !actions.isEmpty {
+        Menu {
+          ForEach(actions) { action in
+            Button(action.title, systemImage: action.systemImage, action: action.perform)
+              .disabled(action.disabled)
+          }
+        } label: {
+          Image(systemName: "ellipsis").frame(width: 44, height: 44)
+        }
+        .accessibilityLabel(actionsLabel)
+        .accessibilityIdentifier("header-options")
       }
     }
     .buttonStyle(.plain)

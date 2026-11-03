@@ -45,13 +45,21 @@ import XCTest
           model.error =
             "This job changed or is unavailable. Go back and refresh your jobs before trying again."
         }
+        let selected = job(archived: archived)
+        let session = AuthSession(
+          serviceURL: URL(string: "https://fixture.example.test"),
+          transport: { request in
+            let response = try XCTUnwrap(HTTPURLResponse(
+              url: try XCTUnwrap(request.url), statusCode: 200, httpVersion: nil, headerFields: nil))
+            return (Data(#"{"customer_id":"customer-a","context_version":1,"notes":[]}"#.utf8), response)
+          })
+        session.businessID = "business"
+        session.businesses = [Business(id: "business", name: "Garden care", role: "owner")]
+        let store = MargaretStore(session: session)
+        if archived { store.archivedJobs = [selected] } else { store.jobs = [selected] }
         window.rootViewController = UIHostingController(
-          rootView: VStack(spacing: 0) {
-            MargaretHeader(title: archived ? "Archived job" : "Job")
-            MargaretPage {
-              MargaretSection(title: "Patio repair") { Text("Niamh Byrne · Dublin") }
-              JobArchiveControl(model: model, job: job(archived: archived), changed: { _ in })
-            }
+          rootView: NavigationStack {
+            JobView(store: store, job: selected, archiveModel: model)
           }.environment(\.dynamicTypeSize, large ? .accessibility5 : .large))
         try await capture(window, name: "Archive \(archived) \(state) \(dark) \(large)", large: large)
       }

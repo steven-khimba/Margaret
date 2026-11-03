@@ -66,8 +66,23 @@ struct JobArchiveControl: View {
       .buttonStyle(MargaretButtonStyle(primary: !archiving, outlined: archiving))
       .disabled(model.busy || model.blocked)
     }
-    .alert(archiving ? "Archive this job?" : "Restore this job?", isPresented: $confirming) {
-      Button(archiving ? "Archive job" : "Restore job") { save() }
+    .modifier(JobArchiveConfirmation(
+      job: job, archiving: archiving, confirming: $confirming, save: save))
+  }
+  private func save() {
+    Task { if let saved = await model.save(job: job) { changed(saved) } }
+  }
+}
+
+struct JobArchiveConfirmation: ViewModifier {
+  let job: Job
+  let archiving: Bool
+  @Binding var confirming: Bool
+  let save: () -> Void
+
+  func body(content: Content) -> some View {
+    content.alert(archiving ? "Archive this job?" : "Restore this job?", isPresented: $confirming) {
+      Button(archiving ? "Archive job" : "Restore job", action: save)
         .accessibilityIdentifier("confirm-job-archive")
       Button("Cancel", role: .cancel) {}
     } message: {
@@ -76,8 +91,5 @@ struct JobArchiveControl: View {
           ? "\(job.title) will move to Archived jobs. Notes and documents are kept. You can restore it later."
           : "\(job.title) will return to your active jobs with its notes and documents.")
     }
-  }
-  private func save() {
-    Task { if let saved = await model.save(job: job) { changed(saved) } }
   }
 }

@@ -1,0 +1,11 @@
+# Job archive menu
+
+Archive job is now a secondary item in the job header's three-dot menu. The large inline notebook action is removed. The menu has a neutral 44-point target labelled Job options for accessibility. It appears for owners and admins on active jobs; crew and archived notebooks do not show the archive menu. Add note remains the active notebook's primary bottom action and Restore job remains the archived notebook's primary action.
+
+The current archive confirmation, cancel, exact pending-operation retry, conflict blocking, version/customer checks and note/document preservation are retained. Busy archiving disables the header and content and shows the shared progress role. Failure feedback remains in the notebook; the menu provides the retry action. A shared confirmation modifier keeps archive and restore wording consistent. No API, database or browser application changes are required.
+
+This is a component update using the existing Margaret theme and components, following the design skill's component exception. No new palette or art direction was introduced. Browser DOM inspection does not inspect SwiftUI; actual simulator screenshots, native lint and native source guards provide the relevant evidence. The screen's main question is the current job and its notes; the occasional archive action belongs in the header menu.
+
+Local verification passed **241 tests in 58 files and 65 guard assertions**, all **17 browser journeys**, strict native lint, zero audit vulnerabilities and Worker dry run. Local native verification passed six archive/store regression tests, one visual matrix and two complete menu/cancel/archive/restore journeys. The regular light journey passed in 81.279 seconds and the dark maximum-text journey in 93.600 seconds. The latter also records the note keyboard. All **72 rendered-state captures and 39 interaction captures** were reviewed, including native menu/confirmation presentation, empty/populated lists, lower scroll positions, busy/disabled controls, uncertain saves and conflicts. Add note is disabled while an archive request is pending. No test or native build runs in GitHub Actions.
+
+Release distribution evidence will be recorded after source merge and the local signed upload. All fixtures are synthetic. A simulator journey does not establish physical-device acceptance.

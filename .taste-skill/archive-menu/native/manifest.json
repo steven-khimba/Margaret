@@ -1,0 +1,842 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "05FFA2A0-5BC0-4992-A4DB-791AA391C74C.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Archived list error true true lower_0_87108114-939D-4943-B244-210EED5D24D9.png",
+        "timestamp" : 1793706809.511
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "5073B733-40B8-47C4-8169-CC3CFB061C86.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Archived list error true true_0_310E379C-4AD5-4660-B88C-36735D771401.png",
+        "timestamp" : 1793706809.249
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "71127716-87E2-4B1D-A5CD-A4EA0EDE0943.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Archived list loading true true lower_0_81299F74-2BDC-4CC1-8594-B6F4A6957E3C.png",
+        "timestamp" : 1793706808.705
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "D5240FE7-8EE0-4B9F-BB0F-6E7940087405.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Archived list loading true true_0_98D0920C-3D68-4BFF-BCF7-F40835DA1D21.png",
+        "timestamp" : 1793706808.433
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "F1AB7FAA-C9B5-4401-86F4-BD65A68C03FE.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Archived list empty true true lower_0_27956F97-E9FD-4F87-8784-682F2882BC4E.png",
+        "timestamp" : 1793706807.882
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "C28417A2-9407-4D7C-AD85-53C128C94B0D.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Archived list empty true true_0_6B199A23-9849-4EFC-B269-75D963DC9050.png",
+        "timestamp" : 1793706807.611
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "B953272A-AFC9-4149-AB6C-1A34FF10361E.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Archived list populated true true lower_0_B917F458-4019-4503-89B6-B04C76FCF602.png",
+        "timestamp" : 1793706807.064
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "5AF78B3F-6940-4D53-85B6-7F8F9CB9B041.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Archived list populated true true_0_3CB4036F-31F5-4FC8-9105-938814F5CF9E.png",
+        "timestamp" : 1793706806.802
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "BD15F4FA-76EF-4354-949A-B23FC37264F9.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Archive true conflict true true lower_0_D4E9870C-807E-4744-AA0E-C09AF9070C26.png",
+        "timestamp" : 1793706806.251
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "2BD76727-29C3-4E84-BAB7-A4A00DEDA70D.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Archive true conflict true true_0_AA5AC5E7-2017-4353-B700-15F90660349C.png",
+        "timestamp" : 1793706805.982
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "1FBA3733-3120-4F3E-A3A9-258C4F936949.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Archive true uncertain true true lower_0_CF6F1B11-F9D7-4ADF-964D-6546E9A77272.png",
+        "timestamp" : 1793706805.449
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "12BACF5D-A4BA-4006-B563-AB5C729820CB.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Archive true uncertain true true_0_E4E24A1F-DEF3-49FD-89B8-01904E9635C4.png",
+        "timestamp" : 1793706805.183
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "DB312EFF-DDA2-408A-A20B-F2A4F6001A85.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Archive true busy true true lower_0_BA515619-84E2-49AA-AC25-B313B2A65E74.png",
+        "timestamp" : 1793706804.637
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "538B0BC7-D0E4-45FF-87D9-5882D6731D4F.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Archive true busy true true_0_860FF127-9606-4828-91E4-6B833A659333.png",
+        "timestamp" : 1793706804.37
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "B4385B7B-37D9-415A-A3B1-BA53CE8D8711.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Archive true ready true true lower_0_3AA287F1-227E-41BE-BC7D-AA3DB1BB7758.png",
+        "timestamp" : 1793706803.83
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "097B2629-8A38-4CF3-B674-46A00CC3B7F5.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Archive true ready true true_0_223DF728-3C04-4C14-87A7-B757464F222D.png",
+        "timestamp" : 1793706803.552
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "92B2012E-3332-4A5C-9A02-F48E5C659AAE.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Archive false conflict true true lower_0_864EBCE6-A8A5-433F-9698-189A6AE17AC0.png",
+        "timestamp" : 1793706802.983
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "E32BC4C4-7FB5-449E-8565-2C752852B86A.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Archive false conflict true true_0_5F2D045F-89EA-42B7-AFB9-D525FAE17BE2.png",
+        "timestamp" : 1793706802.712
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "31AA3259-6710-4AD1-B644-39DBBE71158C.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Archive false uncertain true true lower_0_B25AA597-9126-43B3-A110-A58B455C0F1E.png",
+        "timestamp" : 1793706802.194
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "858D850F-132F-4943-954B-4CC81FE52F39.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Archive false uncertain true true_0_2BDF3D2D-8C09-4611-AED4-33DD1F6DA48A.png",
+        "timestamp" : 1793706801.926
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "FEBD164A-9258-43EB-9692-26804A8C7B25.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Archive false busy true true lower_0_9FB86F5A-D9B0-4201-8926-9334114E23CB.png",
+        "timestamp" : 1793706801.372
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "5D20ED58-2CC4-4181-B8E4-9E34534664E5.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Archive false busy true true_0_6D5374F3-F1C7-4D4E-8FFF-CDA906A65CD6.png",
+        "timestamp" : 1793706801.1
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "58E26585-CE57-4DA0-80B3-EDC33785F091.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Archive false ready true true lower_0_5142A774-E943-417B-9797-16BCEC0B0C11.png",
+        "timestamp" : 1793706800.538
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "33C4CA72-DBB3-41DF-8A4C-3E20B0A2215D.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Archive false ready true true_0_464ED18B-C16B-4ED6-9C43-9EA55C2E7E90.png",
+        "timestamp" : 1793706800.268
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "691733D5-BEF7-4BC5-86CE-D01F808FF682.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Archived list error true false_0_856C4F7E-CA35-476E-9B6E-B7DFF6037DC2.png",
+        "timestamp" : 1793706799.718
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "369BC480-11A8-4C0B-844F-8972CDAA5E9D.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Archived list loading true false_0_A686396B-BB97-4CA6-90F7-D3AF65700E9E.png",
+        "timestamp" : 1793706799.169
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "0B94A993-7768-41D1-8019-3BC7801807EE.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Archived list empty true false_0_15B6619B-3444-4AC4-95B0-D65821F9579C.png",
+        "timestamp" : 1793706798.589
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "5CDE7243-7BDF-42F6-B8B0-C30F281E6A47.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Archived list populated true false_0_B4384B57-8433-4214-8E38-AAAB156372F8.png",
+        "timestamp" : 1793706798.039
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "55185440-B75A-46A1-B1FF-177F2AC4A014.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Archive true conflict true false_0_4C09A938-9D31-468C-862E-203A5106A752.png",
+        "timestamp" : 1793706797.482
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "FD8D2BAD-81E8-47B6-A06D-E3E75F84044E.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Archive true uncertain true false_0_EE27C890-3E6F-47EF-A2F4-A85311046DAB.png",
+        "timestamp" : 1793706796.958
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "087416CF-0733-40C0-8D4B-DD727A458949.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Archive true busy true false_0_E7E8BB7B-7343-41C8-9AB7-1D2259A1803A.png",
+        "timestamp" : 1793706796.406
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "E58D6C0C-390C-4A89-A972-00389EF73EB8.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Archive true ready true false_0_0112CFF6-1ED3-4B8B-8527-63E3E2E6911E.png",
+        "timestamp" : 1793706795.838
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "2591CD87-2EE0-485E-8E8B-B53A9A7EFD12.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Archive false conflict true false_0_743B6344-8870-4F95-8BA1-185B7FFEB9BF.png",
+        "timestamp" : 1793706795.308
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "299753F7-6401-4465-9758-B1666FFB7DF8.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Archive false uncertain true false_0_7FBA6191-D1D2-448E-9E1B-14919592F7EE.png",
+        "timestamp" : 1793706794.754
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "DF9CD542-E164-48B0-AA14-CFEB5E08F101.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Archive false busy true false_0_3E9D9AE5-09D2-40D2-92F2-7E9FD4F8BEB5.png",
+        "timestamp" : 1793706794.197
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "6FE156DE-F986-4313-9255-7AF720EFAA50.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Archive false ready true false_0_055C1BEB-03E2-4ACA-AD85-46D63419E009.png",
+        "timestamp" : 1793706793.618
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "2FD7FC7C-2D6F-4B42-9FB5-64886D2BD1D3.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Archived list error false true lower_0_3AADA6DB-5C5A-4C74-B51F-1F94464516BA.png",
+        "timestamp" : 1793706793.057
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "31C02C30-2E31-4496-9388-8A38BB887306.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Archived list error false true_0_B3C7D198-0E91-47AF-AF01-874BB9ED7F00.png",
+        "timestamp" : 1793706792.779
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "539BBC48-D0B7-4048-9096-62AA145DE774.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Archived list loading false true lower_0_A8321011-243D-4AE7-8B5F-E93B83453CC1.png",
+        "timestamp" : 1793706792.216
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "3043677F-CF60-4534-8278-308913590E95.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Archived list loading false true_0_1E418708-B3C6-45E2-B3E3-8E4ACCC387DE.png",
+        "timestamp" : 1793706791.911
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "2E1B7901-1201-48AC-9F94-C10503FFEBE0.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Archived list empty false true lower_0_5477FA01-6447-4E1D-A835-CCFF4D8E86E5.png",
+        "timestamp" : 1793706791.335
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "C8A3F5A3-284D-474E-97C6-50A61B7BC7BF.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Archived list empty false true_0_2287ACD2-2CE5-4ED2-8569-93B45542A79E.png",
+        "timestamp" : 1793706791.046
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "6D3AAD3F-5CA1-4D9D-99EA-A70FF5339319.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Archived list populated false true lower_0_BC5E77C6-410A-4B6A-A187-E94D2B97EB7E.png",
+        "timestamp" : 1793706790.474
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "BF33F3A9-62BA-4464-828B-E1B6A881E8A4.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Archived list populated false true_0_2AA3F773-3906-4AE5-9F86-34378A86839E.png",
+        "timestamp" : 1793706790.187
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "462397E7-4958-47CF-A65B-CB8E7B379AD4.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Archive true conflict false true lower_0_A08E5363-62A6-4139-8870-87EAECF5F3E3.png",
+        "timestamp" : 1793706789.604
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "ADF3EA77-5247-4A8C-A8BB-CA5D9DC15227.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Archive true conflict false true_0_725C2780-9FF7-4C1B-A4D6-4D28AE4FDF01.png",
+        "timestamp" : 1793706789.324
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "E1FBCC85-6229-43B8-9781-A753493A05EA.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Archive true uncertain false true lower_0_4C0955B7-379D-4CA8-AA2A-ED6AA3516659.png",
+        "timestamp" : 1793706788.754
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "92B91478-F544-4D64-BF41-95F7A9BAC1D5.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Archive true uncertain false true_0_52B254DB-43D0-45A2-85AF-72F3E9CDDA57.png",
+        "timestamp" : 1793706788.466
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "058FB963-FA4B-46BE-B4D3-B23590B2196A.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Archive true busy false true lower_0_1274F501-04EC-4CB7-A7D1-B78B4A8AE78E.png",
+        "timestamp" : 1793706787.887
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "9A81577B-A87C-48AD-A671-E403EB6D79A9.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Archive true busy false true_0_FBD23662-AAFE-4F44-B4AB-138DE42C16B5.png",
+        "timestamp" : 1793706787.602
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "A2B789E3-30A6-4FEB-86D8-C170308EC170.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Archive true ready false true lower_0_72DFF892-4C95-416A-866A-FD17F3429189.png",
+        "timestamp" : 1793706787.033
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "6D8F38EF-3D2E-48ED-B007-0FAD31003C7F.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Archive true ready false true_0_A8896C69-61F1-41E3-8600-016F0344243D.png",
+        "timestamp" : 1793706786.744
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "FDBE69A7-6BD1-49F6-98EC-33971C8156A9.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Archive false conflict false true lower_0_04DE7F7E-2A38-4925-A6DC-BA816BCAD9F5.png",
+        "timestamp" : 1793706786.165
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "B0D5DF2A-25F0-4757-BAAA-E677449185DB.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Archive false conflict false true_0_1417382E-012A-4275-BFC2-82469A713273.png",
+        "timestamp" : 1793706785.883
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "8A56E7BB-180E-4ADC-A3CF-FB5204131068.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Archive false uncertain false true lower_0_43513B47-B4A5-4CF1-BF3B-15C964F97D5D.png",
+        "timestamp" : 1793706785.323
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "B36FD7B6-F2C0-487D-843F-53A4A3EE23B1.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Archive false uncertain false true_0_09C8BD91-ECF0-45D3-9F95-26AA9CD872DA.png",
+        "timestamp" : 1793706785.037
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "C265B730-C888-4784-B010-1A6D26E9086D.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Archive false busy false true lower_0_77F11AAE-F149-4F6D-962E-E22745B35E4B.png",
+        "timestamp" : 1793706784.462
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "2FEAC147-F885-4A0C-B8CF-12030B79BAD9.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Archive false busy false true_0_2048CB84-8BAD-4BCE-A5DE-6E0E5D78A6A3.png",
+        "timestamp" : 1793706784.171
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "8DE68111-57B5-4681-885E-D13D21F9A121.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Archive false ready false true lower_0_358FA698-B978-4975-BA09-4FAFDA256388.png",
+        "timestamp" : 1793706783.581
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "41487784-9762-482A-8877-52CDCD8F03C2.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Archive false ready false true_0_6DE0B844-10F9-4944-9B6E-4011486451E8.png",
+        "timestamp" : 1793706783.299
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "D00EC620-6DB4-45E9-91BE-ECB70A9109D0.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Archived list error false false_0_145CD6CA-B975-4078-930F-4B68A70C5819.png",
+        "timestamp" : 1793706782.736
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "E07DF86D-0D7F-40C6-82F4-0395E651CB5C.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Archived list loading false false_0_0681F960-2B72-4DA6-B006-1953A02DA2EC.png",
+        "timestamp" : 1793706782.175
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "68C66352-8683-404D-B1FA-49B55EC2DC1B.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Archived list empty false false_0_78D87AE2-3A6E-4F91-A542-3C807E9C96E3.png",
+        "timestamp" : 1793706781.638
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "CB93E6AB-1340-40CD-B765-80C87E77B3C3.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Archived list populated false false_0_1C4D311E-9DD5-4AE7-B28F-F7E47257B0E9.png",
+        "timestamp" : 1793706781.068
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "D5642EEF-78EB-4D3D-B08A-780917705049.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Archive true conflict false false_0_2F6FB9EF-EFDA-4BA1-9850-8259EFF1B6DA.png",
+        "timestamp" : 1793706780.499
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "ADB21F80-C106-44EC-8FFB-136C22E2C928.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Archive true uncertain false false_0_54E06951-106E-4F33-A862-0A1B8847CF0A.png",
+        "timestamp" : 1793706779.952
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "4D331391-84B1-4D5B-83CE-39188AED60AB.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Archive true busy false false_0_47B3C35B-A488-46B6-985A-41E4DFAE25EF.png",
+        "timestamp" : 1793706779.384
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "D0EE148A-40AC-4153-BEB0-4D694CA87480.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Archive true ready false false_0_EDF297C8-E740-4CF8-B640-59865A83B188.png",
+        "timestamp" : 1793706778.804
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "129CD536-5716-4666-814B-858C0980BDE1.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Archive false conflict false false_0_F1C43BB8-BCEF-4BF5-A23B-A9E147B3BDAB.png",
+        "timestamp" : 1793706778.217
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "49D385C2-AA4A-4773-82D0-862A5B49F6A3.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Archive false uncertain false false_0_FA671F46-F16C-4180-B18E-8D26E1119A36.png",
+        "timestamp" : 1793706777.634
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "868246D4-F01A-484E-BFCD-30C4DDEE8C71.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Archive false busy false false_0_C0445539-3C82-47CB-8A0E-FEE17E2569B2.png",
+        "timestamp" : 1793706777.093
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "3457857B-DBCC-4260-8747-A2D5A3F3985E.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Archive false ready false false_0_ECB37565-8CB6-4B3F-ABED-574A473D8F37.png",
+        "timestamp" : 1793706776.546
+      }
+    ],
+    "testIdentifier" : "JobArchiveVisualTests/testArchiveAndRestoreStatesInBothThemesAndTextSizes()",
+    "testIdentifierURL" : "test://com.apple.xcode/Margaret/MargaretTests/JobArchiveVisualTests/testArchiveAndRestoreStatesInBothThemesAndTextSizes"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "7FB4BC5F-9B38-4CB8-8217-CDF7FF9A2091.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Restored active job true_0_529159AE-D3F8-4B56-81AF-D01E69305A74.png",
+        "timestamp" : 1793706905.477
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "1C67FAC3-D2BE-4C86-A12C-0FFEEA9C7684.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Restore job confirmation true_0_965FDDD5-D24F-4EF3-98A1-89396CFBE1E8.png",
+        "timestamp" : 1793706902.149
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "9FEAA41C-356F-4397-B31E-B7CA2470D28F.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Archived notebook and restore true_0_1D0F9FE0-AAE9-4C99-8690-CE0A15D2D811.png",
+        "timestamp" : 1793706900.408
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "B5CE3655-AC3C-4057-9B64-D582EB6CDD5E.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Archived jobs populated true_0_60939C86-EC26-42F8-9703-319EF508D922.png",
+        "timestamp" : 1793706895.653
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "5D09F402-4545-4558-8AA1-65652EE28927.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Active jobs after archive true_0_CC57CD78-F840-48C7-8884-E165ABC86BDF.png",
+        "timestamp" : 1793706893.871
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "8D75A033-55A1-4A6D-9D20-D811357D655F.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Archive job confirmation true_0_F89D95A5-4505-473C-9661-6393CA004DD5.png",
+        "timestamp" : 1793706885.236
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "A7AF4481-0B6D-4C66-A938-8975CF1509CC.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Job options menu true_0_7C5EF9EE-06DB-47AB-B7E9-1EFE19EDB4DA.png",
+        "timestamp" : 1793706882.317
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "E278B94C-59CD-4442-B569-A89D04C8E576.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Notebook with hidden archive true_0_39BAA10B-96FD-4B3D-A937-22F7BFEAAEE4.png",
+        "timestamp" : 1793706879.737
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "381FB4E0-FBCE-4289-B396-91FB4A1E23EF.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Job note keyboard true_0_81A74942-1270-4C1B-A8AB-EB60EFCEC616.png",
+        "timestamp" : 1793706876.056
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "A16FA944-AD7B-4E82-95AA-51D54D22310B.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Notebook customer link sheet_0_9EB2D5E3-940A-4387-B36E-1965E94AB34D.png",
+        "timestamp" : 1793706871.854
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "95B065D5-E40E-4627-9774-6B9422C5BAAB.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "New notebook without enquiry tag_0_F1A2D755-363F-41BB-A17F-AF8E0A684B21.png",
+        "timestamp" : 1793706868.538
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "045F97AD-4DA3-4A62-9F0C-2328D8531C54.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Add a job_0_5D78AABE-3658-4AF2-AEE4-8B27EAE3B65D.png",
+        "timestamp" : 1793706852.703
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "A5747F3B-4C26-460E-9EFD-70DDDCEA0128.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Empty job form_0_A328FFF0-EFED-47C4-BA79-6B59BB1D0000.png",
+        "timestamp" : 1793706849.519
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "42B137E7-9E3B-4BFA-A0A2-2D17B5ED846D.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Your jobs_0_94814C44-681B-4569-B5BD-041A1E051797.png",
+        "timestamp" : 1793706848.725
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "5535EB80-0B7B-4577-90CF-1F20AFC8E545.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Archived jobs empty true_0_FE49C271-464B-477F-8746-CFD6537D9D98.png",
+        "timestamp" : 1793706848.053
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "85049A4A-A63A-441E-8801-1D946B3A5839.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Business setup keyboard_0_3E59CC53-EA3C-48E9-BAD8-B4E83E60339A.png",
+        "timestamp" : 1793706842.787
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "D3FC7D1D-F8E0-4177-B0F1-225B76BBD34D.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Business setup_0_16E584B2-D213-4FA8-9B48-0193C377DD26.png",
+        "timestamp" : 1793706840.936
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "6BF1A318-4039-402E-9799-4772AC107008.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Email code_0_91D9D1B0-02A4-4BC3-BE90-2AD379D7CF99.png",
+        "timestamp" : 1793706835.59
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "1640148A-5E76-46EF-BBD5-5DE5CB61F3DE.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Email sign-in screen_0_31CD629B-0695-458B-BAFF-85767A42E8DA.png",
+        "timestamp" : 1793706831.175
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "536BAFCB-5646-4CA2-96AE-6AB0129BE33C",
+        "deviceName" : "iPhone 17e",
+        "exportedFileName" : "E3A44EBD-3535-4463-8854-84C9B5D9A3D5.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Welcome sign-in buttons_0_16CE5EF9-76EE-4C82-83AA-42212171C12C.png",
+        "timestamp" : 1793706829.338
+      }
+    ],
+    "testIdentifier" : "MargaretUITests/testArchiveAndRestoreWithAccessibilityText()",
+    "testIdentifierURL" : "test://com.apple.xcode/Margaret/MargaretUITests/MargaretUITests/testArchiveAndRestoreWithAccessibilityText"
+  }
+]
