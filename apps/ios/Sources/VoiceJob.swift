@@ -43,12 +43,13 @@ struct VoiceToolOutput: Encodable {
   var eircode: String?
   var address: String?
   var weather: WeatherReport?
+  var jobSearch: VoiceJobSearchResult?
   var readBack: String?
   var kind: CodeKind?
   var value: String?
   var captureID: String?
   enum CodingKeys: String, CodingKey {
-    case status, customer, eircode, address, weather, kind, value, note
+    case status, customer, eircode, address, weather, kind, value, note, jobSearch
     case captureID = "capture_id"
     case readBack = "read_back"
     case jobID = "job_id"
@@ -58,6 +59,12 @@ struct VoiceToolOutput: Encodable {
 struct VoiceToolResult: Encodable {
   let type = "response.item.create"
   let item: VoiceToolResultItem
+  static func encoded(callID: String, output: VoiceToolOutput) throws -> Data {
+    let encoder = JSONEncoder()
+    let result = try encoder.encode(output)
+    guard let text = String(data: result, encoding: .utf8) else { throw VoiceError.connection }
+    return try encoder.encode(VoiceToolResult(item: .init(callID: callID, output: text)))
+  }
 }
 struct VoiceToolResultItem: Encodable {
   let type = "function_call_output"

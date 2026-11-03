@@ -19,6 +19,7 @@ struct VoiceOffer: Encodable {
   let codeCapture = true
   var commercialDocuments = false
   let noteManagement = true
+  let jobSearch = true
   let endCall = true
   var automaticDocumentDrafts = false
 }
@@ -58,6 +59,11 @@ struct VoiceServiceFailure: Decodable, LocalizedError {
       from: send(
         "api/voice/jobs", "POST",
         VoiceJobSubmission(operation: proposal.operation, job: proposal.details)))
+  }
+  func searchJobs(_ request: VoiceJobSearchRequest) async throws -> VoiceJobSearchResult {
+    try await JSONDecoder().decode(
+      VoiceJobSearchResult.self,
+      from: send("api/voice/jobs/search", "POST", request))
   }
   func weather(_ query: ForecastQuery) async throws -> JobForecast {
     try await JSONDecoder().decode(JobForecast.self, from: send("api/weather", "POST", query))

@@ -16,6 +16,7 @@ import Observation
   let codes: VoiceCaptureCoordinator
   private let addresses: VoiceAddressCoordinator
   private let forecasts: VoiceWeatherCoordinator
+  private let jobSearch: VoiceJobSearchCoordinator
   private let eircodes: VoiceEircodeCoordinator
   var pendingJob: VoiceJobProposal? { jobs.proposal }
   var savingJob: Bool { jobs.saving }
@@ -45,6 +46,7 @@ import Observation
     eircode = display
     codes = VoiceCaptureCoordinator(transport: transport, display: display)
     jobs = VoiceJobCoordinator(api: api, transport: transport)
+    jobSearch = VoiceJobSearchCoordinator(api: api, transport: transport)
     notes = VoiceNoteCoordinator(api: api, transport: transport)
     commercial = VoiceCommercialCoordinator(api: api, transport: transport)
     eircodes = VoiceEircodeCoordinator(transport: transport, display: display)
@@ -134,6 +136,7 @@ import Observation
     case .job(let proposal): receiveJob(proposal)
     case .address(let lookup): addresses.receive(lookup)
     case .weather(let call): forecasts.receive(call)
+    case .jobSearch(let call): jobSearch.receive(call)
     case .eircodeCheck(let call): eircodes.receive(call)
     default: break
     }
@@ -192,6 +195,7 @@ import Observation
     welcome = nil
     addresses.close()
     forecasts.close()
+    jobSearch.close()
     eircodes.close()
     codes.close()
     commercial.close()

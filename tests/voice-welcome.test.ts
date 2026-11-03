@@ -28,6 +28,11 @@ describe("Margaret's warm call opening", () => {
             true,
             true,
             voiceWelcome(Date.parse("2026-11-02T11:59:00Z")),
+            true,
+            true,
+            true,
+            true,
+            true,
           ),
         },
       });

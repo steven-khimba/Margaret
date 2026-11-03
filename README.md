@@ -26,9 +26,7 @@ Optional text AI: export `OPENAI_API_KEY` before starting the API. “Ask Margar
 ## Verification
 
 ```sh
-npm run check
-npm run test:e2e
-npm audit
+npm run verify
 ```
 
 Browser tests use installed Google Chrome, isolated in-memory databases and a test-only email inbox. They never contact customers or accounting services. `npm run contracts` regenerates the implemented OpenAPI request contracts; response DTO generation for native clients remains future work.
@@ -55,6 +53,8 @@ Read [operations](docs/operations.md), [API contracts](docs/openapi.json), and [
 ## Strict engineering rules
 
 `npm run check` enforces lint, formatting, dependency boundaries, architecture regression checks, strict types, contracts, tests and builds. Read [architecture rules](docs/architecture-rules.md) and [AGENTS.md](AGENTS.md). Existing prototype type debt is pinned; no new explicit `any` annotations are allowed.
+
+All verification runs locally. Use `npm run verify` for repository checks, browser journeys, the dependency audit and a Worker dry run. Run native lint, simulator tests, archives and signing locally as required for native changes. GitHub hosts Git and pull requests; GitHub Actions is disabled for this repository, and remote CI is not a merge gate.
 
 ## Public deployment
 
