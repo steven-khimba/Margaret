@@ -136,37 +136,44 @@ private struct JobDetail: Decodable {
     }
   }
   func saveNote(jobID: String, text: String, excludeLearning: Bool? = nil) async throws -> SiteNote {
+    let workspace = memory
     guard savingNoteIDs.insert(jobID).inserted else { throw SessionError.request }
     defer { savingNoteIDs.remove(jobID) }
     try restorePendingNote(jobID: jobID)
-    let existing = memory.pendingNote(jobID: jobID)
+    let existing = workspace.pendingNote(jobID: jobID)
     guard
       let context = existing.map({
         NoteDraftContext(customerId: $0.input.customerId, contextVersion: $0.input.contextVersion)
-      }) ?? memory.noteContext(jobID: jobID)
+      }) ?? workspace.noteContext(jobID: jobID)
     else { throw NoteDraftError.unbound }
     if let job = jobs.first(where: { $0.id == jobID }),
       job.customerID != context.customerId || job.contextVersion != context.contextVersion {
-      try memory.rejectNote(jobID: jobID)
+      try workspace.rejectNote(jobID: jobID)
       throw NoteDraftError.customerChanged
     }
     if existing == nil, let excludeLearning {
-      memory.setNoteExclusion(jobID: jobID, excluded: excludeLearning)
+      workspace.setNoteExclusion(jobID: jobID, excluded: excludeLearning)
     }
     let input = NoteSubmission(
-      text: text, excludeLearning: memory.noteExclusion(jobID: jobID),
+      attachments: workspace.attachments(jobID: jobID).isEmpty
+        ? nil : workspace.attachments(jobID: jobID),
+      text: text, excludeLearning: workspace.noteExclusion(jobID: jobID),
       customerId: context.customerId, contextVersion: context.contextVersion)
-    let pending = try memory.beginNote(jobID: jobID, input: input, operation: UUID().uuidString)
+    let wire = try NoteWireSubmission(existing?.input ?? input, memory: workspace)
+    let pending = try workspace.beginNote(jobID: jobID, input: input, operation: UUID().uuidString)
     try session.retireLegacySaveKey(pending.operation)
     do {
       let note: SiteNote = try await session.request(
         "api/jobs/" + jobID + "/notes",
-        method: "POST", body: pending.input, key: pending.operation)
-      try memory.finishNote(jobID: jobID, pending: pending)
+        method: "POST", body: wire,
+        key: pending.operation)
+      if pending.input.attachments != nil { try NoteFile.validateSaved(note, input: pending.input) }
+      guard memory === workspace else { throw CancellationError() }
+      try workspace.finishNote(jobID: jobID, pending: pending)
       completedNoteSaves[jobID] = UUID()
       return note
     } catch let error as SaveRequestRejection {
-      try memory.rejectNote(jobID: jobID)
+      try workspace.rejectNote(jobID: jobID)
       throw error
     }
   }

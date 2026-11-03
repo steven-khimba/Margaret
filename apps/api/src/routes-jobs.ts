@@ -14,6 +14,7 @@ import {
 import { jobRecord } from "../../../packages/domain/src/contracts";
 import { mutationKey, recordedMutation } from "./recorded-mutation";
 import { ProviderUnavailable } from "./providers";
+import { notesWithFiles } from "./note-files";
 import { type Services, fail } from "./context";
 export function registerJobs(services: Services) {
   const { app, config, scoped, audit, job, office } = services;
@@ -142,7 +143,11 @@ export function registerJobs(services: Services) {
         if (p.role === "crew") {
           delete j.email;
         }
-        return { ...j, notes, quotes };
+        return {
+          ...j,
+          notes: await notesWithFiles(tx, p.businessId, notes),
+          quotes,
+        };
       }),
     );
   });

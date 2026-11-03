@@ -76,3 +76,59 @@ export function createRetryableRequest() {
     return result;
   };
 }
+
+export async function downloadNoteFile(
+  jobId: string,
+  noteId: string,
+  file: { id: string; name: string; byteCount: number; hash: string },
+  signal: AbortSignal,
+) {
+  const businessId = localStorage.getItem("margaret.business");
+  const response = await fetch(
+    "/api/jobs/" +
+      encodeURIComponent(jobId) +
+      "/notes/" +
+      encodeURIComponent(noteId) +
+      "/files/" +
+      encodeURIComponent(file.id),
+    {
+      credentials: "same-origin",
+      signal,
+      headers: businessId ? { "X-Business-Id": businessId } : {},
+    },
+  );
+  if (response.status === 401) {
+    window.dispatchEvent(new Event("margaret:unauthorized"));
+  }
+  if (!response.ok) {
+    throw new Error("Attachment unavailable");
+  }
+  const bytes = await response.arrayBuffer();
+  if (
+    localStorage.getItem("margaret.business") !== businessId ||
+    bytes.byteLength !== file.byteCount ||
+    bytes.byteLength > 5 * 1024 * 1024
+  ) {
+    throw new Error("Attachment changed");
+  }
+  const hash = Array.from(
+    new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)),
+  )
+    .map((v) => v.toString(16).padStart(2, "0"))
+    .join("");
+  signal.throwIfAborted();
+  if (localStorage.getItem("margaret.business") !== businessId) {
+    throw new Error("Attachment account changed");
+  }
+  if (hash !== file.hash) {
+    throw new Error("Attachment fingerprint mismatch");
+  }
+  const url = URL.createObjectURL(
+    new Blob([bytes], { type: "application/octet-stream" }),
+  );
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = file.name;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}

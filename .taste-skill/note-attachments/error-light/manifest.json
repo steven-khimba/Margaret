@@ -1,0 +1,71 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9CB8E5FC-0D18-4C4D-A138-73FB3F51347A",
+        "deviceName" : "Margaret Business QA",
+        "exportedFileName" : "AC937110-8E8E-4B7F-9E5B-BF4F01DC252F.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Failed save recovery is visible without scrolling_0_F314B900-7E88-4E74-8768-00F1727494C9.png",
+        "timestamp" : 1793668190.966
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9CB8E5FC-0D18-4C4D-A138-73FB3F51347A",
+        "deviceName" : "Margaret Business QA",
+        "exportedFileName" : "0F54E8E7-5AF1-4B77-BBE3-8473E7C4D02A.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Note attachment actions without options_0_DCB46A2A-6A54-4BEA-935D-4B4F38B0259A.png",
+        "timestamp" : 1793668185.765
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9CB8E5FC-0D18-4C4D-A138-73FB3F51347A",
+        "deviceName" : "Margaret Business QA",
+        "exportedFileName" : "A2DE6EDF-141E-4C15-934F-B5BC6CE3B33C.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Business setup keyboard_0_92A8C789-50FD-4169-899A-41BEF0DBA2A1.png",
+        "timestamp" : 1793668171.658
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9CB8E5FC-0D18-4C4D-A138-73FB3F51347A",
+        "deviceName" : "Margaret Business QA",
+        "exportedFileName" : "3E82FB1D-5621-44C6-AADD-F826BEA09553.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Business setup_0_47757B22-5F94-4830-9878-7410D72B11C1.png",
+        "timestamp" : 1793668169.786
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9CB8E5FC-0D18-4C4D-A138-73FB3F51347A",
+        "deviceName" : "Margaret Business QA",
+        "exportedFileName" : "D3A95DBF-37EB-43C1-8555-7C2D564029B2.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Email code_0_7EFFCE37-5B26-4F09-9B60-4ED0A058E666.png",
+        "timestamp" : 1793668164.455
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9CB8E5FC-0D18-4C4D-A138-73FB3F51347A",
+        "deviceName" : "Margaret Business QA",
+        "exportedFileName" : "7D41FD78-389C-4375-9EC5-0E49EBEAE055.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Email sign-in screen_0_F5FEC43E-443B-49E0-A621-81817464E9EA.png",
+        "timestamp" : 1793668160.035
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "9CB8E5FC-0D18-4C4D-A138-73FB3F51347A",
+        "deviceName" : "Margaret Business QA",
+        "exportedFileName" : "FAB33083-601E-45AD-9583-44825F6F179F.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Welcome sign-in buttons_0_6D474E6F-8C26-4ADC-A10E-6B1CF4F8B5C7.png",
+        "timestamp" : 1793668158.136
+      }
+    ],
+    "testIdentifier" : "MargaretUITests/testFailedNoteSaveBringsRecoveryIntoView()",
+    "testIdentifierURL" : "test://com.apple.xcode/Margaret/MargaretUITests/MargaretUITests/testFailedNoteSaveBringsRecoveryIntoView"
+  }
+]

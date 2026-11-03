@@ -47,8 +47,9 @@ struct SiteNote: Codable, Identifiable, Sendable {
   let id: String
   let body: String
   var createdAt: String?
+  var attachments: [NoteFile]?
   enum CodingKeys: String, CodingKey {
-    case id, body
+    case id, body, attachments
     case createdAt = "created_at"
   }
   var savedDate: Date? {

@@ -50,6 +50,12 @@ await pg.transaction(async (tx) => {
     );
   }
   await tx.exec("ALTER TABLE jobs ADD COLUMN IF NOT EXISTS archived_at text");
+  await tx.exec(
+    await readFile(
+      new URL("../../../packages/db/schema/note-files.sql", import.meta.url),
+      "utf8",
+    ),
+  );
 });
 const adapt = (p: PGlite | Transaction): Database => ({
   query: (sql, params) => p.query<Record<string, unknown>>(sql, params),

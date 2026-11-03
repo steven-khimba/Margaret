@@ -1,0 +1,11 @@
+CREATE UNIQUE INDEX IF NOT EXISTS notes_business_identity ON notes(business_id,id);
+CREATE TABLE IF NOT EXISTS note_files(id text PRIMARY KEY,business_id text NOT NULL REFERENCES businesses(id),note_id text NOT NULL,position integer NOT NULL CHECK(position BETWEEN 0 AND 4),name text NOT NULL,content_type text NOT NULL,byte_count integer NOT NULL CHECK(byte_count BETWEEN 1 AND 5242880),content_hash text NOT NULL,UNIQUE(business_id,id),FOREIGN KEY(business_id,note_id) REFERENCES notes(business_id,id));
+CREATE TABLE IF NOT EXISTS note_file_chunks(business_id text NOT NULL REFERENCES businesses(id),file_id text NOT NULL,position integer NOT NULL CHECK(position>=0),data_base64 text NOT NULL,PRIMARY KEY(business_id,file_id,position),FOREIGN KEY(business_id,file_id) REFERENCES note_files(business_id,id));
+ALTER TABLE note_files ENABLE ROW LEVEL SECURITY;
+ALTER TABLE note_files FORCE ROW LEVEL SECURITY;
+ALTER TABLE note_file_chunks ENABLE ROW LEVEL SECURITY;
+ALTER TABLE note_file_chunks FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS tenant ON note_files;
+CREATE POLICY tenant ON note_files USING (business_id=current_setting('app.business_id',true)) WITH CHECK (business_id=current_setting('app.business_id',true));
+DROP POLICY IF EXISTS tenant ON note_file_chunks;
+CREATE POLICY tenant ON note_file_chunks USING (business_id=current_setting('app.business_id',true)) WITH CHECK (business_id=current_setting('app.business_id',true));

@@ -45,7 +45,9 @@ struct JobView: View {
     let version: Int?
     let save: UUID?
   }
-  private var hasDraft: Bool { !(store.memory.notes[job.id] ?? "").isEmpty }
+  private var hasDraft: Bool {
+    !(store.memory.notes[job.id] ?? "").isEmpty || !store.memory.attachments(jobID: job.id).isEmpty
+  }
   private var visibleNotes: [SiteNote] { notesContext == context ? notes : [] }
 
   private func load() async {
@@ -107,8 +109,15 @@ struct JobView: View {
                     Text(date.formatted(date: .abbreviated, time: .shortened))
                       .font(.callout).foregroundStyle(MargaretTheme.muted)
                   }
-                  Text(note.body).textSelection(.enabled)
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                  if !note.body.isEmpty {
+                    Text(note.body).textSelection(.enabled)
+                      .frame(maxWidth: .infinity, alignment: .leading)
+                  }
+                  if let files = note.attachments, !files.isEmpty {
+                    NoteFileList(
+                      api: store.session.documentAPI(), memory: store.memory, jobID: job.id,
+                      noteID: note.id, files: files)
+                  }
                 }
                 Divider()
               }

@@ -107,7 +107,7 @@ enum DocumentImage {
     throw DocumentFailure.invalidPhoto
   }
 }
-private struct DocumentCamera: UIViewControllerRepresentable {
+struct DocumentCamera: UIViewControllerRepresentable {
   let complete: (UIImage?) -> Void
   func makeCoordinator() -> Coordinator { Coordinator(complete: complete) }
   func makeUIViewController(context: Context) -> UIImagePickerController {

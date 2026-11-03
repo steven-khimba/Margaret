@@ -6,6 +6,7 @@ struct NoteEditorView: View {
   let onSaved: () -> Void
   @State private var error: String?
   @State private var saving = false
+  @State private var addingAttachments = false
   @State private var clearedDraft: SavedNoteDraft?
   @State private var saveCount = 0
   @FocusState private var editingNote: Bool
@@ -14,7 +15,10 @@ struct NoteEditorView: View {
   private var currentJob: Job { store.jobs.first { $0.id == job.id } ?? job }
   private var excludeLearning: Bool { store.memory.noteExclusion(jobID: job.id) }
   private var draftWarning: String? {
-    guard !(store.memory.notes[job.id] ?? "").isEmpty else { return nil }
+    guard
+      !(store.memory.notes[job.id] ?? "").isEmpty
+        || !store.memory.attachments(jobID: job.id).isEmpty
+    else { return nil }
     guard let context = store.memory.noteContext(jobID: job.id) else {
       return NoteDraftError.unbound.localizedDescription
     }
@@ -73,24 +77,7 @@ struct NoteEditorView: View {
               )
             }
             draftActions
-            DisclosureGroup {
-              VStack(alignment: .leading, spacing: 12) {
-                Toggle(
-                  "Use for future suggestions",
-                  isOn: Binding(
-                    get: { !excludeLearning },
-                    set: { store.memory.setNoteExclusion(jobID: job.id, excluded: !$0) })
-                )
-                .tint(MargaretTheme.ink)
-                Text("Used only if learning is enabled for this business.")
-                  .font(.callout).foregroundStyle(MargaretTheme.muted)
-              }
-              .padding(.top, 12)
-              .disabled(saving)
-            } label: {
-              Text("Note options").frame(minHeight: 44)
-            }
-            .tint(MargaretTheme.ink)
+            NoteAttachmentPicker(memory: store.memory, job: currentJob, disabled: saving, busy: $addingAttachments)
             if let error {
               VStack(alignment: .leading, spacing: 16) {
                 MargaretFeedback(text: error)
@@ -118,13 +105,18 @@ struct NoteEditorView: View {
         }
         .accessibilityIdentifier("save-note")
         .disabled(
-          draft.wrappedValue.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-            || store.savingNoteIDs.contains(job.id) || draftWarning != nil)
+          (draft.wrappedValue.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+            && store.memory.attachments(jobID: job.id).isEmpty
+            && store.memory.pendingNote(jobID: job.id) == nil)
+            || addingAttachments || store.savingNoteIDs.contains(job.id) || draftWarning != nil)
       }
     }
     .foregroundStyle(MargaretTheme.ink)
     .background(MargaretTheme.ground)
     .sensoryFeedback(.success, trigger: saveCount)
+    .onChange(of: store.memory.attachments(jobID: job.id)) { _, files in
+      if !files.isEmpty { clearedDraft = nil }
+    }
     .task {
       do { try store.restorePendingNote(jobID: job.id) } catch {
         self.error = error.localizedDescription
@@ -138,16 +130,16 @@ struct NoteEditorView: View {
         store.memory.restoreNote(jobID: job.id, draft: clearedDraft)
         self.clearedDraft = nil
       }
-      .buttonStyle(.plain).frame(minHeight: 44).disabled(saving)
-    } else if !draft.wrappedValue.isEmpty {
+      .buttonStyle(.plain).frame(minHeight: 44).disabled(saving || addingAttachments)
+    } else if !draft.wrappedValue.isEmpty || !store.memory.attachments(jobID: job.id).isEmpty {
       Button("Clear draft", role: .destructive) {
         clearedDraft = SavedNoteDraft(
           text: draft.wrappedValue, context: store.memory.noteContext(jobID: job.id),
-          excludeLearning: excludeLearning)
+          excludeLearning: excludeLearning, attachments: store.memory.attachments(jobID: job.id))
         store.memory.notes[job.id] = nil
       }
       .buttonStyle(.plain).frame(minHeight: 44)
-      .foregroundStyle(MargaretTheme.danger).disabled(saving)
+      .foregroundStyle(MargaretTheme.danger).disabled(saving || addingAttachments)
     }
   }
 
@@ -163,7 +155,9 @@ struct NoteEditorView: View {
       saveCount += 1
       // Another editor may have added writing while this request was in flight.
       if store.memory.notes[job.id] == nil { onSaved() }
-    } catch is CancellationError {} catch let draftError as NoteDraftError {
+    } catch is CancellationError {} catch let fileError as NoteFileFailure {
+      self.error = fileError.localizedDescription
+    } catch let draftError as NoteDraftError {
       self.error = draftError.localizedDescription
     } catch {
       self.error =

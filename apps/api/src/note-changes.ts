@@ -6,6 +6,8 @@ import type { Database } from "../../../packages/db/src/index";
 import { type Services, id, fail } from "./context";
 import { recordedMutation } from "./recorded-mutation";
 import { sourceForJob } from "./learning-sources";
+import { filesForNote, saveNoteFiles } from "./note-files";
+import type { noteFileInput } from "../../../packages/domain/src/note-attachments";
 
 const storedNoteRecord = noteRecord.extend({
   created_at: z
@@ -34,6 +36,7 @@ export async function changeNote(
   operation: string,
   input: z.infer<typeof noteChange>,
   receiptInput: unknown = input,
+  files: z.infer<typeof noteFileInput>[] = [],
 ) {
   return recordedMutation(
     services,
@@ -83,7 +86,12 @@ export async function changeNote(
         saved = storedNoteRecord.parse(result.rows[0]);
         await withdrawSource(tx, p, saved.id);
       }
-      if (input.action !== "archive") {
+      if (input.action === "add" && files.length) {
+        saved.attachments = await saveNoteFiles(tx, p, saved.id, files);
+      } else {
+        saved.attachments = await filesForNote(tx, p.businessId, saved.id);
+      }
+      if (input.action !== "archive" && input.text.trim()) {
         await sourceForJob(
           tx,
           p,
