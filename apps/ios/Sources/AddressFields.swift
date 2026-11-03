@@ -49,6 +49,9 @@ struct AddressFields: View {
   @Environment(\.dynamicTypeSize) private var typeSize
   @State private var eircode = ""
   let lookup: AddressLookupState
+  var saving = false
+  var canSave = false
+  var save: (() -> Void)?
 
   var body: some View {
     VStack(alignment: .leading, spacing: 16) {
@@ -68,20 +71,17 @@ struct AddressFields: View {
       .id("eircode-field")
       if let feedback = lookup.feedback { MargaretFeedback(text: feedback, success: lookup.found) }
       MargaretField(title: "Address") {
-        TextField(
-          "Street, town, county",
-          text: Binding(
-            get: { site },
-            set: {
-              lookup.cancel()
-              site = $0
-              eircode = Eircode.find(in: $0) ?? ""
-            }), axis: .vertical
-        )
-        .textContentType(.fullStreetAddress)
-        .lineLimit(focus.wrappedValue == .address ? 1...2 : 3...6)
-        .accessibilityLabel("Site address (optional)")
-        .focused(focus, equals: .address)
+        if typeSize.isAccessibilitySize {
+          VStack(alignment: .leading, spacing: 8) {
+            addressField
+            saveButton
+          }
+        } else {
+          HStack(alignment: .top, spacing: 12) {
+            addressField
+            saveButton
+          }
+        }
       }
       .id("full-address")
       AddressMapsLink(address: site)
@@ -93,6 +93,35 @@ struct AddressFields: View {
       eircode = Eircode.find(in: site) ?? ""
     }
     .onDisappear { lookup.cancel() }
+  }
+
+  private var addressField: some View {
+    TextField(
+      "Street, town, county",
+      text: Binding(
+        get: { site },
+        set: {
+          lookup.cancel()
+          site = $0
+          eircode = Eircode.find(in: $0) ?? ""
+        }), axis: .vertical
+    )
+    .textContentType(.fullStreetAddress)
+    .lineLimit(focus.wrappedValue == .address ? 1...2 : 3...6)
+    .accessibilityLabel("Site address (optional)")
+    .focused(focus, equals: .address)
+  }
+
+  @ViewBuilder private var saveButton: some View {
+    if let save {
+      Button(action: save) {
+        MargaretActionLabel(title: "Save", busy: saving)
+      }
+      .buttonStyle(MargaretButtonStyle(primary: false, compact: true))
+      .fixedSize(horizontal: true, vertical: false)
+      .accessibilityLabel(saving ? "Saving address" : "Save address")
+      .disabled(!canSave || saving || lookup.busy)
+    }
   }
 
   private var codeField: some View {
@@ -130,7 +159,7 @@ struct AddressMapsLink: View {
   var body: some View {
     if let url = Eircode.mapsURL(address: address) {
       Link(destination: url) { Label("Open in Maps", systemImage: "map") }
-        .buttonStyle(MargaretButtonStyle(primary: false, compact: true))
+        .buttonStyle(MargaretButtonStyle(primary: false, outlined: true))
         .accessibilityHint("Opens driving directions to this address in Apple Maps")
     }
   }

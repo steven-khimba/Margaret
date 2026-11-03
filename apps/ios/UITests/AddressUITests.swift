@@ -62,10 +62,13 @@ import XCTest
     try await Task.sleep(for: .seconds(1))
     XCTAssertLessThanOrEqual(field.frame.maxY, app.scrollViews.firstMatch.frame.maxY + 1)
     capture(app, name: "Address editor keyboard")
+    XCTAssertTrue(save.isHittable)
     app.buttons["keyboard-dismiss"].tap()
     XCTAssertEqual(code.value as? String, "D02 XR20")
     reveal(app.links["Open in Maps"], in: app)
     XCTAssertTrue(app.links["Open in Maps"].exists)
+    XCTAssertGreaterThan(
+      app.links["Open in Maps"].frame.width, app.scrollViews.firstMatch.frame.width * 0.8)
     capture(app, name: "Address editor with Maps directions")
     save.tap()
     XCTAssertTrue(app.buttons["job-address"].waitForExistence(timeout: 5))
