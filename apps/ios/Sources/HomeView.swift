@@ -9,6 +9,7 @@ struct HomeView: View {
   @State private var showAccount = false
   @State private var showCall = false
   @State private var showArchivedJobs = false
+  @State private var showDocuments = false
   @State private var searchQuery: String
   @FocusState private var searchFocused: Bool
 
@@ -26,6 +27,10 @@ struct HomeView: View {
       MargaretHeaderAction(
         title: "New job", systemImage: "plus", disabled: store.jobs.isEmpty && store.loading,
         perform: openEnquiry),
+      MargaretHeaderAction(title: "Documents", systemImage: "doc.text") {
+        searchFocused = false
+        showDocuments = true
+      },
       MargaretHeaderAction(title: "Archived jobs", systemImage: "archivebox") {
         showArchivedJobs = true
       }
@@ -78,10 +83,6 @@ struct HomeView: View {
               }
             }
           }
-          if office {
-            NavigationLink("Documents") { DocumentsView(store: store) }
-              .buttonStyle(MargaretButtonStyle(primary: false, outlined: true))
-          }
           if let error = store.error ?? store.session.error {
             VStack(alignment: .leading, spacing: 12) {
               MargaretFeedback(text: error)
@@ -108,6 +109,9 @@ struct HomeView: View {
       .onDisappear { store.weather.suspend() }
       .navigationDestination(item: $selectedJob) { job in
         JobView(store: store, job: job)
+      }
+      .navigationDestination(isPresented: $showDocuments) {
+        DocumentsView(store: store)
       }
       .navigationDestination(isPresented: $showArchivedJobs) {
         ArchivedJobsView(store: store)

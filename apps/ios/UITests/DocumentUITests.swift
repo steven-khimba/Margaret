@@ -5,10 +5,10 @@ import XCTest
     let app = XCUIApplication()
     try await signIn(app)
     verifyEnquiryRecovery(app)
-    reveal(app.buttons["Documents"], in: app)
-    app.buttons["Documents"].tap()
+    openDocuments(app)
     XCTAssertTrue(app.buttons["New document"].waitForExistence(timeout: 10))
     app.buttons["New document"].tap()
+    chooseDocumentJob(app)
     XCTAssertTrue(app.buttons["Save draft"].waitForExistence(timeout: 5))
     capture(app, name: "New document before save")
     app.buttons["Save draft"].tap()
@@ -27,6 +27,24 @@ import XCTest
     try await invoiceJourney(large: true)
   }
 
+  private func openDocuments(_ app: XCUIApplication) {
+    app.buttons["Back"].tap()
+    let options = app.buttons["jobs-options"]
+    reveal(options, in: app)
+    XCTAssertFalse(app.buttons["Documents"].exists)
+    capture(app, name: "Home with Documents in options")
+    options.tap()
+    XCTAssertTrue(app.buttons["Documents"].waitForExistence(timeout: 5))
+    capture(app, name: "Jobs options with Documents")
+    app.buttons["Documents"].tap()
+  }
+
+  private func chooseDocumentJob(_ app: XCUIApplication) {
+    let job = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Hall and stairs")).firstMatch
+    XCTAssertTrue(job.waitForExistence(timeout: 5))
+    job.tap()
+  }
+
   private func invoiceJourney(large: Bool) async throws {
     let app = XCUIApplication()
     if large {
@@ -37,10 +55,10 @@ import XCTest
     }
     try await signIn(app)
     verifyEnquiryRecovery(app)
-    reveal(app.buttons["Documents"], in: app)
-    app.buttons["Documents"].tap()
+    openDocuments(app)
     XCTAssertTrue(app.buttons["New document"].waitForExistence(timeout: 10))
     app.buttons["New document"].tap()
+    chooseDocumentJob(app)
     XCTAssertTrue(app.buttons["Save draft"].waitForExistence(timeout: 5))
     app.buttons["Save draft"].tap()
     let feedback = app.staticTexts["Fill in each line’s description, quantity and price."]
