@@ -2,9 +2,19 @@
 
 Build policy: **iOS builds, simulator tests, archives and signing run locally only.** Do not build iOS on GitHub Actions or Xcode Cloud. GitHub runs the web/API and browser checks; release receipts retain local native verification and signing evidence.
 
-Current release: **0.1.0 (27)**, bundle **ie.margaret.app**, Apple team **Q7B779J9VA**.
+Current release: **0.1.0 (28)**, bundle **ie.margaret.app**, Apple team **Q7B779J9VA**.
 
 On 1 November 2026, builds **2, 3, 4 and 5** were expired at the user’s request. Build 6 was the only verified active TestFlight build before this upload; it has not been expired by the build 7 release. Apple retains expired build records. Evidence: `artifacts/releases/testflight-older-builds-expired.jpg`; receipt: `artifacts/releases/testflight-older-builds-expired.json`.
+
+## Build 28 — distributed to Margaret Internal
+
+Build **0.1.0 (28)** replaces Note options with **Take a photo**, **Choose photos** and **Attach files**. Notes can contain attachments without writing. Selected files can be previewed/removed; drafts and pending retries retain their exact files across restart. Saved attachments open in Quick Look. The limit is five files and 5 MiB total, with resized photos. [Review](reviews/2026-11-03-note-attachments.md); [What to Test](release-notes/0.1.0-28.md).
+
+[PR #4](https://github.com/steven-khimba/Margaret/pull/4), source **acfe680**, is merged into main **88d403b** with an identical source tree. Local verification passed **241 tests in 58 files, 65 guards and 17 browser journeys**, native lint, zero audit vulnerabilities and Worker dry run. Local native model regression passed 22 tests with one explicit physical-device protection skip; four visual tests produced 88 reviewed state captures. Light/dark maximum-text interaction evidence covers pickers, keyboard, draft restart, photo-only saving, image preview, saved-file restart and recovery. All iOS builds, testing, archive and signing ran locally only. Source PR and merged-main GitHub web/API/browser checks passed. The duplicate push workflow's two Miniflare socket failures and [PR #5](https://github.com/steven-khimba/Margaret/pull/5)'s exact-byte assertion fix are retained in the receipt. This verification-only change passed 241 local tests and both GitHub source/PR gates, and is merged as **98730c1**. It keeps the same coverage and deadline; shipped application/API sources are unchanged.
+
+The matching API is deployed as Worker **7345572f-d041-44ef-990f-55eccff8b9da**. Its additive private SQLite file storage preserves existing notes; full-size migration/replay and access isolation passed locally. Live HTTPS, rendered sign-in, exact assets, private API denial and the public calculator/pilot checks passed. No authenticated production attachment mutation was used as a release probe. [Live receipt](../artifacts/releases/cloudflare-build-28-live.json).
+
+The locally signed archive matches its **631-file** source manifest. Signature, version, Apple entitlement, privacy/assets, production service URL and debug override exclusion were verified. Apple accepted the upload at **01:37:30 UTC on 3 November 2026**, with `EXPORT SUCCEEDED`. **Do not upload build 28 again.** At **01:42:12 UTC**, App Store Connect showed **Build 28 — Testing — Margaret Internal**, testing notes **Saved**, with the existing **one tester**. No testers or permissions were added. Camera capture, external Files-provider selection, protection attributes and installation on a physical iPhone remain acceptance checks. The existing WebRTC dSYM warning limits framework crash symbolication. [Release receipt](../artifacts/releases/testflight-build-28.json).
 
 ## Build 27 — distributed to Margaret Internal
 
@@ -288,7 +298,7 @@ npm exec -w @margaret/api -- wrangler deploy --dry-run
 xcodegen generate --spec apps/ios/project.yml
 ```
 
-For simulator UI tests, start `node --import tsx tests/e2e/server.ts` on port 8799. Keep simulator signing enabled for Keychain access. Run the `AuthSessionTests`, `WorkspaceMemoryTests` and `MargaretUITests` targets; the older standalone `PilotRepositoryTests` file-protection assertion has a separate known simulator limitation. The test inbox and simulated note failure are outside the production application graph. The `-collect-test-diagnostics never` option avoids lengthy optional simulator diagnostic collection; test results and screenshot attachments are still saved.
+For simulator UI tests, start `node --import tsx tests/e2e/server.ts` on port 8799. Keep simulator signing enabled for Keychain access. Run the `AuthSessionTests`, `WorkspaceMemoryTests` and `MargaretUITests` targets; the older standalone `PilotRepositoryTests` file-protection assertion has a separate known simulator limitation. For an isolated fixture on another port, forward its URL into XCTestRunner with `TEST_RUNNER_MARGARET_NATIVE_TEST_URL=http://127.0.0.1:PORT`; an unprefixed shell variable does not reach the runner. The test inbox and simulated note failure are outside the production application graph. The `-collect-test-diagnostics never` option avoids lengthy optional simulator diagnostic collection; test results and screenshot attachments are still saved.
 
 Once a live origin is verified, set `MARGARET_SERVICE_URL` to that origin in the archive command:
 

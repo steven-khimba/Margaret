@@ -1,0 +1,28 @@
+{
+  "verifiedAtUTC": "2026-11-03T01:30:32.751191+00:00",
+  "scope": "Synthetic local attachment fixtures only",
+  "light": [
+    {
+      "status": 201,
+      "files": 1,
+      "issuePaths": []
+    },
+    {
+      "status": 201,
+      "files": 1,
+      "issuePaths": []
+    }
+  ],
+  "darkMaximumText": [
+    {
+      "status": 201,
+      "files": 1,
+      "issuePaths": []
+    },
+    {
+      "status": 201,
+      "files": 1,
+      "issuePaths": []
+    }
+  ]
+}

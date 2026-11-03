@@ -1,0 +1,169 @@
+{
+  "sourceCommit": "acfe68069fa2c7e8b6a1d15baf110c98106a0c81",
+  "version": "0.1.0",
+  "build": "28",
+  "bundleId": "ie.margaret.app",
+  "binarySha256": "fe7edc0f74523750b12a661265e03c83221d87b45574ff3a7ee8aaa87bae0696",
+  "signatureVerified": true,
+  "appleEntitlement": true,
+  "privacyManifest": true,
+  "assetCatalogPresent": true,
+  "debugAuthOverrideExcluded": true,
+  "serviceUrl": "https://margaret-api.stevenkearney.workers.dev",
+  "sourceFilesVerified": 631,
+  "sourceManifest": "artifacts/releases/testflight-build-28-source.json",
+  "archivePath": "apps/ios/.build/releases/Margaret-0.1.0-28.xcarchive",
+  "archiveLog": "/tmp/margaret-build28-archive.log",
+  "pullRequest": "https://github.com/steven-khimba/Margaret/pull/4",
+  "iosBuildPolicy": "All iOS build, simulator test, archive and signing work ran locally only.",
+  "archiveVerifiedAtUTC": "2026-11-03T01:28:11.269460+00:00",
+  "nativeTests": {
+    "passed": true,
+    "modelTestsPassed": 22,
+    "explicitPhysicalDeviceSkip": 1,
+    "modelResult": "/tmp/margaret-note-files-models-frozen.xcresult",
+    "visualTests": 4,
+    "visualResult": "/tmp/margaret-note-files-native-final.xcresult"
+  },
+  "nativeInteractions": {
+    "passed": true,
+    "pickerKeyboardAndTextSave": "/tmp/margaret-note-files-picker-inspection.xcresult",
+    "lightPhotoDraftSavePreviewAndRestart": "/tmp/margaret-note-files-light-preview.xcresult",
+    "darkMaximumTextPhotoDraftSavePreviewAndRestart": "/tmp/margaret-note-files-dark-preview.xcresult",
+    "lightFailureRecovery": "/tmp/margaret-note-files-error-light.xcresult",
+    "darkMaximumTextFailureRecovery": "/tmp/margaret-note-files-error-dark-final.xcresult",
+    "fixtureEndpoint": "TEST_RUNNER_MARGARET_NATIVE_TEST_URL forwarded explicitly to XCTestRunner",
+    "earlierHarnessFailures": "Old fixture rejected blank notes; Photos grid selector and onboarding banner corrected; preview screenshot now waits for image pixels. Earlier bundles retained locally and not counted as passing journeys."
+  },
+  "visualReview": {
+    "reviewed": true,
+    "nativeStateCaptures": 88,
+    "directory": ".taste-skill/note-attachments",
+    "review": "docs/reviews/2026-11-03-note-attachments.md",
+    "browserInspectorFailures": 0,
+    "browserInspectorInheritedWarnings": 2,
+    "nativeBrowserInspectorApplicable": false
+  },
+  "checks": {
+    "passed": true,
+    "repositoryTests": 241,
+    "testFiles": 58,
+    "guards": 65,
+    "browserJourneys": 17,
+    "nativeLintPassed": true,
+    "auditVulnerabilities": 0,
+    "workerDryRunPassed": true,
+    "logs": {
+      "repository": "/tmp/margaret-note-files-check-final.log",
+      "browser": "/tmp/margaret-note-files-e2e-final.log",
+      "nativeLint": "/tmp/margaret-note-files-native-lint-final.log",
+      "audit": "/tmp/margaret-note-files-audit-final.log",
+      "workerDryRun": "/tmp/margaret-note-files-dryrun-final.log",
+      "verificationOnlyRepository": "/tmp/margaret-build28-byte-check-final.log"
+    },
+    "githubWebApiBrowserPassed": true,
+    "githubRuns": [
+      "https://github.com/steven-khimba/Margaret/actions/runs/41559891008",
+      "https://github.com/steven-khimba/Margaret/actions/runs/41559861446",
+      "https://github.com/steven-khimba/Margaret/actions/runs/41560669925",
+      "https://github.com/steven-khimba/Margaret/actions/runs/41562009256",
+      "https://github.com/steven-khimba/Margaret/actions/runs/41561972644"
+    ],
+    "initialPushWorkflow": {
+      "run": "https://github.com/steven-khimba/Margaret/actions/runs/41559861446",
+      "firstAttemptPassed": false,
+      "failure": "Miniflare transport socket closed during a second synthetic sign-in after the 5 MiB save/replay/download assertions; PR workflow passed the same complete test. Failed job rerun requested.",
+      "failureLog": "/tmp/margaret-build28-source-ci-failure.log",
+      "localConfirmation": "/tmp/margaret-build28-cloudflare-confirmation.log",
+      "localConfirmationPassed": true,
+      "secondAttemptPassed": false,
+      "secondFailureLog": "/tmp/margaret-build28-source-ci-failure-2.log",
+      "resolutionPullRequest": "https://github.com/steven-khimba/Margaret/pull/5",
+      "resolution": "Replace synchronous per-element deep comparison with native exact-byte Buffer.equals; all assertions, limits and timeout retained.",
+      "resolvedByCommit": "7dfbfe948ba402629bd971df33bcfc994bebe255",
+      "resolvedByPassingRuns": [
+        "https://github.com/steven-khimba/Margaret/actions/runs/41562009256",
+        "https://github.com/steven-khimba/Margaret/actions/runs/41561972644"
+      ]
+    },
+    "mergedMainWebApiBrowserPassed": true,
+    "comparisonProbe": {
+      "genericMs": 4449.555417,
+      "nativeMs": 0.5216250000003129,
+      "bytes": 5242880,
+      "alteredByteRejected": true,
+      "log": "/tmp/margaret-build28-byte-comparison.log"
+    },
+    "verificationOnlyFollowup": {
+      "sourceCommit": "7dfbfe948ba402629bd971df33bcfc994bebe255",
+      "pullRequest": "https://github.com/steven-khimba/Margaret/pull/5",
+      "localRepositoryPassed": true,
+      "repositoryTests": 241,
+      "testFiles": 58,
+      "guards": 65,
+      "repositoryLog": "/tmp/margaret-build28-byte-check-final.log",
+      "changedFile": "tests/note-attachments-cloudflare.test.ts",
+      "change": "Native exact-byte comparison instead of synchronous per-element deep assertion; all bytes, limits, access checks and deadline retained.",
+      "applicationAndApiRuntimeUnchanged": true,
+      "githubRuns": [
+        "https://github.com/steven-khimba/Margaret/actions/runs/41562009256",
+        "https://github.com/steven-khimba/Margaret/actions/runs/41561972644"
+      ],
+      "githubWebApiBrowserPassed": true,
+      "sourcePushAndPrPassed": true,
+      "mergedCommit": "98730c17065b8ac2ead62bb7c88787a0df9900eb",
+      "linuxFullSizeTestDurationMs": 2699,
+      "githubLog": "/tmp/margaret-build28-byte-check-ci.log"
+    }
+  },
+  "backendDeploymentRequired": true,
+  "uploaded": true,
+  "distributionVerified": true,
+  "physicalDeviceVerified": false,
+  "physicalCameraCaptureVerified": false,
+  "externalFilesProviderSelectionVerified": false,
+  "targetInternalGroup": "Margaret Internal",
+  "betaNotes": "docs/release-notes/0.1.0-28.md",
+  "mergedCommit": "88d403ba5664db202f8af21f8bee26b7ef213a76",
+  "mergedRuntimeMatchesSignedSource": true,
+  "mergedSourceTree": "97536fa05524685b5dbefeab6cb6d2abb4893e44",
+  "signedSourceTree": "97536fa05524685b5dbefeab6cb6d2abb4893e44",
+  "workerVersion": "7345572f-d041-44ef-990f-55eccff8b9da",
+  "liveHealthReceipt": "artifacts/releases/cloudflare-build-28-live.json",
+  "backendDeployed": true,
+  "exportSucceeded": true,
+  "doNotUploadBuildAgain": true,
+  "uploadAcceptedAtUTC": "2026-11-03T01:37:30.360817+00:00",
+  "uploadLog": "/tmp/margaret-build28-upload.log",
+  "uploadWarning": "Existing WebRTC framework dSYM is missing; framework crash symbolication is limited.",
+  "processingVerified": true,
+  "buildId": "5975e587-0a49-4499-8963-f679cee1c920",
+  "testingNotesSaved": true,
+  "testflightStatus": "Testing \u2014 Margaret Internal",
+  "portalVerifiedAtUTC": "2026-11-03T01:42:12.286Z",
+  "distributionBrowser": "Chrome through Codex browser",
+  "group": {
+    "id": "d9a82dd1-e6c1-42bb-8ac0-819f9fad1347",
+    "name": "Margaret Internal",
+    "type": "Internal",
+    "testers": 1,
+    "newTestersAdded": false,
+    "permissionsChanged": false
+  },
+  "distributionEvidence": [
+    "artifacts/releases/testflight-build-28-distributed.png",
+    "artifacts/releases/testflight-build-28-group-and-notes.png"
+  ],
+  "postDistributionSourceCheck": {
+    "runtimeUnchanged": true,
+    "manifestFilesVerifiedUnchanged": 628,
+    "changedDocumentationOnly": [
+      "docs/ios-testflight.md",
+      "docs/reviews/2026-11-03-note-attachments.md"
+    ],
+    "changedVerificationOnly": ["tests/note-attachments-cloudflare.test.ts"],
+    "archiveBinaryUnchanged": true,
+    "verifiedAtUTC": "2026-11-03T01:57:04.569661+00:00"
+  },
+  "appId": "6829481757"
+}

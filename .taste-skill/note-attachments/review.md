@@ -4,4 +4,4 @@ Component change using the existing Margaret theme and components. Actual simula
 
 Browser inspector: 0 failures, 2 existing warnings, accepted within this component scope. The desktop quote panel retains its existing stretched paired-grid layout and the mobile shared page heading remains 30 px. Attachment buttons fit and wrap at desktop, tablet and mobile widths. Generic file download preserves exact bytes.
 
-See [engineering review](../../docs/reviews/2026-11-03-note-attachments.md) for data ownership, tests, corrections and acceptance boundaries. Build 28 release evidence is added after distribution.
+See [engineering review](../../docs/reviews/2026-11-03-note-attachments.md) for data ownership, tests, corrections and acceptance boundaries. Build 28 is distributed to Margaret Internal, with Saved testing notes, verified at 01:42:12 UTC. Release and live receipts are in artifacts/releases/.
