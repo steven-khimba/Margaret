@@ -11,3 +11,7 @@ Review fixes:
 - Use the displayed template and expected preference version for spoken layout acceptance. An ordinary document check alone makes no template change. A manual save retry retains the original job operation.
 - Keep manual recovery available for a save with an unknown outcome, an unfinished attachment batch, an ambiguous job, or an unavailable PDF. Existing clients keep their manual job review and existing session retry identities.
 - Give the speech model and the delegated backend separate hang-up instructions. A clear caller request triggers the disconnect tool without waiting for another turn. Quoted speech and silence remain insufficient.
+
+The [call controls](../../artifacts/reviews/spoken-pdf-2026-11-03/call-controls.jpg) and [draft review and recovery states](../../artifacts/reviews/spoken-pdf-2026-11-03/draft-review.jpg) were inspected on the iOS simulator. A simulator integration test exercised the actual sheet presentation, spoken tool result and dismissal while the call remained connected. Synthetic speech sent over WebRTC through the deployed Worker and the real provider produced a completed end_call item on the first request. The provider then confirmed hang-up. This follows the provider's [separate speech and tool delegation model](https://developers.openai.com/api/docs/guides/live-delegation). The simulator and synthetic call do not establish physical-iPhone behaviour.
+
+[Build 33 release receipt](../../artifacts/releases/testflight-build-33.json).
