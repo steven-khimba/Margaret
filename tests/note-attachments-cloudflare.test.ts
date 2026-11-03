@@ -83,7 +83,8 @@ it("upgrades retained SQLite notes and preserves a 5 MB attachment across evicti
       `/api/jobs/${job.id}/notes/${note.id}/files/${attached}`,
     );
     expect(downloaded.status).toBe(200);
-    expect(new Uint8Array(await downloaded.arrayBuffer())).toEqual(data);
+    // Native exact-byte comparison avoids blocking the local HTTP dispatcher over millions of values.
+    expect(Buffer.from(await downloaded.arrayBuffer()).equals(data)).toBe(true);
     const foreign = await f.login();
     expect(
       (
