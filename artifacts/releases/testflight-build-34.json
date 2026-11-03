@@ -1,0 +1,55 @@
+{
+  "version": "0.1.0",
+  "build": 34,
+  "source": "bff144c5cdbd7e9b9446426fbca2795e5cf0349d",
+  "bundleId": "ie.margaret.app",
+  "serviceOrigin": "https://margaret-api.stevenkearney.workers.dev",
+  "archivePath": "apps/ios/.build/releases/Margaret-0.1.0-34.xcarchive",
+  "binarySha256": "a84ece82e9845f92e40a7c411a4a84ddda36040d1cb9c4ef73cffa35f42f623c",
+  "signatureVerified": true,
+  "appId": "6829481757",
+  "targetGroup": "Margaret Internal",
+  "betaNotes": "docs/release-notes/0.1.0-34.md",
+  "physicalDeviceVerified": false,
+  "testCommit": "0a83e0d3",
+  "repositoryTestsPassed": 259,
+  "guardAssertions": 71,
+  "browserJourneysPassed": 17,
+  "dependencyAuditVulnerabilities": 0,
+  "workerDryRun": true,
+  "localNativeTests": {
+    "executed": 219,
+    "skipped": 1,
+    "failures": 0
+  },
+  "nativeLint": true,
+  "workerVersion": "cbf63f61-1160-47d7-8147-deb074a1c6b9",
+  "liveSmoke": {
+    "httpsHealth": true,
+    "renderedSignIn": true,
+    "privateAPIDenied": true,
+    "publicCalculator": true,
+    "syntheticSpeech": {
+      "hasDraftRevision": true,
+      "hasPDFReview": true,
+      "model": "gpt-6-astra",
+      "endCallReceived": true,
+      "providerHangup": true
+    }
+  },
+  "uploaded": true,
+  "exportSucceeded": true,
+  "uploadAcceptedAtUTC": "2026-11-03T18:24:46Z",
+  "processingVerified": true,
+  "testingNotesSaved": true,
+  "distributionVerified": true,
+  "status": "Testing — Margaret Internal",
+  "testerCount": 1,
+  "buildId": "97333d84-1d21-4534-a828-2af09cc719d7",
+  "distributionVerifiedAtUTC": "2026-11-03T18:28:25Z",
+  "evidence": [
+    "artifacts/releases/testflight-build-34-distributed.png",
+    "artifacts/releases/testflight-build-34-group-and-notes.png"
+  ],
+  "uploadWarning": "WebRTC framework dSYM missing; framework crash symbolication is limited."
+}

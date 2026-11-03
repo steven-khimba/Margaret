@@ -2,9 +2,13 @@
 
 Build policy: **All checks, builds, simulator tests, archives and signing run locally only.** GitHub is for Git hosting; do not use GitHub Actions or Xcode Cloud. Release receipts retain local verification and signing evidence.
 
-Current TestFlight release: **0.1.0 (33)**. Bundle **ie.margaret.app**, Apple team **Q7B779J9VA**.
+Current TestFlight release: **0.1.0 (34)**. Bundle **ie.margaret.app**, Apple team **Q7B779J9VA**.
 
 On 1 November 2026, builds **2, 3, 4 and 5** were expired at the user’s request. Build 6 was the only verified active TestFlight build before this upload; it has not been expired by the build 7 release. Apple retains expired build records. Evidence: `artifacts/releases/testflight-older-builds-expired.jpg`; receipt: `artifacts/releases/testflight-older-builds-expired.json`.
+
+## Build 34 — distributed to Margaret Internal
+
+App Store Connect shows **0.1.0 (34)** as **Testing** for the existing tester in **Margaret Internal**. English (U.K.) testing notes are saved. This build includes in-call estimate corrections, fixed-price and per-unit clarification, draft recovery, Eircode read-back improvements and the three-second Done countdown. The matching voice backend is live. [Release receipt](../artifacts/releases/testflight-build-34.json) · [What to Test](release-notes/0.1.0-34.md).
 
 ## Build 33 — distributed to Margaret Internal
 
