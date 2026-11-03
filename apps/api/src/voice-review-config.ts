@@ -16,3 +16,29 @@ export const reviewPDFTool = {
     required: ["reviewKey", "keepLayout"],
   },
 };
+
+export const reviseDraftTool = {
+  type: "function",
+  name: "revise_draft_line",
+  strict: true,
+  description:
+    "Edit one line of the currently displayed unapproved draft, only on a direct caller request. Keep unchanged fields null. Use the current reviewKey. A changed unit price must be explicitly before VAT. Never calculate amounts or choose tax.",
+  parameters: {
+    type: "object",
+    additionalProperties: false,
+    properties: {
+      reviewKey: { type: "string", maxLength: 128 },
+      lineNumber: { type: "integer", minimum: 1, maximum: 20 },
+      description: { type: ["string", "null"], maxLength: 500 },
+      quantity: { type: ["string", "null"], maxLength: 12 },
+      unitPrice: { type: ["string", "null"], maxLength: 12 },
+    },
+    required: [
+      "reviewKey",
+      "lineNumber",
+      "description",
+      "quantity",
+      "unitPrice",
+    ],
+  },
+};

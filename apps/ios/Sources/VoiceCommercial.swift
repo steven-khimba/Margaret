@@ -5,8 +5,12 @@ struct VoiceDocumentLine: Decodable, Sendable {
   let description: String
   let quantity: String?
   let unitPrice: String?
+  enum PricingBasis: String, Decodable { case fixedJob = "fixed_job", unitRate = "unit_rate", unspecified }
+  var pricingBasis: PricingBasis?
+  var billedQuantity: String? { pricingBasis == .fixedJob && quantity == nil ? "1" : quantity }
   var valid: Bool {
-    !description.isEmpty && description.count <= 500
+    !description.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && description.count <= 500
+      && (pricingBasis != .fixedJob || quantity == nil || quantity.flatMap({ Decimal(string: $0) }) == 1)
       && (quantity.map {
         $0.range(of: #"^\d{1,5}(\.\d{1,3})?$"#, options: .regularExpression) != nil
       } ?? true)
@@ -20,6 +24,13 @@ struct VoiceDocumentDetails: Decodable, Sendable {
   let workDescription: String
   let notes: String
   let lines: [VoiceDocumentLine]
+  var missingField: String? {
+    for (offset, line) in lines.enumerated() {
+      if line.unitPrice == nil { return "net_unit_price_for_line_\(offset + 1)" }
+      if line.billedQuantity == nil { return "quantity_for_line_\(offset + 1)" }
+    }
+    return nil
+  }
   var valid: Bool {
     ["estimate", "quote", "invoice"].contains(kind) && workDescription.count <= 3000
       && notes.count <= 2000
@@ -92,6 +103,7 @@ extension VoiceWireEvent {
   private var seen: Set<String> = []
   private var closed = false
   private var reported = false
+  private var revisionCallID: String?
   private var attachmentBundles: [String: VoiceDocumentAttachmentBundle] = [:]
   init(api: VoiceAPI, transport: any VoiceTransport) {
     self.api = api.documents
@@ -120,7 +132,8 @@ extension VoiceWireEvent {
     return draft.pdf != nil || draft.error != nil || draft.editor != nil || (draft.loaded && context.jobId == nil)
   }
   func dismissCompletedDraft() {
-    guard reported, draft?.document != nil, draft?.saving != true, draft?.busy != true else { return }
+    guard revisionCallID == nil, reported, draft?.revisionPending != true,
+      draft?.document != nil, !draftIsBusy else { return }
     pending = nil
     draft = nil
   }
@@ -154,6 +167,10 @@ extension VoiceWireEvent {
       reply(call.id, status: "business_owner_required")
       return
     }
+    if let missing = call.document?.missingField {
+      reply(call.id, status: "draft_not_saved_ask_for_" + missing)
+      return
+    }
     reported = false
     if let details = call.document, let api {
       let bundle = details.kind == "estimate" ? attachmentsForActiveJob() : nil
@@ -178,6 +195,11 @@ extension VoiceWireEvent {
   }
   private func report(status: String) {
     guard !closed, let pending else { return }
+    if let id = revisionCallID {
+      revisionCallID = nil
+      reply(id, status: status)
+      return
+    }
     if reported {
       if status == "draft_saved_pdf_displayed", let key = draft?.visibleReviewKey {
         do { try transport.pdfVisible(key, askLayout: needsLayoutChoice) } catch {
@@ -192,6 +214,17 @@ extension VoiceWireEvent {
   func close() {
     closed = true
     if draft?.document == nil && draft?.saving != true { pending = nil; draft = nil }
+  }
+  func revisePDF(_ revision: VoiceDraftRevision, blocked: Bool) async {
+    guard !closed, seen.insert(revision.id).inserted else { return }
+    guard !blocked, !reviewingPDF, revisionCallID == nil, reported, let draft else {
+      reply(revision.id, status: "no_matching_pdf_review")
+      return
+    }
+    revisionCallID = revision.id
+    let status = await draft.revise(revision)
+    // A successful write still waits for the replacement PDF view to appear.
+    if revisionCallID == revision.id, status != "revision_saved_opening_pdf" { report(status: status) }
   }
   func finishPDF(_ review: VoicePDFReview, blocked: Bool) async {
     guard !closed, seen.insert(review.id).inserted else { return }

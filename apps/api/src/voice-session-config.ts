@@ -13,7 +13,11 @@ import {
   documentVoiceInstructions,
   documentVoiceTools,
 } from "./voice-document-config";
-import { reviewPDFTool, spokenJobConfirmation } from "./voice-review-config";
+import {
+  reviseDraftTool,
+  reviewPDFTool,
+  spokenJobConfirmation,
+} from "./voice-review-config";
 import { voiceWelcome } from "./voice-welcome";
 import { callEndingInstructions, endCallTool } from "./voice-ending-config";
 import {
@@ -45,9 +49,14 @@ export function voiceSessionConfig(
   jobSearch = false,
   jobContinuity = false,
   spokenReview = false,
+  draftRevision = false,
 ) {
   const documentFlow = commercialDocuments
-    ? documentVoiceInstructions(automaticDocumentDrafts, spokenReview)
+    ? documentVoiceInstructions(
+        automaticDocumentDrafts,
+        spokenReview,
+        draftRevision,
+      )
     : "";
   const addressFlow = addressLookup
     ? addressInstructions
@@ -187,10 +196,10 @@ export function voiceSessionConfig(
           ...(weatherLookup ? [weatherTool] : []),
           ...(codeCapture ? codeCaptureTools : []),
           ...(commercialDocuments
-            ? documentVoiceTools(automaticDocumentDrafts)
+            ? documentVoiceTools(automaticDocumentDrafts, draftRevision)
             : []),
           ...(spokenReview && automaticDocumentDrafts && commercialDocuments
-            ? [reviewPDFTool]
+            ? [reviewPDFTool, ...(draftRevision ? [reviseDraftTool] : [])]
             : []),
           ...(endCall ? [endCallTool] : []),
           ...(noteManagement ? [noteVoiceTool] : []),

@@ -26,3 +26,46 @@ extension NativeVoiceTransport {
     try sendCaptureEvent(JSONEncoder().encode(message), resume: true)
   }
 }
+
+struct VoiceDraftRevision: Sendable {
+  let id: String
+  let key: String
+  let lineNumber: Int
+  var description: String?
+  var quantity: String?
+  var unitPrice: String?
+
+  func apply(to original: DocumentWrite) -> DocumentWrite? {
+    guard (1...20).contains(lineNumber), original.lines.indices.contains(lineNumber - 1),
+      description != nil || quantity != nil || unitPrice != nil else { return nil }
+    var input = original
+    let index = lineNumber - 1
+    var line = input.lines[index]
+    if let description { line.description = description }
+    if let quantity { line.quantity = quantity }
+    if let unitPrice { line.unitPrice = unitPrice }
+    guard VoiceDocumentLine(description: line.description, quantity: line.quantity, unitPrice: line.unitPrice).valid,
+      line != input.lines[index] else { return nil }
+    input.lines[index] = line
+    return input
+  }
+}
+extension VoiceWireEvent {
+  var draftRevision: VoiceDraftRevision? {
+    struct Arguments: Decodable {
+      let reviewKey: String
+      let lineNumber: Int
+      let description: String?
+      let quantity: String?
+      let unitPrice: String?
+    }
+    guard type == "response.event", event?.type == "response.output_item.done",
+      let item = event?.item, item.type == "function_call", item.name == "revise_draft_line",
+      let id = item.callID, !id.isEmpty, id.count <= 256,
+      let raw = item.arguments, raw.utf8.count <= 4096,
+      let args = try? JSONDecoder().decode(Arguments.self, from: Data(raw.utf8)),
+      !args.reviewKey.isEmpty, args.reviewKey.count <= 128 else { return nil }
+    return .init(id: id, key: args.reviewKey, lineNumber: args.lineNumber,
+      description: args.description, quantity: args.quantity, unitPrice: args.unitPrice)
+  }
+}

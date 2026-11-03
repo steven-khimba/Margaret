@@ -60,6 +60,7 @@ export function registerVoice(services: Services) {
         jobSearch: z.boolean().default(false),
         jobContinuity: z.boolean().default(false),
         spokenReview: z.boolean().default(false),
+        draftRevision: z.boolean().default(false),
         endCall: z.boolean().default(false),
         automaticDocumentDrafts: z.boolean().default(false),
         sdp: z.string().startsWith("v=0").max(100_000),
@@ -108,6 +109,11 @@ export function registerVoice(services: Services) {
         input.jobSearch,
         input.jobContinuity,
         input.spokenReview && input.jobContinuity,
+        input.draftRevision &&
+          input.spokenReview &&
+          input.jobContinuity &&
+          input.automaticDocumentDrafts &&
+          input.commercialDocuments,
       ),
       201,
     );

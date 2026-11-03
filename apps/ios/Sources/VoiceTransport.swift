@@ -5,6 +5,7 @@ import WebRTC
 enum VoiceEvent: Sendable {
   case connected, closed, failed
   case endCall(String)
+  case draftRevision(VoiceDraftRevision)
   case pdfReview(VoicePDFReview)
   case endCapture(String)
   case schedule(VoiceScheduleCall)
@@ -266,6 +267,7 @@ extension VoiceWireEvent {
     }
   }
   private var reviewEvent: VoiceEvent? {
+    if let draftRevision { return .draftRevision(draftRevision) }
     if let pdfReview { return .pdfReview(pdfReview) }
     return proposal.map { .job($0) } ?? scheduleCall.map { .schedule($0) }
       ?? noteCall.map { .note($0) } ?? commercialCall.map { .commercial($0) }

@@ -1,3 +1,4 @@
+import SwiftUI
 import WebRTC
 import XCTest
 
@@ -27,6 +28,37 @@ import XCTest
       VoiceWireEvent.decode(
         Data(#"{"type":"session.input_transcript.delta","delta":"goodbye"}"#.utf8))?.endCallID)
   }
+  func testEndedScreenCountsDownAndDismissesItsPresentation() async throws {
+    let transport = VoiceFixtureTransport()
+    let call = VoiceSession(api: VoiceAPI { _, _, _ in Data() }, transport: transport, tone: VoiceFixtureTone())
+    transport.onEvent?(.endCall("bye"))
+    await call.end()
+    let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.first as? UIWindowScene)
+    let original = scene.windows.first(where: \.isKeyWindow)
+    let window = UIWindow(windowScene: scene)
+    let presenter = UIViewController()
+    window.rootViewController = presenter
+    window.makeKeyAndVisible()
+    defer { window.isHidden = true; original?.makeKey() }
+    let screen = UIHostingController(rootView: CallView(call: call))
+    screen.modalPresentationStyle = .fullScreen
+    presenter.present(screen, animated: false)
+    let start = ContinuousClock.now
+    for elapsed in 0..<3 {
+      try await Task.sleep(until: start.advanced(by: .milliseconds(300 + elapsed * 1000)), clock: .continuous)
+      XCTAssertNotNil(presenter.presentedViewController)
+      let image = UIGraphicsImageRenderer(bounds: window.bounds).image { _ in
+        window.drawHierarchy(in: window.bounds, afterScreenUpdates: true)
+      }
+      let shot = XCTAttachment(image: image)
+      shot.name = "Done countdown \(3 - elapsed)"
+      shot.lifetime = .keepAlways
+      add(shot)
+    }
+    try await Task.sleep(until: start.advanced(by: .seconds(3.7)), clock: .continuous)
+    XCTAssertNil(presenter.presentedViewController)
+  }
+
   func testAssistantHangupEndsProviderOnceStopsAudioAndRecordsReason() async throws {
     var ends = 0
     let api = VoiceAPI { path, _, body in

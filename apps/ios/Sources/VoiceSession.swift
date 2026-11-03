@@ -139,6 +139,10 @@ import Observation
   private func receive(_ event: VoiceEvent) {
     guard !cancelled else { return }
     switch event {
+    case .draftRevision(let revision):
+      Task { await commercial.revisePDF(revision, blocked: attachments.reviewing) }
+    case .pdfReview(let review):
+      Task { await commercial.finishPDF(review, blocked: attachments.reviewing) }
     case .endCall:
       endedByMargaret = true
       hangUp()
@@ -235,8 +239,6 @@ extension VoiceSession {
       return
     }
     switch event {
-    case .pdfReview(let review):
-      Task { await commercial.finishPDF(review, blocked: attachments.reviewing) }
     case .endCapture(let id): endCapture(id)
     case .schedule(let proposal):
       prepareReview()

@@ -22,6 +22,7 @@ struct VoiceOffer: Encodable {
   let jobSearch = true
   let jobContinuity = true
   let spokenReview = true
+  let draftRevision = true
   let endCall = true
   var automaticDocumentDrafts = false
 }

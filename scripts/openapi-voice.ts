@@ -86,6 +86,7 @@ export function addVoicePaths({
           jobSearch: z.boolean().default(false),
           jobContinuity: z.boolean().default(false),
           spokenReview: z.boolean().default(false),
+          draftRevision: z.boolean().default(false),
           endCall: z.boolean().default(false),
           automaticDocumentDrafts: z.boolean().default(false),
           sdp: z.string().startsWith("v=0").max(100000),

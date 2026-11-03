@@ -84,6 +84,7 @@ describe("Native call ending and automatic document drafts", () => {
         commercialDocuments: true,
         automaticDocumentDrafts: true,
         spokenReview: true,
+        draftRevision: true,
         jobContinuity: true,
       };
       const request = (body: typeof input) =>
@@ -117,6 +118,12 @@ describe("Native call ending and automatic document drafts", () => {
       expect(
         config.session.delegation.responses.tools.map((tool) => tool.name),
       ).toContain("finish_pdf_review");
+      expect(
+        config.session.delegation.responses.tools.map((t) => t.name),
+      ).toContain("revise_draft_line");
+      expect((await request({ ...input, draftRevision: false })).status).toBe(
+        409,
+      );
       expect((await request({ ...input, spokenReview: false })).status).toBe(
         409,
       );

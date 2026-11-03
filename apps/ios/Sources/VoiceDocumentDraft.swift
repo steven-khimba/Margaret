@@ -22,6 +22,14 @@ import Observation
   private(set) var busy = false
   private(set) var saving = false
   private(set) var loaded = false
+  private var revision: (original: CommercialDocument, input: DocumentWrite)?
+  private(set) var reloadNeeded = false
+  var revisionPending: Bool { revision != nil || reloadNeeded }
+  var retryTitle: String {
+    if reloadNeeded { return "Reload draft" }
+    if revision != nil { return "Retry change" }
+    return document == nil ? "Try again" : "Open draft PDF"
+  }
   private var attempt: DocumentWrite?
   var needsSaveRetry: Bool { attempt != nil && document == nil && error != nil }
   var didSave: ((CommercialDocument) -> Void)?
@@ -60,6 +68,7 @@ import Observation
     } catch {
       self.error = error.localizedDescription
       busy = false
+      reported?("draft_details_unavailable_use_in_call_retry")
     }
   }
   func choose(_ job: Job) async {
@@ -80,7 +89,7 @@ import Observation
       input.workDescription = details.workDescription
       input.lines = details.lines.map {
         DocumentLineInput(
-          description: $0.description, quantity: $0.quantity ?? "", unitPrice: $0.unitPrice ?? "")
+          description: $0.description, quantity: $0.billedQuantity ?? "", unitPrice: $0.unitPrice ?? "")
       }
       if input.lines.contains(where: { $0.quantity.isEmpty || $0.unitPrice.isEmpty }) {
         editor = DocumentEditorItem(job: job, input: input)
@@ -88,15 +97,40 @@ import Observation
         attempt = input
         await save()
       }
-    } catch { self.error = error.localizedDescription }
+    } catch {
+      self.error = error.localizedDescription
+      reported?("draft_details_unavailable_use_in_call_retry")
+    }
   }
   func retry() async {
-    if document != nil {
+    if reloadNeeded {
+      await reloadDraft()
+    } else if revision != nil {
+      _ = await saveRevision()
+    } else if document != nil {
       await openPDF()
     } else if attempt != nil {
       await save()
     } else {
+      loaded = false
       await load()
+    }
+  }
+  private func reloadDraft() async {
+    guard !busy, let document else { return }
+    busy = true
+    do {
+      let fresh: CommercialDocument = try await workspace.api.request("api/documents/" + document.id)
+      let original = document.snapshot.context
+      guard fresh.id == document.id, fresh.status == "draft",
+        fresh.snapshot.context.customerId == original.customerId, fresh.snapshot.context.jobId == original.jobId,
+        fresh.snapshot.context.contextVersion == original.contextVersion else { throw DocumentFailure.changed }
+      busy = false
+      reloadNeeded = false
+      await accept(fresh)
+    } catch {
+      busy = false
+      self.error = error.localizedDescription
     }
   }
   func accept(_ saved: CommercialDocument) async {
@@ -104,6 +138,49 @@ import Observation
     didSave?(saved)
     editor = nil
     await openPDF()
+  }
+  func revise(_ change: VoiceDraftRevision) async -> String {
+    guard !busy, revision == nil, let document, document.status == "draft",
+      visibleReviewKey == change.key, pdf != nil,
+      let job = jobs.first(where: { $0.id == document.snapshot.context.jobId }),
+      job.customerID == document.snapshot.context.customerId,
+      job.contextVersion == document.snapshot.context.contextVersion,
+      let input = change.apply(to: DocumentWrite(
+        document: document, profile: document.snapshot.seller, context: document.snapshot.context))
+    else { return "no_matching_pdf_or_valid_line_change" }
+    revision = (document, input)
+    visibleReviewKey = nil
+    reviewKey = nil
+    pdf = nil
+    return await saveRevision()
+  }
+  private func saveRevision() async -> String {
+    guard !busy, let revision else { return "busy_reviewing_details" }
+    busy = true
+    saving = true
+    error = nil
+    do {
+      let saved = try await workspace.save(revision.input, editing: revision.original)
+      guard saved.id == revision.original.id, saved.status == "draft",
+        saved.version == revision.original.version + 1, saved.snapshot.context == revision.input.context
+      else { throw DocumentFailure.changed }
+      self.revision = nil
+      saving = false
+      busy = false
+      await accept(saved)
+      return pdf == nil ? "draft_saved_pdf_unavailable" : "revision_saved_opening_pdf"
+    } catch {
+      saving = false
+      busy = false
+      if let failure = error as? DocumentServiceFailure, (400..<500).contains(failure.status) {
+        self.revision = nil
+        reloadNeeded = true
+        self.error = failure.localizedDescription
+        return "revision_rejected_reload_draft_in_call_before_correcting"
+      }
+      self.error = "The change could not be confirmed. Retry this change."
+      return "revision_unconfirmed_check_in_call_retry"
+    }
   }
   private func save() async {
     guard !busy, document == nil, let attempt else { return }
@@ -129,6 +206,7 @@ import Observation
           (400..<500).contains($0.status)
             ? $0.localizedDescription : "The save could not be confirmed. Retry this draft."
         } ?? "The save could not be confirmed. Retry this draft."
+      reported?("draft_save_unconfirmed_use_in_call_retry")
     }
   }
   private func openPDF() async {
@@ -140,10 +218,13 @@ import Observation
     pdf = nil
     defer { busy = false }
     do {
-      pdf = try await workspace.api.pdf("api/documents/\(document.id)/pdf", hash: document.pdfHash)
+      pdf = try await workspace.api.pdf("api/documents/\(document.id)/pdf", hash: document.pdfHash,
+        query: [URLQueryItem(name: "version", value: String(document.version))])
       reviewKey = UUID().uuidString.lowercased()
     } catch {
-      self.error = "Your draft is saved. Its PDF couldn’t open. Try again."
+      reloadNeeded = (error as? DocumentServiceFailure)?.status == 409
+      self.error = reloadNeeded ? "This draft changed. Reload it to see the current PDF."
+        : "Your draft is saved. Its PDF couldn’t open. Try again."
       reported?("draft_saved_pdf_unavailable")
     }
   }

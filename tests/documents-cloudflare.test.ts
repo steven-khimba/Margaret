@@ -134,7 +134,13 @@ describe("Document PDFs inside private Cloudflare SQLite", () => {
     expect(approved.status, await approved.clone().text()).toBe(200);
     const record = commercialDocument.parse(await approved.json());
     expect(record.number).toBe("M-INV-000001");
-    const first = await request(`/api/documents/${doc.id}/pdf`);
+    expect(
+      (await request(`/api/documents/${doc.id}/pdf?version=${doc.version + 1}`))
+        .status,
+    ).toBe(409);
+    const first = await request(
+      `/api/documents/${doc.id}/pdf?version=${doc.version}`,
+    );
     expect(first.status).toBe(200);
     const original = new Uint8Array(await first.arrayBuffer());
     expect(new TextDecoder().decode(original.slice(0, 5))).toBe("%PDF-");

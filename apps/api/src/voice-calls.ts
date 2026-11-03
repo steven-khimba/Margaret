@@ -120,6 +120,7 @@ export class VoiceCalls {
     jobSearch = false,
     jobContinuity = false,
     spokenReview = false,
+    draftRevision = false,
   ) {
     if (!this.available) {
       fail(503, "Calling Margaret is not set up yet.");
@@ -140,6 +141,7 @@ export class VoiceCalls {
             jobSearch,
             jobContinuity,
             ...(spokenReview ? { spokenReview } : {}),
+            ...(draftRevision ? { draftRevision } : {}),
           })
         : jobSearch
           ? JSON.stringify({
@@ -273,6 +275,7 @@ export class VoiceCalls {
                 jobSearch,
                 jobContinuity,
                 spokenReview,
+                draftRevision,
               ),
               client: {
                 data_channel: {

@@ -4,6 +4,7 @@ import SwiftUI
 struct CallView: View {
   @State private var call: VoiceSession
   @State private var showPermissions = false
+  @State private var secondsRemaining = 3
   @Environment(\.dismiss) private var dismiss
   @Environment(\.scenePhase) private var scenePhase
   @Environment(\.dynamicTypeSize) private var typeSize
@@ -21,6 +22,14 @@ struct CallView: View {
   private var hasReadback: Bool { call.codes.capture != nil }
   private var active: Bool { call.phase == .connected }
   private var finished: Bool { call.phase == .ended || call.phase == .failed }
+  private var shouldAutoClose: Bool {
+    call.phase == .ended && call.endedByMargaret && call.error == nil
+      && call.commercial.pending == nil && !showPermissions
+  }
+  private var actionTitle: String {
+    if shouldAutoClose { return "Done (\(secondsRemaining))" }
+    return finished ? "Done" : "End call"
+  }
   private var status: String {
     switch call.phase {
     case .connecting: "Calling Margaret…"
@@ -82,8 +91,9 @@ struct CallView: View {
           closeScreen()
         } label: {
           MargaretActionLabel(
-            title: finished ? "Done" : "End call", busy: call.phase == .ending,
+            title: actionTitle, busy: call.phase == .ending,
             activityLabel: "Ending call")
+            .monospacedDigit()
         }
         .buttonStyle(
           MargaretButtonStyle(
@@ -115,6 +125,7 @@ struct CallView: View {
       CallAttachmentPicker(coordinator: call.attachments)
     }
     .margaretSheet(isPresented: $showPermissions) { CallingPermissionSheet() }
+    .task(id: shouldAutoClose) { await countDownToClose() }
     .task { await call.start() }
     .task(id: call.commercial.pending?.id) { await call.commercial.draft?.load() }
     .onDisappear { call.hangUp() }
@@ -132,6 +143,17 @@ struct CallView: View {
       closeScreen()
     }
   }
+  private func countDownToClose() async {
+    secondsRemaining = 3
+    guard shouldAutoClose else { return }
+    let start = ContinuousClock.now
+    for elapsed in 1...3 {
+      try? await Task.sleep(until: start.advanced(by: .seconds(elapsed)), clock: .continuous)
+      guard !Task.isCancelled, shouldAutoClose else { return }
+      if elapsed == 3 { closeScreen() } else { secondsRemaining = 3 - elapsed }
+    }
+  }
+
   private func closeScreen() {
     var transaction = Transaction()
     transaction.disablesAnimations = true

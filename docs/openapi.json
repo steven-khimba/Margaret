@@ -2625,6 +2625,10 @@
                     "default": false,
                     "type": "boolean"
                   },
+                  "draftRevision": {
+                    "default": false,
+                    "type": "boolean"
+                  },
                   "endCall": {
                     "default": false,
                     "type": "boolean"
@@ -2653,6 +2657,7 @@
                   "jobSearch",
                   "jobContinuity",
                   "spokenReview",
+                  "draftRevision",
                   "endCall",
                   "automaticDocumentDrafts",
                   "sdp"
@@ -4648,6 +4653,16 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "version",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "description": "Return a PDF only if the document still has this version."
           }
         ],
         "responses": {

@@ -51,7 +51,7 @@ struct VoiceDocumentView: View {
           }
           if draft.error != nil {
             MargaretBottomAction {
-              Button(draft.document == nil ? "Try again" : "Open draft PDF") {
+              Button(draft.retryTitle) {
                 Task { await draft.retry() }
               }.disabled(draft.busy)
             }

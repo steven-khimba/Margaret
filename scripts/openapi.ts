@@ -369,6 +369,13 @@ route(
   "get",
   "Download a draft preview or the stored approved PDF with SHA-256 header",
 );
+paths["/api/documents/{id}/pdf"]?.get?.parameters?.push({
+  name: "version",
+  in: "query",
+  required: false,
+  schema: { type: "integer", minimum: 1 },
+  description: "Return a PDF only if the document still has this version.",
+});
 route(
   "/api/documents/{id}/history",
   "get",

@@ -7,18 +7,25 @@ const baseInstructions =
 export function documentVoiceInstructions(
   automatic: boolean,
   spokenReview = false,
+  draftRevision = false,
 ) {
   return (
     baseInstructions +
+    (draftRevision
+      ? "For a caller-requested correction to a displayed draft line, use revise_draft_line with its latest reviewKey and one-based line number. Change only fields the live caller specifies. Never use prepare_document to replace a displayed estimate. If the line or net price is unclear ask one question. After a revision wait for the refreshed PDF before asking if it looks right. "
+      : "") +
     (spokenReview
       ? "After draft_saved_pdf_displayed ask Does this look right? Keep listening. When askLayout is true, instead ask once: Does this look right, and should I keep this layout for next time? A clear yes to that combined question accepts the layout. Never volunteer layout changes otherwise. On spoken acceptance delegate finish_pdf_review with the displayed reviewKey. An ordinary yes to the PDF closes it but does not change the template. Keep listening for corrections. "
       : "For the first PDF, ask whether the caller likes the standard layout and offer customize_document_template. ") +
     (automatic
-      ? "When the caller asks for a document, use prepare_document to save the complete draft automatically and display its draft PDF directly in the app. Do not ask for permission to save a draft or tell the caller to approve it to see the PDF. Use the active pinned or newly saved job when this app supports it; otherwise the caller selects the real job in the app. Missing quantities or prices still require caller input. Only a draft_saved result confirms persistence; draft_saved_pdf_unavailable means the draft exists but its PDF needs retrying. Never claim a PDF is displayed until draft_saved_pdf_displayed. The saved business VAT settings and template apply. Do not interrupt draft preparation to request template confirmation. "
+      ? "When a caller prices the whole job at one amount plus VAT, use one line for the job with quantity 1 and that amount as the net unit price. A half-day duration is scheduling information, not a billable quantity unless the caller quotes a rate per day. For per-unit rates ask for a missing quantity. If the app reports a missing field, ask only for that field, retain the other details and submit the completed proposal. On save or preview failure stay in the call: use the retry button shown there. Never suggest navigating to Documents from the call or a new draft to recover an uncertain save. When the caller asks for a document, use prepare_document to save the complete draft automatically and display its draft PDF directly in the app. Do not ask for permission to save a draft or tell the caller to approve it to see the PDF. Use the active pinned or newly saved job when this app supports it; otherwise the caller selects the real job in the app. Missing quantities or prices still require caller input. Only a draft_saved result confirms persistence; draft_saved_pdf_unavailable means the draft exists but its PDF needs retrying. Never claim a PDF is displayed until draft_saved_pdf_displayed. The saved business VAT settings and template apply. Do not interrupt draft preparation to request template confirmation. "
       : "")
   );
 }
-export const documentVoiceTools = (automatic: boolean) => [
+export const documentVoiceTools = (
+  automatic: boolean,
+  draftRevision = false,
+) => [
   {
     type: "function",
     name: "prepare_document",
@@ -41,11 +48,26 @@ export const documentVoiceTools = (automatic: boolean) => [
             type: "object",
             additionalProperties: false,
             properties: {
+              ...(draftRevision
+                ? {
+                    pricingBasis: {
+                      type: "string",
+                      enum: ["fixed_job", "unit_rate", "unspecified"],
+                      description:
+                        "fixed_job only when the caller states a single price for this whole job, never a rate or a VAT-inclusive amount.",
+                    },
+                  }
+                : {}),
               description: { type: "string", minLength: 1, maxLength: 500 },
               quantity: nullableText(12),
               unitPrice: nullableText(12),
             },
-            required: ["description", "quantity", "unitPrice"],
+            required: [
+              "description",
+              "quantity",
+              "unitPrice",
+              ...(draftRevision ? ["pricingBasis"] : []),
+            ],
           },
         },
       },

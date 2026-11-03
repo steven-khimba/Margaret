@@ -180,8 +180,20 @@ export function registerDocuments(s: Services) {
   app.get("/api/documents/:id/pdf", async (c) => {
     const p = c.get("principal");
     office(p);
+    const version = z.coerce
+      .number()
+      .int()
+      .positive()
+      .optional()
+      .parse(c.req.query("version"));
     const result = await scoped(p, async (tx) => {
       const doc = await loadCommercialDocument(tx, p, c.req.param("id"));
+      if (version !== undefined && doc.version !== version) {
+        fail(
+          409,
+          "This document changed. Reload its current version before reviewing it.",
+        );
+      }
       if (doc.status === "draft") {
         return {
           bytes: await renderDocumentPdf(
