@@ -1,0 +1,71 @@
+{
+  "baseCommit": "a511d8343933a037409228454d70c5ff169ecddd",
+  "recordedAtUTC": "2026-11-03T13:02:22.274962+00:00",
+  "verifiedFileHashes": {
+    "apps/ios/Margaret.xcodeproj/project.pbxproj": "567a8d5c13bdcef32aadceb87ca682eaa2a22bdb4ea656712b61ac660011e5ee",
+    "apps/ios/Sources/ArchivedJobsView.swift": "8109a64a5780d8f2f5cf106d11aa2e02261ca0f0a4f1b5d7de47a50f94186aea",
+    "apps/ios/Sources/HomeView.swift": "934cc1550155e9b67b137134ea4ca74c0c409ff0e2fe02cf0bdcc03727a53e67",
+    "apps/ios/Sources/MargaretComponents.swift": "b687e518f8aed4dd27f0a463e011468d1150b7661d784113697d681cfbaed76e",
+    "apps/ios/Sources/JobSearch.swift": "cc47c380002f10b1610961f3a5ecb722fefaaae2126f05cd7460ef79e88cbfdb",
+    "apps/ios/Tests/JobSearchTests.swift": "bba07138e3f3b8dcd38e1b95268c2312d54d9c8973063a885ef93c51d2fe2ed0",
+    "apps/ios/Tests/JobSearchVisualTests.swift": "1088db0d6ba4c0e60e596f35147005103fceeb9d54c24d281b9fb27d25e67936",
+    "apps/ios/UITests/JobSearchUITests.swift": "b79698f52e6c3da84a1a8da8317244f372bdc380993458428352e80a8522ba1b"
+  },
+  "checks": {
+    "repositoryTests": 241,
+    "testFiles": 58,
+    "guards": 65,
+    "browserJourneys": 17,
+    "nativeLintFiles": 165,
+    "auditVulnerabilities": 0,
+    "workerDryRunPassed": true,
+    "logs": {
+      "repository": "/tmp/margaret-search-check-verified.log",
+      "browser": "/tmp/margaret-search-e2e-verified.log",
+      "nativeLint": "/tmp/margaret-search-lint-final.log",
+      "audit": "/tmp/margaret-search-audit-verified.log",
+      "workerDryRun": "/tmp/margaret-search-dryrun-verified.log"
+    }
+  },
+  "native": {
+    "passed": true,
+    "testsAndJourneys": 15,
+    "matchingTests": 5,
+    "archiveStoreTests": 6,
+    "visualTests": 2,
+    "uiJourneys": 2,
+    "darkMaximumTextResult": "/tmp/margaret-search-dark-final.xcresult",
+    "lightRegularResult": "/tmp/margaret-search-light-release-held.xcresult",
+    "iosBuildPolicy": "All iOS builds and tests ran locally. No GitHub Actions or Xcode Cloud native builds.",
+    "clearTouchTarget44PointsVerified": true,
+    "searchKeyboardClearNavigationArchiveAndRestoreVerified": true
+  },
+  "visualReview": {
+    "reviewed": true,
+    "stateCaptures": 108,
+    "interactionCaptures": 38,
+    "directory": ".taste-skill/job-search",
+    "browserInspectorApplicable": false,
+    "reason": "Native SwiftUI component update using existing Margaret roles and actual simulator captures."
+  },
+  "initialAttempts": [
+    {
+      "result": "/tmp/margaret-search-light.xcresult",
+      "passed": false,
+      "issues": "Clear icon exposed a 17-point target; confirmation selector was ambiguous."
+    },
+    {
+      "result": "/tmp/margaret-search-light-final.xcresult",
+      "passed": false,
+      "issues": "Intermediate clear accessibility grouping hid its identifier; replaced with shared compact button style."
+    }
+  ],
+  "backendDeploymentRequired": false,
+  "apiWebDomainDatabaseUnchanged": true,
+  "physicalDeviceVerified": false,
+  "productionMutationVerified": false,
+  "releaseHeldAtUserRequest": true,
+  "newArchivePerformed": false,
+  "exportOrUploadPerformed": false,
+  "existingBuild30ArchiveIncludesSearch": false
+}

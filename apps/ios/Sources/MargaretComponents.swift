@@ -143,13 +143,14 @@ struct MargaretActionLabel: View {
 
 struct MargaretField<Content: View>: View {
   let title: String
+  var contentPadding: CGFloat = 16
   @ViewBuilder var content: Content
   var body: some View {
     VStack(alignment: .leading, spacing: 10) {
       Text(title).font(.subheadline.weight(.medium))
       content
         .font(.body)
-        .padding(16)
+        .padding(contentPadding)
         .frame(maxWidth: .infinity, minHeight: MargaretTheme.controlHeight, alignment: .leading)
         .background(
           MargaretTheme.surface,

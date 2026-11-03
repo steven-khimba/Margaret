@@ -101,6 +101,7 @@
 		5A80FB490B96C6019C3AEEA7 /* 9f21c8c4c0ff5f143cc506eae109ab43dcdcc1552f710da9e2d71bf7e64f92d5.json in Resources */ = {isa = PBXBuildFile; fileRef = 35FFF03DCE14A9F36872CC40 /* 9f21c8c4c0ff5f143cc506eae109ab43dcdcc1552f710da9e2d71bf7e64f92d5.json */; };
 		5AD6A657AF4F61CA4C3FA36C /* b9c03024d54be170c11660330d6504f3c22507f0ab7321c25e5f2488883e5c00.json in Resources */ = {isa = PBXBuildFile; fileRef = D69D3273BA3605B358117467 /* b9c03024d54be170c11660330d6504f3c22507f0ab7321c25e5f2488883e5c00.json */; };
 		5BA5FEC23EA394A5A04AA26A /* EircodeLookup.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0AC82C78605D2A403A08F54 /* EircodeLookup.swift */; };
+		5C594654831D36B32636CA4F /* JobSearch.swift in Sources */ = {isa = PBXBuildFile; fileRef = EFF4DC71D4106DD006DC1818 /* JobSearch.swift */; };
 		5E41E98A4DE7341A63F0C7AA /* 7e49eed6d1d4dfd00efafcb5f2b604f688f00e94d329419583772d5ac5e318f0.json in Resources */ = {isa = PBXBuildFile; fileRef = 6D4C4BE886CE49EE68ACF1EC /* 7e49eed6d1d4dfd00efafcb5f2b604f688f00e94d329419583772d5ac5e318f0.json */; };
 		5EA302B43EAC8FBDD2D1AF0B /* CommercialModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DCB3860F6F2E52040A77816 /* CommercialModels.swift */; };
 		60AEF6436B3ABCEC2673E5BD /* JobView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB866A2AFFD9007E1FEA2237 /* JobView.swift */; };
@@ -122,9 +123,11 @@
 		6F9CA6669B231CCC7791B5B1 /* AddressVisualTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DCCA68DC3451DE4DDB569FE /* AddressVisualTests.swift */; };
 		6FB8F12C1932FD42D7B5BDAF /* CustomerContact.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83510A1FC483820BEF990E2D /* CustomerContact.swift */; };
 		70A2B2804A8C3DC1623F30DE /* VoiceJobCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF35E03CA90D5D0A5D720515 /* VoiceJobCoordinator.swift */; };
+		70E4C46348B65D81442E2D06 /* JobSearchVisualTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0664CD504E5A81DDBBFA3923 /* JobSearchVisualTests.swift */; };
 		71D11460CB9F51CBF345E9DA /* VoiceNote.swift in Sources */ = {isa = PBXBuildFile; fileRef = F075C16032F7A4DA6D85A161 /* VoiceNote.swift */; };
 		72498ED2EBD1048A6EFBB077 /* b90ec668c1644d4765ada5357f2fe89fcafa800a32a17c76fbcb21782c60f7c1.json in Resources */ = {isa = PBXBuildFile; fileRef = 33F3C4F6440DA85F627D6874 /* b90ec668c1644d4765ada5357f2fe89fcafa800a32a17c76fbcb21782c60f7c1.json */; };
 		736BCC32936B2BB3F8FADAE3 /* 341400c2a5863a11c24c9adbf865ae7189d7a3fb3b0dec34fdde10b133811dd6.json in Resources */ = {isa = PBXBuildFile; fileRef = A5E65344AE334BF53C414310 /* 341400c2a5863a11c24c9adbf865ae7189d7a3fb3b0dec34fdde10b133811dd6.json */; };
+		7549871F3F5EA8D6983749A4 /* JobSearchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D0F40745CF760CBD329001B /* JobSearchTests.swift */; };
 		757AFAD67528680AFE707F4A /* VoiceEndingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0CC50DA114D8D0D01BED095 /* VoiceEndingTests.swift */; };
 		76A4FA74B7E0AF50A3BC316B /* voice-session-started.json in Resources */ = {isa = PBXBuildFile; fileRef = 397B44CCE71B06188065D736 /* voice-session-started.json */; };
 		796727DE6B315D62D2913A5C /* CallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BA1D6AAB0B33B82EFDEA06C /* CallView.swift */; };
@@ -259,6 +262,7 @@
 		F92817824AC7F06A0E4FDAAE /* WeatherSymbol.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABA44A795CE809BA8DFE97FE /* WeatherSymbol.swift */; };
 		F93071B3CC7EC875CF24C870 /* 4138ea21515f3a29b6ba6a1ed83db9d69cf4be55599dcecdf9491ad8d0a43222.json in Resources */ = {isa = PBXBuildFile; fileRef = A52FE9058E275EC0D659AFC8 /* 4138ea21515f3a29b6ba6a1ed83db9d69cf4be55599dcecdf9491ad8d0a43222.json */; };
 		FB77324C848F94B38EBE3D26 /* VoiceDraftVisualTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C52537F55A3C62A2E55CFE4 /* VoiceDraftVisualTests.swift */; };
+		FBDE6D84E98BF285A3C18078 /* JobSearchUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 812F5D6FBE3AD441D5798634 /* JobSearchUITests.swift */; };
 		FC1CB0CE31B99717C116B995 /* PilotRepositoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83B5ACF436184E6F2119DDB0 /* PilotRepositoryTests.swift */; };
 		FC24777A7735A1A40FF18F56 /* GmailConnectionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AE0003E7BA57B1EF8407070 /* GmailConnectionTests.swift */; };
 		FC9F4C3C57FC5136C2D5B066 /* abc292154148f79c3d34ee819f8fe43361560600ed043fbea459dc3e2b471d5c.json in Resources */ = {isa = PBXBuildFile; fileRef = A0013440D59C988F15C277FF /* abc292154148f79c3d34ee819f8fe43361560600ed043fbea459dc3e2b471d5c.json */; };
@@ -293,6 +297,7 @@
 		02BEBFB055925117C2716B07 /* VoiceAddressTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceAddressTests.swift; sourceTree = "<group>"; };
 		05088FDEEEAB298F3F3A7880 /* VoiceCaptureTransport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceCaptureTransport.swift; sourceTree = "<group>"; };
 		05C05D7769AA87DC4B7F4454 /* 61ecc56825fd8236158a428b0514f142aeef10bf0f7276e31d973f06ae815dda.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = 61ecc56825fd8236158a428b0514f142aeef10bf0f7276e31d973f06ae815dda.json; sourceTree = "<group>"; };
+		0664CD504E5A81DDBBFA3923 /* JobSearchVisualTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JobSearchVisualTests.swift; sourceTree = "<group>"; };
 		070A1BD59C54015002988492 /* WeatherSymbols.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = WeatherSymbols.json; sourceTree = "<group>"; };
 		08A2BBF0546C1C5125E9913D /* JobArchiving.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JobArchiving.swift; sourceTree = "<group>"; };
 		08BC127F1A6389DFBACE0A77 /* ef1a34c2b091764e6e66c06ce5a3e15106d79ee97e69a833c917cfbe2d4f81ea.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = ef1a34c2b091764e6e66c06ce5a3e15106d79ee97e69a833c917cfbe2d4f81ea.json; sourceTree = "<group>"; };
@@ -390,6 +395,7 @@
 		6B9FEED37D34D33EC59BAE9D /* MargaretStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MargaretStore.swift; sourceTree = "<group>"; };
 		6BCB3AEB61C7DA3DB5352C46 /* MargaretUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MargaretUITests.swift; sourceTree = "<group>"; };
 		6CB073C7D2DC98A6F60ABC15 /* LearningView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearningView.swift; sourceTree = "<group>"; };
+		6D0F40745CF760CBD329001B /* JobSearchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JobSearchTests.swift; sourceTree = "<group>"; };
 		6D20EC23F6407762100B452F /* 4843d050a74c8902c1d082a906531a864a57666ea8d824fc2c67046b13a67f58.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = 4843d050a74c8902c1d082a906531a864a57666ea8d824fc2c67046b13a67f58.json; sourceTree = "<group>"; };
 		6D4C4BE886CE49EE68ACF1EC /* 7e49eed6d1d4dfd00efafcb5f2b604f688f00e94d329419583772d5ac5e318f0.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = 7e49eed6d1d4dfd00efafcb5f2b604f688f00e94d329419583772d5ac5e318f0.json; sourceTree = "<group>"; };
 		6E3CFB75F6D2D18C8EFC016B /* AuthSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthSession.swift; sourceTree = "<group>"; };
@@ -409,6 +415,7 @@
 		7F6C3CEB233B73B106C53CEC /* 5ff856b4cc8a6294f05cf65c6b96fa313183e4d54e1b72a6c605293c73e64272.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = 5ff856b4cc8a6294f05cf65c6b96fa313183e4d54e1b72a6c605293c73e64272.json; sourceTree = "<group>"; };
 		80166884295E29C7E1C2ADB1 /* VoiceSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceSession.swift; sourceTree = "<group>"; };
 		8076648E53FD957191C6152F /* 2b68c8ab5970da15be4864ec70403012982469693dcc019e1ef213c6f301a157.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = 2b68c8ab5970da15be4864ec70403012982469693dcc019e1ef213c6f301a157.json; sourceTree = "<group>"; };
+		812F5D6FBE3AD441D5798634 /* JobSearchUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JobSearchUITests.swift; sourceTree = "<group>"; };
 		815D4D85D0A75698F59A960D /* DocumentTemplateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentTemplateView.swift; sourceTree = "<group>"; };
 		8295D898D57A6F1CD0AE0C32 /* JobForecast.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JobForecast.swift; sourceTree = "<group>"; };
 		83510A1FC483820BEF990E2D /* CustomerContact.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomerContact.swift; sourceTree = "<group>"; };
@@ -527,6 +534,7 @@
 		EC5554DA250CBCB83725AC16 /* VoiceJobVisualTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceJobVisualTests.swift; sourceTree = "<group>"; };
 		ECCEF71D2A17E995D6F15CA2 /* b616d499b49a30c3832b82bdaa9bff3835dead79d9ce9c01f71bf5cbc4456935.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = b616d499b49a30c3832b82bdaa9bff3835dead79d9ce9c01f71bf5cbc4456935.json; sourceTree = "<group>"; };
 		EF72349C019125F7C2D47F36 /* DocumentPDFView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentPDFView.swift; sourceTree = "<group>"; };
+		EFF4DC71D4106DD006DC1818 /* JobSearch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JobSearch.swift; sourceTree = "<group>"; };
 		F075C16032F7A4DA6D85A161 /* VoiceNote.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceNote.swift; sourceTree = "<group>"; };
 		F0AC82C78605D2A403A08F54 /* EircodeLookup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EircodeLookup.swift; sourceTree = "<group>"; };
 		F0CC50DA114D8D0D01BED095 /* VoiceEndingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceEndingTests.swift; sourceTree = "<group>"; };
@@ -603,6 +611,7 @@
 				0E9FA47F54EA243A27ED86E5 /* JobAddressView.swift */,
 				08A2BBF0546C1C5125E9913D /* JobArchiving.swift */,
 				8295D898D57A6F1CD0AE0C32 /* JobForecast.swift */,
+				EFF4DC71D4106DD006DC1818 /* JobSearch.swift */,
 				344EF7DBA6A7EDDA23C06E6F /* JobSummaryView.swift */,
 				BB866A2AFFD9007E1FEA2237 /* JobView.swift */,
 				B99A43153D84F5F9537A8658 /* JobWeatherArtwork.swift */,
@@ -691,6 +700,7 @@
 				DB0BA05B453DC048D337FDF8 /* DocumentUITests.swift */,
 				7A15BA51CCE49D253AE7C51A /* EnquiryDraftUITests.swift */,
 				DED75525B7F779C9576415F1 /* JobArchiveUITests.swift */,
+				812F5D6FBE3AD441D5798634 /* JobSearchUITests.swift */,
 				93DBFF77DFECA0652F2FA270 /* LearningUITests.swift */,
 				6BCB3AEB61C7DA3DB5352C46 /* MargaretUITests.swift */,
 				EBD497D1FFA24D68B7A8C03F /* NoteAttachmentUITests.swift */,
@@ -836,6 +846,8 @@
 				10B1AAFB46FCE4907477EB1A /* HomeVisualTests.swift */,
 				B9C16DAB7C4E6041FAACFD4C /* JobArchiveTests.swift */,
 				0C27CA370E37035B9E9C5304 /* JobArchiveVisualTests.swift */,
+				6D0F40745CF760CBD329001B /* JobSearchTests.swift */,
+				0664CD504E5A81DDBBFA3923 /* JobSearchVisualTests.swift */,
 				D37859E487F4A2B5B233B74D /* LearningTests.swift */,
 				003822E70D56ED1FDF31F61D /* LearningVisualTests.swift */,
 				D9CF3FAEEDFC5C4C8F49FFFF /* NoteAttachmentTests.swift */,
@@ -1163,6 +1175,7 @@
 				33F7A4F98BD95A441AF1D673 /* JobAddressView.swift in Sources */,
 				0A7EC7A3B7545AAE19762129 /* JobArchiving.swift in Sources */,
 				D81E689FF1B9D68BD06E7798 /* JobForecast.swift in Sources */,
+				5C594654831D36B32636CA4F /* JobSearch.swift in Sources */,
 				6D10B04B2B2DAFC636495D24 /* JobSummaryView.swift in Sources */,
 				60AEF6436B3ABCEC2673E5BD /* JobView.swift in Sources */,
 				42CCB79BDB8BF6E862C9D6A9 /* JobWeatherArtwork.swift in Sources */,
@@ -1231,6 +1244,7 @@
 				9746DF03DAC3B8CBA90D62D8 /* DocumentUITests.swift in Sources */,
 				F71268DD1390C620D4334F76 /* EnquiryDraftUITests.swift in Sources */,
 				B4533CE65DDFA74E0697182F /* JobArchiveUITests.swift in Sources */,
+				FBDE6D84E98BF285A3C18078 /* JobSearchUITests.swift in Sources */,
 				92554F8FC6E6CF7A3CA58C83 /* LearningUITests.swift in Sources */,
 				4F0BEAA1ADD2EBED1A508EBE /* MargaretUITests.swift in Sources */,
 				6A685AA19E8EF6CEB1E11BD5 /* NoteAttachmentUITests.swift in Sources */,
@@ -1265,6 +1279,8 @@
 				31D5D35D076EB5DD483BCC1D /* HomeVisualTests.swift in Sources */,
 				B5C263E245CAEE9C7C5829D1 /* JobArchiveTests.swift in Sources */,
 				AEC15154FC085D8F2C2D03A2 /* JobArchiveVisualTests.swift in Sources */,
+				7549871F3F5EA8D6983749A4 /* JobSearchTests.swift in Sources */,
+				70E4C46348B65D81442E2D06 /* JobSearchVisualTests.swift in Sources */,
 				1896BD62D5CEB824D3090194 /* LearningTests.swift in Sources */,
 				562636CFCF19C8838D3D9D64 /* LearningVisualTests.swift in Sources */,
 				8B6FC9AC3D5177EB8C7E0061 /* NoteAttachmentTests.swift in Sources */,

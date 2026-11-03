@@ -9,6 +9,13 @@ struct HomeView: View {
   @State private var showAccount = false
   @State private var showCall = false
   @State private var showArchivedJobs = false
+  @State private var searchQuery: String
+  @FocusState private var searchFocused: Bool
+
+  init(store: MargaretStore, searchQuery: String = "") {
+    self.store = store
+    _searchQuery = State(initialValue: searchQuery)
+  }
 
   private var office: Bool {
     store.session.businesses.first { $0.id == store.session.businessID }?.role != "crew"
@@ -29,8 +36,12 @@ struct HomeView: View {
     guard let recent = store.recentJob else { return store.jobs }
     return [recent] + store.jobs.filter { $0.id != recent.id }
   }
+  private var matchingJobs: [Job] { JobSearch.results(in: orderedJobs, query: searchQuery) }
 
-  private func openEnquiry() { showEnquiry = true }
+  private func openEnquiry() {
+    searchFocused = false
+    showEnquiry = true
+  }
 
   var body: some View {
     NavigationStack {
@@ -38,21 +49,25 @@ struct HomeView: View {
         MargaretHeader(
           title: "Margaret.", wordmark: true, account: { showAccount = true },
           busy: store.loading, activityLabel: "Getting your jobs")
-        MargaretPage {
+        MargaretPage(keyboardActive: searchFocused, dismissKeyboard: { searchFocused = false }, content: {
           MargaretSection(
             title: "Jobs", actionTitle: addTitle, action: openEnquiry,
             actionDisabled: store.jobs.isEmpty && store.loading,
             menuActions: jobActions, menuLabel: "Jobs options", menuIdentifier: "jobs-options"
           ) {
+            MargaretJobSearch(query: $searchQuery, focused: $searchFocused)
             if store.jobs.isEmpty {
               Text("Your jobs and notes stay together here.")
                 .foregroundStyle(MargaretTheme.muted)
                 .opacity(store.loading ? 0 : 1)
                 .accessibilityHidden(store.loading)
+            } else if matchingJobs.isEmpty {
+              JobSearchEmpty()
             } else {
               LazyVStack(spacing: 12) {
-                ForEach(orderedJobs) { job in
+                ForEach(matchingJobs) { job in
                   Button {
+                    searchFocused = false
                     selectedJob = job
                   } label: {
                     JobRow(job: job, weather: store.weather)
@@ -75,16 +90,18 @@ struct HomeView: View {
                 .buttonStyle(MargaretButtonStyle(primary: false))
             }
           }
-        }
+        })
         .refreshable { await store.refresh() }
       }
       .background(MargaretTheme.ground)
       .toolbar(.hidden, for: .navigationBar)
       .safeAreaInset(edge: .bottom) {
-        MargaretBottomAction {
-          Button("Call Margaret", systemImage: "phone") { showCall = true }
-            .accessibilityIdentifier("call-margaret")
-            .buttonStyle(MargaretButtonStyle())
+        if !searchFocused {
+          MargaretBottomAction {
+            Button("Call Margaret", systemImage: "phone") { showCall = true }
+              .accessibilityIdentifier("call-margaret")
+              .buttonStyle(MargaretButtonStyle())
+          }
         }
       }
       .task { await store.refresh() }
