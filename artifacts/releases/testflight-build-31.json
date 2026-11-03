@@ -1,0 +1,103 @@
+{
+  "sourceCommit": "b433120faedcbbe34a90995770db56c242419a3b",
+  "version": "0.1.0",
+  "build": "31",
+  "appId": "6829481757",
+  "bundleId": "ie.margaret.app",
+  "binarySha256": "3bb952a5a2327682530e366024712492ab81610315827d7048ee46585ec83aff",
+  "signatureVerified": true,
+  "appleEntitlement": true,
+  "privacyManifest": true,
+  "assetCatalogPresent": true,
+  "debugAuthOverrideExcluded": true,
+  "serviceUrl": "https://margaret-api.stevenkearney.workers.dev",
+  "sourceFilesVerified": 642,
+  "sourceManifest": "artifacts/releases/testflight-build-31-source.json",
+  "archivePath": "apps/ios/.build/releases/Margaret-0.1.0-31.xcarchive",
+  "archiveLog": "/tmp/margaret-build31-archive.log",
+  "pullRequest": "https://github.com/steven-khimba/Margaret/pull/9",
+  "iosBuildPolicy": "All iOS build, simulator test, archive and signing work ran locally only.",
+  "archiveVerifiedAtUTC": "2026-11-03T13:20:21.364416+00:00",
+  "nativeVerification": {
+    "sourceCommit": "a62af593ba241d607c8c101be85ae58f2089c2f3",
+    "sameNativeSourceAndTestTrees": true,
+    "treeHashes": {
+      "apps/ios/Sources": "fd202b8384a1c6b3e2f18256208bf954ffe5e9f1",
+      "apps/ios/Tests": "839e3e7d04b09eb3ecd0814ee88eff15f8cb1432",
+      "apps/ios/UITests": "ff73272bf9ce26f303b86d9948cc6477b39abc02"
+    },
+    "projectMetadataChange": "CURRENT_PROJECT_VERSION 30 to 31 only.",
+    "passed": true,
+    "modelAndVisualTests": 13,
+    "uiJourneys": 2,
+    "stateCapturesReviewed": 108,
+    "interactionCapturesReviewed": 38,
+    "receipt": "artifacts/reviews/job-search-2026-11-03/verification.json",
+    "darkMaximumTextResult": "/tmp/margaret-search-dark-final.xcresult",
+    "lightRegularResult": "/tmp/margaret-search-light-release-held.xcresult"
+  },
+  "checks": {
+    "passed": true,
+    "repositoryTests": 241,
+    "testFiles": 58,
+    "guards": 65,
+    "browserJourneys": 17,
+    "nativeLintPassed": true,
+    "auditVulnerabilities": 0,
+    "workerDryRunPassed": true,
+    "logs": {
+      "repository": "/tmp/margaret-build31-check.log",
+      "browser": "/tmp/margaret-build31-e2e.log",
+      "nativeLint": "/tmp/margaret-build31-lint.log",
+      "audit": "/tmp/margaret-build31-audit.log",
+      "workerDryRun": "/tmp/margaret-build31-dryrun.log"
+    },
+    "sourceAndPrGithubWebApiBrowserPassed": true,
+    "githubRuns": [
+      "https://github.com/steven-khimba/Margaret/actions/runs/41643141582",
+      "https://github.com/steven-khimba/Margaret/actions/runs/41643099223"
+    ]
+  },
+  "backendDeploymentRequired": false,
+  "apiWebDomainDatabaseUnchanged": true,
+  "liveHealthReceipt": "artifacts/releases/build-31-live-health.json",
+  "uploaded": true,
+  "distributionVerified": false,
+  "physicalDeviceVerified": false,
+  "authenticatedProductionMutationVerified": false,
+  "targetInternalGroup": "Margaret Internal",
+  "betaNotes": "docs/release-notes/0.1.0-31.md",
+  "releaseHoldRevokedByUser": true,
+  "mergedCommit": "07441e37eacfd023b928fa2c46e6f4a6535d0107",
+  "mergedRuntimeMatchesSignedSource": true,
+  "mergedSourceTree": "1f3293570870a68fa78ecef1e5213cc00b6b6dde",
+  "signedSourceTree": "1f3293570870a68fa78ecef1e5213cc00b6b6dde",
+  "deployedApiWebDomainDatabaseMatchesSource": "acfe68069fa2c7e8b6a1d15baf110c98106a0c81",
+  "exportSucceeded": true,
+  "doNotUploadBuildAgain": true,
+  "uploadAcceptedAtUTC": "2026-11-03T13:31:04.167069+00:00",
+  "uploadLog": "/tmp/margaret-build31-upload.log",
+  "processingVerified": false,
+  "testingNotesSaved": false,
+  "distributionStatus": "Upload accepted; processing verification, saved beta notes and internal assignment await Apple sign-in in the Codex browser.",
+  "uploadWarning": "Existing WebRTC framework dSYM is missing; framework crash symbolication is limited.",
+  "browserSignIn": {
+    "observedAtUTC": "2026-11-03T13:34:12.861514+00:00",
+    "browser": "Codex in-app browser",
+    "url": "https://appstoreconnect.apple.com/login",
+    "status": "Apple sign-in form is working and requires authentication. Continue is disabled with the account field empty.",
+    "userSignInRequested": true,
+    "evidence": "artifacts/releases/testflight-build-31-sign-in.png"
+  },
+  "postUploadSourceCheck": {
+    "runtimeUnchanged": true,
+    "manifestFilesVerifiedUnchanged": 640,
+    "changedDocumentationOnly": [
+      "docs/ios-testflight.md",
+      "docs/reviews/2026-11-03-build-31.md"
+    ],
+    "archiveBinaryUnchanged": true,
+    "sourceArchiveUnchanged": true,
+    "verifiedAtUTC": "2026-11-03T13:34:43.979778+00:00"
+  }
+}

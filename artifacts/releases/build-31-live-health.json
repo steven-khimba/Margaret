@@ -1,0 +1,50 @@
+{
+  "sourceCommit": "b433120faedcbbe34a90995770db56c242419a3b",
+  "origin": "https://margaret-api.stevenkearney.workers.dev",
+  "verifiedAtUTC": "2026-11-03T13:19:39.337436+00:00",
+  "tlsVerified": true,
+  "backendDeploymentRequired": false,
+  "apiWebDomainDatabaseUnchanged": true,
+  "routes": [
+    {
+      "path": "/",
+      "method": "GET",
+      "status": 200,
+      "expected": 200,
+      "noStore": false
+    },
+    {
+      "path": "/health",
+      "method": "GET",
+      "status": 200,
+      "expected": 200,
+      "noStore": false
+    },
+    {
+      "path": "/api/jobs",
+      "method": "GET",
+      "status": 401,
+      "expected": 401,
+      "noStore": true
+    },
+    {
+      "path": "/api/jobs?archived=true",
+      "method": "GET",
+      "status": 401,
+      "expected": 401,
+      "noStore": true
+    }
+  ],
+  "authenticatedProductionMutationVerified": false,
+  "publicSite": {
+    "origin": "https://margaret.khimba.ai",
+    "https": true,
+    "render": true,
+    "calculator": true,
+    "pilotStatus": true,
+    "privateApiDenied": true,
+    "pageErrors": 0,
+    "log": "/tmp/margaret-build31-site-smoke.log",
+    "screenshotsDirectory": "/tmp/margaret-build31-site-proof"
+  }
+}
