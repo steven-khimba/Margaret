@@ -43,7 +43,15 @@
   "exportSucceeded": true,
   "uploadAcceptedAtUTC": "2026-11-03T17:11:38Z",
   "uploadWarning": "WebRTC framework dSYM missing. Framework crash symbolication is limited.",
-  "processingVerified": false,
-  "distributionVerified": false,
-  "status": "Apple accepted the upload and started processing. Internal assignment pending."
+  "processingVerified": true,
+  "distributionVerified": true,
+  "status": "Testing — Margaret Internal",
+  "testingNotesSaved": true,
+  "buildId": "2795b381-65dd-48c9-bcd9-a0f619407139",
+  "testerCount": 1,
+  "distributionVerifiedAtUTC": "2026-11-03T17:15:39Z",
+  "evidence": [
+    "artifacts/releases/testflight-build-32-distributed.png",
+    "artifacts/releases/testflight-build-32-group-and-notes.png"
+  ]
 }

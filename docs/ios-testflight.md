@@ -2,15 +2,15 @@
 
 Build policy: **All checks, builds, simulator tests, archives and signing run locally only.** GitHub is for Git hosting; do not use GitHub Actions or Xcode Cloud. Release receipts retain local verification and signing evidence.
 
-Release candidate: **0.1.0 (32)**; current TestFlight release: **0.1.0 (31)**. Bundle **ie.margaret.app**, Apple team **Q7B779J9VA**.
+Current TestFlight release: **0.1.0 (32)**. Bundle **ie.margaret.app**, Apple team **Q7B779J9VA**.
 
 On 1 November 2026, builds **2, 3, 4 and 5** were expired at the user’s request. Build 6 was the only verified active TestFlight build before this upload; it has not been expired by the build 7 release. Apple retains expired build records. Evidence: `artifacts/releases/testflight-older-builds-expired.jpg`; receipt: `artifacts/releases/testflight-older-builds-expired.json`.
 
-## Build 32 — uploaded and processing
+## Build 32 — distributed to Margaret Internal
 
 Build **0.1.0 (32)** includes the committed voice continuity, upcoming/historical job access, in-call photos/files, job-note/estimate attachments and Home menu changes. Existing live Astra delegation is preserved; the separate offline feature is excluded. [What to Test](release-notes/0.1.0-32.md); [review](reviews/2026-11-03-build-32.md).
 
-Local checks passed 259 repository tests, 71 guards, 17 browser journeys, native lint, zero audit vulnerabilities and Worker dry run. A fresh signed simulator run passed 213 native tests with one physical-device protection skip. The local archive passed signature, bundle/version, production service URL, photo-permission, privacy/assets and Debug override checks. Worker 7f496728-8190-4e4c-b135-5728e79ba0b0 is live. Apple accepted the upload at 17:11:38 UTC on 3 November 2026 and started processing it. Internal assignment is pending. [Release receipt](../artifacts/releases/testflight-build-32.json).
+Local checks passed 259 repository tests, 71 guards, 17 browser journeys, native lint, zero audit vulnerabilities and Worker dry run. A fresh signed simulator run passed 213 native tests with one physical-device protection skip. The local archive passed signature, bundle/version, production service URL, photo-permission, privacy/assets and Debug override checks. Worker 7f496728-8190-4e4c-b135-5728e79ba0b0 is live. Apple accepted the upload at 17:11:38 UTC on 3 November 2026. App Store Connect shows build 32 as Testing for Margaret Internal (one tester), with English (U.K.) testing notes saved. [Release receipt](../artifacts/releases/testflight-build-32.json).
 
 ## Build 31 — distributed to Margaret Internal
 
@@ -20,7 +20,7 @@ Build **0.1.0 (31)** includes job search and both archive menus. The user explic
 
 The freshly signed archive matches its **642-file** source manifest. Signature, version, Apple entitlement, privacy/assets, production URL and debug-override exclusion passed. Apple accepted build 31 at **13:31:04 UTC on 3 November 2026**, with `EXPORT SUCCEEDED`. **Do not upload build 31 again.** The known WebRTC dSYM warning limits framework crash symbolication. Build 30’s older archive remains unuploaded.
 
-During build 32 release preparation, App Store Connect was rechecked and showed **Build 31 — Testing — Margaret Internal**. The earlier authentication block is resolved, and build 31 is the current verified TestFlight release until build 32 is distributed. Physical-device installation and acceptance are unverified. [Release receipt](../artifacts/releases/testflight-build-31.json); [live receipt](../artifacts/releases/build-31-live-health.json).
+During build 32 release preparation, App Store Connect was rechecked and showed **Build 31 — Testing — Margaret Internal**. The earlier authentication block is resolved, and build 31 was available before build 32 was distributed. Physical-device installation and acceptance are unverified. [Release receipt](../artifacts/releases/testflight-build-31.json); [live receipt](../artifacts/releases/build-31-live-health.json).
 
 ## Job search — included in the build 31 upload
 
