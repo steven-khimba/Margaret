@@ -8,7 +8,7 @@ On 1 November 2026, builds **2, 3, 4 and 5** were expired at the user’s reques
 
 ## Unreleased job search — release remains held
 
-Active and archived jobs can be searched by title, customer or address, including Eircodes. Local verification passed 241 repository tests, 65 guards, 17 browser journeys, native lint and 15 focused native tests/journeys; reviewed 108 state captures and 38 interaction captures. Audit found zero vulnerabilities and Worker dry run passed. [Review](reviews/2026-11-03-job-search.md). This later source change is not included in the existing build 30 archive. A new matching local archive is required before a future upload. No export, upload or internal distribution is performed while the user’s release hold remains in place.
+Active and archived jobs can be searched by title, customer or address, including Eircodes. Local verification passed 241 repository tests, 65 guards, 17 browser journeys, native lint and 15 focused native tests/journeys; reviewed 108 state captures and 38 interaction captures. Audit found zero vulnerabilities and Worker dry run passed. [Review](reviews/2026-11-03-job-search.md). This later source change is not included in the existing build 30 archive. A new matching local archive is required before a future upload. No export, upload or internal distribution is performed while the user’s release hold remains in place. [PR #8](https://github.com/steven-khimba/Margaret/pull/8), source **a62af59**, merged as **16ede27** with an identical tree after source and PR GitHub web/API/browser gates passed.
 
 ## Build 30 — local archive; release held
 

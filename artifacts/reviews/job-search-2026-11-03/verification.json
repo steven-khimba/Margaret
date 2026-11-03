@@ -25,7 +25,12 @@
       "nativeLint": "/tmp/margaret-search-lint-final.log",
       "audit": "/tmp/margaret-search-audit-verified.log",
       "workerDryRun": "/tmp/margaret-search-dryrun-verified.log"
-    }
+    },
+    "sourceAndPrGithubWebApiBrowserPassed": true,
+    "githubRuns": [
+      "https://github.com/steven-khimba/Margaret/actions/runs/41640829543",
+      "https://github.com/steven-khimba/Margaret/actions/runs/41640803038"
+    ]
   },
   "native": {
     "passed": true,
@@ -67,5 +72,10 @@
   "releaseHeldAtUserRequest": true,
   "newArchivePerformed": false,
   "exportOrUploadPerformed": false,
-  "existingBuild30ArchiveIncludesSearch": false
+  "existingBuild30ArchiveIncludesSearch": false,
+  "sourceCommit": "a62af593ba241d607c8c101be85ae58f2089c2f3",
+  "mergedCommit": "16ede2750a496df707c19d640c8792144f5249cb",
+  "mergedTreeMatchesVerifiedSource": true,
+  "pullRequest": "https://github.com/steven-khimba/Margaret/pull/8",
+  "mergeVerifiedAtUTC": "2026-11-03T13:12:08.939357+00:00"
 }
