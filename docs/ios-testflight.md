@@ -6,6 +6,16 @@ Current release: **0.1.0 (28)**, bundle **ie.margaret.app**, Apple team **Q7B779
 
 On 1 November 2026, builds **2, 3, 4 and 5** were expired at the user’s request. Build 6 was the only verified active TestFlight build before this upload; it has not been expired by the build 7 release. Apple retains expired build records. Evidence: `artifacts/releases/testflight-older-builds-expired.jpg`; receipt: `artifacts/releases/testflight-older-builds-expired.json`.
 
+## Build 29 — uploaded; internal distribution awaits Apple sign-in
+
+Build **0.1.0 (29)** moves Archive job into the active notebook header's three-dot **Job options** menu and removes the large inline button. Confirmation, cancel, safe retry and Restore job remain. Add note stays primary and editing/navigation disable during archive requests. [Review](reviews/2026-11-03-archive-menu.md); [What to Test](release-notes/0.1.0-29.md).
+
+[PR #6](https://github.com/steven-khimba/Margaret/pull/6), source **747a371**, merged as **8ffd296** with an identical tree. Both source/PR GitHub web/API/browser gates passed. Local verification passed 241 repository tests, 65 guards, 17 browser journeys, native lint, zero audit vulnerabilities and Worker dry run. Six model/store regressions, one visual matrix and two native menu/cancel/archive/restore journeys passed. All 72 state captures and 39 interaction captures were reviewed. iOS tests, archive and signing ran locally only; physical-device acceptance remains unverified.
+
+The archive matches its 633-file source manifest. Signature, version, Apple entitlement, privacy/assets, production service URL and debug-override exclusion passed. Apple accepted the upload at **12:09:36 UTC on 3 November 2026**, with `EXPORT SUCCEEDED`. **Do not upload build 29 again.** The known WebRTC dSYM warning limits framework crash symbolication. No API deployment was needed; existing live health, TLS, private API denial and public-site rendering/calculator/pilot checks passed.
+
+App Store Connect then redirected to an authentication failure, and its sign-in widget remained loading in the existing and a fresh Chrome tab. User sign-in has been requested. **Processing completion, saved notes and internal group distribution are not yet verified.** Build 28 remains the current verified release. [Release receipt](../artifacts/releases/testflight-build-29.json); [live receipt](../artifacts/releases/build-29-live-health.json).
+
 ## Build 28 — distributed to Margaret Internal
 
 Build **0.1.0 (28)** replaces Note options with **Take a photo**, **Choose photos** and **Attach files**. Notes can contain attachments without writing. Selected files can be previewed/removed; drafts and pending retries retain their exact files across restart. Saved attachments open in Quick Look. The limit is five files and 5 MiB total, with resized photos. [Review](reviews/2026-11-03-note-attachments.md); [What to Test](release-notes/0.1.0-28.md).

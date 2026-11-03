@@ -1,0 +1,110 @@
+{
+  "sourceCommit": "747a371e1d21697c1063dac14561a02ed5b428eb",
+  "version": "0.1.0",
+  "build": "29",
+  "appId": "6829481757",
+  "bundleId": "ie.margaret.app",
+  "binarySha256": "ecd9ad9e8fbd93a340b9a1e0938d498ea1a25015c86923c87a4a4d41107d1554",
+  "signatureVerified": true,
+  "appleEntitlement": true,
+  "privacyManifest": true,
+  "assetCatalogPresent": true,
+  "debugAuthOverrideExcluded": true,
+  "serviceUrl": "https://margaret-api.stevenkearney.workers.dev",
+  "sourceFilesVerified": 633,
+  "sourceManifest": "artifacts/releases/testflight-build-29-source.json",
+  "archivePath": "apps/ios/.build/releases/Margaret-0.1.0-29.xcarchive",
+  "archiveLog": "/tmp/margaret-build29-archive.log",
+  "pullRequest": "https://github.com/steven-khimba/Margaret/pull/6",
+  "iosBuildPolicy": "All iOS build, simulator test, archive and signing work ran locally only.",
+  "archiveVerifiedAtUTC": "2026-11-03T12:00:47.579049+00:00",
+  "nativeTests": {
+    "passed": true,
+    "tests": 7,
+    "archiveAndStoreTests": 6,
+    "visualMatrixTests": 1,
+    "finalResult": "/tmp/margaret-archive-menu-final.xcresult"
+  },
+  "nativeInteractions": {
+    "passed": true,
+    "journeys": 2,
+    "lightResult": "/tmp/margaret-archive-menu-light.xcresult",
+    "lightSeconds": 81.279,
+    "darkMaximumTextResult": "/tmp/margaret-archive-menu-final.xcresult",
+    "darkMaximumTextSeconds": 93.6,
+    "hiddenInlineArchiveVerified": true,
+    "menuTouchTarget44PointsVerified": true,
+    "menuCancelArchiveRestoreAndNotesVerified": true
+  },
+  "visualReview": {
+    "reviewed": true,
+    "nativeStateCaptures": 72,
+    "nativeJourneyCaptures": 39,
+    "directory": ".taste-skill/archive-menu",
+    "review": "docs/reviews/2026-11-03-archive-menu.md",
+    "browserInspectorApplicable": false,
+    "reason": "Native SwiftUI component update; actual simulator screenshots and native source guards reviewed."
+  },
+  "checks": {
+    "passed": true,
+    "repositoryTests": 241,
+    "testFiles": 58,
+    "guards": 65,
+    "browserJourneys": 17,
+    "nativeLintPassed": true,
+    "auditVulnerabilities": 0,
+    "workerDryRunPassed": true,
+    "logs": {
+      "repository": "/tmp/margaret-archive-menu-check-final.log",
+      "browser": "/tmp/margaret-archive-menu-e2e.log",
+      "nativeLint": "/tmp/margaret-archive-menu-native-lint-final.log",
+      "audit": "/tmp/margaret-archive-menu-audit.log",
+      "workerDryRun": "/tmp/margaret-archive-menu-dryrun.log"
+    },
+    "githubRuns": [
+      "https://github.com/steven-khimba/Margaret/actions/runs/41631847615",
+      "https://github.com/steven-khimba/Margaret/actions/runs/41631769909",
+      "https://github.com/steven-khimba/Margaret/actions/runs/41633116690"
+    ],
+    "githubWebApiBrowserPassed": true,
+    "sourceAndPrGithubWebApiBrowserPassed": true,
+    "mergedMainWebApiBrowserPassed": true
+  },
+  "backendDeploymentRequired": false,
+  "apiWebDomainDatabaseUnchanged": true,
+  "liveHealthReceipt": "artifacts/releases/build-29-live-health.json",
+  "uploaded": true,
+  "distributionVerified": false,
+  "physicalDeviceVerified": false,
+  "authenticatedProductionArchiveMutationVerified": false,
+  "targetInternalGroup": "Margaret Internal",
+  "betaNotes": "docs/release-notes/0.1.0-29.md",
+  "mergedCommit": "8ffd2962e3dbaad057ae40748cb9dec388808f2a",
+  "mergedRuntimeMatchesSignedSource": true,
+  "mergedSourceTree": "c096a615bf4bfd041830a20b15668d743c001778",
+  "signedSourceTree": "c096a615bf4bfd041830a20b15668d743c001778",
+  "exportSucceeded": true,
+  "doNotUploadBuildAgain": true,
+  "uploadAcceptedAtUTC": "2026-11-03T12:09:36.369188+00:00",
+  "uploadLog": "/tmp/margaret-build29-upload.log",
+  "uploadWarning": "Existing WebRTC framework dSYM is missing; framework crash symbolication is limited.",
+  "processingVerified": false,
+  "testingNotesSaved": false,
+  "distributionStatus": "Upload accepted; portal verification, saved notes and internal group assignment await Apple browser sign-in.",
+  "browserSignIn": {
+    "observedAtUTC": "2026-11-03T12:16:08.475439+00:00",
+    "status": "App Store Connect redirected to authResult=FAILED; sign-in widget remains loading in the existing and a fresh Chrome tab.",
+    "userSignInRequested": true,
+    "evidence": "artifacts/releases/testflight-build-29-sign-in-stalled.png"
+  },
+  "postUploadSourceCheck": {
+    "runtimeUnchanged": true,
+    "manifestFilesVerifiedUnchanged": 631,
+    "changedDocumentationOnly": [
+      "docs/ios-testflight.md",
+      "docs/reviews/2026-11-03-archive-menu.md"
+    ],
+    "archiveBinaryUnchanged": true,
+    "verifiedAtUTC": "2026-11-03T12:18:11.328163+00:00"
+  }
+}
