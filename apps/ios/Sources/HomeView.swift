@@ -8,6 +8,19 @@ struct HomeView: View {
   @State private var createdJob: Job?
   @State private var showAccount = false
   @State private var showCall = false
+  @State private var showArchivedJobs = false
+
+  private var office: Bool {
+    store.session.businesses.first { $0.id == store.session.businessID }?.role != "crew"
+  }
+  private var jobActions: [MargaretHeaderAction] {
+    guard office else { return [] }
+    return [
+      MargaretHeaderAction(title: "Archived jobs", systemImage: "archivebox") {
+        showArchivedJobs = true
+      }
+    ]
+  }
 
   private var addTitle: String {
     store.memory.enquiry.isEmpty ? "Add a job" : "Continue your draft"
@@ -28,7 +41,8 @@ struct HomeView: View {
         MargaretPage {
           MargaretSection(
             title: "Jobs", actionTitle: addTitle, action: openEnquiry,
-            actionDisabled: store.jobs.isEmpty && store.loading
+            actionDisabled: store.jobs.isEmpty && store.loading,
+            menuActions: jobActions, menuLabel: "Jobs options", menuIdentifier: "jobs-options"
           ) {
             if store.jobs.isEmpty {
               Text("Your jobs and notes stay together here.")
@@ -50,10 +64,7 @@ struct HomeView: View {
               }
             }
           }
-          if store.session.businesses.first(where: { $0.id == store.session.businessID })?.role
-            != "crew" {
-            NavigationLink("Archived jobs") { ArchivedJobsView(store: store) }
-              .buttonStyle(MargaretButtonStyle(primary: false, outlined: true))
+          if office {
             NavigationLink("Documents") { DocumentsView(store: store) }
               .buttonStyle(MargaretButtonStyle(primary: false, outlined: true))
           }
@@ -81,6 +92,9 @@ struct HomeView: View {
       .onDisappear { store.weather.suspend() }
       .navigationDestination(item: $selectedJob) { job in
         JobView(store: store, job: job)
+      }
+      .navigationDestination(isPresented: $showArchivedJobs) {
+        ArchivedJobsView(store: store)
       }
       .sheet(
         isPresented: $showEnquiry,

@@ -40,6 +40,27 @@ struct MargaretHeaderAction: Identifiable {
   var id: String { title }
 }
 
+struct MargaretOptionsMenu: View {
+  let actions: [MargaretHeaderAction]
+  let label: String
+  var identifier = "header-options"
+
+  var body: some View {
+    Menu {
+      ForEach(actions) { action in
+        Button(action.title, systemImage: action.systemImage, action: action.perform)
+          .disabled(action.disabled)
+      }
+    } label: {
+      Image(systemName: "ellipsis").frame(width: 44, height: 44)
+    }
+    .buttonStyle(.plain)
+    .foregroundStyle(MargaretTheme.ink)
+    .accessibilityLabel(label)
+    .accessibilityIdentifier(identifier)
+  }
+}
+
 struct MargaretHeader: View {
   let title: String
   var wordmark = false
@@ -88,16 +109,7 @@ struct MargaretHeader: View {
         .accessibilityLabel("Settings")
       }
       if !actions.isEmpty {
-        Menu {
-          ForEach(actions) { action in
-            Button(action.title, systemImage: action.systemImage, action: action.perform)
-              .disabled(action.disabled)
-          }
-        } label: {
-          Image(systemName: "ellipsis").frame(width: 44, height: 44)
-        }
-        .accessibilityLabel(actionsLabel)
-        .accessibilityIdentifier("header-options")
+        MargaretOptionsMenu(actions: actions, label: actionsLabel)
       }
     }
     .buttonStyle(.plain)
@@ -152,6 +164,9 @@ struct MargaretSection<Content: View>: View {
   var actionTitle: String?
   var action: (() -> Void)?
   var actionDisabled = false
+  var menuActions: [MargaretHeaderAction] = []
+  var menuLabel = "More options"
+  var menuIdentifier = "section-options"
   @ViewBuilder var content: Content
   @Environment(\.dynamicTypeSize) private var typeSize
   var body: some View {
@@ -159,7 +174,7 @@ struct MargaretSection<Content: View>: View {
       if let actionTitle, let action {
         if typeSize.isAccessibilitySize {
           VStack(alignment: .leading, spacing: 0) {
-            heading
+            sectionHeading
             sectionAction(actionTitle, action: action)
           }
         } else {
@@ -167,10 +182,11 @@ struct MargaretSection<Content: View>: View {
             heading
             Spacer(minLength: 0)
             sectionAction(actionTitle, action: action)
+            optionsMenu
           }
         }
       } else {
-        heading
+        sectionHeading
       }
       content
     }
@@ -179,6 +195,24 @@ struct MargaretSection<Content: View>: View {
 
   private var heading: some View {
     Text(title).font(.headline).accessibilityAddTraits(.isHeader)
+  }
+
+  @ViewBuilder private var sectionHeading: some View {
+    if menuActions.isEmpty {
+      heading
+    } else {
+      HStack(spacing: 16) {
+        heading
+        Spacer(minLength: 0)
+        optionsMenu
+      }
+    }
+  }
+
+  @ViewBuilder private var optionsMenu: some View {
+    if !menuActions.isEmpty {
+      MargaretOptionsMenu(actions: menuActions, label: menuLabel, identifier: menuIdentifier)
+    }
   }
 
   private func sectionAction(_ title: String, action: @escaping () -> Void) -> some View {
